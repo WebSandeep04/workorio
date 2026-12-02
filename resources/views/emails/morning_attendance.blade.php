@@ -34,7 +34,11 @@
                     @php
                         $movementType = htmlspecialchars($firstMovement->movement_type, ENT_QUOTES, 'UTF-8');
                         $mode = htmlspecialchars($firstMovement->mode ?? '-', ENT_QUOTES, 'UTF-8');
-                        $place = htmlspecialchars($firstMovement->place ?? '-', ENT_QUOTES, 'UTF-8');
+                        $placeText = $firstMovement->place;
+                        if (empty($placeText) && !empty($firstMovement->latitude) && !empty($firstMovement->longitude)) {
+                            $placeText = $firstMovement->latitude . ', ' . $firstMovement->longitude;
+                        }
+                        $place = htmlspecialchars($placeText ?: '-', ENT_QUOTES, 'UTF-8');
                         
                         $dt = new DateTime($firstMovement->time, new DateTimeZone("UTC"));
                         $dt->setTimezone(new DateTimeZone("Asia/Kolkata"));
