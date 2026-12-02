@@ -4,6 +4,10 @@
 @section('page_title', 'My Leads')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
 <style>
   .container-fluid {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -414,7 +418,8 @@
   .data-table-card .custom-table tbody td:nth-child(9),
   .data-table-card .custom-table tbody td:nth-child(10) { max-width: 120px; }
   .data-table-card .custom-table tbody td:nth-child(11) { max-width: 165px; }
-  .data-table-card .custom-table tbody td:last-child { max-width: 155px; overflow: visible; }
+  .data-table-card .custom-table tbody td:last-child { min-width: 160px; max-width: 185px; overflow: visible; }
+  .data-table-card .custom-table tbody td:last-child .nx-auto-select { min-width: 140px; max-width: 165px; }
 
   .data-table-card .custom-table tbody td .remark-link {
     display: inline-block;
@@ -558,6 +563,7 @@
     }
   }
 </style>
+<link rel="stylesheet" href="{{ asset('css/hostinger-ui.css') }}?v={{ file_exists(public_path('css/hostinger-ui.css')) ? filemtime(public_path('css/hostinger-ui.css')) : '1' }}">
 @endpush
 
 @section('content')
@@ -858,7 +864,7 @@ function buildAssignDropdown(recordId) {
     }
     return `
         <td>
-            <select class="assign-select" data-lead-id="${recordId}" onchange="reassignLead(${recordId}, this.value)">
+            <select class="form-select form-select-sm assign-select" data-nx-select="true" data-lead-id="${recordId}">
                 ${dropdownOptions}
             </select>
         </td>
@@ -1171,16 +1177,29 @@ function loadAllUsers() {
                         opts += `<option value="${u.id}" ${currentVal == u.id ? 'selected' : ''}>${u.name}</option>`;
                     });
                     $(this).html(opts);
+                    if (window.NexoraSelect) window.NexoraSelect.sync(this);
                 });
             }
         }
     });
 }
 
+window._reassigningLeads = window._reassigningLeads || {};
+
+$(document).on('change', '.assign-select', function () {
+    const leadId = $(this).data('lead-id');
+    const newUserId = $(this).val();
+    if (leadId && newUserId) {
+        reassignLead(leadId, newUserId);
+    }
+});
+
 // Handle lead reassignment
 function reassignLead(leadId, newUserId) {
     if (!newUserId) return;
-    
+    if (window._reassigningLeads[leadId]) return;
+    window._reassigningLeads[leadId] = true;
+
     $.ajax({
         url: '{{ route("myleads.reassign") }}',
         type: 'POST',
@@ -1202,6 +1221,9 @@ function reassignLead(leadId, newUserId) {
         error: function(xhr) {
             console.error('Error reassigning lead:', xhr.responseText);
             alert('Error reassigning lead. Please try again.');
+        },
+        complete: function() {
+            delete window._reassigningLeads[leadId];
         }
     });
 }

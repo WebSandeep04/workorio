@@ -41,7 +41,7 @@
   }
 
   .data-table-card .table-scroll::-webkit-scrollbar-thumb {
-    background: #434AFA;
+    background: #CBD5E1;
     border-radius: 999px;
   }
 
@@ -273,9 +273,9 @@
 @if($subscription->notes)
 <div class="modal fade" id="notesModal" tabindex="-1" aria-labelledby="notesModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header" style="background-color: #434afa; color: white;">
-        <h5 class="modal-title" id="notesModalLabel">Subscription Notes</h5>
+    <div class="modal-content" style="border-radius: 16px; border: 1px solid #E2E8F0; overflow: hidden; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);">
+      <div class="modal-header text-white" style="border-radius: 16px 16px 0 0; background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); padding: 14px 20px;">
+        <h5 class="modal-title fw-bold" id="notesModalLabel"><i class="bi bi-card-text me-2"></i>Subscription Notes</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">

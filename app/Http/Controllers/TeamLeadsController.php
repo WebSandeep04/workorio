@@ -18,9 +18,13 @@ use Carbon\Carbon;
 
 class TeamLeadsController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('teamleads');
+        if ($request->wantsJson() || $request->ajax()) {
+            return view('teamleads');
+        }
+
+        return redirect()->route('alldata', ['scope' => 'team']);
     }
 
     // Get team leads with pagination
@@ -73,8 +77,26 @@ class TeamLeadsController extends Controller
         });
 
         // Apply filters
+        if ($request->filled('user_id')) {
+            $query->where('user_id', $request->user_id);
+        }
+
         if ($request->filled('status_id')) {
             $query->where('status_id', $request->status_id);
+        }
+
+        if ($request->filled('quick_filter')) {
+            $qf = $request->quick_filter;
+            if ($qf === 'today_followups') {
+                $query->whereDate('next_follow_up_date', Carbon::today());
+            } elseif ($qf === 'week_followups') {
+                $query->whereBetween('next_follow_up_date', [
+                    Carbon::now()->startOfWeek(),
+                    Carbon::now()->endOfWeek(),
+                ]);
+            } elseif ($qf === 'today_new') {
+                $query->whereDate('createdat', Carbon::today());
+            }
         }
 
         if ($request->filled('state_id')) {
@@ -144,38 +166,66 @@ class TeamLeadsController extends Controller
     {
         $userId = $this->getCurrentUserId();
 
-        // Simple query: Get only subordinates' leads stats
+        // Base query: only subordinates' leads
         $subordinateQuery = SalesRecord::whereHas('user.managers', function($q) use ($userId) {
-            $q->where('manager_id', $userId); // Only leads created by subordinates
+            $q->where('manager_id', $userId);
+        });
+
+        $statusRows = (clone $subordinateQuery)
+            ->select('status_id', DB::raw('COUNT(*) as total'))
+            ->groupBy('status_id')
+            ->get();
+
+        $statusNames = SalesStatus::whereIn('id', $statusRows->pluck('status_id')->filter())
+            ->pluck('status_name', 'id');
+
+        $statusCounts = [];
+        $statusDistribution = [];
+        foreach ($statusRows as $row) {
+            if (!$row->status_id) {
+                continue;
+            }
+            $name = $statusNames[$row->status_id] ?? 'Unknown';
+            $cnt = (int) $row->total;
+            $statusCounts[] = [
+                'id' => $row->status_id,
+                'status_name' => $name,
+                'count' => $cnt,
+            ];
+            $statusDistribution[$name] = $cnt;
+        }
+        usort($statusCounts, function ($a, $b) {
+            return $b['count'] <=> $a['count'];
         });
 
         $stats = [
-            'total_leads' => $subordinateQuery->count(),
-            
-            'leads_this_month' => $subordinateQuery->whereMonth('createdat', Carbon::now()->month)
+            'total_leads' => (clone $subordinateQuery)->count(),
+
+            'leads_this_month' => (clone $subordinateQuery)
+                ->whereMonth('createdat', Carbon::now()->month)
                 ->whereYear('createdat', Carbon::now()->year)
                 ->count(),
-            
-            'leads_this_week' => $subordinateQuery->whereBetween('createdat', [
+
+            'leads_this_week' => (clone $subordinateQuery)
+                ->whereBetween('createdat', [
                     Carbon::now()->startOfWeek(),
                     Carbon::now()->endOfWeek()
                 ])
                 ->count(),
-            
-            'leads_today' => $subordinateQuery->whereDate('createdat', Carbon::today())
+
+            'leads_today' => (clone $subordinateQuery)
+                ->whereDate('createdat', Carbon::today())
                 ->count(),
-            
-            'status_distribution' => $subordinateQuery->with('status')
-                ->get()
-                ->groupBy('status.status_name')
-                ->map(function($group) {
-                    return $group->count();
-                }),
-            
-            'follow_ups_due_today' => $subordinateQuery->whereDate('next_follow_up_date', Carbon::today())
+
+            'status_distribution' => $statusDistribution,
+            'status_counts' => $statusCounts,
+
+            'follow_ups_due_today' => (clone $subordinateQuery)
+                ->whereDate('next_follow_up_date', Carbon::today())
                 ->count(),
-            
-            'follow_ups_due_this_week' => $subordinateQuery->whereBetween('next_follow_up_date', [
+
+            'follow_ups_due_this_week' => (clone $subordinateQuery)
+                ->whereBetween('next_follow_up_date', [
                     Carbon::now()->startOfWeek(),
                     Carbon::now()->endOfWeek()
                 ])
@@ -183,7 +233,7 @@ class TeamLeadsController extends Controller
 
             'team_members' => User::whereHas('managers', function($q) use ($userId) {
                 $q->where('manager_id', $userId);
-            })->count()
+            })->where('users.id', '!=', $userId)->count()
         ];
 
         return response()->json($stats);

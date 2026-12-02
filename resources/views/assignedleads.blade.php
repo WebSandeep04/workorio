@@ -1,1149 +1,880 @@
 @extends('layouts.app')
 
-@section('title', 'Assigned Leads (Leads Assigned by Me)')
-@section('page_title', 'Assigned Leads (Leads Assigned by Me)')
+@section('title', 'Assigned Leads')
+@section('page_title', 'Assigned Leads')
+
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
 <style>
-.data-table-card .custom-table thead th {  
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
-   
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .sc {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .sc.is-active-filter {
+    border-color: #434AFA !important;
+    box-shadow: 0 0 0 2px rgba(67, 74, 250, 0.14) !important;
+  }
+
+  .sc-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sc-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sc-val {
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sc-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .sc-pill {
+    border-radius: 999px;
+    line-height: 1.4;
+  }
+
+  .sc-arrow {
+    transition: transform 0.16s ease, color 0.16s ease;
+  }
+
+  .sc:hover .sc-arrow {
+    transform: translateX(3px);
+  }
+
+  .status-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .status-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    cursor: pointer;
+  }
+
+  .status-card.is-selected {
+    border-color: #434AFA !important;
+    box-shadow: 0 0 0 2px rgba(67, 74, 250, 0.14) !important;
+  }
+
+  .status-card-label {
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .status-card-value {
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .filterBox {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+    gap: 12px 14px;
+  }
+
+  .filterBox > div {
+    margin-bottom: 0 !important;
+  }
+
+  .filterBox .form-label-modern {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .table-search {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .table-search-field {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .table-search-field input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+  }
+
+  .btn-reset-filters {
+    height: 40px;
+    padding: 0 15px;
+    border-radius: 10px;
+    border: 1px solid #DADCE5;
+    background: #FFFFFF;
+    color: #1D1E20;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .btn-reset-filters:hover {
+    background: #F4F5FA;
+    border-color: #C5C8D6;
+  }
+
+  .modern-card {
+    padding: 0;
+    margin-bottom: 10px;
+  }
+
+  .data-table-card .modern-card-body {
+    padding: 0;
+  }
+
+  .data-table-card .custom-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    margin: 0;
+    table-layout: auto;
+    min-width: 100%;
+    background: transparent;
+  }
+
+  .data-table-card .custom-table thead th {
+    text-transform: uppercase;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .data-table-card .custom-table tbody td {
+    text-align: left;
+    vertical-align: middle;
+    background: transparent;
+    white-space: nowrap;
+    max-width: 165px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .data-table-card .custom-table tbody td:nth-child(1) { max-width: 130px; }
+  .data-table-card .custom-table tbody td:nth-child(2) { max-width: 140px; }
+  .data-table-card .custom-table tbody td:nth-child(3) { max-width: 170px; }
+  .data-table-card .custom-table tbody td:nth-child(4) { max-width: 160px; }
+  .data-table-card .custom-table tbody td:nth-child(5) { max-width: 140px; }
+  .data-table-card .custom-table tbody td:nth-child(6) { max-width: 130px; }
+  .data-table-card .custom-table tbody td:nth-child(7) { max-width: 120px; }
+  .data-table-card .custom-table tbody td:nth-child(8) { max-width: 175px; }
+  .data-table-card .custom-table tbody td:nth-child(9) { max-width: 170px; }
+  .data-table-card .custom-table tbody td:nth-child(10),
+  .data-table-card .custom-table tbody td:nth-child(11) { max-width: 125px; }
+  .data-table-card .custom-table tbody td:nth-child(12) { max-width: 175px; }
+  .data-table-card .custom-table tbody td:last-child { min-width: 90px !important; max-width: 120px !important; }
+
+  .data-table-card .custom-table tbody td .remark-link {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+    text-decoration: none;
+  }
+
+  .data-table-card .custom-table tbody td .remark-link:hover {
+    text-decoration: underline;
+  }
+
+  .data-table-card .custom-table tbody tr {
+    transition: background-color 0.12s ease;
+  }
+
+  .data-table-card .custom-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+  }
+
+  .owner-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    color: #1D1E20;
+  }
+
+  .pagination {
+    gap: 4px;
+  }
+
+  .loading-state,
+  .empty-state {
+    text-align: center;
+    padding: 36px 20px;
+    font-size: 13px;
+  }
+
+  .loading-state i {
+    font-size: 20px;
+    color: #434AFA;
+    display: inline-block;
+    animation: spin 1s linear infinite;
+  }
+
+  .empty-state i {
+    font-size: 26px;
+    color: #CBD5E1;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 1199px) {
+    .summary-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .summary-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 575px) {
+    .summary-cards {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
+<link rel="stylesheet" href="{{ asset('css/hostinger-ui.css') }}?v={{ file_exists(public_path('css/hostinger-ui.css')) ? filemtime(public_path('css/hostinger-ui.css')) : '1' }}">
 @endpush
 
 @section('content')
 <div class="container-fluid px-2">
-    <div class="summary-cards">
-        <div class="summary-card card-1">
-            <div class="summary-card-icon icon-sky">
-                <img src="{{ asset('img/icons/call.png') }}" alt="Today's Follow Ups">
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Today's Follow Ups</div>
-                <div class="summary-card-value" id="todayFollowups">0</div>
-            </div>
-        </div>
-        <div class="summary-card card-2">
-            <div class="summary-card-icon icon-amber">
-                <img src="{{ asset('img/icons/underprocess.png') }}" alt="Under Process">
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Under Process</div>
-                <div class="summary-card-value" id="underProcess">0</div>
-            </div>
-        </div>
-        <div class="summary-card card-3">
-            <div class="summary-card-icon icon-emerald">
-                <img src="{{ asset('img/icons/tick.png') }}" alt="Today Completed">
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Today Completed</div>
-                <div class="summary-card-value" id="todayCompleted">0</div>
-            </div>
-        </div>
-        <div class="summary-card card-4">
-            <div class="summary-card-icon icon-rose">
-                <img src="{{ asset('img/icons/pending.png') }}" alt="Today Pending">
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Today Pending</div>
-                <div class="summary-card-value" id="todayPending">0</div>
-            </div>
-        </div>
-        <div class="summary-card card-5">
-            <div class="summary-card-icon icon-sky">
-                <img src="{{ asset('img/icons/new.png') }}" alt="Today New">
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Today New</div>
-                <div class="summary-card-value" id="todayNew">0</div>
-            </div>
-        </div>
+  <!-- Top Summary KPI Cards (Hostinger Ultra-Light Micro-Dot Style, Clickable to Filter) -->
+  <div class="summary-cards">
+    <div class="sc" data-quick-filter="today_followups" onclick="toggleQuickFilter('today_followups', this)">
+      <div class="sc-top">
+        <span class="sc-label">Today's Followups</span>
+        <span class="sc-icon c-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+      </div>
+      <div class="sc-val"><span id="todayFollowups">0</span></div>
+      <div class="sc-foot">
+        <span class="sc-pill">Scheduled</span>
+        <span class="sc-arrow">→</span>
+      </div>
     </div>
 
-    <div class="filterBox mb-2">
-        <div>
-            <label for="sales_status" class="form-label-modern">
-                <i class="bi bi-tag"></i> Status
-            </label>
-            <select class="form-control form-control-modern" id="sales_status" name="sales_status">
-                <option value="">Loading...</option>
-            </select>
-        </div>
-
-        <div>
-            <label for="state" class="form-label-modern">
-                <i class="bi bi-geo-alt"></i> State
-            </label>
-            <select class="form-control form-control-modern" id="state" name="state">
-                <option value="">Loading...</option>
-            </select>
-        </div>
-
-        <div>
-            <label for="city" class="form-label-modern">
-                <i class="bi bi-building"></i> City
-            </label>
-            <select class="form-control form-control-modern" id="city" name="city">
-                <option value="">Loading...</option>
-            </select>
-        </div>
-
-        <div>
-            <label for="business_type" class="form-label-modern">
-                <i class="bi bi-briefcase"></i> Business Type
-            </label>
-            <select class="form-control form-control-modern" id="business_type" name="business_type">
-                <option value="">Loading...</option>
-            </select>
-        </div>
-
-        <div>
-            <label for="lead_source" class="form-label-modern">
-                <i class="bi bi-funnel"></i> Lead Source
-            </label>
-            <select class="form-control form-control-modern" id="lead_source" name="lead_source">
-                <option value="">Loading...</option>
-            </select>
-        </div>
-
-        <div>
-            <label for="product_type" class="form-label-modern">
-                <i class="bi bi-box-seam"></i> Product
-            </label>
-            <select class="form-control form-control-modern" id="product_type" name="product_type">
-                <option value="">Loading...</option>
-            </select>
-        </div>
-
-        <div>
-            <label for="from_date" class="form-label-modern">
-                <i class="bi bi-calendar-event"></i> From Date
-            </label>
-            <input type="date" class="form-control form-control-modern" id="from_date" name="from_date" />
-        </div>
-
-        <div>
-            <label for="to_date" class="form-label-modern">
-                <i class="bi bi-calendar-check"></i> To Date
-            </label>
-            <input type="date" class="form-control form-control-modern" id="to_date" name="to_date" />
-        </div>
+    <div class="sc" data-quick-filter="under_process" onclick="toggleQuickFilter('under_process', this)">
+      <div class="sc-top">
+        <span class="sc-label">Under Process</span>
+        <span class="sc-icon c-emerald">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </span>
+      </div>
+      <div class="sc-val"><span id="underProcess">0</span></div>
+      <div class="sc-foot">
+        <span class="sc-pill">In Pipeline</span>
+        <span class="sc-arrow">→</span>
+      </div>
     </div>
 
-    <div class="table-search mb-2">
-        <div class="table-search-field">
-            <i class="bi bi-search"></i>
-            <input type="text" id="search" placeholder="Search leads, contacts, emails..." />
-        </div>
-        <!-- <a href="{{ route('lead') }}" class="table-search-btn" id="addBtn">
-            <i class="bi bi-plus me-1"></i>Add
-        </a> -->
+    <div class="sc" data-quick-filter="today_completed" onclick="toggleQuickFilter('today_completed', this)">
+      <div class="sc-top">
+        <span class="sc-label">Today Completed</span>
+        <span class="sc-icon c-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </span>
+      </div>
+      <div class="sc-val"><span id="todayCompleted">0</span></div>
+      <div class="sc-foot">
+        <span class="sc-pill">Done Today</span>
+        <span class="sc-arrow">→</span>
+      </div>
     </div>
 
-    <div class="modern-card data-table-card">
-        <div class="modern-card-body">
-            <div class="table-scroll">
-                <div class="table-responsive">
-                    <table class="table custom-table" id="sales_table">
-                        <thead>
-                            <tr>
-                                <th style="min-width: 80px;">Status</th>
-                                <th style="min-width: 100px;">Owner</th>
-                                <th style="min-width: 120px;">Prospect</th>
-                                <th style="min-width: 150px;">Lead</th>
-                                <th style="min-width: 130px;">Contact Person</th>
-                                <th style="min-width: 110px;">Contact No.</th>
-                                <th style="min-width: 110px;">Next Follow</th>
-                                <th style="min-width: 160px;">Remark</th>
-                                <th style="min-width: 150px;">Address</th>
-                                <th style="min-width: 110px;">State</th>
-                                <th style="min-width: 110px;">City</th>
-                                <th style="min-width: 160px;">Email</th>
-                                <th style="min-width: 110px;">Business</th>
-                                <th style="min-width: 110px;">Source</th>
-                                <th style="min-width: 110px;">Product</th>
-                                <th style="min-width: 90px;">Ticket</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td colspan="15" class="loading-state">
-                                    <i class="bi bi-arrow-repeat"></i>
-                                    <p class="mt-2 mb-0">Loading assigned leads...</p>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
+    <div class="sc" data-quick-filter="today_pending" onclick="toggleQuickFilter('today_pending', this)">
+      <div class="sc-top">
+        <span class="sc-label">Today Pending</span>
+        <span class="sc-icon c-violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </span>
+      </div>
+      <div class="sc-val"><span id="todayPending">0</span></div>
+      <div class="sc-foot">
+        <span class="sc-pill">Action Due</span>
+        <span class="sc-arrow">→</span>
+      </div>
     </div>
 
-    <div class="table-range-meta" id="assignedRangeInfo">
-        Showing 0-0 from 0 data
+    <div class="sc" data-quick-filter="today_new" onclick="toggleQuickFilter('today_new', this)">
+      <div class="sc-top">
+        <span class="sc-label">New Followups</span>
+        <span class="sc-icon c-rose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        </span>
+      </div>
+      <div class="sc-val"><span id="todayNew">0</span></div>
+      <div class="sc-foot">
+        <span class="sc-pill">Fresh</span>
+        <span class="sc-arrow">→</span>
+      </div>
     </div>
+  </div>
+
+  <!-- Status Breakdown Strip -->
+  <div class="status-cards" id="assignedStatusCardsContainer" style="display:none;"></div>
+
+  <!-- Filter Panel (Clean White Hostinger Card with Searchable Nexora Dropdowns) -->
+  <div class="filterBox">
+    <div>
+      <label for="owner_id" class="form-label-modern">
+        <i class="bi bi-person"></i> Owner
+      </label>
+      <select class="form-select form-control-modern" id="owner_id" name="owner_id">
+        <option value="">All Owners</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="sales_status" class="form-label-modern">
+        <i class="bi bi-tag"></i> Status
+      </label>
+      <select class="form-select form-control-modern" id="sales_status" name="sales_status">
+        <option value="">Select Status</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="state" class="form-label-modern">
+        <i class="bi bi-geo-alt"></i> State
+      </label>
+      <select class="form-select form-control-modern" id="state" name="state">
+        <option value="">Select State</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="city" class="form-label-modern">
+        <i class="bi bi-building"></i> City
+      </label>
+      <select class="form-select form-control-modern" id="city" name="city">
+        <option value="">Select City</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="business_type" class="form-label-modern">
+        <i class="bi bi-briefcase"></i> Business Type
+      </label>
+      <select class="form-select form-control-modern" id="business_type" name="business_type">
+        <option value="">Select Business Type</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="lead_source" class="form-label-modern">
+        <i class="bi bi-funnel"></i> Lead Source
+      </label>
+      <select class="form-select form-control-modern" id="lead_source" name="lead_source">
+        <option value="">Select Source</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="product_type" class="form-label-modern">
+        <i class="bi bi-box-seam"></i> Product
+      </label>
+      <select class="form-select form-control-modern" id="product_type" name="product_type">
+        <option value="">Select Product</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="from_date" class="form-label-modern">
+        <i class="bi bi-calendar-event"></i> From Date
+      </label>
+      <input type="date" class="form-control form-control-modern" id="from_date" name="from_date" />
+    </div>
+
+    <div>
+      <label for="to_date" class="form-label-modern">
+        <i class="bi bi-calendar-check"></i> To Date
+      </label>
+      <input type="date" class="form-control form-control-modern" id="to_date" name="to_date" />
+    </div>
+  </div>
+
+  <!-- Search + Reset Toolbar -->
+  <div class="table-search">
+    <div class="table-search-field">
+      <i class="bi bi-search"></i>
+      <input type="text" id="search" placeholder="Search leads, contacts, emails, addresses..." />
+    </div>
+    <button type="button" class="btn-reset-filters" id="resetFiltersBtn" onclick="resetAllFilters()" style="display:none;">
+      <i class="bi bi-arrow-counterclockwise"></i> Reset
+    </button>
+  </div>
+
+  <!-- Clean High-Contrast Sticky-Header Data Table -->
+  <div class="modern-card data-table-card">
+    <div class="modern-card-body">
+      <div class="table-responsive">
+        <table class="table custom-table" id="sales_table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Owner</th>
+              <th>Prospect</th>
+              <th>Lead</th>
+              <th>Contact Person</th>
+              <th>Contact No.</th>
+              <th>Next Follow</th>
+              <th>Remark</th>
+              <th>Address</th>
+              <th>State</th>
+              <th>City</th>
+              <th>Email</th>
+              <th>Business</th>
+              <th>Source</th>
+              <th>Product</th>
+              <th>Ticket</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="16" class="loading-state">
+                <i class="bi bi-arrow-repeat"></i>
+                <p class="mt-2 mb-0">Loading assigned leads...</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-range-meta" id="assignedRangeInfo">
+    Showing 0-0 from 0 data
+  </div>
+
+  <div class="mt-2 d-flex justify-content-center">
+    <ul class="pagination" id="paginationLinks"></ul>
+  </div>
 </div>
 
 @include('partials.remarks-modal')
-
-<div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="paginationLinks"></ul>
-</div>
-<div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="paginationfilterLinks"></ul>
-</div>
-<div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="paginationsearchLinks"></ul>
-</div>
-<div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="paginationdateLinks"></ul>
-</div>
 @endsection
 
-@push('styles')
-<style>
-    .container-fluid {
-        padding: 0.5rem;
-        padding-right: 0.5rem;
-        margin-right: 0;
-    }
-
-    .summary-cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-        gap: 0.5rem;
-        margin-bottom: 0.75rem;
-    }
-
-    .summary-card {
-        background: #fff;
-        border-radius: 10px;
-        border: 1px solid #eceef3;
-        padding: 0.4rem;
-        box-shadow: 0px 4px 4px 0px #0000000A;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-        width: 100%;
-        min-height: 55px;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-    }
-
-    .summary-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0px 8px 8px 0px #0000000A;
-    }
-
-    .summary-card-icon {
-        width: 32px;
-        height: 32px;
-        border-radius: 10px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-    }
-
-    .summary-card-icon img {
-        width: 20px;
-        height: 20px;
-        object-fit: contain;
-    }
-
-    .icon-sky { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-    .icon-amber { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
-    .icon-emerald { background: linear-gradient(135deg, #34d399, #10b981); }
-    .icon-rose { background: linear-gradient(135deg, #fb7185, #f43f5e); }
-
-    .summary-card-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        flex-grow: 1;
-        min-width: 0;
-    }
-
-    .summary-card-label {
-        font-size: 8px;
-        font-weight: 600;
-        text-transform: uppercase;
-        margin-bottom: 0.15rem;
-        color: #000;
-        font-family: Montserrat;
-    }
-
-    .summary-card-value {
-        font-size: 0.95rem;
-        font-weight: 700;
-        margin: 0;
-        color: #101828;
-        font-family: Montserrat;
-
-    }
-
-    .filterBox {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-        gap: 0.5rem;
-        background: #434AFA;
-        padding: 0.75rem;
-        color: #fff;
-        border: 1px solid #434AFA;
-        border-radius: 5px;
-        flex-wrap: wrap;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-        margin-bottom: 0.5rem;
-        font-family: Montserrat, sans-serif;
-    }
-
-    .form-label-modern {
-        color: #fff;
-        font-weight: 600;
-        margin-bottom: 0.25rem;
-        display: flex;
-        align-items: center;
-        gap: 0.25rem;
-        font-size: 10px;
-        text-shadow: none;
-        font-family: Montserrat, sans-serif;
-    }
-
-    .form-control-modern {
-        border: 1px solid rgba(255, 255, 255, 0.4);
-        border-radius: 2px;
-        padding: 0.35rem 0.5rem;
-        background: #fff;
-        color: #000;
-        transition: all 0.3s ease;
-        font-size: 10px;
-        font-family: Montserrat, sans-serif;
-    }
-
-    .filterBox .form-control-modern option {
-        color: #000;
-        background: #fff;
-        font-family: Montserrat, sans-serif;
-    }
-
-    .filterBox .form-control-modern:focus {
-        outline: none;
-        border-color: #fff;
-        background: #fff;
-        color: #000;
-        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
-        transform: translateY(-1px);
-    }
-
-    .filterBox .form-control-modern:hover {
-        border-color: rgba(255, 255, 255, 0.6);
-        background: #fff;
-        color: #000;
-    }
-
-    .table-range-meta {
-        font-size: 0.75rem;
-        color: #6b7280;
-        margin: 0.35rem 0 0.75rem;
-        font-family: 'Montserrat', sans-serif;
-    }
-
-    .table-search {
-        width: 100%;
-        margin-bottom: 0.5rem;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-    }
-
-    .table-search-field {
-        flex: 1;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        background: #f4f5f7;
-        border: 1px solid #e5e7eb;
-        border-radius: 2px;
-        padding: 0.35rem 0.9rem;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    }
-
-    .table-search-btn {
-        padding: 0.35rem 1rem;
-        background: #434AFA;
-        color: white;
-        border: none;
-        border-radius: 2px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        white-space: nowrap;
-        box-shadow: 0 2px 4px rgba(67, 74, 250, 0.2);
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-    }
-
-    .table-search-btn:hover {
-        background: #3538d4;
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(67, 74, 250, 0.4);
-        color: white;
-        text-decoration: none;
-    }
-
-    .table-search-btn:active {
-        transform: translateY(0);
-        background: #2d30b8;
-    }
-
-    .table-search-field i {
-        color: #9ca3af;
-        font-size: 0.85rem;
-    }
-
-    .table-search-field input {
-        border: none;
-        background: transparent;
-        font-size: 0.85rem;
-        width: 100%;
-        outline: none;
-        color: #111827;
-    }
-
-    .data-table-card {
-        border-radius: 5px;
-        border: 1px solid #f2f4f7;
-        background: #fff;
-        box-shadow: #0000000;
-        margin-bottom: 1rem;
-    }
-
-    .data-table-card .modern-card-body {
-        padding: 0.5rem;
-    }
-
-    .table-scroll {
-        width: 100%;
-        overflow-x: auto;
-        margin-bottom: 0;
-        padding-bottom: 8px;
-    }
-
-    .table-scroll::-webkit-scrollbar {
-        height: 6px;
-    }
-
-    .table-scroll::-webkit-scrollbar-track {
-        background: #f1f1f1;
-        border-radius: 999px;
-    }
-
-    .table-scroll::-webkit-scrollbar-thumb {
-        background: #434AFA;
-        border-radius: 999px;
-    }
-
-    .table-scroll::-webkit-scrollbar-thumb:hover {
-        background: #3538d4;
-    }
-
-    .data-table-card .table-responsive::-webkit-scrollbar-thumb {
-        background: #434AFA;
-    }
-
-    .data-table-card .table-responsive {
-        scrollbar-color: #434AFA #e4e7ec;
-    }
-
-    .data-table-card .table-responsive {
-        background: transparent;
-        box-shadow: none;
-    }
-
-    .data-table-card .custom-table {
-        width: 100%;
-        table-layout: auto;
-        white-space: nowrap;
-        font-size: 9px;
-        border-collapse: separate;
-        border-spacing: 0;
-        background: #fff;
-    }
-
-    .data-table-card .custom-table th,
-    .data-table-card .custom-table td {
-        padding: 0;
-        font-size: 9px;
-        text-align: left;
-        vertical-align: middle;
-        border-bottom: 1px solid #eef0f6;
-    }
-
-    .data-table-card .custom-table th {
-        padding: 0.5rem 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #000;
-        background: #f8f8fb;
-        position: sticky;
-        top: 0;
-        z-index: 2;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        font-family: Montserrat;
-    }
-
-    .data-table-card .custom-table tbody td {
-        padding: 0.4rem 0.75rem;
-        color: #000;
-        font-family: Montserrat;
-    }
-
-    .data-table-card .custom-table tbody tr:hover {
-        background: #f2f4f7;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        transform: translateY(-1px);
-    }
-
-    .data-table-card .custom-table tbody tr:nth-child(even) {
-        background-color: #fcfcfd;
-    }
-
-    .modern-card {
-        background: transparent;
-        border-radius: 0;
-        box-shadow: none;
-        padding: 0;
-    }
-
-    .modern-card-body {
-        padding: 0;
-    }
-
-    .status-badge {
-        display: inline-block;
-        color: #000;
-        font-size: 0.85rem;
-        font-weight: normal;
-        font-family: Montserrat, sans-serif;
-    }
-
-    .remark-link {
-        color: #434AFA;
-        text-decoration: none;
-        font-weight: 500;
-    }
-
-    .remark-link:hover {
-        text-decoration: underline;
-    }
-
-    .loading-state {
-        text-align: center;
-        padding: 1rem;
-        color: #667eea;
-        font-size: 0.85rem;
-    }
-
-    .loading-state i {
-        animation: spin 1s linear infinite;
-        display: inline-block;
-        font-size: 1rem;
-    }
-
-    @keyframes spin {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
-    }
-
-    .pagination .page-link {
-        color: #434afa;
-        border: 2px solid #e0e0e0;
-        border-radius: 6px;
-        padding: 0.25rem 0.5rem;
-        margin: 0 2px;
-        font-size: 10px;
-        transition: all 0.3s ease;
-        font-weight: 500;
-    }
-
-    .pagination .page-item.active .page-link {
-        background: #434afa;
-        border-color: #434afa;
-        color: white;
-        box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-    }
-
-    .pagination .page-link:hover {
-        background: rgba(67, 74, 250, 0.15);
-        border-color: #434afa;
-        transform: translateY(-1px);
-    }
-
-    @media (max-width: 767px){
-        .container-fluid{
-            padding-left: 0.5rem;
-            padding-right: 0.5rem;
-            margin-left: 0;
-        }
-
-        .summary-cards {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .table-search {
-            flex-direction: row;
-            gap: 0.5rem;
-        }
-        
-        .table-search-btn {
-            width: auto;
-            padding: 0.35rem 0.75rem;
-        }
-
-        .table-search-field {
-            width: 100%;
-        }
-    }
-</style>
-@endpush
-
 @push('scripts')
-
 <script>
+let activeQuickFilter = '';
+let searchDebounceTimer = null;
+let allCitiesCache = [];
 
-let currentPage = 1;
+$.ajaxSetup({
+  headers: {
+    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+  }
+});
 
-// Show only date part like YYYY-MM-DD for any date-like input
-function formatDateOnly(value) {
-    if (!value) return 'N/A';
-    const str = String(value);
-    const t = str.indexOf('T');
-    if (t > 0) return str.slice(0, t);
-    // Fallback: try to parse and format
-    const d = new Date(str);
-    if (!isNaN(d.getTime())) {
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const dd = String(d.getDate()).padStart(2, '0');
-        return `${yyyy}-${mm}-${dd}`;
-    }
-    return str.length >= 10 ? str.slice(0, 10) : str;
+function escHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
-// Build compact pagination: "Previous [current / last] Next"
+function formatDateOnly(value) {
+  if (!value) return 'N/A';
+  const str = String(value);
+  const t = str.indexOf('T');
+  if (t > 0) return str.slice(0, t);
+  const d = new Date(str);
+  if (!isNaN(d.getTime())) {
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+  return str.length >= 10 ? str.slice(0, 10) : str;
+}
+
+function updateResetBtnVisibility() {
+  const hasAny = !!(
+    activeQuickFilter ||
+    $('#owner_id').val() ||
+    $('#sales_status').val() ||
+    $('#state').val() ||
+    $('#city').val() ||
+    $('#business_type').val() ||
+    $('#lead_source').val() ||
+    $('#product_type').val() ||
+    $('#from_date').val() ||
+    $('#to_date').val() ||
+    ($('#search').val() || '').trim()
+  );
+  $('#resetFiltersBtn').toggle(hasAny);
+}
+
+function toggleQuickFilter(key, cardEl) {
+  if (activeQuickFilter === key) {
+    activeQuickFilter = '';
+    $('.summary-cards .sc').removeClass('is-active-filter');
+  } else {
+    activeQuickFilter = key;
+    $('.summary-cards .sc').removeClass('is-active-filter');
+    if (cardEl) $(cardEl).addClass('is-active-filter');
+  }
+  updateResetBtnVisibility();
+  loadAssignedLeads(1);
+}
+
+function filterByStatusCard(statusId) {
+  const current = String($('#sales_status').val() || '');
+  const nextVal = current === String(statusId) ? '' : String(statusId);
+  $('#sales_status').val(nextVal);
+  if (window.NexoraSelect) window.NexoraSelect.sync(document.getElementById('sales_status'));
+  syncStatusCardSelection();
+  updateResetBtnVisibility();
+  loadAssignedLeads(1);
+}
+
+function syncStatusCardSelection() {
+  const activeId = String($('#sales_status').val() || '');
+  $('#assignedStatusCardsContainer .status-card').each(function () {
+    $(this).toggleClass('is-selected', activeId !== '' && String($(this).data('status-id')) === activeId);
+  });
+}
+
+function resetAllFilters() {
+  activeQuickFilter = '';
+  $('.summary-cards .sc').removeClass('is-active-filter');
+
+  ['owner_id', 'sales_status', 'state', 'city', 'business_type', 'lead_source', 'product_type'].forEach(function (id) {
+    $('#' + id).val('');
+    if (window.NexoraSelect) window.NexoraSelect.sync(document.getElementById(id));
+  });
+  populateCityOptions(allCitiesCache);
+  $('#from_date, #to_date, #search').val('');
+  $('#from_date, #to_date').trigger('change');
+  syncStatusCardSelection();
+  updateResetBtnVisibility();
+  loadAssignedLeads(1);
+}
+
+function loadSummaryStats() {
+  $.ajax({
+    url: '{{ route("assignedleads.summary-stats") }}',
+    type: 'GET',
+    success: function (stats) {
+      if (!stats) return;
+      $('#todayFollowups').text(Number(stats.today_followups || 0).toLocaleString('en-IN'));
+      $('#underProcess').text(Number(stats.under_process || 0).toLocaleString('en-IN'));
+      $('#todayCompleted').text(Number(stats.today_completed || 0).toLocaleString('en-IN'));
+      $('#todayPending').text(Number(stats.today_pending || 0).toLocaleString('en-IN'));
+      $('#todayNew').text(Number(stats.today_new || 0).toLocaleString('en-IN'));
+    }
+  });
+}
+
+function loadStatusCounts() {
+  $.ajax({
+    url: '{{ route("assignedleads.status-counts") }}',
+    type: 'GET',
+    success: function (list) {
+      const items = (Array.isArray(list) ? list : [])
+        .filter(function (st) { return Number(st.count || 0) > 0; })
+        .sort(function (a, b) { return Number(b.count || 0) - Number(a.count || 0); });
+
+      const $wrap = $('#assignedStatusCardsContainer');
+      if (items.length > 0) {
+        let html = '';
+        items.forEach(function (st) {
+          html += `
+            <div class="status-card" data-status-id="${st.id}" onclick="filterByStatusCard(${st.id})">
+              <div class="status-card-label">${escHtml(st.status_name)}</div>
+              <div class="status-card-value">${Number(st.count || 0).toLocaleString('en-IN')}</div>
+            </div>
+          `;
+        });
+        $wrap.html(html).show();
+        syncStatusCardSelection();
+      } else {
+        $wrap.hide();
+      }
+    }
+  });
+}
+
+function populateCityOptions(cities) {
+  const $city = $('#city');
+  let html = '<option value="">Select City</option>';
+  (cities || []).forEach(function (city) {
+    html += `<option value="${city.id}">${escHtml(city.city_name)}</option>`;
+  });
+  $city.html(html);
+  if (window.NexoraSelect) window.NexoraSelect.sync($city[0]);
+}
+
+function loadFilterOptions() {
+  $.ajax({
+    url: '{{ route("assignedleads.filter-options") }}',
+    type: 'GET',
+    success: function (response) {
+      let ownerOptions = '<option value="">All Owners</option>';
+      (response.owners || []).forEach(function (owner) {
+        ownerOptions += `<option value="${owner.id}">${escHtml(owner.name)}</option>`;
+      });
+      $('#owner_id').html(ownerOptions);
+      if (window.NexoraSelect) window.NexoraSelect.sync(document.getElementById('owner_id'));
+
+      let statusOptions = '<option value="">Select Status</option>';
+      (response.statuses || []).forEach(function (status) {
+        statusOptions += `<option value="${status.id}">${escHtml(status.status_name)}</option>`;
+      });
+      $('#sales_status').html(statusOptions);
+      if (window.NexoraSelect) window.NexoraSelect.sync(document.getElementById('sales_status'));
+
+      let stateOptions = '<option value="">Select State</option>';
+      (response.states || []).forEach(function (state) {
+        stateOptions += `<option value="${state.id}">${escHtml(state.state_name)}</option>`;
+      });
+      $('#state').html(stateOptions);
+      if (window.NexoraSelect) window.NexoraSelect.sync(document.getElementById('state'));
+
+      allCitiesCache = response.cities || [];
+      populateCityOptions(allCitiesCache);
+
+      let businessOptions = '<option value="">Select Business Type</option>';
+      (response.business_types || []).forEach(function (business) {
+        businessOptions += `<option value="${business.id}">${escHtml(business.business_name)}</option>`;
+      });
+      $('#business_type').html(businessOptions);
+      if (window.NexoraSelect) window.NexoraSelect.sync(document.getElementById('business_type'));
+
+      let sourceOptions = '<option value="">Select Source</option>';
+      (response.lead_sources || []).forEach(function (source) {
+        sourceOptions += `<option value="${source.id}">${escHtml(source.source_name)}</option>`;
+      });
+      $('#lead_source').html(sourceOptions);
+      if (window.NexoraSelect) window.NexoraSelect.sync(document.getElementById('lead_source'));
+
+      let productOptions = '<option value="">Select Product</option>';
+      (response.products || []).forEach(function (product) {
+        productOptions += `<option value="${product.id}">${escHtml(product.product_name)}</option>`;
+      });
+      $('#product_type').html(productOptions);
+      if (window.NexoraSelect) window.NexoraSelect.sync(document.getElementById('product_type'));
+    },
+    error: function (xhr) {
+      console.error('Failed to load filter options:', xhr.responseText);
+    }
+  });
+}
+
 function buildSimplePagination($container, current, last) {
-    $container.empty();
-    // Prev
-    $container.append(`
-        <li class="page-item ${current === 1 ? 'disabled' : ''}">
-            <a class="page-link" href="#" data-page="${Math.max(1, current - 1)}">
-              <i class="bi bi-chevron-left"></i> Previous
-            </a>
-        </li>
-    `);
-    // Current (disabled as display only)
-    $container.append(`
-        <li class="page-item active">
-            <span class="page-link">${current} / ${last}</span>
-        </li>
-    `);
-    // Next
-    $container.append(`
-        <li class="page-item ${current === last ? 'disabled' : ''}">
-            <a class="page-link" href="#" data-page="${Math.min(last, current + 1)}">
-              Next <i class="bi bi-chevron-right"></i>
-            </a>
-        </li>
-    `);
+  $container.empty();
+  $container.append(`
+    <li class="page-item ${current === 1 ? 'disabled' : ''}">
+      <a class="page-link" href="#" data-page="${Math.max(1, current - 1)}">
+        <i class="bi bi-chevron-left"></i> Previous
+      </a>
+    </li>
+  `);
+  $container.append(`
+    <li class="page-item active">
+      <span class="page-link">${current} / ${last}</span>
+    </li>
+  `);
+  $container.append(`
+    <li class="page-item ${current === last ? 'disabled' : ''}">
+      <a class="page-link" href="#" data-page="${Math.min(last, current + 1)}">
+        Next <i class="bi bi-chevron-right"></i>
+      </a>
+    </li>
+  `);
 }
 
 function updateRangeInfo(from, to, total) {
-    const $info = $('#assignedRangeInfo');
-    if (!$info.length) return;
+  const $info = $('#assignedRangeInfo');
+  if (!$info.length) return;
 
-    const totalValue = Number(total);
-    const safeTotal = Number.isFinite(totalValue) && totalValue >= 0 ? totalValue : 0;
+  const totalValue = Number(total);
+  const safeTotal = Number.isFinite(totalValue) && totalValue >= 0 ? totalValue : 0;
+  const startValue = Number(from);
+  const safeStart = safeTotal === 0 ? 0 : (Number.isFinite(startValue) && startValue > 0 ? startValue : 1);
+  const endValue = Number(to);
+  const safeEnd = safeTotal === 0 ? 0 : (Number.isFinite(endValue) && endValue >= safeStart ? endValue : safeStart);
 
-    const startValue = Number(from);
-    const safeStart = safeTotal === 0 ? 0 : (Number.isFinite(startValue) && startValue > 0 ? startValue : 1);
-
-    const endValue = Number(to);
-    const safeEnd = safeTotal === 0 ? 0 : (Number.isFinite(endValue) && endValue >= safeStart ? endValue : safeStart);
-
-    const formattedStart = safeStart.toLocaleString('en-IN');
-    const formattedEnd = safeEnd.toLocaleString('en-IN');
-    const formattedTotal = safeTotal.toLocaleString('en-IN');
-
-    $info.text(`Showing ${formattedStart}-${formattedEnd} from ${formattedTotal} data`);
+  $info.text(`Showing ${safeStart.toLocaleString('en-IN')}-${safeEnd.toLocaleString('en-IN')} from ${safeTotal.toLocaleString('en-IN')} data`);
 }
 
 function loadAssignedLeads(page = 1) {
-    $.ajax({
-        url: '{{ route("assignedleads.filter") }}?page=' + page,
-        type: 'POST',
-        data: {
-            _token: '{{ csrf_token() }}',
-            per_page: 10
-        },
-        success: function (data) {
-            let html = '';
+  $.ajax({
+    url: '{{ route("assignedleads.filter") }}?page=' + page,
+    type: 'POST',
+    data: {
+      _token: '{{ csrf_token() }}',
+      user_id: $('#owner_id').val(),
+      status_id: $('#sales_status').val(),
+      state_id: $('#state').val(),
+      city_id: $('#city').val(),
+      business_type_id: $('#business_type').val(),
+      lead_source_id: $('#lead_source').val(),
+      products_id: $('#product_type').val(),
+      search: $('#search').val(),
+      date_from: $('#from_date').val(),
+      date_to: $('#to_date').val(),
+      quick_filter: activeQuickFilter,
+      per_page: 20
+    },
+    success: function (data) {
+      let html = '';
+      const rows = data.data || [];
 
-            if (data.data.length === 0) {
-                html = '<tr><td colspan="15" class="text-center">No assigned leads found.</td></tr>';
-            } else {
-                data.data.forEach(function (record) {
-                    let remark = '-';
-                    if (record.latest_remark) {
-                        const fullRemark = record.latest_remark.remark || '';
-                        const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                        remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
-                    }
-
-                    html += `
-                        <tr>
-                            <td><span class="status-badge">${record.status?.status_name ?? 'N/A'}</span></td>
-                            <td>${record.user?.name ?? 'N/A'}</td>
-                            <td>${record.prospectus?.prospectus_name ?? 'N/A'}</td>
-                            <td>${record.leads_name ?? ''}</td>
-                            <td>${record.contact_person ?? ''}</td>
-                            <td>${record.contact_number ?? ''}</td>
-                            <td>${formatDateOnly(record.next_follow_up_date)}</td>
-                            <td>${remark}</td>
-                            <td>${record.address ?? 'N/A'}</td>
-                            <td>${record.state?.state_name ?? 'N/A'}</td>
-                            <td>${record.city?.city_name ?? 'N/A'}</td>
-                            <td>${record.email ?? ''}</td>
-                            <td>${record.business_type?.business_name ?? 'N/A'}</td>
-                            <td>${record.lead_source?.source_name ?? 'N/A'}</td>
-                            <td>${record.product?.product_name ?? 'N/A'}</td>
-                            <td>${record.ticket_value ?? 'N/A'}</td>
-                        </tr>
-                    `;
-                });
-            }
-
-            $('#sales_table tbody').html(html);
-
-            // Build pagination
-            if (data.last_page > 1) {
-                buildSimplePagination($('#paginationLinks'), data.current_page, data.last_page);
-                $('#paginationLinks').show();
-                $('#paginationfilterLinks').hide();
-                $('#paginationsearchLinks').hide();
-                $('#paginationdateLinks').hide();
-            } else {
-                $('#paginationLinks').hide();
-                $('#paginationfilterLinks').hide();
-                $('#paginationsearchLinks').hide();
-                $('#paginationdateLinks').hide();
-            }
-            updateRangeInfo(data.from, data.to, data.total);
-        },
-        error: function (xhr, status, error) {
-            console.error("Error:", xhr.responseText);
-            alert("Server error occurred. Check the console.");
-        }
-    });
-}
-
-// Load assigned leads on page load
-$(document).ready(function () {
-    loadAssignedLeads();
-    loadFilterOptions();
-});
-
-// Load filter options
-function loadFilterOptions() {
-    $.ajax({
-        url: '{{ route("assignedleads.filter-options") }}',
-        type: 'GET',
-        success: function (response) {
-            // Populate status dropdown
-            let statusOptions = '<option value="">All Statuses</option>';
-            response.statuses.forEach(function (status) {
-                statusOptions += `<option value="${status.id}">${status.status_name}</option>`;
-            });
-            $('#sales_status').html(statusOptions);
-
-            // Populate state dropdown
-            let stateOptions = '<option value="">All States</option>';
-            response.states.forEach(function (state) {
-                stateOptions += `<option value="${state.id}">${state.state_name}</option>`;
-            });
-            $('#state').html(stateOptions);
-
-            // Populate city dropdown
-            let cityOptions = '<option value="">All Cities</option>';
-            response.cities.forEach(function (city) {
-                cityOptions += `<option value="${city.id}">${city.city_name}</option>`;
-            });
-            $('#city').html(cityOptions);
-
-            // Populate business type dropdown
-            let businessOptions = '<option value="">All Business Types</option>';
-            response.business_types.forEach(function (business) {
-                businessOptions += `<option value="${business.id}">${business.business_name}</option>`;
-            });
-            $('#business_type').html(businessOptions);
-
-            // Populate lead source dropdown
-            let sourceOptions = '<option value="">All Lead Sources</option>';
-            response.lead_sources.forEach(function (source) {
-                sourceOptions += `<option value="${source.id}">${source.source_name}</option>`;
-            });
-            $('#lead_source').html(sourceOptions);
-
-            // Populate product dropdown
-            let productOptions = '<option value="">All Products</option>';
-            response.products.forEach(function (product) {
-                productOptions += `<option value="${product.id}">${product.product_name}</option>`;
-            });
-            $('#product_type').html(productOptions);
-        },
-        error: function () {
-            alert("Failed to load filter options");
-        }
-    });
-}
-
-// Handle state change to load cities
-$(document).on('change', '#state', function () {
-    const stateId = $(this).val();
-    if (stateId) {
-        $.ajax({
-            url: `/assignedleads/cities/${stateId}`,
-            type: 'GET',
-            success: function(response) {
-                let cityOptions = '<option value="">Select City</option>';
-                response.forEach(function(city) {
-                    cityOptions += `<option value="${city.id}">${city.city_name}</option>`;
-                });
-                $('#city').html(cityOptions);
-            },
-            error: function() {
-                $('#city').html('<option value="">Unable to load cities</option>');
-            }
-        });
-    } else {
-        $('#city').html('<option value="">Select City</option>');
-    }
-});
-
-// filter functionality
-$.ajaxSetup({
-    headers: {
-        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-    }
-});
-
-function loadFilteredAssignedLeads(page = 1) {
-    $.ajax({
-        url: '{{ route("assignedleads.filter") }}?page=' + page,
-        type: 'POST',
-        data: {
-            _token: '{{ csrf_token() }}',
-            status_id: $('#sales_status').val(),
-            state_id: $('#state').val(),
-            city_id: $('#city').val(),
-            business_type_id: $('#business_type').val(),
-            lead_source_id: $('#lead_source').val(),
-            products_id: $('#product_type').val(),
-            per_page: 10
-        },
-        success: function (data) {
-            let html = '';
-
-            if (data.data.length === 0) {
-                html = '<tr><td colspan="15" class="text-center">No assigned leads found.</td></tr>';
-            } else {
-                data.data.forEach(function (record) {
-                    let remark = '-';
-                    if (record.latest_remark) {
-                        const fullRemark = record.latest_remark.remark || '';
-                        const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                        remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
-                    }
-
-                    html += `
-                        <tr>
-                            <td><span class="status-badge">${record.status?.status_name ?? 'N/A'}</span></td>
-                            <td>${record.user?.name ?? 'N/A'}</td>
-                            <td>${record.prospectus?.prospectus_name ?? 'N/A'}</td>
-                            <td>${record.leads_name ?? ''}</td>
-                            <td>${record.contact_person ?? ''}</td>
-                            <td>${record.contact_number ?? ''}</td>
-                            <td>${formatDateOnly(record.next_follow_up_date)}</td>
-                            <td>${remark}</td>
-                            <td>${record.address ?? 'N/A'}</td>
-                            <td>${record.state?.state_name ?? 'N/A'}</td>
-                            <td>${record.city?.city_name ?? 'N/A'}</td>
-                            <td>${record.email ?? ''}</td>
-                            <td>${record.business_type?.business_name ?? 'N/A'}</td>
-                            <td>${record.lead_source?.source_name ?? 'N/A'}</td>
-                            <td>${record.product?.product_name ?? 'N/A'}</td>
-                            <td>${record.ticket_value ?? 'N/A'}</td>
-                        </tr>
-                    `;
-                });
-            }
-
-            $('#sales_table tbody').html(html);
-
-            // Build pagination
-            if (data.last_page > 1) {
-                buildSimplePagination($('#paginationfilterLinks'), data.current_page, data.last_page);
-                $('#paginationLinks').hide();
-                $('#paginationfilterLinks').show();
-                $('#paginationsearchLinks').hide();
-                $('#paginationdateLinks').hide();
-            } else {
-                $('#paginationLinks').hide();
-                $('#paginationfilterLinks').hide();
-                $('#paginationsearchLinks').hide();
-                $('#paginationdateLinks').hide();
-            }
-            updateRangeInfo(data.from, data.to, data.total);
-        },
-        error: function (xhr, status, error) {
-            console.error("Error:", xhr.responseText);
-            alert("Server error occurred. Check the console.");
-        }
-    });
-}
-
-// Handle filter changes
-$(document).on('change', '#sales_status, #state, #city, #business_type, #lead_source, #product_type', function () {
-    $('#paginationLinks').hide();
-    $('#paginationfilterLinks').hide();
-    $('#paginationsearchLinks').hide();
-    $('#paginationdateLinks').hide();
-    loadFilteredAssignedLeads(1);
-});
-
-// Handle pagination clicks for filtered results
-$(document).on('click', '#paginationfilterLinks .page-link', function (e) {
-    e.preventDefault();
-    let page = $(this).data('page');
-    if (page) {
-        loadFilteredAssignedLeads(page);
-    }
-});
-
-// Handle pagination clicks for main results
-$(document).on('click', '#paginationLinks .page-link', function (e) {
-    e.preventDefault();
-    let page = $(this).data('page');
-    if (page) {
-        loadAssignedLeads(page);
-    }
-});
-
-// Search functionality
-$(document).on('input', '#search', function () {
-    const searchTerm = $(this).val();
-    if (searchTerm.length >= 3 || searchTerm.length === 0) {
-        $('#paginationLinks').hide();
-        $('#paginationfilterLinks').hide();
-        $('#paginationsearchLinks').hide();
-        $('#paginationdateLinks').hide();
-        loadSearchResults(searchTerm, 1);
-    }
-});
-
-function loadSearchResults(searchTerm, page = 1) {
-    $.ajax({
-        url: '{{ route("assignedleads.filter") }}?page=' + page,
-        type: 'POST',
-        data: {
-            _token: '{{ csrf_token() }}',
-            search: searchTerm,
-            per_page: 10
-        },
-        success: function (data) {
-            let html = '';
-
-            if (data.data.length === 0) {
-                html = '<tr><td colspan="15" class="text-center">No assigned leads found.</td></tr>';
-            } else {
-                data.data.forEach(function (record) {
-                    let remark = '-';
-                    if (record.latest_remark) {
-                        const fullRemark = record.latest_remark.remark || '';
-                        const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                        remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
-                    }
-
-                    html += `
-                        <tr>
-                            <td><span class="status-badge">${record.status?.status_name ?? 'N/A'}</span></td>
-                            <td>${record.user?.name ?? 'N/A'}</td>
-                            <td>${record.prospectus?.prospectus_name ?? 'N/A'}</td>
-                            <td>${record.leads_name ?? ''}</td>
-                            <td>${record.contact_person ?? ''}</td>
-                            <td>${record.contact_number ?? ''}</td>
-                            <td>${formatDateOnly(record.next_follow_up_date)}</td>
-                            <td>${remark}</td>
-                            <td>${record.address ?? 'N/A'}</td>
-                            <td>${record.state?.state_name ?? 'N/A'}</td>
-                            <td>${record.city?.city_name ?? 'N/A'}</td>
-                            <td>${record.email ?? ''}</td>
-                            <td>${record.business_type?.business_name ?? 'N/A'}</td>
-                            <td>${record.lead_source?.source_name ?? 'N/A'}</td>
-                            <td>${record.product?.product_name ?? 'N/A'}</td>
-                            <td>${record.ticket_value ?? 'N/A'}</td>
-                        </tr>
-                    `;
-                });
-            }
-
-            $('#sales_table tbody').html(html);
-
-            // Build pagination
-            if (data.last_page > 1) {
-                buildSimplePagination($('#paginationsearchLinks'), data.current_page, data.last_page);
-                $('#paginationLinks').hide();
-                $('#paginationfilterLinks').hide();
-                $('#paginationsearchLinks').show();
-                $('#paginationdateLinks').hide();
-            } else {
-                $('#paginationLinks').hide();
-                $('#paginationfilterLinks').hide();
-                $('#paginationsearchLinks').hide();
-                $('#paginationdateLinks').hide();
-            }
-            updateRangeInfo(data.from, data.to, data.total);
-        },
-        error: function (xhr, status, error) {
-            console.error("Error:", xhr.responseText);
-            alert("Server error occurred. Check the console.");
-        }
-    });
-}
-
-// Handle pagination clicks for search results
-$(document).on('click', '#paginationsearchLinks .page-link', function (e) {
-    e.preventDefault();
-    let page = $(this).data('page');
-    if (page) {
-        const searchTerm = $('#search').val();
-        loadSearchResults(searchTerm, page);
-    }
-});
-
-// Date filter functionality
-function loadDateFilteredAssignedLeads(fromDate, toDate, page = 1) {
-    $.ajax({
-        url: '{{ route("assignedleads.filter") }}?page=' + page,
-        type: 'POST',
-        data: {
-            _token: '{{ csrf_token() }}',
-            date_from: fromDate,
-            date_to: toDate,
-            per_page: 10
-        },
-        success: function (data) {
-            let html = '';
-
-            if (data.data.length === 0) {
-                html = '<tr><td colspan="15" class="text-center">No assigned leads found.</td></tr>';
-            } else {
-                data.data.forEach(function (record) {
-                    let remark = '-';
-                    if (record.latest_remark) {
-                        const fullRemark = record.latest_remark.remark || '';
-                        const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                        remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
-                    }
-
-                    html += `
-                        <tr>
-                            <td><span class="status-badge">${record.status?.status_name ?? 'N/A'}</span></td>
-                            <td>${record.user?.name ?? 'N/A'}</td>
-                            <td>${record.prospectus?.prospectus_name ?? 'N/A'}</td>
-                            <td>${record.leads_name ?? ''}</td>
-                            <td>${record.contact_person ?? ''}</td>
-                            <td>${record.contact_number ?? ''}</td>
-                            <td>${formatDateOnly(record.next_follow_up_date)}</td>
-                            <td>${remark}</td>
-                            <td>${record.address ?? 'N/A'}</td>
-                            <td>${record.state?.state_name ?? 'N/A'}</td>
-                            <td>${record.city?.city_name ?? 'N/A'}</td>
-                            <td>${record.email ?? ''}</td>
-                            <td>${record.business_type?.business_name ?? 'N/A'}</td>
-                            <td>${record.lead_source?.source_name ?? 'N/A'}</td>
-                            <td>${record.product?.product_name ?? 'N/A'}</td>
-                            <td>${record.ticket_value ?? 'N/A'}</td>
-                        </tr>
-                    `;
-                });
-            }
-
-            $('#sales_table tbody').html(html);
-
-            // Build pagination
-            if (data.last_page > 1) {
-                buildSimplePagination($('#paginationdateLinks'), data.current_page, data.last_page);
-                $('#paginationLinks').hide();
-                $('#paginationfilterLinks').hide();
-                $('#paginationsearchLinks').hide();
-                $('#paginationdateLinks').show();
-            } else {
-                $('#paginationLinks').hide();
-                $('#paginationfilterLinks').hide();
-                $('#paginationsearchLinks').hide();
-                $('#paginationdateLinks').hide();
-            }
-            updateRangeInfo(data.from, data.to, data.total);
-        },
-        error: function (xhr, status, error) {
-            console.error("Error:", xhr.responseText);
-            alert("Server error occurred. Check the console.");
-        }
-    });
-}
-
-$(document).on('change', '#from_date, #to_date', function () {
-       $('#paginationLinks').hide();
-        $('#paginationfilterLinks').hide();
-        $('#paginationsearchLinks').hide();
-    let from_date = $('#from_date').val();
-    let to_date = $('#to_date').val();
-    loadDateFilteredAssignedLeads(from_date, to_date, 1); // Start from page 1
-});
-
-$(document).on('click', '#paginationdateLinks .page-link', function (e) {
-    e.preventDefault();
-    let page = $(this).data('page');
-    let from_date = $('#from_date').val();
-    let to_date = $('#to_date').val();
-    if (page) {
-        $('#paginationLinks').hide();
-        $('#paginationfilterLinks').hide();
-        $('#paginationsearchLinks').hide();
-        loadDateFilteredAssignedLeads(from_date, to_date, page);
-    }
-});
-
-// hide filters
-
- $(document).ready(function () {
-    $('#toggleFiltersBtn').on('click', function () {
-      let $filterBox = $('.filterScroll');
-
-      if ($filterBox.is(':visible')) {
-        $filterBox.slideUp('fast');
-        $(this).text('Show Filters ▼');
+      if (rows.length === 0) {
+        html = '<tr><td colspan="16" class="text-center empty-state"><i class="bi bi-inbox"></i><p class="mt-2 mb-0">No assigned leads found.</p></td></tr>';
       } else {
-        $filterBox.slideDown('fast');
-        $(this).text('Hide Filters ▲');
+        rows.forEach(function (record) {
+          let remark = '-';
+          if (record.latest_remark) {
+            const fullRemark = record.latest_remark.remark || '';
+            const shortRemark = fullRemark.length > 22 ? fullRemark.substring(0, 22) + '...' : fullRemark;
+            remark = `<a href="#" class="remark-link" onclick="event.preventDefault();showRemarksModal(${record.id})" title="${escHtml(fullRemark)}">${escHtml(shortRemark)}</a>`;
+          }
+
+          html += `
+            <tr>
+              <td><span class="status-badge">${escHtml(record.status?.status_name ?? 'N/A')}</span></td>
+              <td><span class="owner-chip">${escHtml(record.user?.name ?? 'N/A')}</span></td>
+              <td>${escHtml(record.prospectus?.prospectus_name ?? 'N/A')}</td>
+              <td>${escHtml(record.leads_name ?? '')}</td>
+              <td>${escHtml(record.contact_person ?? '')}</td>
+              <td>${escHtml(record.contact_number ?? '')}</td>
+              <td>${formatDateOnly(record.next_follow_up_date)}</td>
+              <td>${remark}</td>
+              <td>${escHtml(record.address ?? 'N/A')}</td>
+              <td>${escHtml(record.state?.state_name ?? 'N/A')}</td>
+              <td>${escHtml(record.city?.city_name ?? 'N/A')}</td>
+              <td>${escHtml(record.email ?? '')}</td>
+              <td>${escHtml(record.business_type?.business_name ?? 'N/A')}</td>
+              <td>${escHtml(record.lead_source?.source_name ?? 'N/A')}</td>
+              <td>${escHtml(record.product?.product_name ?? 'N/A')}</td>
+              <td>${escHtml(record.ticket_value ?? 'N/A')}</td>
+            </tr>
+          `;
+        });
+      }
+
+      $('#sales_table tbody').html(html);
+
+      const $pagination = $('#paginationLinks');
+      if (data.last_page > 1) {
+        buildSimplePagination($pagination, data.current_page, data.last_page);
+        $pagination.show();
+      } else {
+        $pagination.hide();
+      }
+      updateRangeInfo(data.from, data.to, data.total);
+    },
+    error: function (xhr) {
+      console.error('Failed to load assigned leads:', xhr.responseText);
+    }
+  });
+}
+
+$(document).ready(function () {
+  loadSummaryStats();
+  loadStatusCounts();
+  loadFilterOptions();
+  loadAssignedLeads(1);
+});
+
+$(document).on('change', '#state', function () {
+  const stateId = $(this).val();
+  if (stateId) {
+    $.ajax({
+      url: `/assignedleads/cities/${stateId}`,
+      type: 'GET',
+      success: function (cities) {
+        populateCityOptions(cities);
       }
     });
-  });
+  } else {
+    populateCityOptions(allCitiesCache);
+  }
+});
 
+$(document).on('change', '#owner_id, #sales_status, #state, #city, #business_type, #lead_source, #product_type', function () {
+  syncStatusCardSelection();
+  updateResetBtnVisibility();
+  loadAssignedLeads(1);
+});
+
+$(document).on('change', '#from_date, #to_date', function () {
+  updateResetBtnVisibility();
+  loadAssignedLeads(1);
+});
+
+$('#search').on('input', function () {
+  updateResetBtnVisibility();
+  clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = setTimeout(function () {
+    loadAssignedLeads(1);
+  }, 250);
+});
+
+$(document).on('click', '#paginationLinks .page-link', function (e) {
+  e.preventDefault();
+  const page = $(this).data('page');
+  if (page) loadAssignedLeads(page);
+});
 </script>
 @endpush

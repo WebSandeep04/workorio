@@ -46,8 +46,7 @@ class ProjectsController extends Controller
     {
         $query = CustomerProject::select('customer_projects.*')
             ->leftJoin('customers', 'customer_projects.customer_id', '=', 'customers.id')
-            ->with(['customer', 'service', 'assignedUsers'])
-            ->where('customer_projects.status', 'Ongoing');
+            ->with(['customer', 'service', 'assignedUsers']);
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -55,7 +54,8 @@ class ProjectsController extends Controller
                 $q->where('customer_projects.project_name', 'like', "%{$search}%")
                   ->orWhere('customer_projects.description', 'like', "%{$search}%")
                   ->orWhereHas('customer', function($cq) use ($search) {
-                      $cq->where('name', 'like', "%{$search}%");
+                      $cq->where('name', 'like', "%{$search}%")
+                         ->orWhere('company_name', 'like', "%{$search}%");
                   })
                   ->orWhereHas('service', function($sq) use ($search) {
                       $sq->where('name', 'like', "%{$search}%");
@@ -64,8 +64,9 @@ class ProjectsController extends Controller
         }
         
         // Filter by Status
-        if ($request->filled('project_status')) {
-            $query->where('customer_projects.status', $request->project_status);
+        $status = $request->project_status ?? $request->status;
+        if (!empty($status)) {
+            $query->where('customer_projects.status', $status);
         }
         
         // Filter by Customer
@@ -78,14 +79,15 @@ class ProjectsController extends Controller
             $query->where('customer_projects.service_id', $request->service_id);
         }
 
-        // Filter by Starred
+        // Filter by Starred (only filter if explicitly requesting starred)
         if ($request->boolean('is_starred')) {
             $query->where('customer_projects.is_favourite', 1);
-        } else {
-            $query->where('customer_projects.is_favourite', 0);
         }
 
-        $projects = $query->orderBy('customers.company_name', 'asc')->paginate(50);
+        $projects = $query->orderBy('customer_projects.is_favourite', 'desc')
+                          ->orderBy('customers.company_name', 'asc')
+                          ->orderBy('customer_projects.id', 'desc')
+                          ->paginate(50);
 
         return response()->json($projects);
     }
@@ -142,6 +144,10 @@ class ProjectsController extends Controller
 
     public function store(Request $request)
     {
+        if ($request->has('project_status') && !$request->has('status')) {
+            $request->merge(['status' => $request->project_status]);
+        }
+
         $validated = $request->validate([
             'customer_id' => 'required|exists:customers,id',
             'service_id' => 'required|exists:services,id',
@@ -174,11 +180,18 @@ class ProjectsController extends Controller
 
     public function update(Request $request, $id)
     {
+        if ($request->has('project_status') && !$request->has('status')) {
+            $request->merge(['status' => $request->project_status]);
+        } elseif ($request->has('status') && !$request->has('project_status')) {
+            $request->merge(['project_status' => $request->status]);
+        }
+
         $validated = $request->validate([
             'customer_id' => 'required|exists:customers,id',
             'service_id' => 'required|exists:services,id',
             'project_name' => 'required|string|max:255',
-            'project_status' => 'required|integer|in:0,1,2',
+            'status' => 'nullable|string|in:Ongoing,Completed,Closed',
+            'project_status' => 'nullable|string|in:Ongoing,Completed,Closed,0,1,2',
             'completed_percentage' => 'nullable|integer|min:0|max:100',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
@@ -237,12 +250,13 @@ class ProjectsController extends Controller
 
     public function updateStatus(Request $request, $id)
     {
-        $request->validate([
-            'status' => 'required|string|in:Ongoing,Completed,Closed'
-        ]);
+        $status = $request->status ?? $request->project_status;
+        if (!in_array($status, ['Ongoing', 'Completed', 'Closed'])) {
+            return response()->json(['success' => false, 'message' => 'Invalid status value'], 422);
+        }
 
         $project = CustomerProject::findOrFail($id);
-        $project->update(['status' => $request->project_status]);
+        $project->update(['status' => $status]);
 
         return response()->json([
             'success' => true,

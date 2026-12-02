@@ -16,19 +16,26 @@ use App\Services\WhatsAppService;
 
 class IndiaMartLeadsController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $tenantId = session('tenant_id') ?? (auth()->check() ? auth()->user()->tenant_id : 1);
-        $tenant = \App\Models\Tenant::on('mysql')->find($tenantId);
-        $tenantSlug = $tenant ? ($tenant->tenant_code ?: $tenant->id) : 1;
-        $indiamartWebhookUrl = url("/api/indiamart/webhook/{$tenantSlug}");
+        if ($request->wantsJson() || $request->ajax()) {
+            $tenantId = session('tenant_id') ?? (auth()->check() ? auth()->user()->tenant_id : 1);
+            $tenant = \App\Models\Tenant::on('mysql')->find($tenantId);
+            $tenantSlug = $tenant ? ($tenant->tenant_code ?: $tenant->id) : 1;
+            $indiamartWebhookUrl = url("/api/indiamart/webhook/{$tenantSlug}");
+            return view('indiamart.index', compact('indiamartWebhookUrl', 'tenant'));
+        }
 
-        return view('indiamart.index', compact('indiamartWebhookUrl', 'tenant'));
+        return redirect()->route('alldata', ['tab' => 'external']);
     }
 
-    public function junkIndex()
+    public function junkIndex(Request $request)
     {
-        return view('indiamart.junk');
+        if ($request->wantsJson() || $request->ajax()) {
+            return view('indiamart.junk');
+        }
+
+        return redirect()->route('alldata', ['tab' => 'external', 'mode' => 'junk']);
     }
 
     public function fetch(Request $request)

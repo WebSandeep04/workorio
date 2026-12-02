@@ -17,9 +17,13 @@ use Carbon\Carbon;
 
 class AssignedLeadsController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('assignedleads');
+        if ($request->wantsJson() || $request->ajax()) {
+            return view('assignedleads');
+        }
+
+        return redirect()->route('alldata', ['scope' => 'assigned']);
     }
 
     // Get assigned leads with pagination
@@ -72,8 +76,41 @@ class AssignedLeadsController extends Controller
         ->where('user_id', '!=', $userId);
 
         // Apply filters
+        if ($request->filled('user_id')) {
+            $query->where('user_id', $request->user_id);
+        }
+
         if ($request->filled('status_id')) {
             $query->where('status_id', $request->status_id);
+        }
+
+        if ($request->filled('quick_filter')) {
+            $today = Carbon::today()->toDateString();
+            $qf = $request->quick_filter;
+            $query->whereNotIn('status_id', [1, 2, 15, 20]);
+
+            if ($qf === 'today_followups') {
+                $query->where(function ($q) use ($today) {
+                    $q->whereDate('next_follow_up_date', '<=', $today)
+                      ->orWhere(function ($sub) use ($today) {
+                          $sub->whereDate('next_follow_up_date', '>', $today)
+                              ->whereDate('updatedat', $today);
+                      });
+                });
+            } elseif ($qf === 'under_process') {
+                $query->whereDate('updatedat', $today)
+                      ->whereDate('next_follow_up_date', $today);
+            } elseif ($qf === 'today_completed') {
+                $query->whereDate('updatedat', $today)
+                      ->whereDate('next_follow_up_date', '>', $today);
+            } elseif ($qf === 'today_pending') {
+                $query->where(function ($q) use ($today) {
+                    $q->whereDate('next_follow_up_date', '<=', $today)
+                      ->orWhereNull('next_follow_up_date');
+                });
+            } elseif ($qf === 'today_new') {
+                $query->whereDate('createdat', $today);
+            }
         }
 
         if ($request->filled('state_id')) {
@@ -217,7 +254,24 @@ class AssignedLeadsController extends Controller
     // Get filter options for dropdowns
     public function getFilterOptions()
     {
+        $userId = $this->getCurrentUserId();
+
+        $ownerIds = SalesRecord::whereHas('assignmentLogs', function ($aq) use ($userId) {
+                $aq->where('assigned_by', $userId);
+            })
+            ->where('user_id', '!=', $userId)
+            ->distinct()
+            ->pluck('user_id')
+            ->filter();
+
+        $owners = DB::table('users')
+            ->whereIn('id', $ownerIds)
+            ->orderBy('name')
+            ->get(['id', 'name']);
+
         $options = [
+            'owners' => $owners,
+
             'statuses' => SalesStatus::orderBy('status_name')
                 ->get(['id', 'status_name']),
             
@@ -234,7 +288,8 @@ class AssignedLeadsController extends Controller
                 ->get(['id', 'source_name']),
             
             'products' => SalesProduct::orderBy('product_name')
-                ->get(['id', 'product_name'])];
+                ->get(['id', 'product_name'])
+        ];
 
         return response()->json($options);
     }

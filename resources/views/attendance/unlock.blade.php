@@ -4,424 +4,487 @@
 @section('page_title', 'Unlock Attendance')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  .container-fluid {
-    padding: 0.5rem;
-    padding-right: 0.5rem;
-    margin-right: 0;
+  .unlock-workspace,
+  .lms-top-bar,
+  .modal {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
 
-  /* Table Header - no uppercase, specific shadow */
-  .data-table-card .custom-table thead th {
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
-    text-transform: none !important;
-    font-size: 0.75rem !important;
-    letter-spacing: normal !important;
+  .unlock-workspace {
+    padding: 0 1.25rem 2rem;
+    color: #0F172A;
   }
 
-  /* Summary Cards */
-  .summary-cards {
+  /* ── KPI Summary Cards ── */
+  .sm-kpi-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
   }
-
-  .summary-card {
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.4rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 55px;
-    height: 55px;
+  .sm-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 13px 16px;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .sm-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+  }
+  .sm-kpi-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
   }
 
-  .summary-card-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
+  .emp-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #EFF6FF 0%, #F3E8FF 100%);
+    color: #1D74F9;
+    font-size: 11px;
+    font-weight: 800;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    border: 1px solid #DBEAFE;
     flex-shrink: 0;
   }
 
-  .summary-card-icon i {
-    font-size: 1.25rem;
+  .remark-trigger {
+    cursor: pointer;
+    color: #334155;
+    border-bottom: 1px dashed #94A3B8;
+    transition: color 0.15s ease;
   }
-
-  .icon-blue { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-
-  .summary-card-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
-    min-width: 0;
-  }
-
-  .summary-card-label {
-    font-size: 8px;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 0.15rem;
-    color: #000;
-    flex-shrink: 0;
-    line-height: 1.1;
-    font-family: Montserrat;
-  }
-
-  .summary-card-value {
-    font-size: 0.9rem;
-    font-weight: 700;
-    margin: 0;
-    flex-grow: 1;
-    display: flex;
-    align-items: center;
-    line-height: 1;
-    color: #101828;
-    font-family: Montserrat;
-  }
-
-  .table-search {
-    width: 100%;
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    justify-content: space-between;
-  }
-
-  .table-search-field {
-    flex: 1;
-    min-width: 200px;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-
-  .table-search-field input {
-    border: none;
-    background: transparent;
-    font-size: 0.85rem;
-    width: 100%;
-    outline: none;
-    color: #111827;
-  }
-  
-  .date-filter-input {
-      background: #f4f5f7;
-      border: 1px solid #e5e7eb;
-      border-radius: 2px;
-      padding: 0.35rem 0.5rem;
-      font-size: 0.85rem;
-      color: #111827;
-      font-family: Montserrat;
+  .remark-trigger:hover {
+    color: #1D74F9;
+    border-bottom-color: #1D74F9;
   }
 
   .pagination .page-link {
-    color: #434afa;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
-    padding: 0.25rem 0.5rem;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    padding: 4px 10px;
     margin: 0 2px;
-    font-size: 10px;
-    transition: all 0.3s ease;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 600;
   }
-
   .pagination .page-item.active .page-link {
-    background: #434afa;
-    border-color: #434afa;
-    color: white;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
+    background: #1D74F9;
+    border-color: #1D74F9;
+    color: #FFFFFF;
   }
 
-  .pagination .page-link:hover {
-    background: rgba(67, 74, 250, 0.15);
-    border-color: #434afa;
-    transform: translateY(-1px);
-  }
-
-  .data-table-card {
-    border-radius: 5px;
-    border: 1px solid #f2f4f7;
-    background: #fff;
-    box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
+  /* ── Hostinger Modals ── */
+  .proj-modal .modal-content {
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
     overflow: hidden;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
   }
-
-  .data-table-card .table-responsive {
-    border-radius: 18px;
-    border: none;
-    box-shadow: none;
-    padding: 0.5rem 0.75rem 1rem;
-    overflow-x: auto;
-    background: transparent;
+  .proj-modal .modal-header {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #FFFFFF;
+    padding: 14px 20px;
+    border-bottom: none;
   }
-
-  .data-table-card .custom-table {
-    border-collapse: separate;
-    border-spacing: 0;
-    width: 100%;
-    font-size: 0.85rem;
-    background: transparent;
-    table-layout: auto;
-    min-width: 100%;
+  .proj-modal .modal-body {
+    background: #F8FAFD;
+    padding: 20px;
   }
-
-  .data-table-card .custom-table thead th {
-    background: #fff;
-    color: #000;
-    font-size: 0.65rem;
+  .proj-modal .modal-footer {
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    padding: 12px 20px;
+  }
+  .proj-modal .form-label {
+    font-size: 12px;
     font-weight: 700;
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-    border-bottom: 1px solid #f1f3f5;
-    font-family: Montserrat;
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
-    text-transform: none !important;
-    letter-spacing: normal !important;
+    color: #475569;
+    margin-bottom: 4px;
   }
-
-  .data-table-card .custom-table tbody td {
-    font-size: 0.85rem;
-    padding: 0.65rem 0.75rem;
-    color: #000;
-    border-bottom: 1px solid #f4f4f6;
-    text-align: left;
-    background: transparent;
-    font-family: Montserrat;
+  .proj-modal .form-control,
+  .proj-modal .form-select {
+    border-radius: 8px;
+    border-color: #CBD5E1;
+    font-size: 13px;
+    padding: 7px 12px;
   }
-
-  .data-table-card .custom-table tbody tr:hover {
-    background: #f8f9ff;
-    box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08);
-  }
-
-  .spin {
-    animation: spin 1s linear infinite;
-  }
-  
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+  .proj-modal .form-control:focus,
+  .proj-modal .form-select:focus {
+    border-color: #1D74F9;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
   }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2">
+<div class="container-fluid unlock-workspace">
+  <div id="alertBox"></div>
 
-  <div class="summary-cards">
-      <div class="summary-card">
-        <div class="summary-card-icon icon-blue">
-          <i class="bi bi-unlock fs-5 text-white"></i>
-        </div>
-        <div class="summary-card-content">
-          <div class="summary-card-label">Total Unlock Logs</div>
-          <div class="summary-card-value text-dark" id="stat_approved_count">0</div>
-        </div>
+  <!-- Workspace Breadcrumb & Header Bar -->
+  <div class="lms-top-bar mb-3">
+    <div class="lms-title-group">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge" style="background: rgba(29, 116, 249, 0.08); color: #1D74F9; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">SalesHub / Workforce</span>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <a href="{{ route('attendance') }}" style="color: #64748B; text-decoration: none; font-weight: 600; font-size: 12px;">Attendance</a>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <span style="color: #0F172A; font-size: 12px; font-weight: 700;">Unlock Attendance</span>
       </div>
-  </div>
-
-  <div class="table-search mb-2">
-    <div class="table-search-field">
-      <i class="bi bi-search"></i>
-      <input type="text" id="searchInput" placeholder="Search reason or user..." />
+      <h2 style="font-size: 22px; font-weight: 800; margin: 0; color: #0F172A; display: flex; align-items: center; gap: 8px;">
+        <span class="lms-grad-word">Unlock</span>
+        <span>Attendance</span>
+      </h2>
+      <p style="font-size: 13px; color: #64748B; margin: 3px 0 0;">Reopen posted attendance dates for edits and audit unlock activity logs.</p>
     </div>
-    
-    <div class="d-flex gap-2">
-      <button class="btn btn-sm fw-bold text-white" id="btnUnlockDateModal" data-bs-toggle="modal" data-bs-target="#unlockDateModal" style="background-color: #434afa;">
-        <i class="bi bi-unlock me-1"></i> Unlock Entire Date
+
+    <div class="d-flex align-items-center flex-wrap gap-2">
+      <div class="lms-ws-tabs">
+        <a href="{{ route('attendance') }}" class="lms-ws-tab" style="text-decoration: none;">
+          <i class="bi bi-person-check"></i>
+          <span>Mark Attendance</span>
+        </a>
+        <a href="{{ route('attendance.approval') }}" class="lms-ws-tab" style="text-decoration: none;">
+          <i class="bi bi-check2-circle"></i>
+          <span>Approval</span>
+        </a>
+        <a href="{{ route('attendance.unlock') }}" class="lms-ws-tab active" style="text-decoration: none;">
+          <i class="bi bi-unlock"></i>
+          <span>Unlock Logs</span>
+        </a>
+      </div>
+
+      <button type="button" id="btnUnlockDateModal" data-bs-toggle="modal" data-bs-target="#unlockDateModal" class="btn btn-sm text-white fw-bold d-inline-flex align-items-center gap-1" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px; height: 36px; padding: 0 15px; font-size: 12.5px; box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25); white-space: nowrap;">
+        <i class="bi bi-unlock"></i> Unlock Attendance Date
       </button>
+    </div>
+  </div>
 
-      <button class="btn btn-outline-secondary btn-sm" onclick="resetAndRefresh()">
-        <i class="bi bi-arrow-clockwise"></i>
+  <!-- Live KPI Summary Row -->
+  <div class="sm-kpi-row">
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #EFF6FF; color: #1D74F9;">
+        <i class="bi bi-journal-check"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Total Unlock Logs</div>
+        <div style="font-size: 22px; font-weight: 800; color: #0F172A; line-height: 1.2;" id="stat_approved_count">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Filtered audit entries</div>
+      </div>
+    </div>
+
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #FAF5FF; color: #7C3AED;">
+        <i class="bi bi-calendar2-week"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Unlocked This Month</div>
+        <div style="font-size: 22px; font-weight: 800; color: #7C3AED; line-height: 1.2;" id="stat_month_count">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Reopenings in current month</div>
+      </div>
+    </div>
+
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #FFFBEB; color: #D97706;">
+        <i class="bi bi-lock-fill"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Currently Locked Dates</div>
+        <div style="font-size: 22px; font-weight: 800; color: #D97706; line-height: 1.2;" id="stat_locked_dates">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Distinct dates posted & locked</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search & Control Toolbar -->
+  <div class="lms-sub-bar">
+    <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 480px;">
+      <div class="lms-table-search flex-grow-1" style="position: relative;">
+        <i class="bi bi-search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 14px;"></i>
+        <input type="text" id="searchInput" placeholder="Search by reason or unlocked by user..." autocomplete="off" style="width: 100%; height: 38px; padding-left: 38px; padding-right: 12px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; font-size: 13px; color: #1E293B; outline: none;">
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" id="toggleFilterBtn" class="lms-btn-filter" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569; font-size: 13px; font-weight: 600; cursor: pointer;">
+        <i class="bi bi-sliders2"></i> Filters
+        <span id="filterCountBadge" style="display: none; padding: 1px 6px; font-size: 10px; border-radius: 10px; background: #1D74F9; color: #fff; font-weight: 700;">0</span>
+      </button>
+      <button type="button" id="resetFiltersBtn" onclick="resetAndRefresh()" class="btn btn-sm btn-light border" style="height: 38px; border-radius: 9px; font-size: 12px; font-weight: 600; color: #64748B; padding: 0 12px;">
+        <i class="bi bi-arrow-counterclockwise"></i> Reset
+      </button>
+      <button type="button" id="btnRefreshUnlock" onclick="fetchAttendance(1)" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" style="height: 38px; border-radius: 9px; font-weight: 600; font-size: 12px; padding: 0 12px;">
+        <i class="bi bi-arrow-clockwise"></i> Refresh
       </button>
     </div>
   </div>
 
-  <!-- Unlock Date Modal -->
-  <div class="modal fade" id="unlockDateModal" tabindex="-1" aria-labelledby="unlockDateModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header" style="background-color: #434afa;">
-          <h5 class="modal-title text-white" id="unlockDateModalLabel" style="font-family: Montserrat;"><i class="bi bi-unlock me-2"></i>Unlock Attendance by Date</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="mb-3">
-            <label for="unlock_date_input" class="form-label fw-bold">Select Attendance Date to Unlock</label>
-            <input type="date" id="unlock_date_input" class="form-control" value="{{ \Carbon\Carbon::today()->toDateString() }}">
-            <!-- <small class="text-muted">All approved attendance for this date will be set to pending (is_approved = 0).</small> -->
-          </div>
-          <div class="mb-3">
-            <label for="unlockReason" class="form-label fw-bold">Reason for Unlocking</label>
-            <textarea id="unlockReason" class="form-control" rows="3" placeholder="Enter reason for unlocking attendance..."></textarea>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-sm fw-bold text-white w-100" onclick="unlockByDate()" style="background-color: #434afa;">Confirm Unlock</button>
-        </div>
+  <!-- Collapsible Filter Drawer -->
+  <div id="filterDrawer" class="lms-filter-drawer" style="display: none; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label for="filterFromDate" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-calendar-event me-1 text-primary"></i> Unlocked Date From</label>
+        <input type="date" class="form-control form-control-sm" id="filterFromDate" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+      </div>
+      <div class="col-md-4">
+        <label for="filterToDate" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-calendar-check me-1 text-primary"></i> Unlocked Date To</label>
+        <input type="date" class="form-control form-control-sm" id="filterToDate" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
       </div>
     </div>
   </div>
 
-  <!-- Custom Confirmation Modal -->
-  <div class="modal fade" id="confirmationModal" tabindex="-1" aria-hidden="true" style="z-index: 1060;">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
-      <div class="modal-content border-0 shadow-lg">
-        <div class="modal-body text-center p-4">
-          <div class="mb-3">
-            <i class="bi bi-exclamation-circle text-warning" style="font-size: 3rem;"></i>
-          </div>
-          <h5 class="fw-bold mb-2">Are you sure?</h5>
-          <p class="text-muted small mb-4">You are about to unlock attendance for <span id="confirmDateSpan" class="fw-bold text-dark"></span>. This will allow records to be edited again.</p>
-          <div class="d-flex gap-2">
-            <button type="button" class="btn btn-light btn-sm w-100 fw-bold underline-none" data-bs-dismiss="modal">Cancel</button>
-            <button type="button" class="btn btn-sm text-white w-100 fw-bold" id="btnExecuteUnlock" style="background-color: #434afa;">Yes, Unlock</button>
-          </div>
-        </div>
-      </div>
+  <!-- Unlock Logs Table -->
+  <div class="lms-table-wrap">
+    <div class="table-responsive" style="max-height: calc(100vh - 320px); overflow-y: auto;">
+      <table class="table lms-table align-middle m-0" id="attendanceTable">
+        <thead>
+          <tr>
+            <th class="ps-3" style="width: 190px;">Action Timestamp</th>
+            <th style="width: 190px;">Unlocked Attendance Date</th>
+            <th style="min-width: 240px;">Reason</th>
+            <th style="min-width: 180px;">Unlocked By</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="4" class="text-center py-5 text-muted">
+              <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>Loading unlock logs...
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
-  <!-- Full Reason Modal -->
-  <div class="modal fade" id="reasonModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-0 shadow-lg">
-        <div class="modal-header border-0 pb-2" style="background-color: #434afa;">
-          <h6 class="modal-title fw-bold text-white" style="font-family: Montserrat;">Full Reason</h6>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-4 text-center">
-          <p id="fullReasonBody" class="text-dark mb-0" style="font-family: Montserrat; line-height: 1.6; word-break: break-all;"></p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modern-card data-table-card">
-    <div class="modern-card-body p-0">
-      <div class="table-responsive">
-        <table class="table custom-table mb-0" id="attendanceTable">
-          <thead>
-            <tr>
-              <th>Action Date</th>
-              <th>Unlocked Attendance Date</th>
-              <th>Reason</th>
-              <th>Unlocked By</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td colspan="4" class="text-center py-4">
-                <i class="bi bi-arrow-repeat spin"></i> Loading logs...
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <div class="mt-2 d-flex justify-content-center">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 px-1">
+    <div class="text-muted small" id="unlockRangeInfo">Showing 0-0 of 0 entries</div>
     <div id="paginationLinks"></div>
+  </div>
+</div>
+
+<!-- Unlock Date Modal -->
+<div class="modal fade proj-modal" id="unlockDateModal" tabindex="-1" aria-labelledby="unlockDateModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold mb-0" id="unlockDateModalLabel"><i class="bi bi-unlock me-2"></i>Unlock Attendance by Date</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="unlock_date_input" class="form-label">Select Attendance Date to Unlock <span class="text-danger">*</span></label>
+          <input type="date" id="unlock_date_input" class="form-control" value="{{ \Carbon\Carbon::today()->toDateString() }}">
+        </div>
+        <div class="mb-0">
+          <label for="unlockReason" class="form-label">Reason for Unlocking <span class="text-danger">*</span></label>
+          <textarea id="unlockReason" class="form-control" rows="3" placeholder="Enter reason for unlocking attendance..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal" style="border-radius: 8px; font-weight: 600;">Cancel</button>
+        <button type="button" class="btn btn-sm text-white fw-bold px-4" onclick="unlockByDate()" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px;">Continue</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal fade proj-modal" id="confirmationModal" tabindex="-1" aria-hidden="true" style="z-index: 1060;">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header" style="background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);">
+        <h6 class="modal-title fw-bold mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Confirm Unlock</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="text-muted small mb-0">You are about to unlock all attendance records for <span id="confirmDateSpan" class="fw-bold text-dark"></span>. This allows edits and re-posting.</p>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal" style="border-radius: 8px; font-weight: 600;">Cancel</button>
+        <button type="button" class="btn btn-sm text-white fw-bold px-3" id="btnExecuteUnlock" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px;">Yes, Unlock</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Full Reason Modal -->
+<div class="modal fade proj-modal" id="reasonModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold mb-0"><i class="bi bi-card-text me-2"></i>Unlock Reason</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p id="fullReasonBody" class="text-dark mb-0" style="font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal" style="border-radius: 8px; font-weight: 600;">Close</button>
+      </div>
+    </div>
   </div>
 </div>
 @endsection
 
 @push('scripts')
 <script>
+function escapeHtml(text) {
+    if (text === null || text === undefined) return '';
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+function getInitials(name) {
+    if (!name) return 'S';
+    const parts = name.trim().split(/\s+/);
+    return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+}
+
+function showAlert(type, message) {
+    const alertType = type === 'error' ? 'danger' : type;
+    const icon = alertType === 'success' ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill';
+    $('#alertBox').html(`
+        <div class="alert alert-${alertType} alert-dismissible fade show border-0 shadow-sm mb-3" role="alert" style="border-radius: 10px; font-size: 13px;">
+            <i class="bi ${icon} me-2"></i>${escapeHtml(message)}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    `);
+    setTimeout(() => { $('#alertBox .alert').alert('close'); }, 5000);
+}
+
+function updateFilterBadge() {
+    let count = 0;
+    if ($('#filterFromDate').val()) count++;
+    if ($('#filterToDate').val()) count++;
+    if (count > 0) {
+        $('#filterCountBadge').text(count).show();
+    } else {
+        $('#filterCountBadge').hide();
+    }
+}
+
 $(document).ready(function() {
     let currentPage = 1;
 
+    $('#toggleFilterBtn').on('click', function() {
+        $('#filterDrawer').slideToggle(200);
+    });
+
+    $('#filterFromDate, #filterToDate').on('change', function() {
+        updateFilterBadge();
+        fetchAttendance(1);
+    });
+
     window.fetchAttendance = function(page = 1) {
         currentPage = page;
-        let searchTerm = $('#searchInput').val();
-        
-        $('#attendanceTable tbody').html('<tr><td colspan="4" class="text-center py-4"><i class="bi bi-arrow-repeat spin"></i> Loading...</td></tr>');
+        const searchTerm = $('#searchInput').val();
+        const fromDate = $('#filterFromDate').val();
+        const toDate = $('#filterToDate').val();
+
+        $('#attendanceTable tbody').html(`
+            <tr>
+                <td colspan="4" class="text-center py-5 text-muted">
+                    <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>Loading unlock logs...
+                </td>
+            </tr>
+        `);
 
         $.ajax({
             url: "{{ route('attendance.unlock.fetch') }}",
             type: 'GET',
-            data: { page, search: searchTerm },
+            data: { page, search: searchTerm, from_date: fromDate, to_date: toDate },
             success: function(response) {
-                let rows = '';
-                let data = response.data;
+                const data = response.data || [];
                 $('#stat_approved_count').text(response.total || 0);
-                
+                $('#stat_month_count').text(response.this_month_count || 0);
+                $('#stat_locked_dates').text(response.locked_dates_count || 0);
+                $('#unlockRangeInfo').text(`Showing ${response.from || 0}-${response.to || 0} of ${response.total || 0} entries`);
+
+                let rows = '';
                 if (data.length > 0) {
                     data.forEach(function(item) {
-                        let fullReason = item.reason || '';
-                        let shortReason = fullReason.length > 7 ? fullReason.substring(0, 7) + '...' : fullReason;
-                        let reasonHtml = fullReason.length > 7 
-                            ? `<span class="text-dark cursor-pointer" onclick="showFullReason(\`${fullReason.replace(/`/g, '\\`').replace(/\n/g, ' ')}\`)">${shortReason}</span>` 
-                            : fullReason;
+                        const fullReason = item.reason || '';
+                        const shortReason = fullReason.length > 50 ? fullReason.substring(0, 50) + '...' : fullReason;
+                        const reasonHtml = fullReason.length > 50
+                            ? `<span class="remark-trigger" data-reason="${escapeHtml(fullReason)}" onclick="showFullReason(this)">${escapeHtml(shortReason)}</span>`
+                            : escapeHtml(fullReason || '-');
 
                         rows += `
                             <tr>
-                                <td>${item.date}</td>
-                                <td>${item.unlock_date}</td>
+                                <td class="ps-3"><span style="font-size: 12.5px; color: #475569; font-weight: 600;">${escapeHtml(item.created_at || item.date)}</span></td>
+                                <td>
+                                    <span class="badge" style="background: #EFF6FF; color: #1D74F9; border: 1px solid #DBEAFE; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 6px;">
+                                        <i class="bi bi-calendar3 me-1"></i>${escapeHtml(item.unlock_date)}
+                                    </span>
+                                </td>
                                 <td>${reasonHtml}</td>
-                                <td>${item.unlocked_by}</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="emp-avatar">${getInitials(item.unlocked_by)}</span>
+                                        <span class="fw-semibold text-dark" style="font-size: 13px;">${escapeHtml(item.unlocked_by)}</span>
+                                    </div>
+                                </td>
                             </tr>
                         `;
                     });
                 } else {
-                    rows = '<tr><td colspan="4" class="text-center py-4">No unlock logs found</td></tr>';
+                    rows = '<tr><td colspan="4" class="text-center py-5 text-muted">No unlock logs found matching your filters.</td></tr>';
                 }
                 $('#attendanceTable tbody').html(rows);
-                
-                // Pagination logic
+
                 if (response.links) {
                     let linkHtml = '';
                     response.links.forEach(link => {
-                        let label = String(link.label).replace('&laquo;', '«').replace('&raquo;', '»');
+                        const label = String(link.label).replace('&laquo;', '«').replace('&raquo;', '»');
                         if (link.url) {
-                            let activeClass = link.active ? 'active' : '';
+                            const activeClass = link.active ? 'active' : '';
                             linkHtml += `<li class="page-item ${activeClass}"><a class="page-link" href="#" onclick="event.preventDefault(); fetchAttendance(${link.url.split('page=')[1]})">${label}</a></li>`;
                         } else {
                             linkHtml += `<li class="page-item disabled"><span class="page-link">${label}</span></li>`;
                         }
                     });
-                    $('#paginationLinks').html(`<ul class="pagination pagination-sm">${linkHtml}</ul>`);
+                    $('#paginationLinks').html(`<ul class="pagination pagination-sm mb-0">${linkHtml}</ul>`);
                 }
+            },
+            error: function() {
+                $('#attendanceTable tbody').html('<tr><td colspan="4" class="text-center py-5 text-danger">Failed to load unlock logs.</td></tr>');
             }
         });
     }
 
-    window.showFullReason = function(reason) {
-        $('#fullReasonBody').text(reason);
+    window.showFullReason = function(elOrText) {
+        const reason = typeof elOrText === 'string' ? elOrText : $(elOrText).attr('data-reason');
+        $('#fullReasonBody').text(reason || '');
         bootstrap.Modal.getOrCreateInstance(document.getElementById('reasonModal')).show();
     }
 
-    window.unlockAttendance = function(id) {
-        if (!confirm('Are you sure you want to unlock this attendance?')) return;
-        $.post("/attendance/unlock/" + id, { _token: '{{ csrf_token() }}' }, function(res) {
-            if (res.success) fetchAttendance(currentPage);
-            else alert(res.message);
-        });
-    }
-
     window.unlockByDate = function() {
-        let date = $('#unlock_date_input').val();
-        let reason = $('#unlockReason').val();
-        
+        const date = $('#unlock_date_input').val();
+        const reason = ($('#unlockReason').val() || '').trim();
+
         if (!date) {
             alert('Please select a date');
             return;
@@ -431,80 +494,53 @@ $(document).ready(function() {
             return;
         }
 
-        // Show custom confirmation modal instead of confirm()
         $('#confirmDateSpan').text(date);
         bootstrap.Modal.getOrCreateInstance(document.getElementById('unlockDateModal')).hide();
         bootstrap.Modal.getOrCreateInstance(document.getElementById('confirmationModal')).show();
     }
 
-    // Handlers for the custom confirmation modal
     $('#btnExecuteUnlock').on('click', function() {
-        let date = $('#unlock_date_input').val();
-        let reason = $('#unlockReason').val();
-        let btn = $(this);
-        let originalText = btn.html();
+        const date = $('#unlock_date_input').val();
+        const reason = $('#unlockReason').val();
+        const btn = $(this);
+        const originalText = btn.html();
 
-        btn.prop('disabled', true).html('<i class="bi bi-arrow-repeat spin"></i> Processing...');
+        btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Processing...');
 
-        $.post("{{ route('attendance.unlock-by-date') }}", { 
-            _token: '{{ csrf_token() }}', 
+        $.post("{{ route('attendance.unlock-by-date') }}", {
+            _token: '{{ csrf_token() }}',
             date: date,
             reason: reason
         }, function(res) {
             btn.prop('disabled', false).html(originalText);
             if (res.success) {
-                alert(res.message);
                 $('#unlockReason').val('');
                 bootstrap.Modal.getInstance(document.getElementById('confirmationModal')).hide();
+                showAlert('success', res.message);
                 fetchAttendance(1);
             } else {
-                alert(res.message);
-                // If failed, maybe show the first modal again?
                 bootstrap.Modal.getInstance(document.getElementById('confirmationModal')).hide();
                 bootstrap.Modal.getOrCreateInstance(document.getElementById('unlockDateModal')).show();
+                showAlert('error', res.message || 'Unlock failed.');
             }
         }).fail(function(xhr) {
             btn.prop('disabled', false).html(originalText);
-            alert('Error: ' + (xhr.responseJSON ? xhr.responseJSON.message : 'Unknown error'));
             bootstrap.Modal.getInstance(document.getElementById('confirmationModal')).hide();
             bootstrap.Modal.getOrCreateInstance(document.getElementById('unlockDateModal')).show();
+            showAlert('error', 'Error: ' + (xhr.responseJSON ? xhr.responseJSON.message : 'Unknown error'));
         });
     });
-
-    window.bulkUnlock = function() {
-        let ids = [];
-        $('.row-checkbox:checked').each(function() { ids.push($(this).val()); });
-        if (ids.length === 0) return;
-        if (!confirm(`Unlock ${ids.length} records?`)) return;
-        $.post("{{ route('attendance.unlock-bulk') }}", { _token: '{{ csrf_token() }}', ids: ids }, function(res) {
-            if (res.success) fetchAttendance(currentPage);
-            else alert(res.message);
-        });
-    }
-
-    $('#checkAll').on('change', function() {
-        $('.row-checkbox').prop('checked', $(this).prop('checked'));
-        toggleBulkButton();
-    });
-
-    $(document).on('change', '.row-checkbox', function() {
-        toggleBulkButton();
-        $('#checkAll').prop('checked', $('.row-checkbox').length === $('.row-checkbox:checked').length);
-    });
-
-    function toggleBulkButton() {
-        let count = $('.row-checkbox:checked').length;
-        $('#selectedCount').text(count);
-        if (count > 0) $('#btnBulkUnlock').show(); else $('#btnBulkUnlock').hide();
-    }
 
     $('#searchInput').on('keyup', function() {
         clearTimeout(window.searchTimeout);
-        window.searchTimeout = setTimeout(() => fetchAttendance(1), 500);
+        window.searchTimeout = setTimeout(() => fetchAttendance(1), 400);
     });
 
     window.resetAndRefresh = function() {
         $('#searchInput').val('');
+        $('#filterFromDate').val('');
+        $('#filterToDate').val('');
+        updateFilterBadge();
         fetchAttendance(1);
     }
 

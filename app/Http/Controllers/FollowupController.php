@@ -15,8 +15,12 @@ use Illuminate\Support\Facades\DB;
 class FollowupController extends Controller
 {
 
-    public function index(){
-        return view('followup');
+    public function index(Request $request){
+        if ($request->wantsJson() || $request->ajax()) {
+            return view('followup');
+        }
+
+        return redirect()->route('alldata', ['kpi' => 'today_followups']);
     }
     
     public function getSalesRecords(Request $request)
@@ -71,28 +75,54 @@ class FollowupController extends Controller
         ->whereNotIn('sales_records.status_id', [1, 2,15,20]); // Exclude Close Won (1) and Close Lost (2)
 
     // Apply filters
-    if ($request->status) {
+    if ($request->filled('status')) {
         $query->where('sales_records.status_id', $request->status);
     }
 
-    if ($request->state) {
+    if ($request->filled('state')) {
         $query->where('prospectuses.state_id', $request->state);
     }
 
-    if ($request->city) {
+    if ($request->filled('city')) {
         $query->where('prospectuses.city_id', $request->city);
     }
 
-    if ($request->business) {
+    if ($request->filled('business')) {
         $query->where('prospectuses.business_type_id', $request->business);
     }
 
-    if ($request->source) {
+    if ($request->filled('source')) {
         $query->where('sales_records.lead_source_id', $request->source);
     }
 
-    if ($request->product) {
+    if ($request->filled('product')) {
         $query->where('sales_records.products_id', $request->product);
+    }
+
+    if ($request->filled('from_date')) {
+        $query->whereDate('sales_records.next_follow_up_date', '>=', $request->from_date);
+    }
+
+    if ($request->filled('to_date')) {
+        $query->whereDate('sales_records.next_follow_up_date', '<=', $request->to_date);
+    }
+
+    if ($request->filled('search')) {
+        $searchTerm = trim($request->input('search'));
+        $query->where(function ($q) use ($searchTerm) {
+            $q->where('sales_records.leads_name', 'like', "%{$searchTerm}%")
+              ->orWhere('sales_records.contact_person', 'like', "%{$searchTerm}%")
+              ->orWhere('sales_records.contact_number', 'like', "%{$searchTerm}%")
+              ->orWhere('sales_records.email', 'like', "%{$searchTerm}%")
+              ->orWhere('sales_records.address', 'like', "%{$searchTerm}%")
+              ->orWhere('prospectuses.prospectus_name', 'like', "%{$searchTerm}%")
+              ->orWhere('sales_status.status_name', 'like', "%{$searchTerm}%")
+              ->orWhere('sales_business_types.business_name', 'like', "%{$searchTerm}%")
+              ->orWhere('sales_lead_sources.source_name', 'like', "%{$searchTerm}%")
+              ->orWhere('sales_products.product_name', 'like', "%{$searchTerm}%")
+              ->orWhere('states.state_name', 'like', "%{$searchTerm}%")
+              ->orWhere('cities.city_name', 'like', "%{$searchTerm}%");
+        });
     }
 
     $sales = $query->select(
@@ -106,7 +136,7 @@ class FollowupController extends Controller
         'sales_status.status_name',
         'r.remark as last_remark',
         'r.remark_date'
-    )->paginate($perPage);
+    )->orderBy('sales_records.next_follow_up_date')->paginate($perPage);
 
     return response()->json($sales);
 }

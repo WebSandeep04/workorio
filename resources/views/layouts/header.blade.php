@@ -55,7 +55,7 @@
         <button type="button" class="header-search-box d-none d-lg-flex align-items-center" id="openSpotlightSearchBtn">
             <i class="bi bi-search search-icon"></i>
             <span class="search-placeholder-text">Search leads, contacts, tasks...</span>
-            <kbd class="search-kbd">⌘K</kbd>
+            <kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
         </button>
 
         @if($headerRole === 'admin')
@@ -82,67 +82,6 @@
                 </div>
                 <div id="notification-list" style="max-height: 360px; overflow-y: auto; background: #FFFFFF;"></div>
             </div>
-        </div>
-
-        <!-- Create Quick Action Button (Nexora Style with #434AFA) -->
-        <div class="dropdown">
-            <button class="btn btn-create-header d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="bi bi-plus-lg fs-7"></i>
-                <span>Create</span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end modern-action-dropdown">
-                @if(Route::has('lead'))
-                <li>
-                    <a class="dropdown-item" href="{{ route('lead') }}">
-                        <i class="bi bi-person-plus nav-dropdown-icon"></i>
-                        <span>New Lead</span>
-                    </a>
-                </li>
-                @endif
-                
-                @if(Route::has('worklog.index'))
-                <li>
-                    <a class="dropdown-item" href="{{ route('worklog.index') }}">
-                        <i class="bi bi-check2-square nav-dropdown-icon"></i>
-                        <span>New Task</span>
-                    </a>
-                </li>
-                @elseif(Route::has('all-task'))
-                <li>
-                    <a class="dropdown-item" href="{{ route('all-task') }}">
-                        <i class="bi bi-check2-square nav-dropdown-icon"></i>
-                        <span>New Task</span>
-                    </a>
-                </li>
-                @endif
-
-                @if(Route::has('customer'))
-                <li>
-                    <a class="dropdown-item" href="{{ route('customer') }}">
-                        <i class="bi bi-people nav-dropdown-icon"></i>
-                        <span>New Customer</span>
-                    </a>
-                </li>
-                @endif
-
-                @if(Route::has('whatsapp-campaigns.index'))
-                <li>
-                    <a class="dropdown-item" href="{{ route('whatsapp-campaigns.index') }}">
-                        <i class="bi bi-chat-dots nav-dropdown-icon"></i>
-                        <span>WhatsApp Campaign</span>
-                    </a>
-                </li>
-                @endif
-
-                @if(Route::has('followup'))
-                <li>
-                    <a class="dropdown-item" href="{{ route('followup') }}">
-                        <i class="bi bi-journal-text nav-dropdown-icon"></i>
-                        <span>Log Follow-up</span>
-                    </a>
-                </li>
-                @endif
-            </ul>
         </div>
 
     </div>

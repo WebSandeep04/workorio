@@ -16,11 +16,11 @@ class AssetManagementController extends Controller
 {
     public function index()
     {
-        $categories = AssetCategory::with('fields')->get();
-        $employees = Employee::where('status', 'Active')->get();
-        $statuses = AssetStatus::all();
-        $suppliers = Supplier::all();
-        $assetTypes = \App\Models\AssetType::all();
+        $categories = Schema::hasTable('asset_categories') ? AssetCategory::with('fields')->orderBy('name')->get() : collect();
+        $employees = Schema::hasTable('employees') ? Employee::whereRaw('LOWER(status) = ?', ['active'])->orderBy('name')->get() : collect();
+        $statuses = Schema::hasTable('asset_statuses') ? AssetStatus::orderBy('name')->get() : collect();
+        $suppliers = Schema::hasTable('suppliers') ? Supplier::orderBy('name')->get() : collect();
+        $assetTypes = Schema::hasTable('asset_types') ? \App\Models\AssetType::orderBy('name')->get() : collect();
         return view('admin.asset-management.index', compact('categories', 'employees', 'statuses', 'suppliers', 'assetTypes'));
     }
 
@@ -34,6 +34,8 @@ class AssetManagementController extends Controller
                 'last_page' => 1
              ]);
         }
+
+        $perPage = min(max((int) $request->input('per_page', 10), 1), 100);
 
         // Group By User Logic
         if ($request->group_by === 'user') {
@@ -65,7 +67,7 @@ class AssetManagementController extends Controller
                  $query->whereDate('assigned_date', '<=', $request->to_date);
              }
 
-             return response()->json($query->paginate(10));
+             return response()->json($query->paginate($perPage));
         }
 
         $query = AssetAssignment::with(['asset', 'employee', 'asset.category']);
@@ -81,6 +83,17 @@ class AssetManagementController extends Controller
                       ->orWhere('employee_code', 'like', "%{$search}%");
                 });
             });
+        }
+
+        if ($request->filled('status')) {
+            $status = strtolower($request->status);
+            if ($status === 'overdue') {
+                $query->where('status', 'assigned')
+                      ->whereNotNull('return_date')
+                      ->whereDate('return_date', '<', now()->toDateString());
+            } elseif (in_array($status, ['assigned', 'returned'])) {
+                $query->where('status', $status);
+            }
         }
 
         if ($request->filled('from_date')) {
@@ -101,7 +114,7 @@ class AssetManagementController extends Controller
              $query->where('employee_id', $request->employee_id);
         }
 
-        $assignments = $query->latest()->paginate(10);
+        $assignments = $query->latest()->paginate($perPage);
         return response()->json($assignments);
     }
 
@@ -191,35 +204,53 @@ class AssetManagementController extends Controller
     public function getAssetsByCategory(Request $request)
     {
         $categoryId = $request->category_id;
-        $assets = Asset::where('asset_category_id', $categoryId)
-                       ->whereIn('status', ['Available', 'Assigned']) // Include assigned assets for re-assignment
-                       ->select('id', 'name', 'asset_id', 'status')
-                       ->get();
+        $assets = Asset::with('category:id,name')
+                       ->where('asset_category_id', $categoryId)
+                       ->whereRaw("LOWER(COALESCE(status, 'available')) NOT IN ('retired', 'disposed', 'scrapped', 'lost')")
+                       ->orderBy('asset_id')
+                       ->get(['id', 'name', 'asset_id', 'status', 'asset_category_id']);
         return response()->json($assets);
     }
 
     public function show($id)
     {
-        $assignment = AssetAssignment::with(['asset', 'employee'])->findOrFail($id);
+        $assignment = AssetAssignment::with(['asset.category', 'employee'])->findOrFail($id);
         return response()->json($assignment);
     }
+
     public function getSummaryStats(Request $request)
     {
+        if (!Schema::hasTable('assets')) {
+            return response()->json([
+                'total_assets' => 0,
+                'available_assets' => 0,
+                'assigned_assets' => 0,
+                'return_due' => 0,
+            ]);
+        }
+
         // 1. Total Assets
         $totalQuery = Asset::query();
         if($request->filled('category_id')) {
             $totalQuery->where('asset_category_id', $request->category_id);
         }
-        // If employee selected, usually we only care about assigned assets, but 'Total Assets' might mean 'All assets matching criteria'
-        // We'll leave Total Assets filtered only by Category to represent "Inventory Size"
         $totalAssets = $totalQuery->count();
 
         // 2. Available Assets
-        $availableQuery = Asset::where('status', 'Available');
+        $availableQuery = Asset::whereRaw("LOWER(COALESCE(status, '')) = 'available'");
         if($request->filled('category_id')) {
             $availableQuery->where('asset_category_id', $request->category_id);
         }
         $availableAssets = $availableQuery->count();
+
+        if (!Schema::hasTable('asset_assignments')) {
+            return response()->json([
+                'total_assets' => $totalAssets,
+                'available_assets' => $availableAssets,
+                'assigned_assets' => 0,
+                'return_due' => 0,
+            ]);
+        }
 
         // 3. Assigned Assets (Active Assignments)
         $assignedQuery = AssetAssignment::where('status', 'assigned');
@@ -243,7 +274,8 @@ class AssetManagementController extends Controller
 
         // 4. Return Due
         $returnDueQuery = AssetAssignment::where('status', 'assigned')
-                                    ->whereDate('return_date', '<', now());
+                                    ->whereNotNull('return_date')
+                                    ->whereDate('return_date', '<', now()->toDateString());
 
         if($request->filled('category_id')) {
              $returnDueQuery->whereHas('asset', function($q) use ($request){
@@ -253,10 +285,7 @@ class AssetManagementController extends Controller
         if($request->filled('employee_id')) {
              $returnDueQuery->where('employee_id', $request->employee_id);
         }
-        // Date range usually applies to assignment date, but we can respect it here too if desired.
-        // For Return Due, existing overdue is what matters regardless of when it was assigned, usually.
-        // But for consistency let's filter by assignment window.
-         if ($request->filled('from_date')) {
+        if ($request->filled('from_date')) {
             $returnDueQuery->whereDate('assigned_date', '>=', $request->from_date);
         }
         if ($request->filled('to_date')) {

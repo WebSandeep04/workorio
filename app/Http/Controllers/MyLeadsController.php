@@ -19,12 +19,15 @@ use App\Models\User; // Added for reassignLead method
 class MyLeadsController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
-        $user = $this->getCurrentUser();
-        $hasSubordinates = $user && $user->subordinates()->exists();
+        if ($request->wantsJson() || $request->ajax()) {
+            $user = $this->getCurrentUser();
+            $hasSubordinates = $user && $user->subordinates()->exists();
+            return view('myleads', compact('hasSubordinates'));
+        }
 
-        return view('myleads', compact('hasSubordinates'));
+        return redirect()->route('alldata', ['scope' => 'my']);
     }
 
     // Get user's leads with pagination

@@ -3,7 +3,49 @@
 @section('page_title', 'Subscription Status')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}">
 <style>
+  .subs-scope-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 6px 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .subs-scope-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    background: transparent;
+    border: 1px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+  .subs-scope-pill:hover {
+    background: #F1F5F9;
+    color: #0F172A;
+  }
+  .subs-scope-pill.active {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(29, 116, 249, 0.25);
+  }
+  .subs-scope-pill.active i {
+    color: #FFFFFF !important;
+  }
   .container-fluid {
     padding: 0.5rem;
     padding-right: 0.5rem;
@@ -269,34 +311,34 @@
 
   /* Modal Styles */
   .modal-content {
-      border-radius: 0px !important;
-      border: none;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      border-radius: 16px !important;
+      border: 1px solid #E2E8F0 !important;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
       overflow: hidden;
   }
   
   .modal-header {
-      border-radius: 0px !important;
-      background: #434AFA !important;
+      border-radius: 16px 16px 0 0 !important;
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
       color: white;
       border-bottom: none;
-      padding: 1rem 1.5rem;
+      padding: 14px 20px;
   }
   
   .modal-title {
-      font-size: 1.1rem;
-      font-weight: 600;
+      font-size: 16px;
+      font-weight: 700;
       color: white;
   }
   
   .modal-footer {
-      border-top: 1px solid #f0f0f0;
-      padding: 1rem 1.5rem;
+      border-top: 1px solid #F1F5F9;
+      padding: 14px 20px;
       background: #fff;
   }
 
   .form-label-modern {
-    color: #434AFA;
+    color: #475569;
     font-weight: 600;
     margin-bottom: 0.5rem;
     display: flex;
@@ -306,24 +348,24 @@
   }
   
   .form-control-modern, .form-select-modern {
-    border: 1px solid #e0e0e0;
-    border-radius: 4px;
-    padding: 0.75rem 1rem;
-    transition: all 0.3s ease;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    transition: all 0.2s ease;
     font-size: 0.95rem;
   }
   
   .form-control-modern:focus, .form-select-modern:focus {
-    border-color: #434AFA;
-    box-shadow: 0 0 0 4px rgba(67, 74, 250, 0.1);
+    border-color: #1D74F9;
+    box-shadow: 0 0 0 4px rgba(29, 116, 249, 0.12);
     outline: none;
   }
   
   .btn-modern {
     padding: 0.6rem 1.5rem;
-    border-radius: 4px;
+    border-radius: 8px;
     font-weight: 600;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     border: none;
     display: inline-flex;
     align-items: center;
@@ -332,13 +374,15 @@
   }
   
   .btn-modern-danger {
-    background: #434AFA;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
     color: white;
   }
   
   .btn-modern-danger:hover {
-    background: #3538d4;
+    background: linear-gradient(135deg, #1562D6 0%, #900ED6 100%);
     color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25);
   }
 
   .spin {
@@ -352,46 +396,74 @@
 @endpush
 
 @section('content')
-<div class="container-fluid px-2">
-  <div class="table-search mb-2">
-    <div class="table-search-field">
-      <i class="bi bi-search"></i>
-      <input type="text" id="search" placeholder="Search subscription statuses..." />
+<div class="container-fluid px-3 pt-2 pb-4">
+  <!-- Top Breadcrumb / Workspace Header -->
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge" style="background: #EFF6FF; color: #1D4ED8; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px;">
+          <i class="bi bi-gear me-1"></i> Setup & Configuration
+        </span>
+      </div>
+      <h4 class="fw-bold mb-1" style="color: #0F172A; font-size: 22px; letter-spacing: -0.02em;">
+        Subscription <span style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Status Settings</span>
+      </h4>
+      <p class="text-muted small mb-0" style="font-size: 13px;">Manage and customize lifecycle status flags for your customer subscriptions.</p>
     </div>
-    <button class="table-search-btn" data-bs-toggle="modal" data-bs-target="#createSubscriptionStatusModal">
-      <i class="bi bi-plus me-1"></i>Create Status
+  </div>
+
+  <!-- Unified Navigation & Scope Bar -->
+  <div class="subs-scope-bar">
+    <a href="{{ route('subscriptions.index') }}" class="subs-scope-pill">
+      <i class="bi bi-grid-3x3-gap text-muted"></i> All Subscriptions
+    </a>
+    <a href="{{ route('subscriptions.index') }}" class="subs-scope-pill">
+      <i class="bi bi-people text-muted"></i> Customer Accounts
+    </a>
+    <a href="{{ route('subscriptions.index') }}" class="subs-scope-pill">
+      <i class="bi bi-envelope-exclamation text-muted"></i> Renewal & Overdue Queue
+    </a>
+    <a href="{{ route('subscription-status.index') }}" class="subs-scope-pill active ms-auto">
+      <i class="bi bi-tag text-white"></i> Status Setup
+    </a>
+  </div>
+
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+    <div class="table-search-field" style="max-width: 450px; background: #fff; border: 1px solid #E2E8F0; border-radius: 9px; height: 38px;">
+      <i class="bi bi-search text-muted"></i>
+      <input type="text" id="search" placeholder="Search subscription statuses..." style="border: none; outline: none; background: transparent; font-size: 13px; width: 100%;" />
+    </div>
+    <button class="btn btn-sm text-white fw-bold shadow-sm" style="height: 38px; border-radius: 9px; padding: 0 16px; font-size: 13px; background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; display: inline-flex; align-items: center; gap: 6px;" data-bs-toggle="modal" data-bs-target="#createSubscriptionStatusModal">
+      <i class="bi bi-plus-lg"></i> Create Status
     </button>
   </div>
 
-  <div class="modern-card data-table-card">
-    <div class="modern-card-body">
-      <div class="table-responsive">
-        <table class="table custom-table" id="subscriptionStatusTable">
-          <thead>
-            <tr>
-              <th>Status Name</th>
-              <th style="width: 100px;">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="subscriptionStatusTableBody">
-            <tr>
-              <td colspan="2" class="loading-state">
-                <i class="bi bi-arrow-repeat spin"></i>
-                <p class="mt-2 mb-0">Loading statuses...</p>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+  <div class="lms-table-wrap">
+    <div class="table-responsive" style="margin: 0; padding: 0; overflow-x: auto; -webkit-overflow-scrolling: touch;">
+      <table class="table lms-table align-middle m-0" id="subscriptionStatusTable">
+        <thead>
+          <tr>
+            <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Status Name</th>
+            <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap; width: 120px; text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="subscriptionStatusTableBody">
+          <tr>
+            <td colspan="2" class="loading-state py-5 text-center text-muted">
+              <i class="bi bi-arrow-repeat spin fs-3 text-primary d-block mb-2"></i>
+              Loading statuses...
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
   
-  <div class="table-range-meta" id="statusRangeInfo">
-    Showing 0-0 from 0 data
-  </div>
-  
-  <div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="paginationLinks"></ul>
+  <div class="d-flex align-items-center justify-content-between mt-3 px-1">
+    <div class="text-muted small" id="statusRangeInfo" style="font-size: 12px; font-weight: 500;">
+      Showing 0-0 from 0 data
+    </div>
+    <ul class="pagination pagination-sm mb-0" id="paginationLinks" style="gap: 4px;"></ul>
   </div>
 </div>
 
@@ -580,20 +652,21 @@ $(function () {
 
         const rows = data.data.map((status, index) => {
           return `
-            <tr style="animation-delay: ${index * 0.1}s;">
-              <td>${escapeHtml(status.status_name)}</td>
-              <td>
-                <div class="d-flex gap-2 justify-content-center">
+            <tr>
+              <td><span class="badge" style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #DBEAFE; font-weight: 600; font-size: 12px; padding: 5px 10px; border-radius: 6px;"><i class="bi bi-tag me-1 text-primary"></i>${escapeHtml(status.status_name)}</span></td>
+              <td class="text-end">
+                <div class="d-flex gap-1 justify-content-end">
                   <button 
-                    class="btn-action btn-action-edit editBtn"
+                    class="btn btn-sm btn-light border text-secondary editBtn"
                     data-id="${status.id}"
                     data-name="${escapeHtml(status.status_name)}"
                     title="Edit"
+                    style="width: 30px; height: 30px; border-radius: 7px; padding: 0; display: inline-flex; align-items: center; justify-content: center;"
                   >
                     <i class="bi bi-pencil"></i>
                   </button>
-                  <button class="btn-action btn-action-delete deleteBtn" data-id="${status.id}" title="Delete">
-                    <i class="bi bi-trash"></i>
+                  <button class="btn btn-sm btn-light border text-danger deleteBtn" data-id="${status.id}" title="Delete" style="width: 30px; height: 30px; border-radius: 7px; padding: 0; display: inline-flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-trash3"></i>
                   </button>
                 </div>
               </td>

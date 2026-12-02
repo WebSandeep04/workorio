@@ -16,7 +16,7 @@
         if (sel.classList.contains('select2-hidden-accessible')) return false;
         if (sel.classList.contains('d-none')) return false;
         if (sel.closest('.dataTables_length')) return false;
-        if (sel.closest('td')) return false;
+        if (sel.closest('td') && sel.dataset.nxSelect !== 'true') return false;
         if (sel.closest('.nx-select')) return false;
         if (sel.closest('.nx-auto-select')) return false;
         if (!sel.classList.contains('form-select') && !sel.classList.contains('form-control')) return false;
@@ -61,8 +61,8 @@
         trigger.innerHTML =
             '<span class="nx-auto-val is-placeholder">Select</span>' +
             '<span class="nx-auto-icons">' +
-                '<span class="nx-auto-clear" title="Clear"><i class="bi bi-x"></i></span>' +
-                '<i class="bi bi-chevron-down nx-auto-chev"></i>' +
+            '<span class="nx-auto-clear" title="Clear"><i class="bi bi-x"></i></span>' +
+            '<i class="bi bi-chevron-down nx-auto-chev"></i>' +
             '</span>';
 
         const menu = document.createElement('div');
@@ -70,8 +70,8 @@
         menu.setAttribute('role', 'listbox');
         menu.innerHTML =
             '<div class="nx-auto-search-wrap">' +
-                '<i class="bi bi-search"></i>' +
-                '<input type="text" class="nx-auto-search" placeholder="Search..." autocomplete="off">' +
+            '<i class="bi bi-search"></i>' +
+            '<input type="text" class="nx-auto-search" placeholder="Search..." autocomplete="off">' +
             '</div>' +
             '<div class="nx-auto-list"></div>';
 
@@ -137,7 +137,7 @@
                 html += '<button type="button" class="nx-auto-item' + (isActive ? ' is-active' : '') + '" data-val="' + escapeHtml(o.value) + '"' + disabledAttr + '>' +
                     '<span class="nx-auto-item-text">' + escapeHtml(o.textContent.trim()) + '</span>' +
                     '<i class="bi bi-check2 nx-auto-check"></i>' +
-                '</button>';
+                    '</button>';
             });
             listEl.innerHTML = html;
         }
@@ -168,6 +168,10 @@
         function openMenu() {
             if (sel.disabled) return;
             closeAll(api);
+            if (!menu.isConnected) {
+                const host = sel.closest('.modal') || document.body;
+                host.appendChild(menu);
+            }
             renderOptions(searchInput.value);
 
             wrap.classList.add('open');
@@ -263,8 +267,17 @@
         });
         optObserver.observe(sel, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
 
+        function destroy() {
+            closeMenu();
+            optObserver.disconnect();
+            if (menu && menu.parentNode) {
+                menu.parentNode.removeChild(menu);
+            }
+            instances.delete(sel);
+        }
+
         syncLabel();
-        const api = { sync: syncLabel, open: openMenu, close: closeMenu, position: positionMenu, wrap: wrap, menu: menu };
+        const api = { sync: syncLabel, open: openMenu, close: closeMenu, position: positionMenu, destroy: destroy, wrap: wrap, menu: menu };
         instances.set(sel, api);
         return api;
     }
@@ -325,9 +338,22 @@
         hookJQueryVal();
         enhanceAll(document);
 
-        // Auto-enhance dynamically added selects (e.g. AJAX-rendered modals/forms)
+        // Auto-enhance dynamically added selects and clean up removed ones
         const bodyObserver = new MutationObserver(function (mutations) {
             mutations.forEach(function (m) {
+                m.removedNodes.forEach(function (node) {
+                    if (node.nodeType !== 1 || node.isConnected) return;
+                    if (node.tagName === 'SELECT') {
+                        const api = instances.get(node);
+                        if (api && api.destroy) api.destroy();
+                    } else if (node.querySelectorAll) {
+                        node.querySelectorAll('select.nx-native-hidden').forEach(function (sel) {
+                            if (sel.isConnected) return;
+                            const api = instances.get(sel);
+                            if (api && api.destroy) api.destroy();
+                        });
+                    }
+                });
                 m.addedNodes.forEach(function (node) {
                     if (node.nodeType !== 1) return;
                     if (node.tagName === 'SELECT') {

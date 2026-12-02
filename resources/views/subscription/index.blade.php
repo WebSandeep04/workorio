@@ -4,302 +4,70 @@
 @section('page_title', 'Subscription Customers')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}">
 <style>
-
-  .data-table-card .custom-table thead th {  
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
-   
+  .subscriptions-page-container {
+    padding: 0 1.25rem 2rem 1.25rem;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
-  .container-fluid {
-    padding: 0.5rem;
-    padding-right: 0.5rem;
-    margin-right: 0;
-  }
-  .data-table-card {
-    border-radius: 5px;
-    border: 1px solid #f2f4f7;
-    background: #fff;
-    box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
-    overflow: hidden;
-  }
-  .data-table-card .table-scroll {
-    width: 100%;
+  .subs-scope-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 6px 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     overflow-x: auto;
-    padding: 0.5rem 0.75rem 1rem;
-    margin-bottom: 0;
-    background: transparent;
+    -webkit-overflow-scrolling: touch;
   }
-  .custom-table {
-    border-collapse: separate;
-    border-spacing: 0;
-    width: 100%;
-    min-width: 800px; /* Adjusted for both views */
-    background: transparent;
-    font-size: 0.85rem;
-    table-layout: auto;
-  }
-  .custom-table thead th {
-    background: #fff;
-    color: #000;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 0.6rem 0.75rem;
-    border-bottom: 1px solid #f1f3f5;
-    white-space: nowrap;
-    font-family: Montserrat;
-    text-align: center; /* Center headers */
-  }
-  .custom-table tbody td {
-    font-size: 0.85rem;
-    padding: 0.65rem 0.75rem;
-    color: #000;
-    border-bottom: 1px solid #f4f4f6;
-    background: transparent;
-    white-space: nowrap;
-    font-family: Montserrat;
-    text-align: center; /* Center cells */
-  }
-  .custom-table tbody tr:hover {
-    background: #f8f9ff;
-    box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08);
-    transform: translateY(-1px);
-    transition: all 0.2s ease;
-  }
-  .action-btn {
-     text-decoration: none;
-     padding: 0.375rem 0.75rem;
-     border-radius: 6px;
-     font-size: 0.75rem;
-     font-weight: 600;
-     border: none;
-     cursor: pointer;
-     transition: all 0.3s ease;
-     font-family: Montserrat, sans-serif;
-     margin: 0 0.25rem;
-     display: inline-block;
-  }
-  .action-btn.btn-primary {
-    background: #434afa;  
-    color: white;
-  }
-  .action-btn.btn-primary:hover {
-    background: #5568d3;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
-    color: white;
-  }
-  .action-btn.btn-danger {
-    background: #ef4444;
-    color: white;
-  }
-  .action-btn.btn-danger:hover {
-    background: #dc2626;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
-  }
-
-  /* Status Badges */
-  .status-badge {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    font-family: Montserrat, sans-serif;
-  }
-  .status-badge.active { background: #d1fae5; color: #065f46; }
-  .status-badge.expired { background: #fee2e2; color: #991b1b; }
-  .status-badge.cancelled { background: #f3f4f6; color: #374151; }
-  .status-badge.pending { background: #fef3c7; color: #92400e; }
-  .status-badge.suspended { background: #fef3c7; color: #92400e; }
-
-  /* Search Bar */
-  .table-search {
-    width: 100%;
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .table-search-field {
-    flex: 1;
+  .subs-scope-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-  .table-search-btn {
-    padding: 0.35rem 1rem;
-    background: #434afa;
-    color: white;
-    border: none;
-    border-radius: 2px;
-    font-size: 0.85rem;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 13px;
     font-weight: 600;
+    color: #475569;
+    background: transparent;
+    border: 1px solid transparent;
+    text-decoration: none;
     cursor: pointer;
-    transition: all 0.3s ease;
     white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
+    transition: all 0.16s ease;
   }
-  .table-search-btn:hover {
-    background: #3538d4;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(67, 74, 250, 0.4);
-    color: white;
-    text-decoration: none;
+  .subs-scope-pill:hover {
+    background: #F1F5F9;
+    color: #0F172A;
   }
-  .table-search-btn:active {
-    transform: translateY(0);
-    background: #2d30b8;
+  .subs-scope-pill.active {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(29, 116, 249, 0.25);
   }
-  .table-search-field i {
-    color: #9ca3af;
-    font-size: 0.85rem;
-  }
-  .table-search-field input {
-    border: none;
-    background: transparent;
-    font-size: 0.85rem;
-    width: 100%;
-    outline: none;
-    color: #111827;
-  }
-
-  /* Pagination */
-  .pagination .page-link {
-    color: #434afa;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
-    padding: 0.25rem 0.5rem;
-    margin: 0 2px;
-    font-size: 10px;
-    transition: all 0.3s ease;
-    font-weight: 500;
-  }
-  .pagination .page-item.active .page-link {
-    background: #434afa;
-    border-color: #434afa;
-    color: white;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-  }
-  .pagination .page-link:hover {
-    background: rgba(67, 74, 250, 0.15);
-    border-color: #434afa;
-    transform: translateY(-1px);
-  }
-  .table-range-meta {
-    font-size: 0.75rem;
-    color: #6b7280;
-    margin: 0.35rem 0 0.75rem;
-  }
-
-  /* Summary Cards */
-  .summary-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-  .summary-card {
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.4rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
-    width: 100%;
-    min-height: 55px;
-    height: 55px;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .summary-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0px 8px 8px 0px #0000000A;
-  }
-  .summary-card-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .icon-sunrise { background: linear-gradient(135deg, #f97316, #fb923c); }
-  .icon-sky { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-  .summary-card-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex-grow: 1;
-    min-width: 0;
-  }
-  .summary-card-label {
-    font-size: 8px;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 0.15rem;
-    color: #000;
-    line-height: 1.1;
-    font-family: Montserrat;
-  }
-  .summary-card-value {
-    font-size: 0.9rem;
-    font-weight: 700;
-    margin: 0;
-    line-height: 1;
-    color: #101828;
-    font-family: Montserrat;
-  }
-
-  /* Toggle Switch */
-  .view-mode-toggle {
-    margin-bottom: 1rem;
-  }
-  .btn-group .btn-outline-primary {
-      color: #434afa;
-      border-color: #434afa;
-  }
-  .btn-group .btn-check:checked + .btn-outline-primary {
-      background-color: #434afa;
-      color: white;
-      border-color: #434afa;
-  }
-  .btn-group .btn-outline-primary:hover {
-      background-color: #434afa;
-      color: white;
-  }
-  .form-switch {
-      padding-left: 2.8rem;
+  .subs-scope-pill.active i {
+    color: #FFFFFF !important;
   }
 
   /* Recurrence & Form Styles */
   .form-accent {
-    background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
-    border: 1px solid #e5e7eb;
+    background: linear-gradient(135deg, #EEF2FF 0%, #F0F9FF 100%);
+    border: 1px solid #E2E8F0;
     border-radius: 10px;
     padding: 10px 12px;
     margin-bottom: 10px;
   }
   .chip-toggle {
-    display:inline-flex; align-items:center; gap:8px; padding:4px 10px; border-radius:999px;
-    background:#ffffff; border:1px solid #dbeafe; color:#1d4ed8; font-weight:600; font-size:12px;
+    display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px;
+    background: #ffffff; border: 1px solid #dbeafe; color: #1d4ed8; font-weight: 600; font-size: 12px;
     box-shadow: 0 1px 2px rgba(0,0,0,0.04);
   }
-  .chip-toggle .form-check-input { margin-left:8px; width:36px; height:18px; }
-  .chip-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-  .chip-row .title { font-weight:700; letter-spacing:.2px; color:#0f172a; font-size:0.9rem; }
+  .chip-toggle .form-check-input { margin-left: 8px; width: 36px; height: 18px; }
+  .chip-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .chip-row .title { font-weight: 700; letter-spacing: .2px; color: #0f172a; font-size: 0.9rem; }
 
   /* Custom Toast */
   .toast-container {
@@ -313,286 +81,302 @@
   }
   .custom-toast {
     background: #fff;
-    color: #333;
+    color: #1E293B;
     padding: 12px 20px;
     border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
     display: flex;
     align-items: center;
     gap: 12px;
     min-width: 300px;
     transform: translateX(120%);
     transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    border-left: 5px solid #434afa;
-    font-family: Montserrat, sans-serif;
-    font-size: 0.9rem;
+    border-left: 4px solid #1D74F9;
+    font-size: 13px;
     font-weight: 600;
   }
   .custom-toast.show { transform: translateX(0); }
-  .custom-toast.success { border-left-color: #10b981; }
-  .custom-toast.error { border-left-color: #ef4444; }
+  .custom-toast.success { border-left-color: #10B981; }
+  .custom-toast.error { border-left-color: #EF4444; }
   .custom-toast i { font-size: 1.25rem; }
-  .custom-toast.success i { color: #10b981; }
-  .custom-toast.error i { color: #ef4444; }
-  
-  /* Filter Box Styles */
-  .filterBox {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    background: #434AFA;
-    padding: 0.75rem;
-    color: #fff;
-    border-radius: 5px;
-    flex-wrap: wrap;
-    box-shadow: 0 2px 10px rgba(67, 74, 250, 0.3);
-    margin-bottom: 0.5rem;
-    border: 1px solid #434AFA;
-    font-family: Montserrat, sans-serif;
-  }
-  .filterBox .form-label-modern {
-    color: #fff;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 10px;
-    font-family: Montserrat, sans-serif;
-  }
-  .filterBox .form-control-modern {
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    border-radius: 2px;
-    padding: 0.35rem 0.5rem;
-    background: rgba(255, 255, 255, 0.98);
-    color: #000;
-    transition: all 0.3s ease;
-    font-size: 10px;
-    font-family: Montserrat, sans-serif;
-    width: 100%;
-  }
-  .filterBox .form-control-modern option { color: #000; background: #fff; font-family: Montserrat, sans-serif; }
-  .filterBox .form-control-modern:focus {
-    outline: none;
-    border-color: #fff;
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
-    transform: translateY(-1px);
-    color: #000;
-  }
+  .custom-toast.success i { color: #10B981; }
+  .custom-toast.error i { color: #EF4444; }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2">
-  <div class="summary-cards">
-    <div class="summary-card card-1">
-      <div class="summary-card-icon icon-sunrise">
-        <i class="bi bi-people-fill text-white" style="font-size: 1.1rem;"></i>
+<div class="subscriptions-page-container">
+  <!-- Top Breadcrumb / Workspace Header -->
+  <div class="d-flex align-items-center justify-content-between mb-3 pt-2">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge" style="background: #EFF6FF; color: #1D4ED8; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px;">
+          <i class="bi bi-arrow-repeat me-1"></i> Subscriptions & Billing
+        </span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Total Customer</div>
-        <div class="summary-card-value">{{ $totalCustomers }}</div>
-      </div>
-    </div>
-    <div class="summary-card card-2">
-      <div class="summary-card-icon icon-sky">
-        <i class="bi bi-credit-card-fill text-white" style="font-size: 1rem;"></i>
-      </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Total Subs</div>
-        <div class="summary-card-value">{{ $totalSubscriptions }}</div>
-      </div>
-    </div>
-    <div class="summary-card card-3">
-      <div class="summary-card-icon" style="background: linear-gradient(135deg, #ef4444, #f87171);">
-        <i class="bi bi-calendar-event-fill text-white" style="font-size: 1rem;"></i>
-      </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Coming Due (15 Days)</div>
-        <div class="summary-card-value">{{ $comingDueCount }}</div>
-      </div>
-    </div>
-    <div class="summary-card card-4">
-      <div class="summary-card-icon" style="background: linear-gradient(135deg, #dc2626, #ef4444);">
-        <i class="bi bi-exclamation-triangle-fill text-white" style="font-size: 1rem;"></i>
-      </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Over Due</div>
-        <div class="summary-card-value">{{ $overDueCount }}</div>
-      </div>
+      <h4 class="fw-bold mb-1" style="color: #0F172A; font-size: 22px; letter-spacing: -0.02em;">
+        Subscription <span style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Workspace</span>
+      </h4>
+      <p class="text-muted small mb-0" style="font-size: 13px;">Manage recurring billing, track customer subscriptions, automate renewal reminders, and monitor overdue dues.</p>
     </div>
   </div>
 
-  <div class="d-flex justify-content-between align-items-center mb-2">
-      <div class="d-flex gap-3">
-          <div class="form-check form-switch">
-              <input class="form-check-input" type="checkbox" id="view_group_checkbox">
-              <label class="form-check-label fw-bold small" for="view_group_checkbox" style="font-family: Montserrat;">Group View</label>
-          </div>
-          <div class="form-check form-switch">
-              <input class="form-check-input" type="checkbox" id="view_email_checkbox">
-              <label class="form-check-label fw-bold small" for="view_email_checkbox" style="font-family: Montserrat; color:#f97316;">Email View <i class="bi bi-envelope"></i></label>
-          </div>
-      </div>
-  </div>
-
-  <!-- Subscription Filters -->
-  <div class="filterBox mb-2">
-    <div class="mb-2">
-      <label for="filter_customer" class="form-label-modern"><i class="bi bi-people"></i> Customer</label>
-      <select class="form-control form-control-modern" id="filter_customer">
-        <option value="">All Customers</option>
-      </select>
-    </div>
-    <div class="mb-2">
-      <label for="filter_product" class="form-label-modern"><i class="bi bi-box-seam"></i> Product</label>
-      <select class="form-control form-control-modern" id="filter_product">
-        <option value="">All Products</option>
-      </select>
-    </div>
-    <div class="mb-2">
-      <label for="filter_status" class="form-label-modern"><i class="bi bi-tag"></i> Status</label>
-      <select class="form-control form-control-modern" id="filter_status">
-        <option value="">All Statuses</option>
-      </select>
-    </div>
-    <div class="mb-2">
-      <label for="filter_recurrence" class="form-label-modern"><i class="bi bi-arrow-repeat"></i> Recurrence</label>
-      <select class="form-control form-control-modern" id="filter_recurrence">
-        <option value="">All Types</option>
-        <option value="daily">Daily</option>
-        <option value="weekly">Weekly</option>
-        <option value="monthly">Monthly</option>
-        <option value="quarterly">Quarterly</option>
-        <option value="half_yearly">Half Yearly</option>
-        <option value="yearly">Yearly</option>
-        <option value="one_time">One Time</option>
-      </select>
-    </div>
-    <div class="mb-2">
-      <label for="filter_active" class="form-label-modern"><i class="bi bi-toggle-on"></i> Active/Inactive</label>
-      <select class="form-control form-control-modern" id="filter_active">
-        <option value="">All</option>
-        <option value="1">Active</option>
-        <option value="0">Inactive</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="table-search mb-2">
-    <div class="table-search-field">
-      <i class="bi bi-search"></i>
-      <input type="text" id="search" placeholder="Search subscriptions..." autocomplete="off">
-    </div>
-    <button class="table-search-btn" id="addBtn" data-bs-toggle="modal" data-bs-target="#addSubscriptionModal">
-      <i class="bi bi-plus me-1"></i>Add Subscription
+  <!-- Unified Navigation & Scope Bar -->
+  <div class="subs-scope-bar">
+    <button type="button" class="subs-scope-pill active" data-view="individual">
+      <i class="bi bi-grid-3x3-gap text-primary"></i> All Subscriptions
     </button>
+    <button type="button" class="subs-scope-pill" data-view="group">
+      <i class="bi bi-people text-primary"></i> Customer Accounts
+    </button>
+    <button type="button" class="subs-scope-pill" data-view="email">
+      <i class="bi bi-envelope-exclamation text-primary"></i> Renewal & Overdue Queue
+    </button>
+    <a href="{{ route('subscription-status.index') }}" class="subs-scope-pill ms-auto">
+      <i class="bi bi-tag text-muted"></i> Status Setup <i class="bi bi-arrow-up-right small"></i>
+    </a>
   </div>
 
-  <div class="modern-card data-table-card">
-    <div class="modern-card-body">
-      <div class="table-scroll">
-        <table class="table custom-table" id="data_table">
-          <thead id="table_head">
-            <!-- Dynamic Headers -->
-          </thead>
-          <tbody id="table_body">
-             <!-- Dynamic Body -->
-          </tbody>
-        </table>
+  <!-- Hidden legacy checkboxes for compatibility -->
+  <input type="checkbox" id="view_group_checkbox" style="display: none;">
+  <input type="checkbox" id="view_email_checkbox" style="display: none;">
+
+  <!-- Modern KPI Cards -->
+  <div class="lms-kpi-grid mb-3">
+    <!-- Total Customers -->
+    <div class="lms-kpi-card">
+      <div class="lms-kpi-top">
+        <span class="lms-kpi-label">TOTAL CUSTOMERS</span>
+        <div class="sc-icon c-blue">
+          <i class="bi bi-people-fill"></i>
+        </div>
+      </div>
+      <div class="lms-kpi-val">{{ number_format($totalCustomers) }}</div>
+      <div class="lms-kpi-foot">
+        <span class="lms-kpi-badge sync">
+          <i class="bi bi-person-check"></i> Subscribed Clients
+        </span>
+      </div>
+    </div>
+
+    <!-- Total Subscriptions -->
+    <div class="lms-kpi-card">
+      <div class="lms-kpi-top">
+        <span class="lms-kpi-label">TOTAL SUBSCRIPTIONS</span>
+        <div class="sc-icon c-purple">
+          <i class="bi bi-layers-fill"></i>
+        </div>
+      </div>
+      <div class="lms-kpi-val">{{ number_format($totalSubscriptions) }}</div>
+      <div class="lms-kpi-foot">
+        <span class="lms-kpi-badge done">
+          <i class="bi bi-check2-circle"></i> Active Contracts
+        </span>
+      </div>
+    </div>
+
+    <!-- Coming Due (15 Days) -->
+    <div class="lms-kpi-card">
+      <div class="lms-kpi-top">
+        <span class="lms-kpi-label">COMING DUE (15 DAYS)</span>
+        <div class="sc-icon c-amber">
+          <i class="bi bi-clock-history"></i>
+        </div>
+      </div>
+      <div class="lms-kpi-val">{{ number_format($comingDueCount) }}</div>
+      <div class="lms-kpi-foot">
+        <span class="lms-kpi-badge" style="background: #FFFBEB; color: #D97706; font-weight: 600; font-size: 11px;">
+          <i class="bi bi-bell"></i> Upcoming Renewals
+        </span>
+      </div>
+    </div>
+
+    <!-- Overdue Subscriptions -->
+    <div class="lms-kpi-card">
+      <div class="lms-kpi-top">
+        <span class="lms-kpi-label">OVERDUE</span>
+        <div class="sc-icon c-rose">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+        </div>
+      </div>
+      <div class="lms-kpi-val">{{ number_format($overDueCount) }}</div>
+      <div class="lms-kpi-foot">
+        <span class="lms-kpi-badge" style="background: #FEF2F2; color: #DC2626; font-weight: 600; font-size: 11px;">
+          <i class="bi bi-shield-exclamation"></i> Immediate Attention
+        </span>
       </div>
     </div>
   </div>
-  
-  <div class="table-range-meta" id="rangeInfo">
-    Showing 0-0 from 0 data
+
+  <!-- Search & Filter Bar -->
+  <div class="lms-sub-bar">
+    <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 550px;">
+      <div class="lms-table-search flex-grow-1" style="position: relative;">
+        <i class="bi bi-search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 14px;"></i>
+        <input type="text" id="search" placeholder="Search subscriptions, customers, plans..." autocomplete="off" style="width: 100%; height: 38px; padding-left: 38px; padding-right: 12px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; font-size: 13px; color: #1E293B; outline: none; transition: border-color 0.15s ease;">
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" id="toggleFilterBtn" class="lms-btn-filter" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;">
+        <i class="bi bi-sliders2"></i> Filters
+        <span id="filterCountBadge" style="display: none; padding: 1px 6px; font-size: 10px; border-radius: 10px; background: #1D74F9; color: #fff; font-weight: 700;">0</span>
+      </button>
+      <button type="button" id="resetFiltersBtn" class="btn btn-sm btn-light border" style="height: 38px; border-radius: 9px; font-size: 12px; font-weight: 600; color: #64748B; padding: 0 12px;">
+        <i class="bi bi-arrow-counterclockwise"></i> Reset
+      </button>
+      <button type="button" id="addBtn" data-bs-toggle="modal" data-bs-target="#addSubscriptionModal" class="btn btn-sm text-white fw-bold shadow-sm" style="height: 38px; border-radius: 9px; padding: 0 16px; font-size: 13px; background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; display: inline-flex; align-items: center; gap: 6px;">
+        <i class="bi bi-plus-lg"></i> Add Subscription
+      </button>
+    </div>
   </div>
-  
-  <div class="mt-2 d-flex justify-content-center">
-     <ul class="pagination" id="paginationLinks"></ul>
+
+  <!-- Modern Collapsible Filter Drawer -->
+  <div id="filterDrawer" class="lms-filter-drawer" style="display: none; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
+    <div class="row g-3">
+      <div class="col-md-3">
+        <label for="filter_customer" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-person me-1 text-primary"></i> Customer</label>
+        <select class="form-select form-select-sm" id="filter_customer" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Customers</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label for="filter_product" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-box-seam me-1 text-primary"></i> Product</label>
+        <select class="form-select form-select-sm" id="filter_product" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Products</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="filter_status" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-tag me-1 text-primary"></i> Status</label>
+        <select class="form-select form-select-sm" id="filter_status" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Statuses</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="filter_recurrence" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-arrow-repeat me-1 text-primary"></i> Recurrence</label>
+        <select class="form-select form-select-sm" id="filter_recurrence" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Types</option>
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+          <option value="quarterly">Quarterly</option>
+          <option value="half_yearly">Half Yearly</option>
+          <option value="yearly">Yearly</option>
+          <option value="one_time">One Time</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="filter_active" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-toggle-on me-1 text-primary"></i> Status Mode</label>
+        <select class="form-select form-select-sm" id="filter_active" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All</option>
+          <option value="1">Active</option>
+          <option value="0">Inactive</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modern Table Card Wrap -->
+  <div class="lms-table-wrap">
+    <div class="table-responsive" style="margin: 0; padding: 0; overflow-x: auto; -webkit-overflow-scrolling: touch;">
+      <table class="table lms-table align-middle m-0" id="data_table">
+        <thead id="table_head">
+          <!-- Dynamic Headers -->
+        </thead>
+        <tbody id="table_body">
+          <!-- Dynamic Body -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Table Meta & Pagination -->
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3 px-1">
+    <div class="text-muted small" id="rangeInfo" style="font-size: 12px; font-weight: 500;">
+      Showing 0-0 from 0 data
+    </div>
+    <ul class="pagination pagination-sm m-0" id="paginationLinks" style="gap: 4px;"></ul>
   </div>
 </div>
 
 <!-- Add Subscription Modal -->
 <div class="modal fade" id="addSubscriptionModal" tabindex="-1" aria-labelledby="addSubscriptionModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header text-white" style="border-radius:0;background-color:#434afa;">
-        <h5 class="modal-title" id="addSubscriptionModalLabel">Add Subscription</h5>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 14px; border: 1px solid #E2E8F0; overflow: hidden; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);">
+      <div class="modal-header text-white" style="border-radius: 14px 14px 0 0; background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); padding: 10px 18px;">
+        <h5 class="modal-title fw-bold" id="addSubscriptionModalLabel" style="font-size: 15px;"><i class="bi bi-plus-circle me-2"></i>Add Subscription</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body px-3 py-2.5" style="padding: 14px 18px;">
         <form id="subscriptionForm">
           @csrf
-          <div class="row">
-            <div class="col-md-12 mb-3">
-              <label for="subscription_name" class="form-label">Subscription Name</label>
-              <input type="text" class="form-control" id="subscription_name" name="subscription_name" placeholder="Enter subscription name (for manual entry)">
-              <small class="text-muted">You can either select a customer & product, or just enter a subscription name.</small>
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label for="subscription_name" class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Subscription Name</label>
+              <input type="text" class="form-control form-control-sm" id="subscription_name" name="subscription_name" placeholder="Custom plan / subscription name" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;">
             </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Customer</label>
-              <select class="form-control" id="customer_id" name="customer_id">
+            <div class="col-md-3">
+              <label class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Customer</label>
+              <select class="form-select form-select-sm" id="customer_id" name="customer_id" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;">
                   <option value="">Select Customer</option>
               </select>
             </div>
-            <div class="col-md-6 mb-3">
-              <label for="product_id" class="form-label">Product</label>
-              <select class="form-control" id="product_id" name="product_id">
+            <div class="col-md-3">
+              <label for="product_id" class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Product</label>
+              <select class="form-select form-select-sm" id="product_id" name="product_id" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;">
                 <option value="">Select Product</option>
               </select>
             </div>
-            <div class="col-md-6 mb-3">
-              <label for="amount" class="form-label">Amount <span class="text-danger">*</span></label>
-              <input type="number" step="0.01" class="form-control" id="amount" name="amount" required>
+
+            <div class="col-md-2">
+              <label for="amount" class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Amount <span class="text-danger">*</span></label>
+              <input type="number" step="0.01" class="form-control form-control-sm" id="amount" name="amount" required placeholder="0.00" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;">
             </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Billing Type</label>
-              <div class="d-flex gap-3 align-items-center mt-2">
-                <div class="form-check">
-                  <input class="form-check-input" type="radio" name="billing_type" id="billing_type_prepaid" value="Prepaid">
-                  <label class="form-check-label" for="billing_type_prepaid">Prepaid</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="radio" name="billing_type" id="billing_type_postpaid" value="Postpaid" checked>
-                  <label class="form-check-label" for="billing_type_postpaid">Postpaid</label>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6 mb-3">
-              <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
-              <select class="form-control" id="status_modal" name="status" required>
+            <div class="col-md-2">
+              <label for="status_modal" class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Status <span class="text-danger">*</span></label>
+              <select class="form-select form-select-sm" id="status_modal" name="status" required style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;">
                 <option value="">Select</option>
               </select>
             </div>
-            <div class="col-md-6 mb-3">
-              <label for="start_date" class="form-label">Start Date <span class="text-danger">*</span></label>
-              <input type="date" class="form-control" id="start_date" name="start_date" required>
+            <div class="col-md-3">
+              <label for="start_date" class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Start Date <span class="text-danger">*</span></label>
+              <input type="date" class="form-control form-control-sm" id="start_date" name="start_date" required style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;">
             </div>
-            <div class="col-md-6 mb-3">
-              <div class="form-check mt-4">
-                <input class="form-check-input" type="checkbox" id="is_active" name="is_active" checked>
-                <label class="form-check-label" for="is_active">
-                  Active
-                </label>
+            <div class="col-md-5">
+              <label class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Billing &amp; Contract</label>
+              <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-1 rounded" style="background: #F8FAFD; border: 1px solid #E2E8F0; min-height: 31px; white-space: nowrap;">
+                <div class="d-flex gap-2 align-items-center">
+                  <div class="form-check m-0">
+                    <input class="form-check-input" type="radio" name="billing_type" id="billing_type_prepaid" value="Prepaid">
+                    <label class="form-check-label" style="font-size: 12px;" for="billing_type_prepaid">Prepaid</label>
+                  </div>
+                  <div class="form-check m-0">
+                    <input class="form-check-input" type="radio" name="billing_type" id="billing_type_postpaid" value="Postpaid" checked>
+                    <label class="form-check-label" style="font-size: 12px;" for="billing_type_postpaid">Postpaid</label>
+                  </div>
+                </div>
+                <div class="form-check m-0 border-start ps-2">
+                  <input class="form-check-input" type="checkbox" id="is_active" name="is_active" checked>
+                  <label class="form-check-label fw-semibold" style="font-size: 12px;" for="is_active">Active</label>
+                </div>
               </div>
             </div>
-            <!-- Recurring (Top, colorful) -->
-            <div class="col-md-12 mb-3">
-              <div class="form-accent mb-2" id="recurrenceSection">
-                <div class="chip-row">
-                  <div class="title"><i class="bi bi-arrow-repeat me-1 text-primary"></i>Recurring</div>
-                  <label class="chip-toggle">
+
+            <!-- Recurring (Compact) -->
+            <div class="col-12">
+              <div class="form-accent mb-0" id="recurrenceSection" style="padding: 8px 12px !important;">
+                <div class="chip-row" style="margin-bottom: 4px;">
+                  <div class="title" style="font-size: 12.5px;"><i class="bi bi-arrow-repeat me-1 text-primary"></i>Recurring Cycle</div>
+                  <label class="chip-toggle" style="font-size: 11.5px;">
                     Enable
                     <input class="form-check-input" type="checkbox" id="is_recurring" checked>
                   </label>
                 </div>
-                <div id="recurrencePanel" class="mt-2">
+                <div id="recurrencePanel" class="mt-1">
                   <div class="row g-2">
                     <div class="col-6 col-md-4">
-                      <label class="form-label">Repeat</label>
-                      <select id="recurrence_type" class="form-select form-select-sm">
+                      <label class="form-label mb-1 fw-semibold text-muted" style="font-size: 11px;">Repeat</label>
+                      <select id="recurrence_type" class="form-select form-select-sm" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12px;">
                         <option value="daily">Daily</option>
                         <option value="weekly">Weekly</option>
                         <option value="monthly">Monthly</option>
@@ -602,42 +386,42 @@
                       </select>
                     </div>
                     <div class="col-6 col-md-4">
-                      <label class="form-label">Alert before (days)</label>
-                      <input type="number" min="0" id="alert_before_days" class="form-control form-control-sm" placeholder="e.g. 3">
+                      <label class="form-label mb-1 fw-semibold text-muted" style="font-size: 11px;">Alert before (days)</label>
+                      <input type="number" min="0" id="alert_before_days" class="form-control form-control-sm" placeholder="e.g. 3" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12px;">
                     </div>
                     <div class="col-12 col-md-4" id="recurrence_interval_container">
-                      <label class="form-label">Every</label>
-                      <input type="number" min="1" value="1" id="recurrence_interval" class="form-control form-control-sm" placeholder="Interval">
+                      <label class="form-label mb-1 fw-semibold text-muted" style="font-size: 11px;">Every</label>
+                      <input type="number" min="1" value="1" id="recurrence_interval" class="form-control form-control-sm" placeholder="Interval" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12px;">
                     </div>
                   </div>
                   <div id="recurrence_weekly" class="mt-2" style="display:none;">
-                    <label class="form-label">On days</label>
+                    <label class="form-label mb-1 fw-semibold text-muted" style="font-size: 11px;">On days</label>
                     <div class="d-flex flex-wrap gap-2">
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="mon" id="dow_mon"><label class="form-check-label" for="dow_mon">Mon</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="tue" id="dow_tue"><label class="form-check-label" for="dow_tue">Tue</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="wed" id="dow_wed"><label class="form-check-label" for="dow_wed">Wed</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="thu" id="dow_thu"><label class="form-check-label" for="dow_thu">Thu</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="fri" id="dow_fri"><label class="form-check-label" for="dow_fri">Fri</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="sat" id="dow_sat"><label class="form-check-label" for="dow_sat">Sat</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="sun" id="dow_sun"><label class="form-check-label" for="dow_sun">Sun</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="mon" id="dow_mon"><label class="form-check-label small" for="dow_mon">Mon</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="tue" id="dow_tue"><label class="form-check-label small" for="dow_tue">Tue</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="wed" id="dow_wed"><label class="form-check-label small" for="dow_wed">Wed</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="thu" id="dow_thu"><label class="form-check-label small" for="dow_thu">Thu</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="fri" id="dow_fri"><label class="form-check-label small" for="dow_fri">Fri</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="sat" id="dow_sat"><label class="form-check-label small" for="dow_sat">Sat</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="sun" id="dow_sun"><label class="form-check-label small" for="dow_sun">Sun</label></div>
                     </div>
                   </div>
                   <div id="recurrence_monthly" class="mt-2" style="display:none;">
-                    <label class="form-label">On day of month</label>
-                    <input type="number" id="recurrence_day_of_month" class="form-control form-control-sm" min="1" max="31" placeholder="1-31">
+                    <label class="form-label mb-1 fw-semibold text-muted" style="font-size: 11px;">On day of month</label>
+                    <input type="number" id="recurrence_day_of_month" class="form-control form-control-sm" min="1" max="31" placeholder="1-31" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12px;">
                   </div>
-
                 </div>
               </div>
             </div>
-            <div class="col-md-12 mb-3">
-              <label for="notes" class="form-label">Notes</label>
-              <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+
+            <div class="col-12">
+              <label for="notes" class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Notes</label>
+              <textarea class="form-control form-control-sm" id="notes" name="notes" rows="2" placeholder="Optional contract notes..." style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;"></textarea>
             </div>
           </div>
-          <div class="modal-footer border-0">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            <button type="button" class="btn btn-primary" style="background-color:#434afa;" id="saveSubscriptionBtn">Save Subscription</button>
+          <div class="modal-footer border-0 px-0 pb-0 pt-2 mt-1">
+            <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal" style="border-radius: 7px; font-weight: 600; padding: 6px 14px;">Close</button>
+            <button type="button" class="btn btn-sm text-white fw-bold shadow-sm" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 7px; padding: 6px 18px;" id="saveSubscriptionBtn">Save Subscription</button>
           </div>
         </form>
       </div>
@@ -647,88 +431,87 @@
 
 <!-- Edit Subscription Modal -->
 <div class="modal fade" id="editSubscriptionModal" tabindex="-1" aria-labelledby="editSubscriptionModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header text-white" style="border-radius:0;background-color:#434afa;">
-        <h5 class="modal-title" id="editSubscriptionModalLabel">Edit Subscription</h5>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 14px; border: 1px solid #E2E8F0; overflow: hidden; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);">
+      <div class="modal-header text-white" style="border-radius: 14px 14px 0 0; background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); padding: 10px 18px;">
+        <h5 class="modal-title fw-bold" id="editSubscriptionModalLabel" style="font-size: 15px;"><i class="bi bi-pencil-square me-2"></i>Edit Subscription</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body" style="padding: 14px 18px;">
         <form id="editSubscriptionForm">
           @csrf
           <input type="hidden" id="edit_subscription_id" name="subscription_id">
-          <div class="row">
-            <div class="col-md-12 mb-3">
-              <label for="edit_subscription_name" class="form-label">Subscription Name</label>
-              <input type="text" class="form-control" id="edit_subscription_name" name="subscription_name" placeholder="Enter subscription name (for manual entry)">
-              <small class="text-muted">You can either select a customer & product, or just enter a subscription name.</small>
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label for="edit_subscription_name" class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Subscription Name</label>
+              <input type="text" class="form-control form-control-sm" id="edit_subscription_name" name="subscription_name" placeholder="Subscription name (manual entry)" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;">
             </div>
-            <div class="col-md-6 mb-3">
-              <label for="edit_customer_id" class="form-label">Customer</label>
-              <select class="form-control" id="edit_customer_id" name="customer_id">
+            <div class="col-md-3">
+              <label for="edit_customer_id" class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Customer</label>
+              <select class="form-select form-select-sm" id="edit_customer_id" name="customer_id" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;">
                   <option value="">Select Customer</option>
               </select>
             </div>
-            <div class="col-md-6 mb-3">
-              <label for="edit_product_id" class="form-label">Product</label>
-              <select class="form-control" id="edit_product_id" name="product_id">
+            <div class="col-md-3">
+              <label for="edit_product_id" class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Product</label>
+              <select class="form-select form-select-sm" id="edit_product_id" name="product_id" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;">
                 <option value="">Select Product</option>
               </select>
             </div>
-            <div class="col-md-6 mb-3">
-              <label for="edit_amount" class="form-label">Amount <span class="text-danger">*</span></label>
-              <input type="number" step="0.01" class="form-control" id="edit_amount" name="amount" required>
+
+            <div class="col-md-2">
+              <label for="edit_amount" class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Amount <span class="text-danger">*</span></label>
+              <input type="number" step="0.01" class="form-control form-control-sm" id="edit_amount" name="amount" required style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;">
             </div>
-            <div class="col-md-6 mb-3">
-              <label class="form-label">Billing Type</label>
-              <div class="d-flex gap-3 align-items-center mt-2">
-                <div class="form-check">
-                  <input class="form-check-input" type="radio" name="edit_billing_type" id="edit_billing_type_prepaid" value="Prepaid">
-                  <label class="form-check-label" for="edit_billing_type_prepaid">Prepaid</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="radio" name="edit_billing_type" id="edit_billing_type_postpaid" value="Postpaid">
-                  <label class="form-check-label" for="edit_billing_type_postpaid">Postpaid</label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="radio" name="edit_billing_type" id="edit_billing_type_none" value="">
-                  <label class="form-check-label" for="edit_billing_type_none">None</label>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6 mb-3">
-              <label for="edit_status_modal" class="form-label">Status <span class="text-danger">*</span></label>
-              <select class="form-control" id="edit_status_modal" name="status" required>
+            <div class="col-md-2">
+              <label for="edit_status_modal" class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Status <span class="text-danger">*</span></label>
+              <select class="form-select form-select-sm" id="edit_status_modal" name="status" required style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;">
                 <option value="">Select</option>
               </select>
             </div>
-            <div class="col-md-6 mb-3">
-              <label for="edit_start_date" class="form-label">Start Date <span class="text-danger">*</span></label>
-              <input type="date" class="form-control" id="edit_start_date" name="start_date" required disabled>
+            <div class="col-md-3">
+              <label for="edit_start_date" class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Start Date <span class="text-danger">*</span></label>
+              <input type="date" class="form-control form-control-sm" id="edit_start_date" name="start_date" required disabled style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;">
             </div>
-            <div class="col-md-6 mb-3">
-              <div class="form-check mt-4">
-                <input class="form-check-input" type="checkbox" id="edit_is_active" name="is_active">
-                <label class="form-check-label" for="edit_is_active">
-                  Active
-                </label>
+            <div class="col-md-5">
+              <label class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Billing &amp; Contract</label>
+              <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-1 rounded" style="background: #F8FAFD; border: 1px solid #E2E8F0; min-height: 31px; white-space: nowrap;">
+                <div class="d-flex gap-2 align-items-center">
+                  <div class="form-check m-0">
+                    <input class="form-check-input" type="radio" name="edit_billing_type" id="edit_billing_type_prepaid" value="Prepaid">
+                    <label class="form-check-label" style="font-size: 11.5px;" for="edit_billing_type_prepaid">Pre</label>
+                  </div>
+                  <div class="form-check m-0">
+                    <input class="form-check-input" type="radio" name="edit_billing_type" id="edit_billing_type_postpaid" value="Postpaid">
+                    <label class="form-check-label" style="font-size: 11.5px;" for="edit_billing_type_postpaid">Post</label>
+                  </div>
+                  <div class="form-check m-0">
+                    <input class="form-check-input" type="radio" name="edit_billing_type" id="edit_billing_type_none" value="">
+                    <label class="form-check-label" style="font-size: 11.5px;" for="edit_billing_type_none">-</label>
+                  </div>
+                </div>
+                <div class="form-check m-0 border-start ps-2">
+                  <input class="form-check-input" type="checkbox" id="edit_is_active" name="is_active">
+                  <label class="form-check-label fw-semibold" style="font-size: 11.5px;" for="edit_is_active">Active</label>
+                </div>
               </div>
             </div>
-            <!-- Recurring (Top, colorful) -->
-            <div class="col-md-12 mb-3">
-              <div class="form-accent mb-2" id="editRecurrenceSection">
-                <div class="chip-row">
-                  <div class="title"><i class="bi bi-arrow-repeat me-1 text-primary"></i>Recurring</div>
-                  <label class="chip-toggle">
+
+            <!-- Recurring (Compact) -->
+            <div class="col-12">
+              <div class="form-accent mb-0" id="editRecurrenceSection" style="padding: 8px 12px !important;">
+                <div class="chip-row" style="margin-bottom: 4px;">
+                  <div class="title" style="font-size: 12.5px;"><i class="bi bi-arrow-repeat me-1 text-primary"></i>Recurring Cycle</div>
+                  <label class="chip-toggle" style="font-size: 11.5px;">
                     Enable
                     <input class="form-check-input" type="checkbox" id="edit_is_recurring">
                   </label>
                 </div>
-                <div id="edit_recurrencePanel" class="mt-2" style="display:none;">
+                <div id="edit_recurrencePanel" class="mt-1" style="display:none;">
                   <div class="row g-2">
                     <div class="col-6 col-md-4">
-                      <label class="form-label">Repeat</label>
-                      <select id="edit_recurrence_type" class="form-select form-select-sm">
+                      <label class="form-label mb-1 fw-semibold text-muted" style="font-size: 11px;">Repeat</label>
+                      <select id="edit_recurrence_type" class="form-select form-select-sm" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12px;">
                         <option value="daily">Daily</option>
                         <option value="weekly">Weekly</option>
                         <option value="monthly">Monthly</option>
@@ -738,46 +521,45 @@
                       </select>
                     </div>
                     <div class="col-6 col-md-4">
-                      <label class="form-label">Alert before (days)</label>
-                      <input type="number" min="0" id="edit_alert_before_days" class="form-control form-control-sm">
+                      <label class="form-label mb-1 fw-semibold text-muted" style="font-size: 11px;">Alert before (days)</label>
+                      <input type="number" min="0" id="edit_alert_before_days" class="form-control form-control-sm" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12px;">
                     </div>
                     <div class="col-12 col-md-4" id="edit_recurrence_interval_container">
-                      <label class="form-label">Every</label>
-                      <input type="number" min="1" value="1" id="edit_recurrence_interval" class="form-control form-control-sm">
+                      <label class="form-label mb-1 fw-semibold text-muted" style="font-size: 11px;">Every</label>
+                      <input type="number" min="1" value="1" id="edit_recurrence_interval" class="form-control form-control-sm" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12px;">
                     </div>
                   </div>
                   <div id="edit_recurrence_weekly" class="mt-2" style="display:none;">
-                    <label class="form-label">On days</label>
+                    <label class="form-label mb-1 fw-semibold text-muted" style="font-size: 11px;">On days</label>
                     <div class="d-flex flex-wrap gap-2">
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="mon" id="edit_dow_mon"><label class="form-check-label" for="edit_dow_mon">Mon</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="tue" id="edit_dow_tue"><label class="form-check-label" for="edit_dow_tue">Tue</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="wed" id="edit_dow_wed"><label class="form-check-label" for="edit_dow_wed">Wed</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="thu" id="edit_dow_thu"><label class="form-check-label" for="edit_dow_thu">Thu</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="fri" id="edit_dow_fri"><label class="form-check-label" for="edit_dow_fri">Fri</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="sat" id="edit_dow_sat"><label class="form-check-label" for="edit_dow_sat">Sat</label></div>
-                      <div class="form-check"><input class="form-check-input" type="checkbox" value="sun" id="edit_dow_sun"><label class="form-check-label" for="edit_dow_sun">Sun</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="mon" id="edit_dow_mon"><label class="form-check-label small" for="edit_dow_mon">Mon</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="tue" id="edit_dow_tue"><label class="form-check-label small" for="edit_dow_tue">Tue</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="wed" id="edit_dow_wed"><label class="form-check-label small" for="edit_dow_wed">Wed</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="thu" id="edit_dow_thu"><label class="form-check-label small" for="edit_dow_thu">Thu</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="fri" id="edit_dow_fri"><label class="form-check-label small" for="edit_dow_fri">Fri</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="sat" id="edit_dow_sat"><label class="form-check-label small" for="edit_dow_sat">Sat</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" value="sun" id="edit_dow_sun"><label class="form-check-label small" for="edit_dow_sun">Sun</label></div>
                     </div>
                   </div>
                   <div id="edit_recurrence_monthly" class="mt-2" style="display:none;">
-                    <label class="form-label">On day of month</label>
-                    <input type="number" id="edit_recurrence_day_of_month" class="form-control form-control-sm" min="1" max="31" placeholder="1-31">
+                    <label class="form-label mb-1 fw-semibold text-muted" style="font-size: 11px;">On day of month</label>
+                    <input type="number" id="edit_recurrence_day_of_month" class="form-control form-control-sm" min="1" max="31" placeholder="1-31" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12px;">
                   </div>
-                  <!-- Hidden End Date Field Logic Handled by JS -->
                   <input type="hidden" id="edit_recurrence_end_date" name="recurrence_end_date">
-
                 </div>
               </div>
             </div>
-            <div class="col-md-12 mb-3">
-              <label for="edit_notes" class="form-label">Notes</label>
-              <textarea class="form-control" id="edit_notes" name="notes" rows="3"></textarea>
+
+            <div class="col-12">
+              <label for="edit_notes" class="form-label fw-semibold text-muted mb-1" style="font-size: 11.5px;">Notes</label>
+              <textarea class="form-control form-control-sm" id="edit_notes" name="notes" rows="2" style="border-radius: 7px; border-color: #E2E8F0; font-size: 12.5px;"></textarea>
             </div>
           </div>
+          <div class="modal-footer border-0 px-0 pb-0 pt-2 mt-1">
+            <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal" style="border-radius: 7px; font-weight: 600; padding: 6px 14px;">Close</button>
+            <button type="button" class="btn btn-sm text-white fw-bold shadow-sm" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 7px; padding: 6px 18px;" id="updateSubscriptionBtn">Update Subscription</button>
+          </div>
         </form>
-      </div>
-      <div class="modal-footer border-0">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary" style="background-color:#434afa;" id="updateSubscriptionBtn">Update Subscription</button>
       </div>
     </div>
   </div>
@@ -785,42 +567,42 @@
 
 <!-- View Subscription Modal -->
 <div class="modal fade" id="viewSubscriptionModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header" style="border-radius:0;background-color:#434afa; color:white;">
-        <h5 class="modal-title">Subscription Details</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 16px; border: 1px solid #E2E8F0; overflow: hidden; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);">
+      <div class="modal-header text-white" style="border-radius: 16px 16px 0 0; background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); padding: 14px 20px;">
+        <h5 class="modal-title fw-bold" style="font-size: 16px;"><i class="bi bi-info-circle me-2"></i>Subscription Details</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body p-4">
         <div class="mb-3">
-            <label class="fw-bold text-muted small">Customer</label>
-            <div id="view_customer_name" class="fw-bold"></div>
+            <label class="fw-bold text-muted small" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;">Customer</label>
+            <div id="view_customer_name" class="fw-bold text-dark" style="font-size: 15px;"></div>
         </div>
         <div class="mb-3">
-            <label class="fw-bold text-muted small">Product</label>
-            <div id="view_product_name" class="fw-bold"></div>
+            <label class="fw-bold text-muted small" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;">Product / Plan</label>
+            <div id="view_product_name" class="fw-bold text-primary" style="font-size: 14px;"></div>
         </div>
         <div class="mb-3">
-            <label class="fw-bold text-muted small">Notes</label>
-            <div id="view_notes" class="p-3 bg-light rounded text-break" style="min-height: 60px;"></div>
+            <label class="fw-bold text-muted small" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;">Notes</label>
+            <div id="view_notes" class="p-3 bg-light rounded text-break" style="min-height: 60px; font-size: 13px; border: 1px solid #E2E8F0;"></div>
         </div>
-        <hr>
-        <div class="row">
-           <div class="col-6 mb-2">
-                <label class="fw-bold text-muted small">Amount</label>
-                <div id="view_amount"></div>
+        <hr style="border-color: #E2E8F0;">
+        <div class="row g-3">
+           <div class="col-6">
+                <label class="fw-bold text-muted small" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;">Amount</label>
+                <div id="view_amount" class="fw-bold" style="font-size: 15px; font-family: monospace;"></div>
            </div>
-           <div class="col-6 mb-2">
-                <label class="fw-bold text-muted small">Status</label>
-                <div id="view_status"></div>
+           <div class="col-6">
+                <label class="fw-bold text-muted small" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;">Status</label>
+                <div id="view_status" class="fw-bold"></div>
            </div>
-           <div class="col-6 mb-2">
-                <label class="fw-bold text-muted small">Next Due</label>
-                <div id="view_next_due"></div>
+           <div class="col-6">
+                <label class="fw-bold text-muted small" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;">Next Due</label>
+                <div id="view_next_due" class="fw-bold text-dark"></div>
            </div>
-           <div class="col-6 mb-2">
-                <label class="fw-bold text-muted small">Recurrence</label>
-                <div id="view_recurrence"></div>
+           <div class="col-6">
+                <label class="fw-bold text-muted small" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;">Recurrence</label>
+                <div id="view_recurrence" class="fw-bold text-dark"></div>
            </div>
         </div>
       </div>
@@ -855,33 +637,72 @@ $(document).ready(function() {
         }, 4000);
     }
     
-    // View Mode Toggle (Checkbox)
+    // Segmented Scope Pill Click Handler
+    $('.subs-scope-pill[data-view]').on('click', function(e) {
+        e.preventDefault();
+        $('.subs-scope-pill[data-view]').removeClass('active');
+        $(this).addClass('active');
+        currentView = $(this).data('view');
+        
+        // Sync legacy checkboxes
+        $('#view_group_checkbox').prop('checked', currentView === 'group');
+        $('#view_email_checkbox').prop('checked', currentView === 'email');
+        
+        currentPage = 1;
+        $('#search').attr('placeholder', currentView === 'group' ? 'Search customers by name, company, email...' : 'Search subscriptions, customers, plans...');
+        loadData(currentPage);
+    });
+
+    // Filter Drawer Toggle & Reset
+    $('#toggleFilterBtn').on('click', function() {
+        $('#filterDrawer').slideToggle(200);
+        $(this).toggleClass('active');
+    });
+
+    $('#resetFiltersBtn').on('click', function() {
+        $('#filter_customer').val('');
+        $('#filter_product').val('');
+        $('#filter_status').val('');
+        $('#filter_recurrence').val('');
+        $('#filter_active').val('');
+        $('#search').val('');
+        updateFilterBadge();
+        currentPage = 1;
+        loadData(1);
+    });
+
+    function updateFilterBadge() {
+        const count = [
+            $('#filter_customer').val(),
+            $('#filter_product').val(),
+            $('#filter_status').val(),
+            $('#filter_recurrence').val(),
+            $('#filter_active').val()
+        ].filter(Boolean).length;
+        if (count > 0) {
+            $('#filterCountBadge').text(count).show();
+            $('#toggleFilterBtn').css({'border-color': '#1D74F9', 'color': '#1D74F9'});
+        } else {
+            $('#filterCountBadge').hide();
+            $('#toggleFilterBtn').css({'border-color': '#E2E8F0', 'color': '#475569'});
+        }
+    }
+
+    // Legacy Checkbox triggers (kept for safety)
     $('#view_group_checkbox').on('change', function() {
         if ($(this).is(':checked')) {
-            $('#view_email_checkbox').prop('checked', false);
-            currentView = 'group';
+            $('.subs-scope-pill[data-view="group"]').trigger('click');
         } else {
-            currentView = 'individual';
+            $('.subs-scope-pill[data-view="individual"]').trigger('click');
         }
-        currentPage = 1; // Reset to page 1
-        loadData(currentPage);
-        
-        // Update placeholder
-        $('#search').attr('placeholder', currentView === 'group' ? 'Search customers...' : 'Search subscriptions...');
     });
 
     $('#view_email_checkbox').on('change', function() {
         if ($(this).is(':checked')) {
-            $('#view_group_checkbox').prop('checked', false);
-            currentView = 'email';
+            $('.subs-scope-pill[data-view="email"]').trigger('click');
         } else {
-            currentView = 'individual';
+            $('.subs-scope-pill[data-view="individual"]').trigger('click');
         }
-        currentPage = 1; // Reset to page 1
-        loadData(currentPage);
-        
-        // Update placeholder
-        $('#search').attr('placeholder', 'Search subscriptions...');
     });
 
     // Load Data based on current View
@@ -895,7 +716,6 @@ $(document).ready(function() {
         const recurrence_type = $('#filter_recurrence').val();
         const is_active = $('#filter_active').val();
 
-        // Convert recurrence value (custom logic)
         let is_recurring = '';
         let rec_type = '';
         if (recurrence_type === 'one_time') {
@@ -927,17 +747,16 @@ $(document).ready(function() {
 
     // Load customers (Group View)
     function loadCustomers(page, params) {
-         // Setup Table Headers for Group
          $('#table_head').html(`
             <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Total Subs</th>
-              <th>Company</th>
-              <th class="text-center">Action</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Customer</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Email</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Total Contracts</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Company</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap; text-align: right;">Action</th>
             </tr>
          `);
-         $('#table_body').html('<tr><td colspan="5" class="text-center py-4"><i class="bi bi-arrow-repeat spin"></i> Loading...</td></tr>');
+         $('#table_body').html('<tr><td colspan="5" class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm text-primary me-2"></div> Indexing customer accounts...</td></tr>');
 
         $.ajax({
             url: '{{ route("subscriptions.index") }}',
@@ -948,24 +767,23 @@ $(document).ready(function() {
             },
             error: function(xhr) {
                 console.error("Error loading customers:", xhr);
-                $('#table_body').html('<tr><td colspan="5" class="text-center text-danger">Error loading data</td></tr>');
+                $('#table_body').html('<tr><td colspan="5" class="text-center py-4 text-danger">Error loading customer accounts</td></tr>');
             }
         });
     }
 
     // Load email view data
     function loadEmailView() {
-         // Setup Table Headers for Email View
          $('#table_head').html(`
             <tr>
-              <th style="text-align:left;">Customer</th>
-              <th style="text-align:left;">Product</th>
-              <th style="text-align:right;">Amount</th>
-              <th class="text-center">Due Date</th>
-              <th class="text-center">Status</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Customer</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Product / Plan</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Amount</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Due Date</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap; text-align: center;">Payment Status</th>
             </tr>
          `);
-         $('#table_body').html('<tr><td colspan="5" class="text-center py-4"><i class="bi bi-arrow-repeat spin"></i> Loading Email View...</td></tr>');
+         $('#table_body').html('<tr><td colspan="5" class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm text-primary me-2"></div> Loading renewal & overdue stream...</td></tr>');
 
         $.ajax({
             url: '{{ route("subscriptions.email-view-data") }}',
@@ -975,40 +793,28 @@ $(document).ready(function() {
             },
             error: function(xhr) {
                 console.error("Error loading email view:", xhr);
-                $('#table_body').html('<tr><td colspan="5" class="text-center text-danger">Error loading email view data</td></tr>');
+                $('#table_body').html('<tr><td colspan="5" class="text-center py-4 text-danger">Error loading renewal stream</td></tr>');
             }
         });
     }
 
     // Load subscriptions (Individual View)
     function loadSubscriptions(page, params) {
-         // Setup Table Headers
          $('#table_head').html(`
             <tr>
-              <th>Customer</th>
-              <th>Product</th>
-              <th>Amount</th>
-              <th>Recurrence</th>
-              <th>Next Due</th>
-              <th>Total Due</th>
-              <th>Alert Before</th>
-              <th>Active</th>
-              <th>Action</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Customer</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Product / Plan</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Amount</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Recurrence</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Next Due</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Billing Cycles</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Alert</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap;">Status</th>
+              <th style="padding: 12px 16px; background: #F8FAFD; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #E2E8F0; white-space: nowrap; text-align: right;">Action</th>
             </tr>
          `);
-         $('#table_body').html('<tr><td colspan="9" class="text-center py-4"><i class="bi bi-arrow-repeat spin"></i> Loading...</td></tr>');
+         $('#table_body').html('<tr><td colspan="9" class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm text-primary me-2"></div> Loading subscriptions...</td></tr>');
 
-        // Determine correct endpoint. existing 'fetch-all' might not support filtering? 
-        // Controller typically uses 'filterSubscriptions' or modifies 'index/fetchAll'. 
-        // Let's use 'filter-subscriptions' route if it supports advanced filtering, or check Controller.
-        // Controller has 'filterSubscriptions' method! Route name 'subscriptions.filter'?
-        // Assuming route name 'subscriptions.filter' exists or we use 'fetch-all' if it's updated. 
-        // Wait, Controller 'fetchAllSubscriptions' supports simplified search. 'filterSubscriptions' supports all.
-        // Let's use 'subscriptions.filter' Route. If not defined, we might need to assume 'fetch-all' works or update it.
-        // Checking Controller: 'filterSubscriptions' supports status, products_id, is_recurring etc. 
-        // Route likely: Route::get('/filter', ...) ->name('subscriptions.filter')
-        // Let's try 'subscriptions.filter'.
-        
         let url = '{{ route("subscriptions.filter") }}'; 
 
         $.ajax({
@@ -1020,29 +826,26 @@ $(document).ready(function() {
             },
             error: function(xhr) {
                 console.error("Error loading subscriptions:", xhr);
-                $('#table_body').html('<tr><td colspan="9" class="text-center text-danger">Error loading data</td></tr>');
+                $('#table_body').html('<tr><td colspan="9" class="text-center py-4 text-danger">Error loading subscriptions</td></tr>');
             }
         });
     }
 
-    // ... (render functions remain) ...
-
     // Trigger loads on Filter Change
     $('#filter_customer, #filter_product, #filter_status, #filter_recurrence, #filter_active').on('change', function() {
+        updateFilterBadge();
         currentPage = 1;
         loadData(currentPage);
     });
-
-    // ... (rest of search/pagination listeners) ...
 
     // Render Group Table
     function renderCustomersTable(data) {
         let html = '';
         if (!data.data || data.data.length === 0) {
             html = `<tr>
-                      <td colspan="5" class="text-center py-4">
-                        <i class="bi bi-inbox d-block mb-2" style="font-size: 2rem; opacity: 0.3;"></i>
-                        No customers found with active subscriptions.
+                      <td colspan="5" class="text-center py-5 text-muted">
+                        <i class="bi bi-inbox d-block mb-2 fs-3 text-secondary"></i>
+                        No customers found matching filter criteria.
                       </td>
                     </tr>`;
         } else {
@@ -1050,20 +853,24 @@ $(document).ready(function() {
                 const subCount = customer.subscriptions_count || 0;
                 const viewUrl = `/subscriptions/customer/${customer.id}`;
                 
-                html += `<tr>
+                html += `<tr id="customer-${customer.id}">
                           <td>
-                            <a href="${viewUrl}" style="font-weight:600; text-decoration:none; color: #434AFA;">
-                                ${customer.name || 'N/A'}
+                            <a href="${viewUrl}" class="fw-bold" style="color: #0F172A; font-size: 13.5px; text-decoration: none;">
+                                <i class="bi bi-person-circle me-1 text-primary"></i> ${customer.name || '—'}
                             </a>
                           </td>
-                          <td>${customer.email || 'N/A'}</td>
                           <td>
-                              <span class="badge bg-light text-dark border">${subCount}</span>
+                            <span style="color: #64748B; font-size: 12.5px;"><i class="bi bi-envelope text-muted me-1"></i>${customer.email || '—'}</span>
                           </td>
-                          <td>${customer.company_name || 'N/A'}</td>
-                          <td class="text-center">
-                              <a href="${viewUrl}" class="action-btn btn-primary" title="View Subscriptions">
-                                <i class="bi bi-eye"></i>
+                          <td>
+                              <span class="badge" style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #DBEAFE; font-weight: 700; font-size: 11.5px; padding: 4px 10px; border-radius: 12px;">
+                                <i class="bi bi-layers me-1 text-primary"></i>${subCount} Contracts
+                              </span>
+                          </td>
+                          <td><span style="color: #334155; font-weight: 500;">${customer.company_name || '—'}</span></td>
+                          <td class="text-end">
+                              <a href="${viewUrl}" class="btn btn-sm btn-light border text-primary" style="border-radius: 7px; font-size: 12px; font-weight: 600; padding: 4px 12px;" title="View Subscriptions">
+                                <i class="bi bi-eye me-1"></i> View Subs
                               </a>
                           </td>
                         </tr>`;
@@ -1080,28 +887,31 @@ $(document).ready(function() {
         let html = '';
         
         function getStatusStyle(s) {
-            s = s.toLowerCase();
-            if (s.includes('paid') || s.includes('received')) return "background:#d1fae5;color:#065f46;";
-            if (s.includes('pending')) return "background:#fef3c7;color:#92400e;";
-            if (s.includes('invoice') || s.includes('sent')) return "background:#dbeafe;color:#1e40af;";
-            if (s.includes('overdue')) return "background:#fee2e2;color:#991b1b;";
-            return "background:#f3f4f6;color:#374151;";
+            s = (s || '').toLowerCase();
+            if (s.includes('paid') || s.includes('received')) return "background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;";
+            if (s.includes('pending')) return "background:#FFFBEB;color:#92400E;border:1px solid #FDE68A;";
+            if (s.includes('invoice') || s.includes('sent')) return "background:#EFF6FF;color:#1D4ED8;border:1px solid #DBEAFE;";
+            if (s.includes('overdue')) return "background:#FEF2F2;color:#991B1B;border:1px solid #FECACA;";
+            return "background:#F8FAFC;color:#475569;border:1px solid #E2E8F0;";
         }
         
         function renderItems(items, title, titleColor) {
             if (!items || items.length === 0) return '';
-            let block = `<tr style="background:#f8f9fa;"><td colspan="5" style="text-align:left; font-weight:700; color:${titleColor}; padding:10px 15px;">${title} <span class="text-muted fw-normal ms-2">(${items.length})</span></td></tr>`;
+            let block = `<tr style="background: #F8FAFD; border-bottom: 1px solid #E2E8F0;">
+                <td colspan="5" style="padding: 10px 16px; font-weight: 700; font-size: 12px; color: ${titleColor};">
+                    ${title} <span class="badge bg-white border text-muted ms-2" style="font-size: 11px; padding: 2px 7px; border-radius: 10px;">${items.length} records</span>
+                </td>
+            </tr>`;
             
             items.forEach(item => {
                 let amount = parseFloat(item.amount || 0).toLocaleString('en-IN');
-                let dateDisplay = item.due_date ? new Date(item.due_date).toLocaleDateString('en-GB') : '-';
+                let dateDisplay = item.due_date ? new Date(item.due_date).toLocaleDateString('en-GB') : '—';
                 
-                let dateStyle = "";
+                let dateBadge = `<span style="font-size: 12px; color: #475569;"><i class="bi bi-calendar3 me-1 text-muted"></i>${dateDisplay}</span>`;
                 if (title.includes('Overdue')) {
-                    dateStyle = "color:#dc2626;font-weight:700;";
+                    dateBadge = `<span class="badge" style="background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 6px;"><i class="bi bi-calendar-x me-1"></i>${dateDisplay}</span>`;
                 } else if (item.notes && item.notes.includes('Due in')) {
-                    dateStyle = "color:#d97706;font-weight:700;";
-                    dateDisplay += `<div style="font-size:9px;">${item.notes}</div>`;
+                    dateBadge = `<span class="badge" style="background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 6px;"><i class="bi bi-clock me-1"></i>${dateDisplay}</span><div style="font-size: 10px; color: #D97706;" class="mt-1">${item.notes}</div>`;
                 }
                 
                 let stStyle = getStatusStyle(item.status);
@@ -1110,93 +920,99 @@ $(document).ready(function() {
                 if (subscriptionStatuses && subscriptionStatuses.length > 0) {
                     subscriptionStatuses.forEach(s => {
                         if(s.status_name) {
-                            let selected = s.status_name.toLowerCase() === item.status.toLowerCase() ? 'selected' : '';
-                            statusOptions += `<option value="${s.status_name}" ${selected} style="color:#000;background:#fff;">${s.status_name}</option>`;
+                            let selected = s.status_name.toLowerCase() === (item.status || '').toLowerCase() ? 'selected' : '';
+                            statusOptions += `<option value="${s.status_name}" ${selected} style="color:#0F172A;background:#fff;">${s.status_name}</option>`;
                         }
                     });
                 } else {
                     statusOptions = `<option value="${item.status}" selected>${item.status}</option>`;
                 }
                 
-                let selectHtml = `<select class="email-status-update form-select" data-id="${item.id}" data-history-id="${item.history_id}" style="font-size:10px;padding:3px 20px 3px 8px;border-radius:12px;font-weight:600;border:none;cursor:pointer;background-color:transparent;appearance:auto;-webkit-appearance:auto;-moz-appearance:auto;${stStyle}">${statusOptions}</select>`;
+                let selectHtml = `<select class="email-status-update form-select form-select-sm" data-id="${item.id}" data-history-id="${item.history_id}" style="font-size: 11px; padding: 3px 20px 3px 10px; border-radius: 20px; font-weight: 600; cursor: pointer; display: inline-block; width: auto; ${stStyle}">${statusOptions}</select>`;
                 
-                block += `<tr>
-                    <td style="text-align:left; font-weight:600;">${item.customer}</td>
-                    <td style="text-align:left; color:#4b5563;">${item.product}</td>
-                    <td style="text-align:right; font-weight:bold;">₹${amount}</td>
-                    <td class="text-center" style="${dateStyle}">${dateDisplay}</td>
-                    <td class="text-center"><div style="display:inline-block; border-radius:12px; ${stStyle}">${selectHtml}</div></td>
+                block += `<tr style="border-bottom: 1px solid #F1F5F9;">
+                    <td><span class="fw-bold text-dark" style="color: #0F172A; font-size: 13.5px;">${item.customer}</span></td>
+                    <td><span class="badge" style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #DBEAFE; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 6px;"><i class="bi bi-box-seam me-1 text-primary"></i>${item.product}</span></td>
+                    <td><span style="font-family: monospace; font-weight: 700; color: #0F172A; font-size: 13px;">₹${amount}</span></td>
+                    <td>${dateBadge}</td>
+                    <td class="text-center">${selectHtml}</td>
                 </tr>`;
             });
             return block;
         }
 
         if (data.overdueItems && data.overdueItems.length > 0) {
-            html += renderItems(data.overdueItems, "⚠️ Overdue Subscriptions", "#dc2626");
+            html += renderItems(data.overdueItems, "⚠️ Overdue Subscriptions", "#DC2626");
         }
 
         if (data.statusGroups) {
             for (const [statusName, items] of Object.entries(data.statusGroups)) {
                 if (items && items.length > 0) {
-                    html += renderItems(items, "➤ Status: " + statusName, "#111827");
+                    html += renderItems(items, "➤ Status: " + statusName, "#0F172A");
                 }
             }
         }
 
         if (!html) {
-            html = `<tr><td colspan="5" class="text-center py-4 text-muted">No active subscriptions found.</td></tr>`;
+            html = `<tr><td colspan="5" class="text-center py-5 text-muted"><i class="bi bi-inbox fs-3 d-block mb-2 text-secondary"></i>No active renewal or overdue records.</td></tr>`;
         }
 
         $('#table_body').html(html);
-        $('#paginationLinks').hide(); // Hide pagination for email view
-        $('#rangeInfo').text('Showing all data for Email View');
+        $('#paginationLinks').hide();
+        $('#rangeInfo').text('Showing all data for Renewal & Overdue Queue');
     }
     
-    // Render Individual Table (Matching Customer Subscriptions Blade, plus Customer column)
+    // Render Individual Table
     function renderSubscriptionsTable(data) {
         let html = '';
         if (!data.data || data.data.length === 0) {
             html = `<tr>
-                      <td colspan="9" class="text-center py-4">
-                        <i class="bi bi-inbox d-block mb-2" style="font-size: 2rem; opacity: 0.3;"></i>
+                      <td colspan="9" class="text-center py-5 text-muted">
+                        <i class="bi bi-inbox d-block mb-2 fs-3 text-secondary"></i>
                         No subscriptions found.
                       </td>
                     </tr>`;
         } else {
-             const trunc = (str, len = 20) => (str && str.length > len) ? str.substring(0, len) + '...' : (str || 'N/A');
+             const trunc = (str, len = 25) => (str && str.length > len) ? str.substring(0, len) + '...' : (str || '—');
              const escape = (str) => str ? String(str).replace(/"/g, '&quot;') : '';
 
             $.each(data.data, function(index, sub) {
-                const customerName = sub.customer ? sub.customer.name : 'N/A';
-                const fullProductName = sub.product?.product_name || sub.subscription_name || 'N/A';
+                const customerName = sub.customer ? sub.customer.name : '—';
+                const fullProductName = sub.product?.product_name || sub.subscription_name || '—';
                 const displayProductName = trunc(fullProductName);
-                const fullNotes = sub.notes || 'N/A';
+                const fullNotes = sub.notes || '—';
 
                 const amount = parseFloat(sub.amount || 0).toLocaleString('en-IN');
                 const displayAmount = `₹${amount}`;
 
                 const recurrenceType = sub.is_recurring 
-                    ? (sub.recurrence_type ? sub.recurrence_type.charAt(0).toUpperCase() + sub.recurrence_type.slice(1) : 'Recurring') 
+                    ? (sub.recurrence_type ? sub.recurrence_type.charAt(0).toUpperCase() + sub.recurrence_type.slice(1).replace('_', ' ') : 'Recurring') 
                     : 'One Time';
                 
-                const alertBefore = (sub.alert_before_days !== null && sub.alert_before_days !== undefined) ? sub.alert_before_days : 'N/A';
+                const alertBefore = (sub.alert_before_days !== null && sub.alert_before_days !== undefined) ? sub.alert_before_days : '—';
 
-                const isActive = sub.is_active !== false; 
-                const activeColor = isActive ? '#10b981' : '#6b7280';
-                const activeTitle = isActive ? 'Active' : 'Inactive';
-                const activeBadge = `<div style="width:10px; height:10px; border-radius:50%; background-color:${activeColor}; display:inline-block;" title="${activeTitle}"></div>`;
+                const isActive = sub.is_active !== false && sub.is_active !== 0; 
+                const activeBadge = isActive
+                    ? `<span class="badge" style="background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 20px;"><i class="bi bi-check-circle-fill me-1 text-success"></i>Active</span>`
+                    : `<span class="badge" style="background: #F1F5F9; color: #64748B; border: 1px solid #E2E8F0; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 20px;"><i class="bi bi-dash-circle me-1 text-muted"></i>Inactive</span>`;
 
-                const nextDue = (sub.latest_history && sub.latest_history.due_date)
-                    ? new Date(sub.latest_history.due_date).toLocaleDateString('en-GB') 
-                    : 'N/A';
+                let nextDueDate = (sub.latest_history && sub.latest_history.due_date) ? new Date(sub.latest_history.due_date) : null;
+                let nextDueStr = nextDueDate ? nextDueDate.toLocaleDateString('en-GB') : '—';
+                
+                let isOverdue = nextDueDate && (nextDueDate < new Date());
+                let dueBadge = '—';
+                if (nextDueDate) {
+                    if (isOverdue) {
+                        dueBadge = `<span class="badge" style="background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 6px;"><i class="bi bi-calendar-x me-1"></i>${nextDueStr}</span>`;
+                    } else {
+                        dueBadge = `<span style="font-size: 12px; color: #475569;"><i class="bi bi-calendar3 me-1 text-muted"></i>${nextDueStr}</span>`;
+                    }
+                }
                 
                 const totalDues = sub.histories_count || 0;
-                
-                // Status for modal view
-                const statusName = sub.status || 'N/A';
-                const displayStatus = (statusName && statusName !== 'N/A') ? statusName.charAt(0).toUpperCase() + statusName.slice(1) : 'N/A';
+                const statusName = sub.status || '—';
+                const displayStatus = (statusName && statusName !== '—') ? statusName.charAt(0).toUpperCase() + statusName.slice(1) : '—';
 
-                // Data attrs for View Modal
                 const dataAttrs = `
                     data-customer="${escape(customerName)}" 
                     data-product="${escape(fullProductName)}"
@@ -1204,24 +1020,47 @@ $(document).ready(function() {
                     data-amount="${displayAmount}"
                     data-status="${displayStatus}"
                     data-recurrence="${recurrenceType}"
-                    data-next-due="${nextDue}"
+                    data-next-due="${nextDueStr}"
                 `;
 
                 const historyUrl = `/subscriptions/${sub.id}/history`;
 
-                html += `<tr>
-                          <td style="font-weight:600; color:#333;">${trunc(customerName, 15)}</td>
-                          <td class="view-details-trigger text-primary" style="cursor:pointer;" ${dataAttrs}>${displayProductName}</td>
-                          <td>${displayAmount}</td>
-                          <td>${recurrenceType}</td>
-                          <td>${nextDue}</td>
-                          <td>${totalDues}</td>
-                          <td>${alertBefore}</td>
-                          <td>${activeBadge}</td>
+                html += `<tr id="sub-${sub.id}">
                           <td>
-                              <a href="${historyUrl}" class="action-btn btn-primary" title="Details"><i class="bi bi-eye"></i></a>
-                              <button class="action-btn btn-primary edit-subscription" data-id="${sub.id}"><i class="bi bi-pencil"></i></button>
-                              <button class="action-btn btn-danger delete-subscription" data-id="${sub.id}"><i class="bi bi-trash"></i></button>
+                            <div class="fw-bold" style="color: #0F172A; font-size: 13.5px;">${escape(customerName)}</div>
+                            ${sub.customer?.company_name ? `<div class="text-muted small" style="font-size: 11.5px;">${escape(sub.customer.company_name)}</div>` : ''}
+                          </td>
+                          <td>
+                            <span class="badge view-details-trigger" style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #DBEAFE; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 6px; cursor: pointer;" ${dataAttrs} title="View Details">
+                              <i class="bi bi-box-seam me-1 text-primary"></i>${displayProductName}
+                            </span>
+                          </td>
+                          <td><span style="font-family: monospace; font-weight: 700; color: #0F172A; font-size: 13.5px;">${displayAmount}</span></td>
+                          <td>
+                            <span class="badge" style="background: #F8FAFC; color: #475569; border: 1px solid #E2E8F0; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 6px;">
+                              <i class="bi bi-arrow-repeat me-1 text-primary"></i>${recurrenceType}
+                            </span>
+                          </td>
+                          <td>${dueBadge}</td>
+                          <td>
+                            <span class="badge" style="background: #F1F5F9; color: #475569; font-weight: 600; font-size: 11px; padding: 3px 8px; border-radius: 12px;">
+                              ${totalDues} cycles
+                            </span>
+                          </td>
+                          <td><span style="font-size: 12px; color: #64748B;">${alertBefore !== '—' ? `${alertBefore}d` : '—'}</span></td>
+                          <td>${activeBadge}</td>
+                          <td class="text-end">
+                            <div class="d-inline-flex align-items-center gap-1">
+                              <a href="${historyUrl}" class="btn btn-sm btn-light border text-primary" style="width: 30px; height: 30px; border-radius: 7px; padding: 0; display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s ease;" title="Payment History">
+                                <i class="bi bi-clock-history"></i>
+                              </a>
+                              <button class="btn btn-sm btn-light border text-secondary edit-subscription" data-id="${sub.id}" style="width: 30px; height: 30px; border-radius: 7px; padding: 0; display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s ease;" title="Edit Subscription">
+                                <i class="bi bi-pencil"></i>
+                              </button>
+                              <button class="btn btn-sm btn-light border text-danger delete-subscription" data-id="${sub.id}" style="width: 30px; height: 30px; border-radius: 7px; padding: 0; display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s ease;" title="Delete Subscription">
+                                <i class="bi bi-trash3"></i>
+                              </button>
+                            </div>
                           </td>
                         </tr>`;
             });
@@ -1250,11 +1089,12 @@ $(document).ready(function() {
                      if(parts.length > 1) pageParam = parts[1].split('&')[0];
                 } catch(e) { }
 
-                html += `<li class="page-item ${link.active ? 'active' : ''}">
-                    <a href="#" class="page-link" data-page="${pageParam}">${link.label}</a>
+                const isActive = link.active;
+                html += `<li class="page-item ${isActive ? 'active' : ''}">
+                    <a href="#" class="page-link" data-page="${pageParam}" style="border-radius: 7px; ${isActive ? 'background: #1D74F9; border-color: #1D74F9; color: #fff; font-weight: 700;' : 'border: 1px solid #E2E8F0; color: #475569; font-weight: 500;'} padding: 4px 10px;">${link.label}</a>
                 </li>`;
             } else {
-                html += `<li class="page-item disabled"><span class="page-link">${link.label}</span></li>`;
+                html += `<li class="page-item disabled"><span class="page-link" style="border-radius: 7px; border: 1px solid #E2E8F0; color: #94A3B8; padding: 4px 10px;">${link.label}</span></li>`;
             }
         });
         $container.html(html);

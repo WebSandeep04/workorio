@@ -1,6 +1,6 @@
 /* ─────────────── Base Styling ─────────────── */
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     margin: 0;
     overflow-x: hidden;
     /* Prevent horizontal scrolling globally */
@@ -1457,33 +1457,49 @@ body {
 }
 
 /* Header Search Box */
-/* Header Search Box (Clean Nexora pill, exact alignment) */
+/* Header Search Box (Modern Soft-Tinted Pill with Brand Accent) */
 .header-search-box {
     position: relative;
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 8px;
-    padding: 0 10px;
-    height: 36px;
-    width: 240px;
-    display: inline-flex;
-    align-items: center;
-    transition: all 0.2s ease;
+    background: #F4F7FC !important;
+    border: 1px solid #DCE4F5 !important;
+    border-radius: 20px !important;
+    padding: 0 12px !important;
+    height: 36px !important;
+    width: 250px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.header-search-box:hover {
+    background: #EEF3FB !important;
+    border-color: #CAD7F2 !important;
 }
 
 .header-search-box:focus-within {
-    background: #FFFFFF;
-    border-color: #0F172A;
-    box-shadow: 0 0 0 1px #0F172A;
-    width: 270px;
+    background: #FFFFFF !important;
+    border-color: #1D74F9 !important;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.16), 0 4px 12px rgba(29, 116, 249, 0.08) !important;
+    width: 290px !important;
 }
 
 .header-search-box .search-icon {
-    font-size: 13px;
-    color: #94A3B8;
-    margin-right: 8px;
-    display: flex;
-    align-items: center;
+    font-size: 13.5px !important;
+    color: #1D74F9 !important;
+    margin-right: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.header-search-box .search-placeholder-text {
+    color: #64748B !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    flex: 1 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
 }
 
 .header-search-box .search-input {
@@ -1498,21 +1514,33 @@ body {
 }
 
 .header-search-box .search-kbd {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 500;
-    font-family: inherit;
-    color: #64748B;
-    padding: 2px 5px;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: none;
-    margin-left: 6px;
-    flex-shrink: 0;
+    background: #FFFFFF !important;
+    border: 1px solid #D6E0FA !important;
+    border-radius: 5px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: #1D74F9 !important;
+    padding: 1px 5px !important;
+    height: 20px !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    box-shadow: 0 1px 2px rgba(29, 116, 249, 0.06) !important;
+    margin-left: 8px !important;
+    flex-shrink: 0 !important;
+    user-select: none !important;
+}
+
+.header-search-box .search-kbd .kbd-cmd {
+    font-size: 9.5px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    opacity: 0.85 !important;
 }
 
 .header-action-icon {
@@ -1547,29 +1575,9 @@ body {
     border: 1.5px solid #FFFFFF;
 }
 
-/* Create Header Button (Exact #434AFA, 36px Height, Nexora Style) */
+/* Create Header Button (Removed) */
 .btn-create-header {
-    background: #434AFA !important;
-    color: #FFFFFF !important;
-    border-radius: 20px !important;
-    height: 30px !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    padding: 0 14px !important;
-    border: none !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    transition: all 0.2s ease !important;
-    box-shadow: 0 2px 6px rgba(67, 74, 250, 0.25) !important;
-}
-
-.btn-create-header:hover {
-    background: #363ddb !important;
-    transform: translateY(-0.5px);
-    box-shadow: 0 4px 10px rgba(67, 74, 250, 0.35) !important;
-    color: #FFFFFF !important;
+    display: none !important;
 }
 
 .modern-action-dropdown {
@@ -2482,9 +2490,9 @@ body {
 .nx-top-scroll {
     position: absolute;
     left: 0;
-    right: 0;
-    z-index: 6;
-    width: 100%;
+    right: 8px;
+    z-index: 8;
+    width: auto;
     overflow-x: auto;
     overflow-y: hidden;
     height: 8px;
@@ -2540,4 +2548,469 @@ body {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+}
+
+/* ==========================================================================
+   Hostinger-Inspired Clean Sidebar Navigation & Live Search Bar
+   ========================================================================== */
+body,
+.content {
+    background: #F1F2F8 !important;
+}
+
+.sidebar {
+    background: #F1F2F8 !important;
+    border-right: none !important;
+    box-shadow: none !important;
+}
+
+.sidebar-inner {
+    padding: 14px 12px 14px !important;
+    gap: 10px !important;
+}
+
+.sidebar-header-brand {
+    padding: 0 2px 10px !important;
+    border-bottom: 1px solid #E4E6F0 !important;
+    margin-bottom: 0 !important;
+}
+
+.brand-workspace-card {
+    padding: 6px 8px;
+    border-radius: 10px;
+}
+
+.brand-workspace-card:hover {
+    background: rgba(29, 30, 32, 0.04);
+}
+
+.workspace-name {
+    color: #1D1E20 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+}
+
+.workspace-sub {
+    color: #6D7081 !important;
+    font-size: 11.5px !important;
+}
+
+/* Sidebar Search Bar (Hostinger Crisp White Pill) */
+.sidebar-search-wrap {
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.sidebar-search-collapsed-btn {
+    display: none;
+    width: 38px;
+    height: 38px;
+    margin: 0 auto;
+    border-radius: 10px;
+    border: 1px solid #DADCE5;
+    background: #FFFFFF;
+    color: #4A4D5A;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sidebar-search-collapsed-btn:hover {
+    border-color: #B4B8CC;
+    color: #1D1E20;
+    box-shadow: 0 1px 3px rgba(29, 30, 32, 0.06);
+}
+
+.sidebar-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1px solid #DADCE5;
+    border-radius: 10px;
+    height: 38px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sidebar-search-box:focus-within {
+    border-color: #9FA5C0;
+    box-shadow: 0 0 0 3px rgba(67, 74, 250, 0.08);
+}
+
+.sidebar-search-icon {
+    position: absolute;
+    left: 12px;
+    font-size: 14px;
+    color: #525563;
+    pointer-events: none;
+    line-height: 1;
+}
+
+.sidebar-search-input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 0 32px 0 36px;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #1D1E20;
+    font-family: inherit;
+}
+
+.sidebar-search-input::placeholder {
+    color: #6D7081;
+}
+
+.sidebar-search-clear {
+    position: absolute;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: #6D7081;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.sidebar-search-clear:hover {
+    background: #F1F2F8;
+    color: #1D1E20;
+}
+
+.sidebar-search-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 28px 12px;
+    color: #6D7081;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.sidebar-search-empty i {
+    font-size: 18px;
+    color: #9A9EAE;
+}
+
+/* Compact Rhythmic Nav Container */
+.side-items {
+    gap: 3px !important;
+    padding-right: 2px;
+}
+
+.menu-group {
+    gap: 2px !important;
+}
+
+.sidebar-primary-group {
+    margin-bottom: 1px;
+}
+
+/* Top-Level Hub Triggers (Match Hostinger Nav Items: Icon + Label + >) */
+.hub-header-trigger,
+.hub-header-trigger.collapsed {
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    padding: 9px 12px !important;
+    margin-bottom: 0 !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.hub-header-trigger:hover,
+.hub-header-trigger.collapsed:hover {
+    background: rgba(29, 30, 32, 0.045) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.hub-header-trigger:not(.collapsed) {
+    background: rgba(255, 255, 255, 0.88) !important;
+    border-color: transparent !important;
+    box-shadow: 0 1px 2px rgba(29, 30, 32, 0.04) !important;
+}
+
+.hub-trigger-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.hub-icon {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    min-width: 19px;
+    font-size: 16px !important;
+    color: #4A4D5A !important;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: color 0.14s ease;
+}
+
+.hub-header-trigger:hover .hub-icon,
+.hub-header-trigger:not(.collapsed) .hub-icon {
+    color: #1D1E20 !important;
+}
+
+.hub-header-trigger .group-label,
+.hub-header-trigger.collapsed .group-label {
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: #1D1E20 !important;
+    text-transform: none !important;
+    letter-spacing: -0.01em !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hub-header-trigger:not(.collapsed) .group-label {
+    font-weight: 600 !important;
+    color: #1D1E20 !important;
+}
+
+.hub-chevron {
+    font-size: 11px !important;
+    color: #6D7081 !important;
+    flex-shrink: 0;
+    margin-left: 6px;
+    transform: rotate(90deg);
+    transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), color 0.14s ease;
+}
+
+.hub-header-trigger.collapsed .hub-chevron {
+    color: #6D7081 !important;
+    transform: rotate(0deg) !important;
+}
+
+.hub-header-trigger:not(.collapsed) .hub-chevron {
+    color: #1D1E20 !important;
+    transform: rotate(90deg) !important;
+}
+
+/* Vertical Tree Guide Line under Open Hub (Hostinger Exact) */
+.hub-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 4px 0 6px 21px;
+    padding-left: 10px;
+    border-left: 1.5px solid #D8DBE6;
+}
+
+/* Primary & Section Nav Items */
+.sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 12px !important;
+    border-radius: 10px !important;
+    color: #1D1E20 !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    letter-spacing: -0.01em;
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.hub-nav-list .sidebar-nav-item {
+    padding: 8px 10px !important;
+    gap: 10px;
+    font-size: 13.5px !important;
+}
+
+.sidebar-nav-item .nav-icon {
+    font-size: 16px !important;
+    color: #4A4D5A !important;
+    width: 19px;
+    min-width: 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.sidebar-nav-item:hover {
+    background: rgba(29, 30, 32, 0.045) !important;
+    color: #1D1E20 !important;
+}
+
+.sidebar-nav-item:hover .nav-icon {
+    color: #1D1E20 !important;
+}
+
+/* Active Primary Link (e.g. Dashboard) */
+.sidebar-nav-item.active {
+    background: #FFFFFF !important;
+    color: #1D1E20 !important;
+    font-weight: 600 !important;
+    border-color: transparent !important;
+    box-shadow: 0 1px 3px rgba(29, 30, 32, 0.07) !important;
+}
+
+.sidebar-nav-item.active .nav-icon {
+    color: #1D1E20 !important;
+}
+
+/* Expanded Section Parent (Hostinger "WordPress v" Pill) */
+.sidebar-collapse-trigger:not(.collapsed) {
+    background: rgba(255, 255, 255, 0.88) !important;
+    color: #1D1E20 !important;
+    font-weight: 600 !important;
+    box-shadow: 0 1px 2px rgba(29, 30, 32, 0.04) !important;
+}
+
+.sidebar-collapse-trigger:not(.collapsed) .nav-icon,
+.sidebar-collapse-trigger.active-parent .nav-icon {
+    color: #1D1E20 !important;
+}
+
+.sidebar-nav-item .chevron-icon {
+    font-size: 11px !important;
+    color: #6D7081 !important;
+    transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), color 0.14s ease;
+}
+
+.sidebar-nav-item[aria-expanded="true"] .chevron-icon {
+    transform: rotate(90deg);
+    color: #1D1E20 !important;
+}
+
+/* Sub-Nav Collapse & Nested Vertical Guide Line (Hostinger Exact) */
+.sub-nav-collapse {
+    padding-left: 0 !important;
+    margin-top: 0 !important;
+}
+
+.sub-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 4px 0 6px 19px;
+    padding-left: 11px;
+    border-left: 1.5px solid #D8DBE6;
+}
+
+.sub-nav-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: #1D1E20 !important;
+    border-radius: 10px !important;
+    border: 1px solid transparent !important;
+    letter-spacing: -0.01em;
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.sub-nav-item:hover {
+    background: rgba(29, 30, 32, 0.045) !important;
+    color: #1D1E20 !important;
+}
+
+.sub-nav-item.active {
+    background: #FFFFFF !important;
+    color: #1D1E20 !important;
+    font-weight: 600 !important;
+    border-color: transparent !important;
+    box-shadow: 0 1px 3px rgba(29, 30, 32, 0.07) !important;
+}
+
+.sub-nav-dot {
+    display: none !important;
+}
+
+.sub-nav-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Bottom User Footer harmonized with Soft Cool Sidebar */
+.sidebar-footer-user {
+    padding-top: 10px !important;
+    border-top: 1px solid #E4E6F0 !important;
+}
+
+.user-profile-button {
+    background: #FFFFFF !important;
+    border: 1px solid #E4E6F0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 2px rgba(29, 30, 32, 0.03);
+}
+
+.user-profile-button:hover {
+    border-color: #CFD3E4 !important;
+    background: #FFFFFF !important;
+}
+
+.user-display-name {
+    color: #1D1E20 !important;
+}
+
+.user-display-email {
+    color: #6D7081 !important;
+}
+
+/* Collapsed Sidebar Rail Adjustments for Search & Hostinger Items */
+.sidebar.collapsed .sidebar-search-box {
+    display: none !important;
+}
+
+.sidebar.collapsed .sidebar-search-collapsed-btn {
+    display: inline-flex !important;
+}
+
+.sidebar.collapsed .hub-header-trigger {
+    width: 44px !important;
+    height: 40px;
+    padding: 0 !important;
+    justify-content: center !important;
+    margin: 2px auto !important;
+}
+
+.sidebar.collapsed .hub-chevron {
+    display: none !important;
+}
+
+.sidebar.collapsed .hub-trigger-left {
+    gap: 0;
+    justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-nav-item {
+    width: 44px !important;
+    height: 40px;
+    padding: 0 !important;
+    justify-content: center !important;
+    margin: 2px auto !important;
+}
+
+.sidebar.collapsed .sidebar-search-empty {
+    display: none !important;
 }

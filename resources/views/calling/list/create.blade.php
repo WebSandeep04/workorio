@@ -15,7 +15,7 @@
         font-family: Montserrat;
     }
     .wizard-header {
-        background: #434AFA;
+        background: linear-gradient(135deg, #1D74F9, #A811F7);
         padding: 1.5rem;
         color: #fff;
         text-align: center;

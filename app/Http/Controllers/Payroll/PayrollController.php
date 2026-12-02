@@ -151,6 +151,40 @@ class PayrollController extends Controller
             $query->where('month', $request->month);
         }
 
+        if ($request->filled('search')) {
+            $search = trim($request->search);
+            $monthMatches = [];
+            for ($m = 1; $m <= 12; $m++) {
+                $fullMonth = strtolower(date('F', mktime(0, 0, 0, $m, 1)));
+                $shortMonth = strtolower(date('M', mktime(0, 0, 0, $m, 1)));
+                if (str_contains($fullMonth, strtolower($search)) || str_contains($shortMonth, strtolower($search))) {
+                    $monthMatches[] = $m;
+                }
+            }
+            $query->where(function ($q) use ($search, $monthMatches) {
+                $q->where('year', 'like', "%{$search}%")
+                  ->orWhere('status', 'like', "%{$search}%")
+                  ->orWhereHas('approver', function ($aq) use ($search) {
+                      $aq->where('name', 'like', "%{$search}%");
+                  });
+                if (!empty($monthMatches)) {
+                    $q->orWhereIn('month', $monthMatches);
+                }
+                if (is_numeric($search)) {
+                    $q->orWhere('month', (int) $search);
+                }
+            });
+        }
+
+        // Summary Counts (computed before status filter so KPI cards stay accurate)
+        $allPayrolls = (clone $query)->get();
+        $counts = [
+            'total' => $allPayrolls->count(),
+            'pending' => $allPayrolls->filter(fn($p) => in_array(strtolower($p->status), ['draft', 'processed', 'pending']))->count(),
+            'approved' => $allPayrolls->filter(fn($p) => in_array(strtolower($p->status), ['approved', 'finalized']))->count(),
+            'pending_amount' => $allPayrolls->filter(fn($p) => in_array(strtolower($p->status), ['draft', 'processed', 'pending']))->sum('total_net'),
+        ];
+
         if ($request->filled('status') && $request->status !== 'all') {
             $status = strtolower($request->status);
             if ($status === 'pending') {
@@ -161,15 +195,6 @@ class PayrollController extends Controller
                 $query->where('status', $request->status);
             }
         }
-
-        // Summary Counts
-        $allPayrolls = (clone $query)->get();
-        $counts = [
-            'total' => $allPayrolls->count(),
-            'pending' => $allPayrolls->filter(fn($p) => in_array(strtolower($p->status), ['draft', 'processed', 'pending']))->count(),
-            'approved' => $allPayrolls->filter(fn($p) => in_array(strtolower($p->status), ['approved', 'finalized']))->count(),
-            'pending_amount' => $allPayrolls->filter(fn($p) => in_array(strtolower($p->status), ['draft', 'processed', 'pending']))->sum('total_net'),
-        ];
 
         $payrolls = $query->orderBy('year', 'desc')->orderBy('month', 'desc')->paginate(10);
 

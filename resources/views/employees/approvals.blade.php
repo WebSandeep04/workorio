@@ -4,235 +4,337 @@
 @section('page_title', 'Employee Approvals')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
-
-  body { font-family: 'Montserrat', sans-serif !important; background-color: #f4f5f7; }
-  .container-fluid { padding: 0.5rem; }
-
-  /* Summary Cards */
-  .summary-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+  .emp-workspace-wrap,
+  .lms-top-bar,
+  .modal {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
-  .summary-card {
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.5rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 70px;
+
+  .emp-workspace-wrap {
+    padding: 0 1.25rem 2rem;
+    color: #0F172A;
+  }
+
+  /* ── KPI Summary Cards ── */
+  .sm-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .sm-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 13px 16px;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 12px;
     cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
-  .summary-card:hover {
+  .sm-kpi-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0px 8px 8px 0px #0000000A;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
   }
-  .summary-card.active-tab {
-    border: 2px solid #434AFA;
+  .sm-kpi-card.active-tab {
+    border-color: #1D74F9;
+    box-shadow: 0 0 0 2px rgba(29, 116, 249, 0.16);
   }
-  .summary-card-icon {
-    width: 40px;
-    height: 40px;
+  .sm-kpi-icon {
+    width: 42px;
+    height: 42px;
     border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .emp-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #EFF6FF 0%, #F3E8FF 100%);
+    color: #1D74F9;
+    font-size: 11.5px;
+    font-weight: 800;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    border: 1px solid #DBEAFE;
     flex-shrink: 0;
-    font-size: 1.2rem;
   }
-  .icon-blue { background: linear-gradient(135deg, #3b82f6, #60a5fa); color: white; }
-  .icon-green { background: linear-gradient(135deg, #34d399, #10b981); color: white; }
-  .icon-orange { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: white; }
-  .icon-purple { background: linear-gradient(135deg, #8b5cf6, #a78bfa); color: white; }
-  .icon-red { background: linear-gradient(135deg, #fb7185, #f43f5e); color: white; }
 
-  .summary-card-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
-    min-width: 0;
-  }
-  .summary-card-label {
-    font-size: 9px;
-    font-weight: 600;
-    text-transform: uppercase;
-    margin-bottom: 0.25rem;
-    color: #000;
-    line-height: 1.2;
-  }
-  .summary-card-value {
-    font-size: 1.1rem;
+  .soft-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 11px;
     font-weight: 700;
-    margin: 0;
-    color: #101828;
   }
+  .soft-pill.is-approved { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+  .soft-pill.is-pending  { background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; }
+  .soft-pill.is-rejected { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+  .soft-pill.is-docs     { background: #EFF6FF; color: #1D74F9; border: 1px solid #DBEAFE; }
 
-  /* Table Search */
-  .table-search { width: 100%; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
-  .table-search-field { flex: 1; display: inline-flex; align-items: center; gap: 0.35rem; background: #fff; border: 1px solid #e5e7eb; border-radius: 2px; padding: 0.35rem 0.9rem; }
-  .table-search-field i { color: #9ca3af; font-size: 0.85rem; }
-  .table-search-field input { border: none; background: transparent; font-size: 0.85rem; width: 100%; outline: none; color: #111827; }
-
-  /* Table Styles */
-  .modern-card { padding: 0; margin-bottom: 0.5rem; }
-  .data-table-card { border-radius: 5px; border: 1px solid #f2f4f7; background: #fff; box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08); overflow: hidden; }
-  .table-scroll { width: 100%; overflow-x: auto; padding: 0.5rem 0.75rem 1rem; }
-  
-  .custom-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 0.85rem; table-layout: auto; font-family: Montserrat; }
-  .custom-table thead th {
-    background: #fff;
-    color: #000;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-    border-bottom: 1px solid #f1f3f5;
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
+  /* ── Action Buttons ── */
+  .proj-act-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    background: #FFFFFF;
   }
-  .custom-table tbody td { font-size: 0.85rem; padding: 0.65rem 0.75rem; border-bottom: 1px solid #f4f4f6; text-align: left; vertical-align: middle; }
-  .custom-table tbody tr:hover { background: #f8f9ff; }
-  
-  .badge-active { background: #dcfce7; color: #166534; padding:0.2rem 0.4rem; border-radius:4px; font-size:0.75rem; font-weight: 600; }
-  .badge-pending { background: #fef08a; color: #854d0e; padding:0.2rem 0.4rem; border-radius:4px; font-size:0.75rem; font-weight: 600; }
-  .badge-rejected { background: #fee2e2; color: #b91c1c; padding:0.2rem 0.4rem; border-radius:4px; font-size:0.75rem; font-weight: 600; }
-  
-  .btn-approve { background: #16a34a; color: white; border: none; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600; transition: all 0.2s ease; }
-  .btn-approve:hover { background: #15803d; color: white; }
-  .btn-approve:disabled, .btn-reject:disabled { opacity: 0.65; cursor: not-allowed; }
-  .btn-reject { background: #dc2626; color: white; border: none; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600; transition: all 0.2s ease; }
-  .btn-reject:hover { background: #b91c1c; color: white; }
-
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+  .proj-act-btn.is-approve {
+    color: #059669;
+    background: #ECFDF5;
+    border-color: #A7F3D0;
   }
-  .spin { display: inline-block; animation: spin 1s linear infinite; }
+  .proj-act-btn.is-approve:hover { background: #059669; color: #FFFFFF; }
+  .proj-act-btn.is-delete {
+    color: #DC2626;
+    background: #FEF2F2;
+    border-color: #FEE2E2;
+  }
+  .proj-act-btn.is-delete:hover { background: #DC2626; color: #FFFFFF; }
+  .proj-act-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* ── Hostinger Modals ── */
+  .proj-modal .modal-content {
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
+  }
+  .proj-modal .modal-header.is-danger {
+    background: linear-gradient(135deg, #DC2626 0%, #E11D48 100%);
+    color: #FFFFFF;
+    padding: 14px 20px;
+    border-bottom: none;
+  }
+  .proj-modal .modal-body {
+    background: #F8FAFD;
+    padding: 20px;
+  }
+  .proj-modal .modal-footer {
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    padding: 12px 20px;
+  }
+  .proj-modal .form-control {
+    border-radius: 8px;
+    border-color: #CBD5E1;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2 mt-2">
-    <div id="alertBox"></div>
+<div class="container-fluid emp-workspace-wrap">
+  <div id="alertBox"></div>
 
-    <!-- Summary Cards -->
-    <div class="summary-cards mb-3 mt-1">
-        <div class="summary-card" data-status="all" onclick="setFilterStatus('all', this)">
-            <div class="summary-card-icon icon-blue">
-                <i class="bi bi-people"></i>
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Total Employees</div>
-                <div class="summary-card-value" id="countTotal">0</div>
-            </div>
-        </div>
-
-        <div class="summary-card active-tab" data-status="pending" onclick="setFilterStatus('pending', this)">
-            <div class="summary-card-icon icon-orange">
-                <i class="bi bi-hourglass-split"></i>
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Pending Approval</div>
-                <div class="summary-card-value" id="countPending">0</div>
-            </div>
-        </div>
-
-        <div class="summary-card" data-status="approved" onclick="setFilterStatus('approved', this)">
-            <div class="summary-card-icon icon-green">
-                <i class="bi bi-check-circle"></i>
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Approved</div>
-                <div class="summary-card-value" id="countApproved">0</div>
-            </div>
-        </div>
-
-        <div class="summary-card" data-status="rejected" onclick="setFilterStatus('rejected', this)">
-            <div class="summary-card-icon icon-red">
-                <i class="bi bi-x-circle"></i>
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Rejected</div>
-                <div class="summary-card-value" id="countRejected">0</div>
-            </div>
-        </div>
+  <!-- Workspace Breadcrumb & Header -->
+  <div class="lms-top-bar mb-3">
+    <div class="lms-title-group">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge" style="background: rgba(29, 116, 249, 0.08); color: #1D74F9; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">SalesHub / Workforce</span>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <a href="{{ route('employees.index') }}" style="color: #64748B; text-decoration: none; font-weight: 600; font-size: 12px;">Employees</a>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <span style="color: #0F172A; font-size: 12px; font-weight: 700;">Approvals</span>
+      </div>
+      <h2 style="font-size: 22px; font-weight: 800; margin: 0; color: #0F172A; display: flex; align-items: center; gap: 8px;">
+        <span class="lms-grad-word">Employee</span>
+        <span>Approvals</span>
+      </h2>
+      <p style="font-size: 13px; color: #64748B; margin: 3px 0 0;">Review pending employee registrations, documents, and manage approval status.</p>
     </div>
 
-    <!-- Table Search & Status Filter Row -->
-    <div class="table-search mb-2">
-        <div class="table-search-field">
-            <i class="bi bi-search"></i>
-            <input type="text" id="employeeSearch" placeholder="Search by employee name..." />
-        </div>
-        <div style="min-width: 170px;">
-            <select class="form-select form-select-sm" id="filterStatus" style="font-size: 0.82rem; height: 35px; border: 1px solid #e5e7eb; border-radius: 2px;">
-                <option value="all">All Status</option>
-                <option value="pending" selected>Pending</option>
-                <option value="approved">Approved</option>
-                <option value="rejected">Rejected</option>
-            </select>
-        </div>
+    <div class="d-flex align-items-center flex-wrap gap-2">
+      <div class="lms-ws-tabs">
+        <a href="{{ route('employees.index') }}" class="lms-ws-tab" style="text-decoration: none;">
+          <i class="bi bi-person-lines-fill"></i>
+          <span>Employees</span>
+        </a>
+        <a href="{{ route('employee-shifts.index') }}" class="lms-ws-tab" style="text-decoration: none;">
+          <i class="bi bi-clock-history"></i>
+          <span>Manage Shifts</span>
+        </a>
+        <a href="{{ route('employees.approvals') }}" class="lms-ws-tab active" style="text-decoration: none;">
+          <i class="bi bi-check2-circle"></i>
+          <span>Approvals</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary KPI Row -->
+  <div class="sm-kpi-row">
+    <div class="sm-kpi-card" data-status="all" onclick="setFilterStatus('all', this)">
+      <div class="sm-kpi-icon" style="background: #EFF6FF; color: #1D74F9;">
+        <i class="bi bi-people"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Total Employees</div>
+        <div style="font-size: 22px; font-weight: 800; color: #0F172A; line-height: 1.2;" id="countTotal">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">All directory profiles</div>
+      </div>
     </div>
 
-    <!-- Table Card -->
-    <div class="modern-card data-table-card">
-        <div class="modern-card-body">
-            <div class="table-scroll">
-                <table class="table custom-table" id="approvalsTable">
-                    <thead>
-                        <tr>
-                            <th>Code</th>
-                            <th>Employee</th>
-                            <th>Contact</th>
-                            <th>Department</th>
-                            <th>Designation</th>
-                            <th>Join Date</th>
-                            <th>Status</th>
-                            <th>Approved By / On</th>
-                            <th>Rejection Reason</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="approvalsTableBody">
-                        <tr><td colspan="10" class="text-center py-4 text-muted">Loading approvals...</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+    <div class="sm-kpi-card active-tab" data-status="pending" onclick="setFilterStatus('pending', this)">
+      <div class="sm-kpi-icon" style="background: #FFFBEB; color: #D97706;">
+        <i class="bi bi-hourglass-split"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Pending Approval</div>
+        <div style="font-size: 22px; font-weight: 800; color: #D97706; line-height: 1.2;" id="countPending">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Awaiting verification</div>
+      </div>
     </div>
+
+    <div class="sm-kpi-card" data-status="approved" onclick="setFilterStatus('approved', this)">
+      <div class="sm-kpi-icon" style="background: #ECFDF5; color: #059669;">
+        <i class="bi bi-check-circle-fill"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Approved</div>
+        <div style="font-size: 22px; font-weight: 800; color: #059669; line-height: 1.2;" id="countApproved">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Verified active staff</div>
+      </div>
+    </div>
+
+    <div class="sm-kpi-card" data-status="rejected" onclick="setFilterStatus('rejected', this)">
+      <div class="sm-kpi-icon" style="background: #FEF2F2; color: #DC2626;">
+        <i class="bi bi-x-circle-fill"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Rejected</div>
+        <div style="font-size: 22px; font-weight: 800; color: #DC2626; line-height: 1.2;" id="countRejected">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Needs correction</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search & Control Toolbar -->
+  <div class="lms-sub-bar">
+    <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 480px;">
+      <div class="lms-table-search flex-grow-1" style="position: relative;">
+        <i class="bi bi-search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 14px;"></i>
+        <input type="text" id="employeeSearch" placeholder="Search by employee name, code, email, or phone..." autocomplete="off" style="width: 100%; height: 38px; padding-left: 38px; padding-right: 12px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; font-size: 13px; color: #1E293B; outline: none;">
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" id="toggleFilterBtn" class="lms-btn-filter" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569; font-size: 13px; font-weight: 600; cursor: pointer;">
+        <i class="bi bi-sliders2"></i> Filters
+        <span id="filterCountBadge" style="display: none; padding: 1px 6px; font-size: 10px; border-radius: 10px; background: #1D74F9; color: #fff; font-weight: 700;">0</span>
+      </button>
+      <button type="button" id="resetFiltersBtn" class="btn btn-sm btn-light border" style="height: 38px; border-radius: 9px; font-size: 12px; font-weight: 600; color: #64748B; padding: 0 12px;">
+        <i class="bi bi-arrow-counterclockwise"></i> Reset
+      </button>
+      <button type="button" id="btnRefreshEmployees" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" style="height: 38px; border-radius: 9px; font-weight: 600; font-size: 12px; padding: 0 12px;">
+        <i class="bi bi-arrow-clockwise"></i> Refresh
+      </button>
+    </div>
+  </div>
+
+  <!-- Collapsible Filter Drawer -->
+  <div id="filterDrawer" class="lms-filter-drawer" style="display: none; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label for="filterStatus" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-funnel me-1 text-primary"></i> Approval Status</label>
+        <select class="form-select form-select-sm no-nx-select" id="filterStatus" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="all">All Status</option>
+          <option value="pending" selected>Pending</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label for="filterDepartment" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-diagram-3 me-1 text-primary"></i> Department</label>
+        <select class="form-select form-select-sm no-nx-select" id="filterDepartment" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Departments</option>
+          @foreach(($departments ?? collect()) as $dept)
+            <option value="{{ $dept->id }}">{{ $dept->name }}</option>
+          @endforeach
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label for="filterBranch" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-building me-1 text-primary"></i> Branch</label>
+        <select class="form-select form-select-sm no-nx-select" id="filterBranch" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Branches</option>
+          @foreach(($branches ?? collect()) as $branch)
+            <option value="{{ $branch->id }}">{{ $branch->name }}</option>
+          @endforeach
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Employee Approvals Table -->
+  <div class="lms-table-wrap">
+    <div class="table-responsive" style="max-height: calc(100vh - 320px); overflow-y: auto;">
+      <table class="table lms-table align-middle m-0" id="approvalsTable">
+        <thead>
+          <tr>
+            <th class="ps-3" style="min-width: 220px;">Employee</th>
+            <th style="min-width: 140px;">Contact</th>
+            <th style="min-width: 170px;">Department & Role</th>
+            <th style="min-width: 120px;">Join Date</th>
+            <th style="width: 95px;">Docs</th>
+            <th style="width: 115px;">Status</th>
+            <th style="min-width: 145px;">Approved By</th>
+            <th style="min-width: 160px;">Rejection Reason</th>
+            <th class="text-end pe-3" style="width: 110px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="approvalsTableBody">
+          <tr>
+            <td colspan="9" class="text-center py-5 text-muted">
+              <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>Loading employee approvals...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>
 
 <!-- Reject Modal -->
-<div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header bg-danger text-white">
-                <h6 class="modal-title fw-bold"><i class="bi bi-x-circle me-1"></i>Reject Employee</h6>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <input type="hidden" id="rejectEmployeeId">
-                <p class="mb-2">Please specify the reason for rejecting <strong id="rejectEmployeeName"></strong>:</p>
-                <textarea id="rejectReason" class="form-control" rows="3" placeholder="Enter reason for rejection..."></textarea>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-sm btn-danger" id="btnConfirmReject" onclick="submitRejection()">Confirm Reject</button>
-            </div>
-        </div>
+<div class="modal fade proj-modal" id="rejectModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header is-danger">
+        <h6 class="modal-title fw-bold mb-0"><i class="bi bi-x-circle me-2"></i>Reject Employee</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="rejectEmployeeId">
+        <p class="small text-muted mb-2">Specify the reason for rejecting <strong id="rejectEmployeeName" class="text-dark"></strong>:</p>
+        <textarea id="rejectReason" class="form-control" rows="3" placeholder="Enter reason for rejection..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal" style="border-radius: 8px; font-weight: 600;">Cancel</button>
+        <button type="button" class="btn btn-sm btn-danger fw-bold px-4" id="btnConfirmReject" onclick="submitRejection()" style="border-radius: 8px;">Confirm Reject</button>
+      </div>
     </div>
+  </div>
 </div>
 @endsection
 
@@ -242,30 +344,72 @@ let allEmployees = [];
 let currentFilter = 'pending';
 const csrfToken = $('meta[name="csrf-token"]').attr('content');
 
+function getInitials(name) {
+    if (!name) return 'E';
+    const parts = name.trim().split(/\s+/);
+    return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+}
+
+function updateFilterBadge() {
+    let count = 0;
+    if ($('#filterStatus').val() !== 'pending') count++;
+    if ($('#filterDepartment').val()) count++;
+    if ($('#filterBranch').val()) count++;
+    if (count > 0) {
+        $('#filterCountBadge').text(count).show();
+    } else {
+        $('#filterCountBadge').hide();
+    }
+}
+
 $(document).ready(function() {
     $('#filterStatus').val('pending');
+    updateFilterBadge();
     loadApprovals();
 
+    $('#toggleFilterBtn').on('click', function() {
+        $('#filterDrawer').slideToggle(200);
+    });
+
     $('#employeeSearch').on('keyup', filterLocal);
+    $('#filterDepartment, #filterBranch').on('change', function() {
+        updateFilterBadge();
+        filterLocal();
+    });
+
     $('#filterStatus').on('change', function() {
+        updateFilterBadge();
         setFilterStatus($(this).val());
+    });
+
+    $('#resetFiltersBtn').on('click', function() {
+        $('#employeeSearch').val('');
+        $('#filterDepartment').val('');
+        $('#filterBranch').val('');
+        setFilterStatus('pending');
+        updateFilterBadge();
+    });
+
+    $('#btnRefreshEmployees').on('click', function() {
+        loadApprovals();
     });
 });
 
 function setFilterStatus(status, el) {
     currentFilter = status;
     $('#filterStatus').val(status);
-    $('.summary-card').removeClass('active-tab');
+    updateFilterBadge();
+    $('.sm-kpi-card').removeClass('active-tab');
     if (el) {
         $(el).addClass('active-tab');
     } else {
-        $(`.summary-card[data-status="${status}"]`).addClass('active-tab');
+        $(`.sm-kpi-card[data-status="${status}"]`).addClass('active-tab');
     }
     loadApprovals();
 }
 
 function loadApprovals() {
-    $('#approvalsTableBody').html('<tr><td colspan="10" class="text-center py-4 text-muted">Loading approvals...</td></tr>');
+    $('#approvalsTableBody').html('<tr><td colspan="9" class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>Loading employee approvals...</td></tr>');
 
     $.get("{{ route('employees.approvals.fetch') }}", { status: currentFilter }, function(res) {
         if (res.success) {
@@ -276,74 +420,102 @@ function loadApprovals() {
                 $('#countApproved').text(res.counts.approved || 0);
                 $('#countRejected').text(res.counts.rejected || 0);
             }
-            renderTable(allEmployees);
+            filterLocal();
         } else {
-            $('#approvalsTableBody').html('<tr><td colspan="10" class="text-center py-4 text-danger">Failed to load data.</td></tr>');
+            $('#approvalsTableBody').html('<tr><td colspan="9" class="text-center py-5 text-danger">Failed to load data.</td></tr>');
         }
     }).fail(function() {
-        $('#approvalsTableBody').html('<tr><td colspan="10" class="text-center py-4 text-danger">Failed to load data.</td></tr>');
+        $('#approvalsTableBody').html('<tr><td colspan="9" class="text-center py-5 text-danger">Failed to load data.</td></tr>');
     });
 }
 
 function filterLocal() {
     const q = ($('#employeeSearch').val() || '').toLowerCase();
+    const deptId = $('#filterDepartment').val();
+    const branchId = $('#filterBranch').val();
+
     const filtered = allEmployees.filter(emp => {
-        return (emp.name && emp.name.toLowerCase().includes(q)) ||
-               (emp.employee_code && emp.employee_code.toLowerCase().includes(q)) ||
-               (emp.email && emp.email.toLowerCase().includes(q)) ||
-               (emp.phone && emp.phone.toLowerCase().includes(q));
+        const matchQuery = !q ||
+            (emp.name && emp.name.toLowerCase().includes(q)) ||
+            (emp.employee_code && emp.employee_code.toLowerCase().includes(q)) ||
+            (emp.email && emp.email.toLowerCase().includes(q)) ||
+            (emp.phone && emp.phone.toLowerCase().includes(q));
+
+        const matchDept = !deptId || String(emp.department_id || '') === String(deptId);
+        const matchBranch = !branchId || String(emp.branch_id || '') === String(branchId);
+
+        return matchQuery && matchDept && matchBranch;
     });
     renderTable(filtered);
 }
 
 function renderTable(rows) {
     if (!rows || rows.length === 0) {
-        $('#approvalsTableBody').html('<tr><td colspan="10" class="text-center py-4 text-muted">No requests found.</td></tr>');
+        $('#approvalsTableBody').html('<tr><td colspan="9" class="text-center py-5 text-muted">No employee approval requests found.</td></tr>');
         return;
     }
 
     let html = '';
     rows.forEach(emp => {
         const appStatus = (emp.approval_status || 'pending').toLowerCase();
-        let badgeHtml = '';
+        let badgeHtml = '<span class="soft-pill is-pending">Pending</span>';
         if (appStatus === 'approved') {
-            badgeHtml = '<span class="badge-active">Approved</span>';
+            badgeHtml = '<span class="soft-pill is-approved">Approved</span>';
         } else if (appStatus === 'rejected') {
-            badgeHtml = '<span class="badge-rejected">Rejected</span>';
-        } else {
-            badgeHtml = '<span class="badge-pending">Pending</span>';
+            badgeHtml = '<span class="soft-pill is-rejected">Rejected</span>';
         }
 
-        let approvedInfo = '-';
-        if (emp.approval_status === 'approved') {
+        let approvedInfo = '<span class="text-muted small">-</span>';
+        if (appStatus === 'approved') {
             const approverName = emp.approver ? emp.approver.name : 'Admin';
-            const dateStr = emp.approved_at ? new Date(emp.approved_at).toLocaleDateString() : '';
-            approvedInfo = `<div class="fw-bold">${approverName}</div><div class="text-muted" style="font-size:10px;">${dateStr}</div>`;
+            const dateStr = emp.approved_at ? new Date(emp.approved_at).toLocaleDateString('en-IN') : '';
+            approvedInfo = `<div class="fw-bold text-dark" style="font-size: 12.5px;">${escapeHtml(approverName)}</div><div class="text-muted" style="font-size: 11px;">${escapeHtml(dateStr)}</div>`;
         }
 
-        let actionBtns = '-';
+        const deptName = (emp.department_relation && emp.department_relation.name) || emp.department || '-';
+        const desigName = (emp.designation_relation && emp.designation_relation.title) || emp.designation || '-';
+        const branchName = (emp.branch && emp.branch.name) ? emp.branch.name : '';
+        const docsCount = emp.documents_count || 0;
+
+        let actionBtns = '<span class="text-muted small">-</span>';
         if (appStatus !== 'approved') {
             actionBtns = `
-                <button class="btn-approve me-1" id="btn-approve-${emp.id}" onclick="approveEmployee(${emp.id}, '${escapeHtml(emp.name)}', this)">Approve</button>
-                <button class="btn-reject" id="btn-reject-${emp.id}" onclick="openRejectModal(${emp.id}, '${escapeHtml(emp.name)}')">Reject</button>
+                <div class="d-inline-flex gap-1">
+                    <button type="button" class="proj-act-btn is-approve" id="btn-approve-${emp.id}" onclick="approveEmployee(${emp.id}, '${escapeHtml(emp.name)}', this)" title="Approve">
+                        <i class="bi bi-check-lg"></i>
+                    </button>
+                    <button type="button" class="proj-act-btn is-delete" id="btn-reject-${emp.id}" onclick="openRejectModal(${emp.id}, '${escapeHtml(emp.name)}')" title="Reject">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
             `;
         }
 
         html += `
             <tr>
-                <td style="vertical-align: middle;"><strong>${escapeHtml(emp.employee_code || '')}</strong></td>
-                <td style="vertical-align: middle;">
-                    <strong>${escapeHtml(emp.name || '')}</strong>
-                    <div class="text-muted" style="font-size:11px;">${escapeHtml(emp.email || '')}</div>
+                <td class="ps-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="emp-avatar">${getInitials(emp.name)}</span>
+                        <div>
+                            <div class="fw-bold text-dark" style="font-size: 13px;">${escapeHtml(emp.name || '')}</div>
+                            <div class="text-muted" style="font-size: 11px;">${escapeHtml(emp.employee_code || '-')} ${branchName ? '• ' + escapeHtml(branchName) : ''}</div>
+                        </div>
+                    </div>
                 </td>
-                <td style="vertical-align: middle;">${escapeHtml(emp.phone || '-')}</td>
-                <td style="vertical-align: middle;">${escapeHtml((emp.department_relation && emp.department_relation.name) || emp.department || '-')}</td>
-                <td style="vertical-align: middle;">${escapeHtml((emp.designation_relation && emp.designation_relation.title) || emp.designation || '-')}</td>
-                <td style="vertical-align: middle;">${emp.date_of_joining ? emp.date_of_joining.toString().substring(0, 10) : '-'}</td>
-                <td style="vertical-align: middle;">${badgeHtml}</td>
-                <td style="vertical-align: middle;">${approvedInfo}</td>
-                <td style="vertical-align: middle;" class="text-danger small">${escapeHtml(emp.rejection_reason || '-')}</td>
-                <td style="vertical-align: middle;">${actionBtns}</td>
+                <td>
+                    <div style="font-size: 12px; color: #334155;">${escapeHtml(emp.email || '-')}</div>
+                    <div class="text-muted" style="font-size: 11px;">${escapeHtml(emp.phone || '-')}</div>
+                </td>
+                <td>
+                    <div class="fw-semibold text-dark" style="font-size: 12.5px;">${escapeHtml(deptName)}</div>
+                    <div class="text-muted" style="font-size: 11px;">${escapeHtml(desigName)}</div>
+                </td>
+                <td><span style="font-size: 12.5px; color: #475569;">${emp.date_of_joining ? escapeHtml(emp.date_of_joining.toString().substring(0, 10)) : '-'}</span></td>
+                <td><span class="soft-pill is-docs"><i class="bi bi-file-earmark-text"></i> ${docsCount}</span></td>
+                <td>${badgeHtml}</td>
+                <td>${approvedInfo}</td>
+                <td class="text-danger small">${escapeHtml(emp.rejection_reason || '-')}</td>
+                <td class="text-end pe-3">${actionBtns}</td>
             </tr>
         `;
     });
@@ -356,7 +528,7 @@ function approveEmployee(id, name, btnEl) {
     const $rejectBtn = $(`#btn-reject-${id}`);
     const originalText = $btn.html();
 
-    $btn.prop('disabled', true).html('<i class="bi bi-arrow-repeat spin me-1"></i>Approving...');
+    $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
     $rejectBtn.prop('disabled', true);
 
     $.post(`{{ url('/employees') }}/${id}/approve`, { _token: csrfToken }, function(res) {
@@ -395,7 +567,7 @@ function submitRejection() {
         return;
     }
 
-    $submitBtn.prop('disabled', true).html('<i class="bi bi-arrow-repeat spin me-1"></i>Rejecting...');
+    $submitBtn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Rejecting...');
 
     $.post(`{{ url('/employees') }}/${id}/reject`, { _token: csrfToken, reason: reason }, function(res) {
         if (res.success) {
@@ -414,8 +586,9 @@ function submitRejection() {
 }
 
 function showAlert(type, msg) {
-    let alertHtml = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">
-        ${msg}
+    const icon = type === 'success' ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill';
+    const alertHtml = `<div class="alert alert-${type} alert-dismissible fade show border-0 shadow-sm mb-3" role="alert" style="border-radius: 10px; font-size: 13px;">
+        <i class="bi ${icon} me-2"></i>${escapeHtml(msg)}
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>`;
     $('#alertBox').html(alertHtml);
@@ -423,13 +596,13 @@ function showAlert(type, msg) {
 }
 
 function escapeHtml(text) {
-    if (!text) return '';
+    if (text === null || text === undefined) return '';
     return text.toString()
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
 }
 </script>
 @endpush

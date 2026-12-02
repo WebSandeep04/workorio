@@ -37,10 +37,20 @@ class UnlockAttendanceController extends Controller
             ->leftJoin('users', 'attendance_unlock_logs.unlocked_by', '=', 'users.id')
             ->select('attendance_unlock_logs.*', 'users.name as unlocked_by_name');
 
-        if ($request->search) {
+        if ($request->filled('search')) {
             $searchTerm = $request->search;
-            $query->where('attendance_unlock_logs.reason', 'like', "%{$searchTerm}%")
+            $query->where(function ($q) use ($searchTerm) {
+                $q->where('attendance_unlock_logs.reason', 'like', "%{$searchTerm}%")
                   ->orWhere('users.name', 'like', "%{$searchTerm}%");
+            });
+        }
+
+        if ($request->filled('from_date')) {
+            $query->whereDate('attendance_unlock_logs.unlock_date', '>=', $request->from_date);
+        }
+
+        if ($request->filled('to_date')) {
+            $query->whereDate('attendance_unlock_logs.unlock_date', '<=', $request->to_date);
         }
 
         $logs = $query->orderBy('attendance_unlock_logs.created_at', 'desc')->paginate(20);
@@ -57,7 +67,17 @@ class UnlockAttendanceController extends Controller
             ];
         });
 
-        return response()->json($logs);
+        $thisMonthCount = DB::table('attendance_unlock_logs')
+            ->whereMonth('created_at', now()->month)
+            ->whereYear('created_at', now()->year)
+            ->count();
+
+        $lockedDatesCount = Attendance::where('is_locked', 1)->distinct('date')->count('date');
+
+        return response()->json(array_merge($logs->toArray(), [
+            'this_month_count' => $thisMonthCount,
+            'locked_dates_count' => $lockedDatesCount,
+        ]));
     }
 
     public function unlock($id)

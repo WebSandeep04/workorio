@@ -13,10 +13,11 @@
 
   #addLeadModal .modal-header,
   #addProspectusModal .modal-header {
-    background: #FFFFFF !important;
-    color: #09090B;
-    border-bottom: 1px solid #F1F5F9;
-    padding: 16px 22px;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    border-bottom: none !important;
+    border-radius: 14px 14px 0 0 !important;
+    padding: 11px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -24,9 +25,9 @@
 
   #addLeadModal .modal-title,
   #addProspectusModal .modal-title {
-    font-size: 15px;
+    font-size: 15.5px;
     font-weight: 700;
-    color: #09090B;
+    color: #FFFFFF !important;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -35,15 +36,15 @@
 
   #addLeadModal .modal-title i,
   #addProspectusModal .modal-title i {
-    color: #434AFA;
+    color: #FFFFFF !important;
     font-size: 16px;
   }
 
   #addLeadModal .btn-close,
   #addProspectusModal .btn-close {
-    opacity: 0.55;
+    opacity: 0.85;
     transition: opacity 0.15s ease;
-    filter: none;
+    filter: brightness(0) invert(1) !important;
   }
 
   #addLeadModal .btn-close:hover,
@@ -152,18 +153,36 @@
   }
 
   .blur-active {
-    filter: blur(2px);
-    transition: filter 0.2s ease;
-    pointer-events: none;
+    filter: blur(6px) saturate(160%) brightness(0.88) !important;
+    opacity: 0.65 !important;
+    transition: filter 0.25s ease, opacity 0.25s ease !important;
+    pointer-events: none !important;
+  }
+
+  #addLeadModal .modal-content {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+    overflow: hidden;
   }
 
   #addProspectusModal .modal-content {
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 30px 60px -12px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.5) !important;
     filter: none !important;
-    pointer-events: auto;
+    pointer-events: auto !important;
+    overflow: hidden;
   }
 
   .modal-backdrop.show {
-    background-color: rgba(15, 23, 42, 0.55);
+    background-color: rgba(15, 23, 42, 0.45) !important;
+    backdrop-filter: blur(8px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(150%) !important;
   }
 </style>
 @endpush

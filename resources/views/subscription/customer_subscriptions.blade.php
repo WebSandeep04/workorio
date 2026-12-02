@@ -31,47 +31,42 @@
   .filterBox {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    background: #434AFA;
-    padding: 0.75rem;
-    color: white;
-    border-radius: 5px;
-    flex-wrap: wrap;
-    box-shadow: 0 2px 10px rgba(67, 74, 250, 0.3);
-    margin-bottom: 0.5rem;
-    border: 1px solid #434AFA;
-    font-family: Montserrat, sans-serif;
+    gap: 0.75rem;
+    background: #FFFFFF;
+    padding: 14px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    margin-bottom: 14px;
+    border: 1px solid #E2E8F0;
   }
 
   .filterBox .form-label-modern {
-    color: white;
+    color: #475569;
     font-weight: 600;
     margin-bottom: 0.25rem;
     display: flex;
     align-items: center;
-    gap: 0.25rem;
-    font-size: 10px;
-    font-family: Montserrat, sans-serif;
+    gap: 0.35rem;
+    font-size: 11.5px;
   }
 
   .filterBox .form-control-modern {
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    border-radius: 6px;
-    padding: 0.35rem 0.5rem;
-    background: rgba(255, 255, 255, 0.98);
-    color: #000;
-    transition: all 0.3s ease;
-    font-size: 10px;
-    font-family: Montserrat, sans-serif;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 0.35rem 0.6rem;
+    background: #FFFFFF;
+    color: #0F172A;
+    transition: all 0.2s ease;
+    font-size: 12.5px;
+    width: 100%;
   }
 
   .filterBox .form-control-modern:focus {
     outline: none;
-    border-color: #fff;
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
-    transform: translateY(-1px);
-    color: #000;
+    border-color: #1D74F9;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
+    color: #0F172A;
   }
 
   .table-search {
@@ -585,10 +580,10 @@
 
 <!-- Edit Subscription Modal -->
 <div class="modal fade" id="editSubscriptionModal" tabindex="-1" aria-labelledby="editSubscriptionModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header text-white" style="border-radius:0;background-color:#434afa;">
-        <h5 class="modal-title" id="editSubscriptionModalLabel">Edit Subscription</h5>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 16px; border: 1px solid #E2E8F0; overflow: hidden; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);">
+      <div class="modal-header text-white" style="border-radius: 16px 16px 0 0; background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); padding: 14px 20px;">
+        <h5 class="modal-title fw-bold" id="editSubscriptionModalLabel"><i class="bi bi-pencil-square me-2"></i>Edit Subscription</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
@@ -710,9 +705,9 @@
           </div>
         </form>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary" id="updateSubscriptionBtn">Update Subscription</button>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-light border" data-bs-dismiss="modal" style="border-radius: 8px;">Close</button>
+        <button type="button" class="btn text-white fw-bold shadow-sm" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px; padding: 7px 20px;" id="updateSubscriptionBtn">Update Subscription</button>
       </div>
     </div>
   </div>
@@ -720,11 +715,11 @@
 
 <!-- View Subscription Modal -->
 <div class="modal fade" id="viewSubscriptionModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Subscription Details</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 16px; border: 1px solid #E2E8F0; overflow: hidden; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);">
+      <div class="modal-header text-white" style="border-radius: 16px 16px 0 0; background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); padding: 14px 20px;">
+        <h5 class="modal-title fw-bold"><i class="bi bi-info-circle me-2"></i>Subscription Details</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
         <div class="mb-3">

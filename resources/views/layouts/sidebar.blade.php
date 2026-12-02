@@ -14,6 +14,25 @@
             </a>
         </div>
 
+        <!-- Hostinger-Style Sidebar Quick Menu Search -->
+        <div class="sidebar-search-wrap" id="sidebarSearchWrap">
+            <button type="button" class="sidebar-search-collapsed-btn" id="sidebarSearchExpandBtn" title="Search menu" aria-label="Search menu">
+                <i class="bi bi-search"></i>
+            </button>
+            <div class="sidebar-search-box">
+                <i class="bi bi-search sidebar-search-icon" aria-hidden="true"></i>
+                <input type="text"
+                       id="sidebarMenuSearch"
+                       class="sidebar-search-input"
+                       placeholder="Search"
+                       autocomplete="off"
+                       aria-label="Search sidebar menu">
+                <button type="button" class="sidebar-search-clear" id="sidebarSearchClear" aria-label="Clear search" style="display:none;">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                </button>
+            </div>
+        </div>
+
         @php
             $connectionName = \Illuminate\Support\Facades\DB::getDefaultConnection();
             $isMasterConnection = $connectionName === 'mysql';
@@ -73,18 +92,17 @@
         <!-- Navigation Scrollable Area (Accordion: Only 1 Hub Open at a time) -->
         <nav class="side-items" id="sidebarNavAccordion">
             
-            <!-- General Section -->
-            <div class="menu-group">
-                <span class="group-label">General</span>
+            <!-- Primary Top Link (Dashboard / Tenant Management) -->
+            <div class="menu-group sidebar-primary-group">
                 @if($isLoggedIn && !$isSuperAdmin)
-                    <a href="{{ url('/dashboard') }}" class="sidebar-nav-item {{ request()->is('dashboard') ? 'active' : '' }}" title="Dashboard">
+                    <a href="{{ url('/dashboard') }}" class="sidebar-nav-item {{ request()->is('dashboard') ? 'active' : '' }}" title="Dashboard" data-nav-label="dashboard home overview">
                         <i class="bi bi-grid-1x2 nav-icon"></i>
                         <span class="nav-text">Dashboard</span>
                     </a>
                 @endif
 
                 @if($isSuperAdmin)
-                    <a href="{{ route('tenant') }}" class="sidebar-nav-item {{ request()->routeIs('tenant') ? 'active' : '' }}" title="Tenant Management">
+                    <a href="{{ route('tenant') }}" class="sidebar-nav-item {{ request()->routeIs('tenant') ? 'active' : '' }}" title="Tenant Management" data-nav-label="tenant management">
                         <i class="bi bi-buildings nav-icon"></i>
                         <span class="nav-text">Tenant Management</span>
                     </a>
@@ -117,57 +135,91 @@
                 @php
                     $isThisHubOpen = ($activeHubKey === $hub['key']);
                 @endphp
-                <div class="menu-group hub-group-accordion">
+                <div class="menu-group hub-group-accordion" data-hub-label="{{ strtolower($hub['title']) }}">
                     <!-- Hub Accordion Trigger Header -->
                     <button class="hub-header-trigger d-flex align-items-center justify-content-between w-100 {{ $isThisHubOpen ? '' : 'collapsed' }}" 
                             type="button" 
                             data-bs-toggle="collapse" 
                             data-bs-target="#hub_collapse_{{ $hub['key'] }}" 
-                            aria-expanded="{{ $isThisHubOpen ? 'true' : 'false' }}">
-                        <span class="d-flex align-items-center gap-2 overflow-hidden">
-                            <i class="{{ $hub['icon'] ?? 'bi bi-grid' }} hub-icon" title="{{ $hub['title'] }}"></i>
+                            aria-expanded="{{ $isThisHubOpen ? 'true' : 'false' }}"
+                            title="{{ $hub['title'] }}">
+                        <span class="hub-trigger-left">
+                            <i class="{{ $hub['icon'] ?? 'bi bi-grid' }} hub-icon" aria-hidden="true"></i>
                             <span class="group-label m-0 p-0">{{ $hub['title'] }}</span>
                         </span>
-                        <i class="bi bi-chevron-down hub-chevron"></i>
+                        <i class="bi bi-chevron-right hub-chevron" aria-hidden="true"></i>
                     </button>
 
                     <!-- Hub Body Container (data-bs-parent ensures only 1 hub stays open) -->
                     <div class="collapse hub-collapse-body {{ $isThisHubOpen ? 'show' : '' }}" 
                          id="hub_collapse_{{ $hub['key'] }}" 
                          data-bs-parent="#sidebarNavAccordion">
-                        <div class="pt-2 d-flex flex-column gap-1">
+                        <div class="hub-nav-list">
                             @foreach($hub['sections'] as $section)
                                 @if(isset($section['route']))
-                                    <a href="{{ route($section['route']) }}" class="sidebar-nav-item {{ request()->routeIs($section['route']) ? 'active' : '' }}" title="{{ $section['title'] }}">
+                                    <a href="{{ route($section['route']) }}" class="sidebar-nav-item {{ request()->routeIs($section['route']) ? 'active' : '' }}" title="{{ $section['title'] }}" data-nav-label="{{ strtolower($section['title']) }}">
                                         <i class="{{ $section['icon'] }} nav-icon"></i>
                                         <span class="nav-text">{{ $section['title'] }}</span>
                                     </a>
                                 @else
                                     @php
+                                        $isLmsHubRoute = request()->routeIs('alldata', 'lms.hub');
+                                        $activeLmsRoute = null;
+                                        if ($isLmsHubRoute && ($section['key'] ?? '') === 'crm') {
+                                            $qTab = request()->query('tab', 'leads');
+                                            $qScope = request()->query('scope', 'all');
+                                            $qKpi = request()->query('kpi', 'all');
+                                            $qExtMode = request()->query('mode', request()->query('ext_mode', 'active'));
+                                            if ($qTab === 'external') {
+                                                $activeLmsRoute = ($qExtMode === 'junk') ? 'indiamart.junk.index' : 'indiamart.index';
+                                            } elseif ($qTab === 'quotations') {
+                                                $activeLmsRoute = 'quotation';
+                                            } elseif ($qTab === 'payments') {
+                                                $activeLmsRoute = 'payment-followup';
+                                            } else {
+                                                if ($qKpi === 'today_followups') {
+                                                    $activeLmsRoute = 'followup';
+                                                } elseif ($qScope === 'my') {
+                                                    $activeLmsRoute = 'myleads';
+                                                } elseif ($qScope === 'team') {
+                                                    $activeLmsRoute = 'teamleads';
+                                                } elseif ($qScope === 'assigned') {
+                                                    $activeLmsRoute = 'assignedleads';
+                                                } else {
+                                                    $activeLmsRoute = 'alldata';
+                                                }
+                                            }
+                                        }
                                         $sectionHasActive = collect($section['items'] ?? [])->contains(function ($item) {
                                             return isset($item['route']) && request()->routeIs($item['route']);
                                         });
                                     @endphp
-                                    <div class="menu-accordion">
+                                    <div class="menu-accordion" data-section-label="{{ strtolower($section['title']) }}">
                                         <button class="sidebar-nav-item sidebar-collapse-trigger {{ $sectionHasActive ? 'active-parent' : '' }} {{ $sectionHasActive ? '' : 'collapsed' }}" 
                                                 type="button" 
                                                 data-bs-toggle="collapse" 
                                                 data-bs-target="#menu_{{ $section['key'] }}" 
-                                                aria-expanded="{{ $sectionHasActive ? 'true' : 'false' }}">
+                                                aria-expanded="{{ $sectionHasActive ? 'true' : 'false' }}"
+                                                title="{{ $section['title'] }}">
                                             <i class="{{ $section['icon'] }} nav-icon"></i>
                                             <span class="nav-text">{{ $section['title'] }}</span>
                                             <i class="bi bi-chevron-right chevron-icon"></i>
                                         </button>
                                         <div class="collapse sub-nav-collapse {{ $sectionHasActive ? 'show' : '' }}" id="menu_{{ $section['key'] }}">
-                                            @foreach($section['items'] as $item)
-                                                @php
-                                                    $itemActive = isset($item['route']) && request()->routeIs($item['route']);
-                                                @endphp
-                                                <a href="{{ route($item['route']) }}" class="sub-nav-item {{ $itemActive ? 'active' : '' }}" title="{{ $item['tooltip'] ?? $item['title'] }}">
-                                                    <span class="sub-nav-dot"></span>
-                                                    <span class="sub-nav-text">{{ $item['title'] }}</span>
-                                                </a>
-                                            @endforeach
+                                            <div class="sub-nav-list">
+                                                @foreach($section['items'] as $item)
+                                                    @php
+                                                        if ($isLmsHubRoute && ($section['key'] ?? '') === 'crm' && $activeLmsRoute) {
+                                                            $itemActive = isset($item['route']) && ($item['route'] === $activeLmsRoute);
+                                                        } else {
+                                                            $itemActive = isset($item['route']) && request()->routeIs($item['route']);
+                                                        }
+                                                    @endphp
+                                                    <a href="{{ route($item['route']) }}" class="sub-nav-item {{ $itemActive ? 'active' : '' }}" title="{{ $item['tooltip'] ?? $item['title'] }}" data-nav-label="{{ strtolower($item['title']) }}" data-nav-route="{{ $item['route'] ?? '' }}">
+                                                        <span class="sub-nav-text">{{ $item['title'] }}</span>
+                                                    </a>
+                                                @endforeach
+                                            </div>
                                         </div>
                                     </div>
                                 @endif
@@ -176,6 +228,11 @@
                     </div>
                 </div>
             @endforeach
+
+            <div class="sidebar-search-empty" id="sidebarSearchEmpty" style="display:none;">
+                <i class="bi bi-search"></i>
+                <span>No menu items found</span>
+            </div>
 
         </nav>
 

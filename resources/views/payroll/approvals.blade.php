@@ -4,320 +4,292 @@
 @section('page_title', 'Payroll Approvals')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
-
-  body { font-family: 'Montserrat', sans-serif !important; background-color: #f4f5f7; }
-  .container-fluid { padding: 0.5rem; }
-
-  /* Summary Cards */
-  .summary-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
+  .payroll-workspace,
+  .lms-top-bar,
+  .modal {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
 
-  .summary-card {
-    background: #ffffff;
-    border: 1px solid #eef0f3;
-    border-radius: 4px;
-    padding: 0.5rem 0.75rem;
+  .payroll-workspace {
+    padding: 0 1.25rem 2rem;
+    color: #0F172A;
+  }
+
+  /* ── KPI Summary Cards ── */
+  .sm-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .sm-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 13px 16px;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    gap: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
-
-  .summary-card:hover {
+  .sm-kpi-card.is-clickable { cursor: pointer; }
+  .sm-kpi-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0px 8px 8px 0px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
   }
-
-  .summary-card.active-card {
-    border: 2px solid #434AFA;
-    background-color: #f8f9ff;
+  .sm-kpi-card.active-card {
+    border-color: #1D74F9;
+    box-shadow: 0 0 0 2px rgba(29, 116, 249, 0.16);
   }
-
-  .summary-card-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    display: inline-flex;
+  .sm-kpi-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 18px;
     flex-shrink: 0;
   }
 
-  .summary-card-icon i {
-    font-size: 1.15rem;
-    color: white;
-  }
-
-  .icon-blue { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-  .icon-amber { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
-  .icon-green { background: linear-gradient(135deg, #10b981, #34d399); }
-
-  .summary-card-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
-    min-width: 0;
-  }
-
-  .summary-card-label {
-    font-size: 9px;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 0.15rem;
-    color: #4b5563;
-  }
-
-  .summary-card-value {
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-
-  /* Filter Box */
-  .filterBox {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    background: #434AFA;
-    padding: 0.75rem;
-    color: #fff;
-    border-radius: 4px;
-    margin-bottom: 0.5rem;
-    box-shadow: 0 2px 10px rgba(67, 74, 250, 0.25);
-  }
-
-  .filterBox .form-label-modern {
-    color: #fff;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-    display: flex;
+  .soft-pill {
+    display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 6px;
     font-size: 11px;
-  }
-
-  .filterBox .form-control-modern, .filterBox .form-select-modern {
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    border-radius: 2px;
-    padding: 0.35rem 0.5rem;
-    background: rgba(255, 255, 255, 0.98);
-    color: #000;
-    transition: all 0.3s ease;
-    font-size: 11px;
-    width: 100%;
-  }
-
-  .filterBox .form-control-modern:focus, .filterBox .form-select-modern:focus {
-    outline: none;
-    background: #fff;
-    border-color: #fff;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
-  }
-
-  /* Data Table Card */
-  .modern-card { padding: 0; margin-bottom: 0.5rem; }
-  .data-table-card {
-    border-radius: 5px;
-    border: 1px solid #f2f4f7;
-    background: #fff;
-    box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
-    overflow: hidden;
-  }
-  .table-scroll { width: 100%; overflow-x: auto; padding: 0.5rem 0.75rem 1rem; }
-
-  .custom-table {
-    border-collapse: separate;
-    border-spacing: 0;
-    width: 100%;
-    font-size: 0.85rem;
-    background: transparent;
-    table-layout: auto;
-    min-width: 100%;
-  }
-
-  .custom-table thead th {
-    background: #fff;
-    color: #000;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     font-weight: 700;
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-    border-bottom: 1px solid #f1f3f5;
-    font-family: Montserrat;
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
-    white-space: nowrap;
   }
+  .soft-pill.is-pending  { background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; }
+  .soft-pill.is-approved { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
 
-  .custom-table tbody td {
-    font-size: 0.85rem;
-    padding: 0.65rem 0.75rem;
-    color: #000;
-    border-bottom: 1px solid #f4f4f6;
-    text-align: left;
-    background: transparent;
-    font-family: Montserrat;
-    white-space: nowrap;
-  }
-
-  .custom-table tbody tr:hover { background: #f8f9ff; }
-
-  /* Badges */
-  .badge-status { font-weight: 600; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 4px; }
-  .badge-pending { background: #fef3c7; color: #d97706; }
-  .badge-approved { background: #d1fae5; color: #059669; }
-
-  /* Action Buttons */
-  .btn-approve {
-    background: #10B981;
-    color: white;
-    border: none;
-    padding: 0.3rem 0.75rem;
-    border-radius: 3px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
-  }
-  .btn-approve:hover { background: #059669; color: white; }
-
-  .btn-view-details {
-    background: #434AFA;
-    color: white;
-    border: none;
-    padding: 0.3rem 0.75rem;
-    border-radius: 3px;
-    font-size: 0.8rem;
-    font-weight: 600;
+  .btn-saas-view {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1D74F9;
+    background: #EFF6FF;
+    border: 1px solid #DBEAFE;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    transition: all 0.15s ease;
   }
-  .btn-view-details:hover { background: #3538d4; color: white; }
+  .btn-saas-view:hover { background: #1D74F9; color: #FFFFFF; }
 
-  /* Pagination */
+  .btn-saas-approve {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: opacity 0.15s ease;
+  }
+  .btn-saas-approve:hover { opacity: 0.9; color: #FFFFFF; }
+
   .pagination .page-link {
-    color: #434afa;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
-    padding: 0.25rem 0.5rem;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    padding: 4px 10px;
     margin: 0 2px;
-    font-size: 11px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
   }
   .pagination .page-item.active .page-link {
-    background: #434afa;
-    border-color: #434afa;
-    color: white;
+    background: #1D74F9;
+    border-color: #1D74F9;
+    color: #FFFFFF;
   }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2">
+<div class="container-fluid payroll-workspace">
+  <div id="alertBox"></div>
 
-  <!-- Summary Cards -->
-  <div class="summary-cards">
-    <div class="summary-card active-card" data-status="all" onclick="filterByStatus('all', this)">
-      <div class="summary-card-icon icon-blue">
+  <!-- Workspace Breadcrumb & Header Bar -->
+  <div class="lms-top-bar mb-3">
+    <div class="lms-title-group">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge" style="background: rgba(29, 116, 249, 0.08); color: #1D74F9; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">SalesHub / Workforce</span>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <a href="{{ route('payroll.process.index') }}" style="color: #64748B; text-decoration: none; font-weight: 600; font-size: 12px;">Payroll</a>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <span style="color: #0F172A; font-size: 12px; font-weight: 700;">Approvals</span>
+      </div>
+      <h2 style="font-size: 22px; font-weight: 800; margin: 0; color: #0F172A; display: flex; align-items: center; gap: 8px;">
+        <span class="lms-grad-word">Payroll</span>
+        <span>Approvals</span>
+      </h2>
+      <p style="font-size: 13px; color: #64748B; margin: 3px 0 0;">Verify processed salary batches, review net disbursements, and authorize payroll runs.</p>
+    </div>
+
+    <div class="d-flex align-items-center flex-wrap gap-2">
+      <div class="lms-ws-tabs">
+        <a href="{{ route('payroll.attendance.review') }}" class="lms-ws-tab" style="text-decoration: none;">
+          <i class="bi bi-calendar-check"></i>
+          <span>Attendance Review</span>
+        </a>
+        <a href="{{ route('payroll.process.index') }}" class="lms-ws-tab" style="text-decoration: none;">
+          <i class="bi bi-calculator"></i>
+          <span>Process Payroll</span>
+        </a>
+        <a href="{{ route('payroll.approvals') }}" class="lms-ws-tab active" style="text-decoration: none;">
+          <i class="bi bi-cash-stack"></i>
+          <span>Approvals</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live KPI Summary Row -->
+  <div class="sm-kpi-row">
+    <div class="sm-kpi-card is-clickable active-card" data-status="all" onclick="filterByStatus('all', this)">
+      <div class="sm-kpi-icon" style="background: #EFF6FF; color: #1D74F9;">
         <i class="bi bi-stack"></i>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Total Batches</div>
-        <div class="summary-card-value text-dark" id="countTotal">0</div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Total Batches</div>
+        <div style="font-size: 22px; font-weight: 800; color: #0F172A; line-height: 1.2;" id="countTotal">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Matching period runs</div>
       </div>
     </div>
 
-    <div class="summary-card" data-status="pending" onclick="filterByStatus('pending', this)">
-      <div class="summary-card-icon icon-amber">
+    <div class="sm-kpi-card is-clickable" data-status="pending" onclick="filterByStatus('pending', this)">
+      <div class="sm-kpi-icon" style="background: #FFFBEB; color: #D97706;">
         <i class="bi bi-hourglass-split"></i>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Pending Approval</div>
-        <div class="summary-card-value text-warning" id="countPending">0</div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Pending Approval</div>
+        <div style="font-size: 22px; font-weight: 800; color: #D97706; line-height: 1.2;" id="countPending">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Awaiting authorization</div>
       </div>
     </div>
 
-    <div class="summary-card" data-status="approved" onclick="filterByStatus('approved', this)">
-      <div class="summary-card-icon icon-green">
-        <i class="bi bi-check-circle"></i>
+    <div class="sm-kpi-card is-clickable" data-status="approved" onclick="filterByStatus('approved', this)">
+      <div class="sm-kpi-icon" style="background: #ECFDF5; color: #059669;">
+        <i class="bi bi-check-circle-fill"></i>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Approved</div>
-        <div class="summary-card-value text-success" id="countApproved">0</div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Approved Batches</div>
+        <div style="font-size: 22px; font-weight: 800; color: #059669; line-height: 1.2;" id="countApproved">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Finalized salary runs</div>
       </div>
     </div>
-  </div>
 
-  <!-- Filter Box -->
-  <div class="filterBox">
-    <div class="d-flex flex-column">
-      <label class="form-label-modern"><i class="bi bi-calendar-event"></i> Year</label>
-      <select class="form-select-modern" id="filterYear">
-        <option value="">All Years</option>
-        @foreach($years as $yr)
-          <option value="{{ $yr }}" {{ $yr == date('Y') ? 'selected' : '' }}>{{ $yr }}</option>
-        @endforeach
-      </select>
-    </div>
-
-    <div class="d-flex flex-column">
-      <label class="form-label-modern"><i class="bi bi-calendar-month"></i> Month</label>
-      <select class="form-select-modern" id="filterMonth">
-        <option value="">All Months</option>
-        @for($m = 1; $m <= 12; $m++)
-          <option value="{{ $m }}">{{ date('F', mktime(0, 0, 0, $m, 1)) }}</option>
-        @endfor
-      </select>
-    </div>
-
-    <div class="d-flex flex-column">
-      <label class="form-label-modern"><i class="bi bi-filter-circle"></i> Status</label>
-      <select class="form-select-modern" id="filterStatus">
-        <option value="all">All Status</option>
-        <option value="pending">Pending Approval</option>
-        <option value="approved">Approved</option>
-      </select>
-    </div>
-  </div>
-
-  <!-- Table Card -->
-  <div class="modern-card data-table-card">
-    <div class="modern-card-body p-0">
-      <div class="table-scroll">
-        <table class="table custom-table" id="approvalsTable">
-          <thead>
-            <tr>
-              <th>Period</th>
-              <th>Employees Processed</th>
-              <th>Gross Salary</th>
-              <th>Total Deductions</th>
-              <th>Net Salary</th>
-              <th>Status</th>
-              <th>Approved By / On</th>
-              <th class="text-center">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="approvalsTableBody">
-            <tr><td colspan="8" class="text-center py-4 text-muted">Loading payroll approvals...</td></tr>
-          </tbody>
-        </table>
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #FAF5FF; color: #7C3AED;">
+        <i class="bi bi-currency-rupee"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Pending Net Payout</div>
+        <div style="font-size: 22px; font-weight: 800; color: #7C3AED; line-height: 1.2;" id="countPendingAmount">₹0.00</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Total unapproved salary</div>
       </div>
     </div>
   </div>
 
-  <div class="d-flex justify-content-between align-items-center mt-2 px-1">
-    <div class="text-muted small" id="rangeInfo">Showing 0-0 from 0 data</div>
+  <!-- Search & Control Toolbar -->
+  <div class="lms-sub-bar">
+    <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 480px;">
+      <div class="lms-table-search flex-grow-1" style="position: relative;">
+        <i class="bi bi-search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 14px;"></i>
+        <input type="text" id="payrollSearch" placeholder="Search by period, year, or approver..." autocomplete="off" style="width: 100%; height: 38px; padding-left: 38px; padding-right: 12px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; font-size: 13px; color: #1E293B; outline: none;">
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" id="toggleFilterBtn" class="lms-btn-filter" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569; font-size: 13px; font-weight: 600; cursor: pointer;">
+        <i class="bi bi-sliders2"></i> Filters
+        <span id="filterCountBadge" style="display: none; padding: 1px 6px; font-size: 10px; border-radius: 10px; background: #1D74F9; color: #fff; font-weight: 700;">0</span>
+      </button>
+      <button type="button" id="resetFiltersBtn" class="btn btn-sm btn-light border" style="height: 38px; border-radius: 9px; font-size: 12px; font-weight: 600; color: #64748B; padding: 0 12px;">
+        <i class="bi bi-arrow-counterclockwise"></i> Reset
+      </button>
+      <button type="button" id="btnRefreshPayroll" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" style="height: 38px; border-radius: 9px; font-weight: 600; font-size: 12px; padding: 0 12px;">
+        <i class="bi bi-arrow-clockwise"></i> Refresh
+      </button>
+    </div>
+  </div>
+
+  <!-- Collapsible Filter Drawer -->
+  <div id="filterDrawer" class="lms-filter-drawer" style="display: none; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label for="filterYear" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-calendar-event me-1 text-primary"></i> Year</label>
+        <select class="form-select form-select-sm no-nx-select" id="filterYear" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Years</option>
+          @foreach($years as $yr)
+            <option value="{{ $yr }}" {{ $yr == date('Y') ? 'selected' : '' }}>{{ $yr }}</option>
+          @endforeach
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label for="filterMonth" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-calendar-month me-1 text-primary"></i> Month</label>
+        <select class="form-select form-select-sm no-nx-select" id="filterMonth" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Months</option>
+          @for($m = 1; $m <= 12; $m++)
+            <option value="{{ $m }}">{{ date('F', mktime(0, 0, 0, $m, 1)) }}</option>
+          @endfor
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label for="filterStatus" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-filter-circle me-1 text-primary"></i> Status</label>
+        <select class="form-select form-select-sm no-nx-select" id="filterStatus" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="all">All Status</option>
+          <option value="pending">Pending Approval</option>
+          <option value="approved">Approved</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payroll Approvals Table -->
+  <div class="lms-table-wrap">
+    <div class="table-responsive" style="max-height: calc(100vh - 320px); overflow-y: auto;">
+      <table class="table lms-table align-middle m-0" id="approvalsTable">
+        <thead>
+          <tr>
+            <th class="ps-3" style="min-width: 170px;">Payroll Period</th>
+            <th style="width: 135px;">Employees</th>
+            <th style="width: 135px;">Gross Salary</th>
+            <th style="width: 135px;">Deductions</th>
+            <th style="width: 135px;">Net Payable</th>
+            <th style="width: 135px;">Status</th>
+            <th style="min-width: 150px;">Approved By / On</th>
+            <th class="text-end pe-3" style="min-width: 170px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="approvalsTableBody">
+          <tr>
+            <td colspan="8" class="text-center py-5 text-muted">
+              <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>Loading payroll approvals...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 px-1">
+    <div class="text-muted small" id="rangeInfo">Showing 0-0 from 0 entries</div>
     <ul class="pagination mb-0" id="paginationLinks"></ul>
   </div>
 </div>
@@ -325,23 +297,45 @@
 
 @push('scripts')
 <script>
-const monthNames = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const monthNames = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 let currentPage = 1;
+
+function escapeHtml(text) {
+    if (text === null || text === undefined) return '';
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
 
 function showAlert(type, message) {
   const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
-  const alertHtml = `
-    <div class="alert ${alertClass} alert-dismissible fade show position-fixed" style="top: 20px; right: 20px; z-index: 9999; min-width: 300px;">
-      ${message}
+  const icon = type === 'success' ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill';
+  $('#alertBox').html(`
+    <div class="alert ${alertClass} alert-dismissible fade show border-0 shadow-sm mb-3" role="alert" style="border-radius: 10px; font-size: 13px;">
+      <i class="bi ${icon} me-2"></i>${escapeHtml(message)}
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
-  `;
-  $('body').append(alertHtml);
-  setTimeout(() => { $('.alert').alert('close'); }, 4000);
+  `);
+  setTimeout(() => { $('#alertBox .alert').alert('close'); }, 4500);
 }
 
 function formatCurrency(amount) {
   return '₹' + parseFloat(amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function updateFilterBadge() {
+  let count = 0;
+  if ($('#filterYear').val()) count++;
+  if ($('#filterMonth').val()) count++;
+  if ($('#filterStatus').val() && $('#filterStatus').val() !== 'all') count++;
+  if (count > 0) {
+    $('#filterCountBadge').text(count).show();
+  } else {
+    $('#filterCountBadge').hide();
+  }
 }
 
 function fetchApprovals(page = 1) {
@@ -349,93 +343,103 @@ function fetchApprovals(page = 1) {
   const year = $('#filterYear').val();
   const month = $('#filterMonth').val();
   const status = $('#filterStatus').val();
+  const search = $('#payrollSearch').val();
 
   $('#approvalsTableBody').html(`
-    <tr><td colspan="8" class="text-center py-4 text-muted"><i class="bi bi-arrow-repeat spin me-2"></i>Loading payroll approvals...</td></tr>
+    <tr><td colspan="8" class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>Loading payroll approvals...</td></tr>
   `);
 
   $.ajax({
     url: "{{ route('payroll.approvals.fetch') }}",
-    type: "GET",
-    data: { page, year, month, status },
+    type: 'GET',
+    data: { page, year, month, status, search },
     success: function(res) {
       if (!res.success) return;
 
-      // Update counters
       if (res.counts) {
         $('#countTotal').text(res.counts.total || 0);
         $('#countPending').text(res.counts.pending || 0);
         $('#countApproved').text(res.counts.approved || 0);
+        $('#countPendingAmount').text(formatCurrency(res.counts.pending_amount || 0));
       }
 
       if (!res.data || res.data.length === 0) {
         $('#approvalsTableBody').html(`
-          <tr><td colspan="8" class="text-center py-4 text-muted"><i class="bi bi-inbox me-2"></i>No payroll batches found for selected criteria.</td></tr>
+          <tr><td colspan="8" class="text-center py-5 text-muted"><i class="bi bi-inbox me-2"></i>No payroll batches found for selected criteria.</td></tr>
         `);
         $('#paginationLinks').empty();
-        $('#rangeInfo').text('Showing 0-0 from 0 data');
+        $('#rangeInfo').text('Showing 0-0 from 0 entries');
         return;
       }
 
       let rows = '';
       res.data.forEach(p => {
         const rawStatus = (p.status || 'Draft').toLowerCase();
-        let statusBadge = '<span class="badge-status badge-pending">Draft / Pending</span>';
+        let statusBadge = '<span class="soft-pill is-pending">Draft / Pending</span>';
         if (rawStatus === 'approved' || rawStatus === 'finalized') {
-          statusBadge = '<span class="badge-status badge-approved">Approved</span>';
+          statusBadge = '<span class="soft-pill is-approved">Approved</span>';
         }
 
-        let approvedInfo = '-';
+        let approvedInfo = '<span class="text-muted small">-</span>';
         if (p.approved_at) {
           const approverName = p.approver ? p.approver.name : 'Admin';
           const approvedDate = new Date(p.approved_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-          approvedInfo = `<div class="fw-bold">${approverName}</div><div class="text-muted" style="font-size:11px;">${approvedDate}</div>`;
+          approvedInfo = `<div class="fw-bold text-dark" style="font-size: 12.5px;">${escapeHtml(approverName)}</div><div class="text-muted" style="font-size: 11px;">${escapeHtml(approvedDate)}</div>`;
         }
 
         let actions = `
-          <a href="{{ url('payroll/process') }}/${p.id}" class="btn-view-details me-1" title="View Full Report">
+          <a href="{{ url('payroll/process') }}/${p.id}" class="btn-saas-view" title="View Full Report">
             <i class="bi bi-eye"></i> View
           </a>
         `;
 
         if (rawStatus !== 'approved' && rawStatus !== 'finalized') {
           actions += `
-            <button class="btn-approve me-1" onclick="approvePayroll(${p.id}, '${monthNames[p.month]} ${p.year}', this)">
+            <button type="button" class="btn-saas-approve" onclick="approvePayroll(${p.id}, '${escapeHtml(monthNames[p.month] || '')} ${p.year}', this)">
               <i class="bi bi-check-lg"></i> Approve
             </button>
           `;
         }
 
+        const periodLabel = `${monthNames[p.month] || 'Month ' + p.month} ${p.year}`;
         rows += `
           <tr>
-            <td><strong>${monthNames[p.month] || 'Month ' + p.month} ${p.year}</strong></td>
-            <td>${p.details_count || 0} Employees</td>
-            <td class="fw-semibold">${formatCurrency(p.total_gross)}</td>
+            <td class="ps-3">
+              <div class="d-flex align-items-center gap-2">
+                <span class="d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; border-radius: 8px; background: #EFF6FF; color: #1D74F9; border: 1px solid #DBEAFE; font-size: 13px;">
+                  <i class="bi bi-calendar3"></i>
+                </span>
+                <span class="fw-bold text-dark" style="font-size: 13px;">${escapeHtml(periodLabel)}</span>
+              </div>
+            </td>
+            <td><span class="badge bg-light text-dark border" style="font-weight: 700; font-size: 11.5px;">${p.details_count || 0} Staff</span></td>
+            <td class="fw-semibold text-dark">${formatCurrency(p.total_gross)}</td>
             <td class="text-danger fw-semibold">${formatCurrency(p.total_deductions)}</td>
             <td class="text-success fw-bold">${formatCurrency(p.total_net)}</td>
             <td>${statusBadge}</td>
             <td>${approvedInfo}</td>
-            <td class="text-center">${actions}</td>
+            <td class="text-end pe-3"><div class="d-inline-flex gap-1">${actions}</div></td>
           </tr>
         `;
       });
 
       $('#approvalsTableBody').html(rows);
-      $('#rangeInfo').text(`Showing ${res.from || 0}-${res.to || 0} from ${res.total || 0} data`);
+      $('#rangeInfo').text(`Showing ${res.from || 0}-${res.to || 0} from ${res.total || 0} entries`);
       renderPagination(res.current_page, res.last_page);
     },
     error: function() {
       $('#approvalsTableBody').html(`
-        <tr><td colspan="8" class="text-center text-danger py-4">Failed to load payroll approvals.</td></tr>
+        <tr><td colspan="8" class="text-center text-danger py-5">Failed to load payroll approvals.</td></tr>
       `);
     }
   });
 }
 
 function filterByStatus(status, element) {
-  $('.summary-card').removeClass('active-card');
-  $(element).addClass('active-card');
+  $('.sm-kpi-card.is-clickable').removeClass('active-card');
+  if (element) $(element).addClass('active-card');
   $('#filterStatus').val(status);
+  updateFilterBadge();
   fetchApprovals(1);
 }
 
@@ -469,7 +473,7 @@ function approvePayroll(id, period, btnEl) {
   }
 
   const $btn = $(btnEl);
-  $btn.prop('disabled', true).html('<i class="bi bi-arrow-repeat spin"></i>');
+  $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
 
   $.ajax({
     url: `{{ url('payroll/approvals') }}/${id}/approve`,
@@ -493,10 +497,40 @@ function approvePayroll(id, period, btnEl) {
 }
 
 $(document).ready(function() {
+  $('#toggleFilterBtn').on('click', function() {
+    $('#filterDrawer').slideToggle(200);
+  });
+
   $('#filterYear, #filterMonth, #filterStatus').on('change', function() {
+    const statusVal = $('#filterStatus').val() || 'all';
+    $('.sm-kpi-card.is-clickable').removeClass('active-card');
+    $(`.sm-kpi-card.is-clickable[data-status="${statusVal}"]`).addClass('active-card');
+    updateFilterBadge();
     fetchApprovals(1);
   });
 
+  let payrollSearchTimer;
+  $('#payrollSearch').on('keyup', function() {
+    clearTimeout(payrollSearchTimer);
+    payrollSearchTimer = setTimeout(() => fetchApprovals(1), 400);
+  });
+
+  $('#resetFiltersBtn').on('click', function() {
+    $('#payrollSearch').val('');
+    $('#filterYear').val('');
+    $('#filterMonth').val('');
+    $('#filterStatus').val('all');
+    $('.sm-kpi-card.is-clickable').removeClass('active-card');
+    $('.sm-kpi-card.is-clickable[data-status="all"]').addClass('active-card');
+    updateFilterBadge();
+    fetchApprovals(1);
+  });
+
+  $('#btnRefreshPayroll').on('click', function() {
+    fetchApprovals(1);
+  });
+
+  updateFilterBadge();
   fetchApprovals(1);
 });
 </script>

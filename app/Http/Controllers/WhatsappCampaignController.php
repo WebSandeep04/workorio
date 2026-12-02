@@ -44,7 +44,9 @@ class WhatsappCampaignController extends Controller
     {
         $whatsapp_campaign = WhatsappCampaign::findOrFail($id);
         $whatsapp_campaign->load('members');
-        $callingCampaigns = \App\Models\CallingCampaign::orderBy('name')->get();
+        $callingCampaigns = \Illuminate\Support\Facades\Schema::hasTable('calling_campaigns')
+            ? \App\Models\CallingCampaign::orderBy('name')->get()
+            : collect();
         return view('whatsapp_campaigns.show', compact('whatsapp_campaign', 'callingCampaigns'));
     }
 
@@ -223,20 +225,34 @@ class WhatsappCampaignController extends Controller
             'members as failed_count' => function ($query) {
                 $query->where('status', 'Failed');
             }
-        ])->latest();
-        
-        $total = $query->count();
-        $campaigns = $query->paginate(10);
-        
-        $active = WhatsappCampaign::where('status', 'Active')->count();
-        $draft = WhatsappCampaign::where('status', 'Draft')->count();
+        ]);
+
+        if ($request->filled('search')) {
+            $search = trim($request->search);
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->filled('from_date')) {
+            $query->whereDate('created_at', '>=', $request->from_date);
+        }
+
+        if ($request->filled('to_date')) {
+            $query->whereDate('created_at', '<=', $request->to_date);
+        }
+
+        $campaigns = $query->latest()->paginate(10);
 
         return response()->json([
             'campaigns' => $campaigns,
             'summary' => [
-                'total' => $total,
-                'active' => $active,
-                'draft' => $draft
+                'total' => WhatsappCampaign::count(),
+                'active' => WhatsappCampaign::where('status', 'Active')->count(),
+                'completed' => WhatsappCampaign::where('status', 'Completed')->count(),
+                'draft' => WhatsappCampaign::where('status', 'Draft')->count(),
             ]
         ]);
     }

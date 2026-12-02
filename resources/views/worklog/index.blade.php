@@ -151,7 +151,7 @@
                                     <label class="form-label">Time Spent *</label>
                                     <div class="row">
                                         <div class="col-6">
-                                            <input type="number" class="form-control" id="hours" name="hours" min="0" max="24" placeholder="Hours" required>
+                                            <input type="number" class="form-control" id="hours" name="hours" min="0" max="12" placeholder="Hours" oninput="if(this.value>12)this.value=12;if(this.value<0)this.value=0;" required>
                                         </div>
                                         <div class="col-6">
                                             <input type="number" class="form-control" id="minutes" name="minutes" min="0" max="59" placeholder="Minutes" required>

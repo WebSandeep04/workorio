@@ -23,22 +23,36 @@
         return y + '-' + pad2(m + 1) + '-' + pad2(d);
     }
 
+    function toMonthIso(y, m) {
+        return y + '-' + pad2(m + 1);
+    }
+
     function parseIso(str) {
-        if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+        if (!str) return null;
+        if (/^\d{4}-\d{2}$/.test(str)) {
+            const parts = str.split('-').map(Number);
+            const dt = new Date(parts[0], parts[1] - 1, 1);
+            if (dt.getFullYear() !== parts[0] || dt.getMonth() !== parts[1] - 1) return null;
+            return dt;
+        }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
         const parts = str.split('-').map(Number);
         const dt = new Date(parts[0], parts[1] - 1, parts[2]);
         if (dt.getFullYear() !== parts[0] || dt.getMonth() !== parts[1] - 1 || dt.getDate() !== parts[2]) return null;
         return dt;
     }
 
-    function formatDisplay(iso) {
+    function formatDisplay(iso, type) {
         const dt = parseIso(iso);
         if (!dt) return '';
+        if (type === 'month') {
+            return MONTHS[dt.getMonth()] + ' ' + dt.getFullYear();
+        }
         return pad2(dt.getDate()) + ' ' + SHORT_MONTHS[dt.getMonth()] + ' ' + dt.getFullYear();
     }
 
     function shouldEnhance(inp) {
-        if (!inp || inp.tagName !== 'INPUT' || inp.type !== 'date') return false;
+        if (!inp || inp.tagName !== 'INPUT' || (inp.type !== 'date' && inp.type !== 'month')) return false;
         if (inp.dataset.nxDateEnhanced === '1') return false;
         if (inp.dataset.nxDate === 'false') return false;
         if (inp.classList.contains('no-nx-date')) return false;
@@ -55,18 +69,19 @@
         popover.setAttribute('role', 'dialog');
         popover.innerHTML =
             '<div class="nx-dp-head">' +
-                '<button type="button" class="nx-dp-nav" data-dir="-1" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button>' +
-                '<div class="nx-dp-title">' +
-                    '<select class="nx-dp-select" data-nx-select="false" id="nxDpMonth"></select>' +
-                    '<select class="nx-dp-select" data-nx-select="false" id="nxDpYear"></select>' +
-                '</div>' +
-                '<button type="button" class="nx-dp-nav" data-dir="1" aria-label="Next month"><i class="bi bi-chevron-right"></i></button>' +
+            '<button type="button" class="nx-dp-nav" data-dir="-1" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button>' +
+            '<div class="nx-dp-title">' +
+            '<select class="nx-dp-select" data-nx-select="false" id="nxDpMonth"></select>' +
+            '<select class="nx-dp-select" data-nx-select="false" id="nxDpYear"></select>' +
+            '</div>' +
+            '<button type="button" class="nx-dp-nav" data-dir="1" aria-label="Next month"><i class="bi bi-chevron-right"></i></button>' +
             '</div>' +
             '<div class="nx-dp-weekdays"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>' +
             '<div class="nx-dp-days" id="nxDpDays"></div>' +
+            '<div class="nx-dp-months" id="nxDpMonths" style="display:none;"></div>' +
             '<div class="nx-dp-foot">' +
-                '<button type="button" class="nx-dp-foot-btn is-clear" id="nxDpClear">Clear</button>' +
-                '<button type="button" class="nx-dp-foot-btn is-today-btn" id="nxDpToday">Today</button>' +
+            '<button type="button" class="nx-dp-foot-btn is-clear" id="nxDpClear">Clear</button>' +
+            '<button type="button" class="nx-dp-foot-btn is-today-btn" id="nxDpToday">Today</button>' +
             '</div>';
 
         document.body.appendChild(popover);
@@ -91,9 +106,13 @@
         popover.querySelectorAll('.nx-dp-nav').forEach(function (btn) {
             btn.addEventListener('click', function () {
                 const dir = Number(btn.getAttribute('data-dir'));
-                viewMonth += dir;
-                if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-                if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+                if (activeInput && activeInput.type === 'month') {
+                    viewYear += dir;
+                } else {
+                    viewMonth += dir;
+                    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+                    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+                }
                 renderCalendar();
             });
         });
@@ -115,13 +134,24 @@
 
         popover.querySelector('#nxDpToday').addEventListener('click', function () {
             const now = new Date();
-            const iso = toIso(now.getFullYear(), now.getMonth(), now.getDate());
-            if (activeInput) applyValue(activeInput, iso);
+            if (activeInput && activeInput.type === 'month') {
+                applyValue(activeInput, toMonthIso(now.getFullYear(), now.getMonth()));
+            } else if (activeInput) {
+                applyValue(activeInput, toIso(now.getFullYear(), now.getMonth(), now.getDate()));
+            }
             closePopover();
         });
 
         popover.querySelector('#nxDpDays').addEventListener('click', function (e) {
             const btn = e.target.closest('.nx-dp-day');
+            if (!btn || btn.disabled) return;
+            const iso = btn.getAttribute('data-iso');
+            if (activeInput && iso) applyValue(activeInput, iso);
+            closePopover();
+        });
+
+        popover.querySelector('#nxDpMonths').addEventListener('click', function (e) {
+            const btn = e.target.closest('.nx-dp-month-btn');
             if (!btn || btn.disabled) return;
             const iso = btn.getAttribute('data-iso');
             if (activeInput && iso) applyValue(activeInput, iso);
@@ -148,7 +178,17 @@
         const pop = ensurePopover();
         const monthSel = pop.querySelector('#nxDpMonth');
         const yearSel = pop.querySelector('#nxDpYear');
+        const weekdaysEl = pop.querySelector('.nx-dp-weekdays');
         const daysWrap = pop.querySelector('#nxDpDays');
+        const monthsWrap = pop.querySelector('#nxDpMonths');
+        const todayBtn = pop.querySelector('#nxDpToday');
+
+        const isMonthMode = !!(activeInput && activeInput.type === 'month');
+        monthSel.style.display = isMonthMode ? 'none' : '';
+        weekdaysEl.style.display = isMonthMode ? 'none' : '';
+        daysWrap.style.display = isMonthMode ? 'none' : '';
+        monthsWrap.style.display = isMonthMode ? 'grid' : 'none';
+        todayBtn.textContent = isMonthMode ? 'This month' : 'Today';
 
         monthSel.value = viewMonth;
         yearSel.value = viewYear;
@@ -157,6 +197,22 @@
         const minIso = activeInput ? (activeInput.min || '') : '';
         const maxIso = activeInput ? (activeInput.max || '') : '';
         const now = new Date();
+
+        if (isMonthMode) {
+            const thisMonthIso = toMonthIso(now.getFullYear(), now.getMonth());
+            let mHtml = '';
+            for (let m = 0; m < 12; m++) {
+                const iso = toMonthIso(viewYear, m);
+                const dis = (minIso && iso < minIso.slice(0, 7)) || (maxIso && iso > maxIso.slice(0, 7));
+                let cls = 'nx-dp-month-btn';
+                if (iso === thisMonthIso) cls += ' is-today';
+                if (iso === selectedIso) cls += ' is-selected';
+                mHtml += '<button type="button" class="' + cls + '" data-iso="' + iso + '"' + (dis ? ' disabled' : '') + '>' + SHORT_MONTHS[m] + '</button>';
+            }
+            monthsWrap.innerHTML = mHtml;
+            return;
+        }
+
         const todayIso = toIso(now.getFullYear(), now.getMonth(), now.getDate());
 
         const firstDay = new Date(viewYear, viewMonth, 1).getDay();
@@ -269,8 +325,8 @@
         trigger.innerHTML =
             '<span class="nx-date-val is-placeholder">Select date</span>' +
             '<span class="nx-date-icons">' +
-                '<span class="nx-date-clear" title="Clear date"><i class="bi bi-x"></i></span>' +
-                '<i class="bi bi-calendar3 nx-date-cal-ic"></i>' +
+            '<span class="nx-date-clear" title="Clear date"><i class="bi bi-x"></i></span>' +
+            '<i class="bi bi-calendar3 nx-date-cal-ic"></i>' +
             '</span>';
         wrap.appendChild(trigger);
 
@@ -279,13 +335,13 @@
 
         function sync() {
             trigger.disabled = !!inp.disabled;
-            const formatted = formatDisplay(inp.value);
+            const formatted = formatDisplay(inp.value, inp.type);
             if (formatted) {
                 valEl.textContent = formatted;
                 valEl.classList.remove('is-placeholder');
                 wrap.classList.add('has-value');
             } else {
-                valEl.textContent = inp.getAttribute('placeholder') || 'Select date';
+                valEl.textContent = inp.getAttribute('placeholder') || (inp.type === 'month' ? 'Select month' : 'Select date');
                 valEl.classList.add('is-placeholder');
                 wrap.classList.remove('has-value');
             }
@@ -317,24 +373,26 @@
     function enhanceAll(root) {
         const scope = root || document;
         if (scope.querySelectorAll) {
-            scope.querySelectorAll('input[type="date"]').forEach(enhanceDateInput);
+            scope.querySelectorAll('input[type="date"], input[type="month"]').forEach(enhanceDateInput);
         }
     }
 
     function hookJQueryVal() {
         if (!window.jQuery || !window.jQuery.valHooks) return;
-        const origHook = window.jQuery.valHooks.date || {};
-        const origSet = origHook.set;
-        window.jQuery.valHooks.date = Object.assign({}, origHook, {
-            set: function (elem, value) {
-                const res = origSet ? origSet.call(this, elem, value) : undefined;
-                if (origSet === undefined) {
-                    elem.value = value == null ? '' : value;
+        ['date', 'month'].forEach(function (t) {
+            const origHook = window.jQuery.valHooks[t] || {};
+            const origSet = origHook.set;
+            window.jQuery.valHooks[t] = Object.assign({}, origHook, {
+                set: function (elem, value) {
+                    const res = origSet ? origSet.call(this, elem, value) : undefined;
+                    if (origSet === undefined) {
+                        elem.value = value == null ? '' : value;
+                    }
+                    const api = instances.get(elem);
+                    if (api) api.sync();
+                    return res;
                 }
-                const api = instances.get(elem);
-                if (api) api.sync();
-                return res;
-            }
+            });
         });
     }
 
@@ -378,7 +436,7 @@
             mutations.forEach(function (m) {
                 m.addedNodes.forEach(function (node) {
                     if (node.nodeType !== 1) return;
-                    if (node.tagName === 'INPUT' && node.type === 'date') {
+                    if (node.tagName === 'INPUT' && (node.type === 'date' || node.type === 'month')) {
                         enhanceDateInput(node);
                     } else if (node.querySelectorAll) {
                         enhanceAll(node);

@@ -1365,22 +1365,27 @@ public function bardata(Request $request)
 
 
 
-public function todayfollowupstable(){
-    return view('todayfollowupstable');
+public function todayfollowupstable(\Illuminate\Http\Request $request){
+    if ($request->wantsJson() || $request->ajax()) return view('todayfollowupstable');
+    return redirect()->route('alldata', ['kpi' => 'today_followups']);
 }
 
-public function underprocesstable(){
-    return view('underprocess');
+public function underprocesstable(\Illuminate\Http\Request $request){
+    if ($request->wantsJson() || $request->ajax()) return view('underprocess');
+    return redirect()->route('alldata', ['kpi' => 'under_process']);
 }
 
-public function todaycompletedtable(){
-    return view('todaycompletedtable');
+public function todaycompletedtable(\Illuminate\Http\Request $request){
+    if ($request->wantsJson() || $request->ajax()) return view('todaycompletedtable');
+    return redirect()->route('alldata', ['kpi' => 'today_completed']);
 }
-public function todaypendingtable(){
-    return view('todaypendingtable');
+public function todaypendingtable(\Illuminate\Http\Request $request){
+    if ($request->wantsJson() || $request->ajax()) return view('todaypendingtable');
+    return redirect()->route('alldata', ['kpi' => 'today_pending']);
 }
-public function todaynewtable(){
-    return view('todaynewtable');
+public function todaynewtable(\Illuminate\Http\Request $request){
+    if ($request->wantsJson() || $request->ajax()) return view('todaynewtable');
+    return redirect()->route('alldata', ['kpi' => 'today_new']);
 }
 
 

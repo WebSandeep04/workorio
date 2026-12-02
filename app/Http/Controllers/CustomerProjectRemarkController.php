@@ -15,8 +15,8 @@ class CustomerProjectRemarkController extends Controller
             'remark' => 'required|string',
         ]);
 
-        $userId = session('user_id');
-        $user = \App\Models\User::find($userId);
+        $userId = session('user_id') ?: \Illuminate\Support\Facades\Auth::id();
+        $user = $userId ? \App\Models\User::find($userId) : null;
 
         $remark = CustomerProjectRemark::create([
             'customer_project_id' => $validated['customer_project_id'],

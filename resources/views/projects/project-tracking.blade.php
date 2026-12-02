@@ -1,511 +1,618 @@
 @extends('layouts.app')
 
-@section('title', 'Project Tracking')
-@section('page_title', 'Project Tracking')
+@section('title', 'Projects Tracking')
+@section('page_title', 'Projects Tracking')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ time() }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  body, .container-fluid, .lms-top-bar, .modal {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+  }
   .container-fluid {
-    padding: 0.5rem;
-    padding-right: 0.5rem;
-    margin-right: 0;
+    padding: 0 1.25rem 2rem;
   }
-  
-  /* Summary Cards */
-  .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
-  @media (max-width: 600px) { .summary-cards { grid-template-columns: 1fr; } }
-  .summary-card { background: #fff; border-radius: 10px; border: 1px solid #eceef3; padding: 0.75rem; box-shadow: 0px 4px 4px 0px #0000000A; transition: all 0.3s ease; width: 100%; min-height: 55px; height: auto; display: flex; align-items: center; gap: 0.75rem; }
-  .summary-card:hover { transform: translateY(-2px); box-shadow: 0px 8px 8px 0px #0000000A; }
-  .summary-card-icon { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .icon-blue { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-  .icon-green { background: linear-gradient(135deg, #10b981, #34d399); }
-  .icon-orange { background: linear-gradient(135deg, #f97316, #fb923c); }
-  .summary-card-content { display: flex; flex-direction: column; justify-content: center; flex: 1; min-width: 0; overflow: hidden; }
-  .summary-card-label { font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 0.15rem; color: #000; line-height: 1.1; font-family: Montserrat; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .summary-card-value { font-size: 0.95rem; font-weight: 700; margin: 0; line-height: 1.2; color: #101828; font-family: Montserrat; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; white-space: normal !important; word-wrap: break-word; overflow-wrap: break-word; }
 
-  /* Project/Customer Cards Grid */
-  .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2rem;
+  /* ── KPI Summary Cards ── */
+  .sm-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
   }
-  
-  .item-card {
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 1rem;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      position: relative;
-  }
-  
-  .item-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      border-color: #434afa;
-  }
-  
-  .item-card .card-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 0.5rem;
-  }
-  
-  .item-card .card-title {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #111827;
-      margin-bottom: 0.2rem;
-      font-family: Montserrat, sans-serif;
-  }
-  
-  .item-card .card-subtitle {
-      font-size: 0.75rem;
-      color: #6b7280;
-      font-family: Montserrat, sans-serif;
-  }
-  
-  .item-card .card-meta {
-      font-size: 0.75rem;
-      color: #374151;
-      margin-top: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-  }
-  
-  .item-card .card-footer-row {
-      margin-top: 1rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid #f3f4f6;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-  }
-  
-  .status-pill {
-      font-size: 0.7rem;
-      padding: 0.15rem 0.6rem;
-      border-radius: 999px;
-      font-weight: 600;
-      text-transform: uppercase;
-  }
-  .status-pill.pending { background: #fef3c7; color: #92400e; }
-  .status-pill.in_progress { background: #dbeafe; color: #1e40af; }
-  .status-pill.completed { background: #d1fae5; color: #065f46; }
-  .status-pill.cancelled { background: #f3f4f6; color: #374151; }
-
-  /* Search Bar */
-  .table-search {
-    width: 100%;
-    margin-bottom: 1rem;
+  .sm-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 14px 16px;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .table-search-field {
-    flex: 1;
-    display: inline-flex;
+  .sm-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+  }
+  .sm-kpi-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
     align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
   }
-  .table-search-btn {
-    padding: 0.35rem 1rem;
-    background: #434afa;
-    color: white;
-    border: none;
-    border-radius: 2px;
-    font-size: 0.85rem;
-    font-weight: 600;
+
+  /* ── Project Cards Grid ── */
+  .projects-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 16px;
+    margin-bottom: 1.5rem;
+  }
+
+  .proj-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.22s ease;
     cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-    text-decoration: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+  }
+  .proj-card:hover {
+    transform: translateY(-3px);
+    border-color: #CBD5E1;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Favorite Star */
+  .favourite-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px;
+    width: 30px;
+    height: 30px;
     display: inline-flex;
     align-items: center;
-  }
-  .table-search-btn:hover { background: #3538d4; color: white; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(67, 74, 250, 0.4); }
-  .table-search-field input { border: none; background: transparent; font-size: 0.85rem; width: 100%; outline: none; color: #111827; }
-
-  /* Back Button */
-  .back-btn {
-      background: transparent;
-      border: 1px solid #e5e7eb;
-      color: #374151;
-      padding: 0.35rem 0.8rem;
-      border-radius: 4px;
-      font-size: 0.8rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      cursor: pointer;
-      margin-right: 0.5rem;
-  }
-  .back-btn:hover { background: #f3f4f6; }
-
-  /* Favourite Star */
-  .favourite-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: transparent !important;
-      border: none !important;
-      font-size: 1.1rem;
-      color: #d1d5db; /* gray */
-      cursor: pointer;
-      transition: all 0.3s ease;
-      z-index: 20; /* High z-index */
-      padding: 0;
-      line-height: 1;
-      box-shadow: none !important;
-  }
-  .favourite-btn.active {
-      color: #fbbf24; /* gold */
+    justify-content: center;
+    font-size: 14px;
+    color: #94A3B8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 5;
   }
   .favourite-btn:hover {
-      transform: scale(1.2);
+    color: #F59E0B;
+    background: #FFFBEB !important;
+    border-color: #FDE68A !important;
+    transform: scale(1.1);
   }
-  
-  /* Star Animation */
+  .favourite-btn.active {
+    color: #F59E0B;
+    background: #FFFBEB !important;
+    border-color: #FDE68A !important;
+  }
+  .favourite-btn.active i {
+    filter: drop-shadow(0 1px 3px rgba(245, 158, 11, 0.4));
+  }
+
   @keyframes star-pop {
     0% { transform: scale(1); }
-    50% { transform: scale(1.6) rotate(15deg); }
-    100% { transform: scale(1.2) rotate(0deg); }
+    50% { transform: scale(1.4) rotate(12deg); }
+    100% { transform: scale(1.1) rotate(0deg); }
   }
   .favourite-btn.pop {
-    animation: star-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-  
-  .favourite-btn.active i {
-     filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.4));
+    animation: star-pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
 
-  /* Status Tabs */
-  .status-tabs {
-    display: flex;
-    gap: 0.5rem;
+  .proj-customer-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1D74F9;
+    background: #EFF6FF;
+    border: 1px solid #DBEAFE;
+    border-radius: 6px;
+    padding: 2px 8px;
+    max-width: calc(100% - 40px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-bottom: 8px;
   }
-  .status-tab {
-    padding: 0.35rem 1rem;
-    font-size: 0.8rem;
+
+  .proj-service-badge {
+    display: inline-block;
+    font-size: 11px;
     font-weight: 600;
-    color: #6b7280;
+    color: #64748B;
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    border-radius: 5px;
+    padding: 1px 6px;
+    margin-bottom: 8px;
+  }
+
+  .proj-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.35;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .proj-desc {
+    font-size: 12px;
+    color: #64748B;
+    line-height: 1.45;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 34px;
+  }
+
+  .proj-dates {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11.5px;
+    color: #64748B;
+    font-weight: 600;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #E2E8F0;
+  }
+  .proj-dates i {
+    color: #94A3B8;
+  }
+
+  .proj-progress-wrap {
+    margin-bottom: 14px;
+  }
+  .proj-progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .proj-progress-bar {
+    height: 7px;
+    background: #F1F5F9;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .proj-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1D74F9 0%, #10B981 100%);
+    transition: width 0.3s ease;
+  }
+
+  /* Status Select Dropdown */
+  .proj-status-select {
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 3px 10px;
+    border: 1px solid transparent;
+    outline: none;
     cursor: pointer;
-    transition: all 0.3s ease;
-    border-radius: 4px;
-    font-family: Montserrat;
-    background: #f3f4f6;
+    transition: all 0.15s ease;
   }
-  .status-tab.active {
-    color: white;
-    background: #434afa;
+  .proj-status-select.is-ongoing {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border-color: #BFDBFE;
   }
-  
-  .cursor-pointer { cursor: pointer; }
-  
-  .pagination { justify-content: center; margin-top: 1rem; }
-  .pagination .page-link { color: #434afa; font-size: 0.8rem; }
-  .pagination .page-item.active .page-link { background: #434afa; border-color: #434afa; }
-  
-  .no-data {
-      text-align: center;
-      padding: 2rem;
-      color: #6b7280;
-      font-style: italic;
-      grid-column: 1 / -1;
+  .proj-status-select.is-completed {
+    background: #ECFDF5;
+    color: #047857;
+    border-color: #A7F3D0;
+  }
+  .proj-status-select.is-closed {
+    background: #FFFBEB;
+    color: #B45309;
+    border-color: #FDE68A;
   }
 
-  .action-buttons {
-      display: flex;
-      gap: 0.3rem;
-  }
-  .small-btn {
-      padding: 0.2rem 0.5rem;
-      font-size: 0.7rem;
-      border-radius: 4px;
-      border: none;
-      cursor: pointer;
-  }
-  .edit-btn { background: #eff6ff; color: #3b82f6; }
-  .edit-btn:hover { background: #dbeafe; }
-  .delete-btn { background: #fef2f2; color: #ef4444; }
-  .delete-btn:hover { background: #fee2e2; }
-
-  /* Task Modal Styles */
-  .assign-users-grid {
-    max-height: 150px;
-    overflow-y: auto;
-    border: 1px solid #e5e7eb;
-    border-radius: 4px;
-    padding: 0.5rem;
-    background: #f9fafb;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 0.5rem;
-  }
-  .assign-users-grid .form-check { margin-bottom: 0; }
-  .assign-users-grid .form-check-label { font-size: 0.75rem; cursor: pointer; }
-  .assign-users-grid .form-check-input { width: 1rem; height: 1rem; cursor: pointer; }
-  
-  .form-compact .form-label { font-size: 0.8rem; font-weight: 600; margin-bottom: 0.2rem; color: #374151; }
-  .form-compact .form-control, .form-compact .form-select { font-size: 0.85rem; padding: 0.4rem 0.6rem; }
-  .form-compact textarea { resize: vertical; }
-
-  /* Vertical Projects List Layout */
-  /* Vertical Projects List Layout - REMOVED/UPDATED */
-  #projectsGrid {
-      /* Resetting to grid layout */
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Responsive grid */
-      gap: 1rem;
-      max-height: none; /* Remove height constraint */
-      overflow-y: visible; /* Remove scroll */
-      padding: 0;
-      align-items: stretch;
-  }
-  
-  #projectsGrid .item-card {
-      width: 100%; /* Full width of grid cell */
-      max-width: none;
-      min-height: auto; /* Remove forced min-height if any */
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 1rem;
-  }
-  
-  #projectsGrid .item-card .card-footer-row {
-      margin-top: auto; /* Push footer to bottom */
+  .proj-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 10px;
   }
 
+  .proj-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .proj-act-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    background: #FFFFFF;
+  }
+  .proj-act-btn.is-view {
+    color: #1D74F9;
+    background: #EFF6FF;
+    border-color: #DBEAFE;
+  }
+  .proj-act-btn.is-view:hover {
+    background: #1D74F9;
+    color: #FFFFFF;
+  }
+  .proj-act-btn.is-edit {
+    color: #475569;
+    background: #F8FAFC;
+    border-color: #E2E8F0;
+  }
+  .proj-act-btn.is-edit:hover {
+    background: #E2E8F0;
+    color: #0F172A;
+  }
+  .proj-act-btn.is-delete {
+    color: #DC2626;
+    background: #FEF2F2;
+    border-color: #FEE2E2;
+  }
+  .proj-act-btn.is-delete:hover {
+    background: #DC2626;
+    color: #FFFFFF;
+  }
 
-  /* Expanded Task Modal Styles */
-  .subHeader { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-  .task-type-wrapper { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
-  .task-type-title { font-weight: 600; color: #555; }
-  .task-type-option { cursor: pointer; display: flex; align-items: center; gap: 5px; }
-  
-  .form-accent { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px; padding: 0.75rem; }
-  .chip-row { display: flex; align-items: center; justify-content: space-between; }
-  .chip-title { font-weight: 600; color: #434afa; font-size: 0.9rem; }
-  .chip-toggle { font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
-  
-  .file-upload-box { border: 2px dashed #ddd; border-radius: 8px; transition: all 0.3s ease; }
-  .file-upload-box:hover { border-color: #434afa; background: #f0f4ff; }
-
-  /* Data Table Styles */
-  .data-table-card { border-radius: 5px; border: 1px solid #f2f4f7; background: #fff; box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08); overflow: hidden; }
-  .data-table-card .table-responsive { border-radius: 18px; border: none; box-shadow: none; padding: 0.5rem 0.75rem 1rem; overflow-x: auto; background: transparent; }
-  .custom-table { border-collapse: separate; border-spacing: 0; width: 100%; background: transparent; font-size: 0.85rem; table-layout: auto; min-width: 100%; }
-  .data-table-card .custom-table thead th { background: #fff; color: #000; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; padding: 0.4rem 0.5rem; text-align: left; border-bottom: 1px solid #f1f3f5; position: sticky; top: 0; z-index: 5; white-space: nowrap; font-family: Montserrat; box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important; }
-  .data-table-card .custom-table tbody td { font-size: 0.85rem; padding: 0.25rem 0.5rem; color: #000; border-bottom: 1px solid #f4f4f6; text-align: left; background: transparent; white-space: nowrap; font-family: Montserrat; }
-  .data-table-card .custom-table tbody tr { transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
-  .data-table-card .custom-table tbody tr:hover { background: #f8f9ff; box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08); transform: translateY(-1px); }
-  .data-table-card .custom-table tbody tr:last-child td { border-bottom: none; }
-
-    /* Filter Box Styles */
-    .filterBox {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-        gap: 0.5rem;
-        background: #434AFA;
-        padding: 0.75rem;
-        color: #fff;
-        border-radius: 5px;
-        flex-wrap: wrap;
-        box-shadow: 0 2px 10px rgba(67, 74, 250, 0.3);
-        margin-bottom: 0.5rem;
-        border: 1px solid #434AFA;
-        font-family: Montserrat, sans-serif;
-    }
-    .filterBox .form-label-modern {
-        color: #fff;
-        font-weight: 600;
-        margin-bottom: 0.25rem;
-        display: flex;
-        align-items: center;
-        gap: 0.25rem;
-        font-size: 10px;
-        font-family: Montserrat, sans-serif;
-    }
-    .filterBox .form-control-modern {
-        border: 2px solid rgba(255, 255, 255, 0.4);
-        border-radius: 2px;
-        padding: 0.35rem 0.5rem;
-        background: rgba(255, 255, 255, 0.98);
-        color: #000;
-        transition: all 0.3s ease;
-        font-size: 10px;
-        font-family: Montserrat, sans-serif;
-        width: 100%;
-    }
-    .filterBox .form-control-modern:focus { outline: none; border-color: #fff; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4); transform: translateY(-1px); color: #000; }
-    
-    .status-select {
-        border-radius: 12px;
-        padding: 0.2rem 0.6rem;
-        font-size: 0.75rem;
-        font-weight: 600;
-        border: none; 
-        cursor: pointer;
-        display: inline-block;
-        appearance: none; /* Hide default arrow in some browsers for custom look if needed, but keeping simple here */
-        text-align: center;
-    }
-    .status-select.pending { background: #ffeeda; color: #d048b6; }
-    .status-select.in_progress { background: #e0f2fe; color: #0ea5e9; }
-    .status-select.completed { background: #dcfce7; color: #10b981; }
-
-    @media (max-width: 767px) {
-        .filterBox { grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem; }
-    }
+  /* Modal Enhancements */
+  .proj-modal .modal-content {
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+  }
+  .proj-modal .modal-header {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #FFFFFF;
+    padding: 14px 20px;
+    border-bottom: none;
+  }
+  .proj-modal .modal-body {
+    background: #F8FAFD;
+    padding: 20px;
+  }
+  .proj-modal .modal-footer {
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    padding: 12px 20px;
+  }
+  .proj-modal .form-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 4px;
+  }
+  .proj-modal .form-control,
+  .proj-modal .form-select {
+    border-radius: 8px;
+    border-color: #CBD5E1;
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+  .proj-modal .form-control:focus,
+  .proj-modal .form-select:focus {
+    border-color: #1D74F9;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
+  }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2">
-  <!-- Filters -->
-  <div class="filterBox mb-2">
-      <div class="mb-2">
-        <label for="filter_customer" class="form-label-modern">
-          <i class="bi bi-people"></i> Customer
-        </label>
-        <select id="filter_customer" class="form-control-modern">
-          <option value="">All Customers</option>
-        </select>
+<div class="container-fluid p-0">
+
+  <!-- Workspace Breadcrumb & Header Bar -->
+  <div class="lms-top-bar mb-3">
+    <div class="lms-title-group">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge" style="background: rgba(29, 116, 249, 0.08); color: #1D74F9; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">SalesHub / Projects</span>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <span style="color: #64748B; font-size: 12px; font-weight: 600;">Tracking</span>
       </div>
-      <div class="mb-2">
-        <label for="filter_service" class="form-label-modern">
-          <i class="bi bi-gear-wide-connected"></i> Service
-        </label>
-        <select id="filter_service" class="form-control-modern">
-          <option value="">All Services</option>
-        </select>
+      <h2 style="font-size: 22px; font-weight: 800; margin: 0; color: #0F172A; display: flex; align-items: center; gap: 8px;">
+        <span class="lms-grad-word">Projects</span>
+        <span>Tracking</span>
+      </h2>
+      <p style="font-size: 13px; color: #64748B; margin: 3px 0 0;">Monitor client project deliverables, service allocations, milestones, and completion status.</p>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <!-- Segmented Scope Switcher -->
+      <div class="lms-ws-tabs me-1">
+        <button type="button" class="lms-ws-tab active status-tab" data-filter="all">
+          <i class="bi bi-kanban"></i>
+          <span>All Projects</span>
+        </button>
+        <button type="button" class="lms-ws-tab status-tab" data-filter="starred">
+          <i class="bi bi-star-fill text-warning"></i>
+          <span>Starred</span>
+        </button>
+        <a href="{{ route('customer-project') }}" class="lms-ws-tab" style="text-decoration: none;" title="Open Project Modules">
+          <i class="bi bi-puzzle"></i>
+          <span>Service Setup</span>
+        </a>
       </div>
 
-  </div>
-
-  <!-- Search & Actions -->
-  <div class="table-search">
-    <button class="back-btn" id="backBtn" style="display:none;">
-        <i class="bi bi-arrow-left"></i> Back
-    </button>
-    <div class="table-search-field">
-      <i class="bi bi-search"></i>
-      <input type="text" id="search" placeholder="Search..." autocomplete="off">
+      <!-- Add Project Button -->
+      <button type="button" class="btn btn-sm text-white fw-bold d-inline-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#addProjectModal" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px; padding: 7px 16px; font-size: 12.5px; box-shadow: 0 4px 12px rgba(29, 116, 249, 0.28); white-space: nowrap;">
+        <i class="bi bi-plus-lg"></i> Add Project
+      </button>
     </div>
   </div>
 
-  <!-- Main Content Area -->
-  <div class="row g-3">
-        <!-- Left Column: Navigation / Lists -->
-        <div class="col-md-12" id="listColumn">
-           
-            <!-- Dynamic Title for Context -->
-            <div class="d-flex align-items-center justify-content-between mb-3">
-                <div class="d-flex align-items-center gap-3">
-                    <h6 id="viewTitle" class="mb-0 fw-bold" style="font-family: Montserrat; color: #1f2937;">All Projects</h6>
-                    <div class="status-tabs">
-                        <div class="status-tab active" data-filter="all">All Projects</div>
-                        <div class="status-tab" data-filter="starred"><i class="bi bi-star-fill text-warning me-1"></i> Starred</div>
-                    </div>
-                </div>
-            </div>
+  <!-- KPI Metrics Row -->
+  <div class="sm-kpi-row">
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #EFF6FF; color: #1D74F9;">
+        <i class="bi bi-kanban-fill"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Total Projects</div>
+        <div style="font-size: 22px; font-weight: 800; color: #1D74F9; line-height: 1.2;" id="kpiTotal">{{ $totalProjects ?? 0 }}</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">All registered accounts</div>
+      </div>
+    </div>
 
-            <!-- View 1: Customers Grid (Hidden/Removed) -->
-            <div id="customersView" style="display:none;">
-                <div class="cards-grid" id="customersGrid"></div>
-                <div class="d-flex justify-content-center">
-                    <ul class="pagination" id="customerPagination"></ul>
-                </div>
-            </div>
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #ECFDF5; color: #059669;">
+        <i class="bi bi-play-circle-fill"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Ongoing / Active</div>
+        <div style="font-size: 22px; font-weight: 800; color: #059669; line-height: 1.2;" id="kpiActive">{{ $activeProjects ?? 0 }}</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Currently in progress</div>
+      </div>
+    </div>
 
-            <!-- View 2: Projects Grid (Default) -->
-            <div id="projectsView">
-                <div class="cards-grid" id="projectsGrid">
-                    <!-- Project Cards will be injected here -->
-                </div>
-                <div class="d-flex justify-content-center">
-                    <ul class="pagination" id="projectPagination"></ul>
-                </div>
-            </div>
-        </div>
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #FAF5FF; color: #7C3AED;">
+        <i class="bi bi-check-circle-fill"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Completed</div>
+        <div style="font-size: 22px; font-weight: 800; color: #7C3AED; line-height: 1.2;" id="kpiCompleted">{{ $completedProjects ?? 0 }}</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Delivered to clients</div>
+      </div>
+    </div>
 
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #FFFBEB; color: #D97706;">
+        <i class="bi bi-archive-fill"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Closed / On Hold</div>
+        <div style="font-size: 22px; font-weight: 800; color: #D97706; line-height: 1.2;" id="kpiClosed">{{ $pendingProjects ?? 0 }}</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Archived or paused</div>
+      </div>
+    </div>
+  </div>
 
+  <!-- Search & Filter Bar -->
+  <div class="lms-sub-bar">
+    <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 480px;">
+      <div class="lms-table-search flex-grow-1" style="position: relative;">
+        <i class="bi bi-search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 14px;"></i>
+        <input type="text" id="search" placeholder="Search by project name, customer, service, description..." autocomplete="off" style="width: 100%; height: 38px; padding-left: 38px; padding-right: 12px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; font-size: 13px; color: #1E293B; outline: none; transition: border-color 0.15s ease;">
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" id="toggleFilterBtn" class="lms-btn-filter" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;">
+        <i class="bi bi-sliders2"></i> Filters
+        <span id="filterCountBadge" style="display: none; padding: 1px 6px; font-size: 10px; border-radius: 10px; background: #1D74F9; color: #fff; font-weight: 700;">0</span>
+      </button>
+      <button type="button" id="resetFiltersBtn" class="btn btn-sm btn-light border" style="height: 38px; border-radius: 9px; font-size: 12px; font-weight: 600; color: #64748B; padding: 0 12px;">
+        <i class="bi bi-arrow-counterclockwise"></i> Reset
+      </button>
+      <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" id="btnRefreshProjects" style="height: 38px; border-radius: 9px; font-weight: 600; font-size: 12px; padding: 0 12px;">
+        <i class="bi bi-arrow-clockwise"></i> Refresh
+      </button>
+    </div>
+  </div>
+
+  <!-- Modern Collapsible Filter Drawer -->
+  <div id="filterDrawer" class="lms-filter-drawer" style="display: none; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label for="filter_customer" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-building me-1 text-primary"></i> Customer</label>
+        <select class="form-select form-select-sm no-nx-select" id="filter_customer" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Customers</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label for="filter_service" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-gear-wide-connected me-1 text-primary"></i> Service</label>
+        <select class="form-select form-select-sm no-nx-select" id="filter_service" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Services</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label for="filter_status" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-tag me-1 text-primary"></i> Status</label>
+        <select class="form-select form-select-sm no-nx-select" id="filter_status" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Statuses</option>
+          <option value="Ongoing">Ongoing</option>
+          <option value="Completed">Completed</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects Grid View Container -->
+  <div id="projectsView">
+    <div class="projects-cards-grid" id="projectsGrid">
+      <div class="col-12 text-center py-5 text-muted">
+        <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div> Loading projects directory...
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-center mt-3">
+      <ul class="pagination pagination-sm m-0" id="projectPagination"></ul>
+    </div>
   </div>
 
 </div>
 
-<!-- Add Project Modal -->
-<div class="modal fade" id="addProjectModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
+<!-- ── Add Project Modal ── -->
+<div class="modal fade proj-modal" id="addProjectModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header text-white" style="border-radius:0;background-color:#434afa;">
-        <h5 class="modal-title">Add Project</h5>
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" style="font-size: 16px;"><i class="bi bi-plus-circle me-1"></i> Add New Project</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
         <form id="projectForm">
           @csrf
-          <div class="row">
-            <div class="col-md-12 mb-3">
+          <div class="row g-3">
+            <div class="col-md-12">
               <label for="project_name" class="form-label">Project Name <span class="text-danger">*</span></label>
-              <input type="text" class="form-control" id="project_name" name="project_name" required>
+              <input type="text" class="form-control" id="project_name" name="project_name" placeholder="e.g. Website Redesign & SEO" required>
             </div>
-            <div class="col-md-6 mb-3">
-              <label for="customer_id" class="form-label">Customer <span class="text-danger">*</span></label>
-              <select class="form-control" id="customer_id" name="customer_id" required>
-                  <option value="">Select Customer</option>
+            <div class="col-md-6">
+              <label for="customer_id" class="form-label">Customer / Client <span class="text-danger">*</span></label>
+              <select class="form-select no-nx-select" id="customer_id" name="customer_id" required>
+                <option value="">Select Customer</option>
               </select>
             </div>
-            <div class="col-md-6 mb-3">
-              <label for="service_id" class="form-label">Service <span class="text-danger">*</span></label>
-              <select class="form-control" id="service_id" name="service_id" required>
+            <div class="col-md-6">
+              <label for="service_id" class="form-label">Service Package <span class="text-danger">*</span></label>
+              <select class="form-select no-nx-select" id="service_id" name="service_id" required>
                 <option value="">Select Service</option>
               </select>
             </div>
-            <div class="col-md-6 mb-3">
+            <div class="col-md-4">
               <label for="project_status" class="form-label">Status <span class="text-danger">*</span></label>
-              <select class="form-control" id="project_status" name="project_status" required>
+              <select class="form-select no-nx-select" id="project_status" name="project_status" required>
+                <option value="Ongoing" selected>Ongoing</option>
+                <option value="Completed">Completed</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="start_date" class="form-label">Start Date</label>
+              <input type="date" class="form-control" id="start_date" name="start_date">
+            </div>
+            <div class="col-md-4">
+              <label for="end_date" class="form-label">End Date</label>
+              <input type="date" class="form-control" id="end_date" name="end_date">
+            </div>
+            <div class="col-md-12">
+              <label for="completed_percentage" class="form-label">Progress Percentage: <span id="add_progress_val" class="fw-bold text-primary">0%</span></label>
+              <input type="range" class="form-range" id="completed_percentage" name="completed_percentage" min="0" max="100" value="0" oninput="$('#add_progress_val').text(this.value + '%')">
+            </div>
+            <div class="col-md-12">
+              <label for="description" class="form-label">Project Description</label>
+              <textarea class="form-control" id="description" name="description" rows="3" placeholder="Outline deliverables, objectives, milestones..."></textarea>
+            </div>
+            <div class="col-md-12">
+              <label for="sow_document" class="form-label">SOW / Scope Document</label>
+              <input type="file" class="form-control" id="sow_document" name="sow_document" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+              <small class="text-muted">Upload Statement of Work (PDF, Word, or image up to 10MB)</small>
+            </div>
+          </div>
+          <div class="modal-footer border-0 px-0 pb-0 mt-3">
+            <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-sm text-white fw-bold px-4" id="saveProjectBtn" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none;">Save Project</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Edit Project Modal ── -->
+<div class="modal fade proj-modal" id="editProjectModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" style="font-size: 16px;"><i class="bi bi-pencil-square me-1"></i> Edit Project</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="editProjectForm">
+          <input type="hidden" id="edit_project_id">
+          <div class="row g-3">
+            <div class="col-md-12">
+              <label for="edit_project_name" class="form-label">Project Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="edit_project_name" required>
+            </div>
+            <div class="col-md-6">
+              <label for="edit_customer_id" class="form-label">Customer / Client <span class="text-danger">*</span></label>
+              <select class="form-select no-nx-select" id="edit_customer_id" required>
+                <option value="">Select Customer</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="edit_service_id" class="form-label">Service Package <span class="text-danger">*</span></label>
+              <select class="form-select no-nx-select" id="edit_service_id" required>
+                <option value="">Select Service</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="edit_project_status" class="form-label">Status <span class="text-danger">*</span></label>
+              <select class="form-select no-nx-select" id="edit_project_status" required>
                 <option value="Ongoing">Ongoing</option>
                 <option value="Completed">Completed</option>
                 <option value="Closed">Closed</option>
               </select>
             </div>
-            <div class="col-md-6 mb-3">
-              <label for="start_date" class="form-label">Start Date</label>
-              <input type="date" class="form-control" id="start_date" name="start_date">
+            <div class="col-md-4">
+              <label for="edit_start_date" class="form-label">Start Date</label>
+              <input type="date" class="form-control" id="edit_start_date">
             </div>
-             <div class="col-md-6 mb-3">
-              <label for="end_date" class="form-label">End Date</label>
-              <input type="date" class="form-control" id="end_date" name="end_date">
+            <div class="col-md-4">
+              <label for="edit_end_date" class="form-label">End Date</label>
+              <input type="date" class="form-control" id="edit_end_date">
             </div>
-            <div class="col-md-12 mb-3">
-              <label for="completed_percentage" class="form-label">Progress (%)</label>
-              <input type="number" class="form-control" id="completed_percentage" name="completed_percentage" min="0" max="100" value="0">
+            <div class="col-md-12">
+              <label for="edit_completed_percentage" class="form-label">Progress Percentage: <span id="edit_progress_val" class="fw-bold text-primary">0%</span></label>
+              <input type="range" class="form-range" id="edit_completed_percentage" min="0" max="100" value="0" oninput="$('#edit_progress_val').text(this.value + '%')">
             </div>
-            <div class="col-md-12 mb-3">
-              <label for="description" class="form-label">Description</label>
-              <textarea class="form-control" id="description" name="description" rows="3"></textarea>
-            </div>
-            <div class="col-md-12 mb-3">
-              <label for="sow_document" class="form-label">SOW Document</label>
-              <input type="file" class="form-control" id="sow_document" name="sow_document" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
-              <small class="text-muted">Upload Statement of Work (PDF, Doc, Images)</small>
+            <div class="col-md-12">
+              <label for="edit_description" class="form-label">Description</label>
+              <textarea class="form-control" id="edit_description" rows="3"></textarea>
             </div>
           </div>
-          <div class="modal-footer border-0">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            <button type="button" class="btn btn-primary" style="background-color:#434afa;" id="saveProjectBtn">Save Project</button>
+          <div class="modal-footer border-0 px-0 pb-0 mt-3">
+            <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-sm text-white fw-bold px-4" id="updateProjectBtn" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none;">Save Changes</button>
           </div>
         </form>
       </div>
@@ -513,185 +620,134 @@
   </div>
 </div>
 
-
-
-<!-- Update Progress Modal -->
-<div class="modal fade" id="updateProgressModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-sm">
+<!-- ── Update Progress Modal ── -->
+<div class="modal fade proj-modal" id="updateProgressModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header text-white" style="border-radius:0;background-color:#434afa;">
-        <h5 class="modal-title" style="font-size: 1rem;">Update Progress</h5>
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" style="font-size: 15px;"><i class="bi bi-speedometer2 me-1"></i> Update Progress</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
         <form id="updateProgressForm">
-             <input type="hidden" id="progress_project_id">
-             <div class="mb-3">
-                <label for="new_percentage" class="form-label">Completed (%)</label>
-                <input type="number" class="form-control" id="new_percentage" min="0" max="100" required>
-             </div>
-             <button type="submit" class="btn btn-primary w-100" style="background-color:#434afa;">Update</button>
+          <input type="hidden" id="progress_project_id">
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="new_percentage" class="form-label m-0">Completion</label>
+              <span id="quick_progress_val" class="fw-bold text-primary" style="font-size: 16px;">50%</span>
+            </div>
+            <input type="range" class="form-range" id="new_percentage" min="0" max="100" value="50" oninput="$('#quick_progress_val').text(this.value + '%')">
+          </div>
+          <div class="d-flex gap-1 mb-3">
+            <button type="button" class="btn btn-xs btn-light border flex-grow-1" onclick="$('#new_percentage').val(0).trigger('input')">0%</button>
+            <button type="button" class="btn btn-xs btn-light border flex-grow-1" onclick="$('#new_percentage').val(25).trigger('input')">25%</button>
+            <button type="button" class="btn btn-xs btn-light border flex-grow-1" onclick="$('#new_percentage').val(50).trigger('input')">50%</button>
+            <button type="button" class="btn btn-xs btn-light border flex-grow-1" onclick="$('#new_percentage').val(75).trigger('input')">75%</button>
+            <button type="button" class="btn btn-xs btn-light border flex-grow-1" onclick="$('#new_percentage').val(100).trigger('input')">100%</button>
+          </div>
+          <button type="submit" class="btn btn-sm text-white fw-bold w-100" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none;">Save Progress</button>
         </form>
       </div>
     </div>
   </div>
 </div>
-
-
-
-
 @endsection
 
 @push('scripts')
 <script>
 $(document).ready(function() {
-    let currentView = 'projects'; // Changed default to 'projects'
-    let currentCustomerId = null;
-    let currentCustomerName = '';
-    let currentProjectId = null;
-    let currentProjectName = '';
-    let customerPage = 1;
     let projectPage = 1;
     let search = '';
-    let projectTasks = [];
     let filterStarred = false;
-    
-    // Initial Load
-    // fetchCustomers(); // Removed customer fetch
-    fetchProjects(null); // Fetch all projects directly
-    fetchOptions();
-    
-    // Set initial title
-    $('#viewTitle').text('All Projects');
+    let projectDataCache = {};
 
-    // Tab Filtering
+    // Initial Data Fetch
+    fetchProjects();
+    fetchOptions();
+
+    // ── Tab Scope Switching (All vs Starred) ──
     $(document).on('click', '.status-tab', function() {
         $('.status-tab').removeClass('active');
         $(this).addClass('active');
         
         let filter = $(this).data('filter');
         filterStarred = (filter === 'starred');
-        
         projectPage = 1;
-        fetchProjects(null);
+        fetchProjects();
     });
 
-    // Event Listeners
-    $('#filter_customer, #filter_service').on('change', function() {
-        projectPage = 1; 
-        fetchProjects(null);
+    // ── Filter Drawer Toggle & Reset ──
+    $('#toggleFilterBtn').on('click', function() {
+        $('#filterDrawer').slideToggle(200);
+        $(this).toggleClass('active');
     });
 
-    $('#search').on('keyup', function() {
-        search = $(this).val().toLowerCase();
-        if(currentView === 'customers') {
-            customerPage = 1;
-            fetchCustomers();
-        } else if (currentView === 'projects') {
-            projectPage = 1;
-            fetchProjects(currentCustomerId);
-        } else if (currentView === 'projectTasks') {
-            filterAndRenderTasks();
-        }
-    });
-    
-    $('#backBtn').click(function() {
-        if (currentView === 'projectTasks') {
-            $('#viewTitle').text('All Projects');
-            
-            // Reset Layout
-            $('#listColumn').removeClass('col-md-4').addClass('col-md-12');
-            $('#tasksColumn').hide();
-            $('#projectTasksView').hide(); 
-            
-            $('#projectsView').show();
-            currentView = 'projects';
-            $('#search').val(''); 
-            search = '';
-            
-            // Refresh projects to be safe
-            fetchProjects(null);
-            $('#backBtn').hide(); // Hide back button when on main projects list
-        }
-    });
-
-    $(document).on('click', '.customer-card', function() {
-        const customerId = $(this).data('id');
-        const customerName = $(this).data('name');
-        
-        currentCustomerId = customerId;
-        currentCustomerName = customerName;
-        currentView = 'projects';
-        
-        $('#viewTitle').text(`Projects for ${customerName}`);
-        $('#customersView').hide();
-        $('#projectsView').show();
-        $('#backBtn').show();
+    $('#resetFiltersBtn').on('click', function() {
+        $('#filter_customer').val('');
+        $('#filter_service').val('');
+        $('#filter_status').val('');
         $('#search').val('');
         search = '';
-        
+        updateFilterBadge();
         projectPage = 1;
-        fetchProjects(customerId);
+        fetchProjects();
     });
 
-    // Pagination Listeners
-    $(document).on('click', '#customerPagination .page-link', function(e) {
-        e.preventDefault();
-        customerPage = $(this).attr('href').split('page=')[1];
-        fetchCustomers();
+    function updateFilterBadge() {
+        const count = [
+            $('#filter_customer').val(),
+            $('#filter_service').val(),
+            $('#filter_status').val()
+        ].filter(Boolean).length;
+
+        if (count > 0) {
+            $('#filterCountBadge').text(count).show();
+            $('#toggleFilterBtn').css({'border-color': '#1D74F9', 'color': '#1D74F9'});
+        } else {
+            $('#filterCountBadge').hide();
+            $('#toggleFilterBtn').css({'border-color': '#E2E8F0', 'color': '#475569'});
+        }
+    }
+
+    // ── Search & Filter Triggers ──
+    $('#filter_customer, #filter_service, #filter_status').on('change', function() {
+        updateFilterBadge();
+        projectPage = 1;
+        fetchProjects();
     });
-    
+
+    let searchTimer = null;
+    $('#search').on('keyup', function() {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function() {
+            search = $('#search').val().trim();
+            projectPage = 1;
+            fetchProjects();
+        }, 250);
+    });
+
+    $('#btnRefreshProjects').on('click', function() {
+        fetchProjects();
+    });
+
+    // ── Pagination Click ──
     $(document).on('click', '#projectPagination .page-link', function(e) {
         e.preventDefault();
-        projectPage = $(this).attr('href').split('page=')[1];
-        fetchProjects(currentCustomerId);
-    });
-
-    // Modals & Forms
-    $('#saveProjectBtn').click(function(e) {
-        e.preventDefault();
-        saveProject();
-    });
-
-    $('#updateProjectBtn').click(function(e) {
-        e.preventDefault();
-        updateProject();
-    });
-
-    $(document).on('click', '.edit-btn', function(e) {
-        e.stopPropagation();
-        const project = $(this).data('project');
-        populateEditModal(project);
-    });
-    
-    $(document).on('click', '.delete-btn', function(e) {
-        e.stopPropagation();
-        const id = $(this).data('id');
-        if(confirm('Are you sure you want to delete this project?')) {
-            deleteProject(id);
+        let href = $(this).attr('href');
+        if (href && href.includes('page=')) {
+            projectPage = href.split('page=')[1];
+            fetchProjects();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     });
 
-    // --- API Functions ---
+    // ── API: Fetch Projects ──
+    function fetchProjects() {
+        $('#projectsGrid').html('<div class="col-12 text-center py-5 text-muted"><div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div> Loading projects...</div>');
 
-    function fetchCustomers() {
-        $.ajax({
-            url: "{{ route('projects.fetch_customers') }}",
-            type: "GET",
-            data: { page: customerPage, search: search },
-            success: function(response) {
-                renderCustomerGrid(response.data);
-                renderPagination(response, '#customerPagination');
-            }
-        });
-    }
-
-    function fetchProjects(specificCustomerId) {
-        let cId = specificCustomerId;
-        if(cId === null) cId = $('#filter_customer').val();
-
-
-        let service = $('#filter_service').val();
+        let customerId = $('#filter_customer').val();
+        let serviceId = $('#filter_service').val();
+        let statusVal = $('#filter_status').val();
 
         $.ajax({
             url: "{{ route('projects.fetch') }}",
@@ -699,17 +755,22 @@ $(document).ready(function() {
             data: { 
                 page: projectPage, 
                 search: search, 
-                customer_id: cId,
-                service_id: service,
+                customer_id: customerId,
+                service_id: serviceId,
+                status: statusVal,
                 is_starred: filterStarred ? 1 : 0
             },
             success: function(response) {
-                renderProjectGrid(response.data);
+                renderProjectGrid(response.data || []);
                 renderPagination(response, '#projectPagination');
+            },
+            error: function() {
+                $('#projectsGrid').html('<div class="col-12 text-center py-5 text-danger"><i class="bi bi-exclamation-triangle me-1"></i> Failed to load projects.</div>');
             }
         });
     }
 
+    // ── API: Fetch Options (Customers & Services) ──
     function fetchOptions() {
         $.ajax({
             url: "{{ route('projects.options') }}",
@@ -717,16 +778,17 @@ $(document).ready(function() {
             success: function(response) {
                 let customerOptions = '<option value="">Select Customer</option>';
                 let filterOptions = '<option value="">All Customers</option>';
-                response.customers.forEach(c => {
-                    customerOptions += `<option value="${c.id}">${c.name}</option>`;
-                    filterOptions += `<option value="${c.id}">${c.name}</option>`;
+                (response.customers || []).forEach(c => {
+                    let label = c.company_name ? `${c.company_name} (${c.name})` : c.name;
+                    customerOptions += `<option value="${c.id}">${label}</option>`;
+                    filterOptions += `<option value="${c.id}">${label}</option>`;
                 });
                 $('#customer_id, #edit_customer_id').html(customerOptions);
                 $('#filter_customer').html(filterOptions);
 
                 let serviceOptions = '<option value="">Select Service</option>';
                 let serviceFilterOptions = '<option value="">All Services</option>';
-                response.services.forEach(s => {
+                (response.services || []).forEach(s => {
                     serviceOptions += `<option value="${s.id}">${s.name}</option>`;
                     serviceFilterOptions += `<option value="${s.id}">${s.name}</option>`;
                 });
@@ -736,100 +798,120 @@ $(document).ready(function() {
         });
     }
 
-    // --- Renders ---
-
-    function renderCustomerGrid(data) {
-        let html = '';
-        if(data.length > 0) {
-            data.forEach(item => {
-                html += `
-                    <div class="item-card customer-card" data-id="${item.id}" data-name="${item.name}">
-                        <div class="card-header-row">
-                            <div class="card-title text-primary">${item.name}</div>
-                            <span class="badge bg-light text-dark">${item.customer_projects_count} Projects</span>
-                        </div>
-                        <div class="card-subtitle">${item.company_name || 'No Company'}</div>
-                        <div class="card-meta">
-                            <i class="bi bi-envelope"></i> ${item.email || 'N/A'}
-                        </div>
-                        <div class="card-footer-row text-muted small">
-                            <span>Click to view projects</span>
-                            <i class="bi bi-arrow-right"></i>
-                        </div>
-                    </div>
-                `;
-            });
-        } else {
-            html = '<div class="no-data">No customers found.</div>';
-        }
-        $('#customersGrid').html(html);
-    }
-
+    // ── Render Project Cards Grid ──
     function renderProjectGrid(data) {
-        let html = '';
-        if(data.length > 0) {
-            data.forEach(item => {
-                let statusClass = 'pending';
-                // let statusLabel = 'Pending'; // No longer needed for label text, used in select
-                
-                if(item.status == 'Ongoing') { 
-                    statusClass = 'in_progress'; 
-                } else if(item.status == 'Completed') { 
-                    statusClass = 'completed'; 
-                } else if(item.status == 'Closed') {
-                    statusClass = 'pending';
-                }
-
-                let starIcon = item.is_favourite ? 'bi-star-fill' : 'bi-star';
-                let starActiveClass = item.is_favourite ? 'active' : '';
-
-                html += `
-                    <div class="item-card project-card" data-id="${item.id}" data-name="${item.project_name}" data-customer="${item.customer_id}">
-                        <button class="favourite-btn ${starActiveClass}" onclick="toggleFavourite(${item.id}, this)" title="Toggle Favourite">
-                             <i class="bi ${starIcon}"></i>
-                        </button>
-                        <div class="card-header-row">
-                            <div class="card-title">${item.project_name}</div>
-                            <select class="status-select ${statusClass} me-4" onchange="updateProjectStatus(${item.id}, this)">
-                                <option value="Ongoing" ${item.status == 'Ongoing' ? 'selected' : ''}>Ongoing</option>
-                                <option value="Completed" ${item.status == 'Completed' ? 'selected' : ''}>Completed</option>
-                                <option value="Closed" ${item.status == 'Closed' ? 'selected' : ''}>Closed</option>
-                            </select>
-                        </div>
-                        <div class="card-subtitle mb-1" style="font-weight:600; font-size: 0.8rem; color:#4b5563;">
-                            <i class="bi bi-building"></i> ${item.customer ? (item.customer.company_name || item.customer.name) : 'No Customer'}
-                        </div>
-                        <div class="card-subtitle mb-2">${item.service ? item.service.name : 'No Service'}</div>
-                        <div class="small text-muted mb-2" style="font-size:0.75rem;">
-                            ${item.description ? (item.description.substring(0,60) + (item.description.length>60?'...':'')) : 'No description'}
-                        </div>
-                        <div class="card-meta">
-                            <i class="bi bi-calendar"></i> Starts: ${item.start_date || 'N/A'}
-                        </div>
-                        <div class="d-flex align-items-center mb-2 px-3">
-                             <div class="progress flex-grow-1" style="height: 6px;">
-                                <div class="progress-bar bg-success" role="progressbar" style="width: ${item.completed_percentage || 0}%;" aria-valuenow="${item.completed_percentage || 0}" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                            <span class="ms-2 small text-muted">${item.completed_percentage || 0}%</span>
-                            <i class="bi bi-pencil-square ms-2 text-primary cursor-pointer" onclick="openProgressModal(${item.id}, ${item.completed_percentage || 0})" title="Update Progress" style="cursor: pointer; font-size: 0.8rem;"></i>
-                        </div>
-                    </div>
-                `;
-            });
-        } else {
-            html = '<div class="no-data">No projects found for this customer.</div>';
+        projectDataCache = {};
+        if (!data || data.length === 0) {
+            $('#projectsGrid').html(`
+                <div class="col-12 text-center py-5 bg-white rounded-3 border" style="grid-column: 1 / -1;">
+                  <i class="bi bi-kanban text-muted" style="font-size: 38px;"></i>
+                  <h6 class="mt-2 fw-bold text-dark">No projects found</h6>
+                  <p class="text-muted small mb-0">Try adjusting your filters or search keywords, or add a new project.</p>
+                </div>
+            `);
+            return;
         }
+
+        let html = '';
+        data.forEach(item => {
+            projectDataCache[item.id] = item;
+            let status = item.status || 'Ongoing';
+            let statusClass = 'is-ongoing';
+            if (status === 'Completed') statusClass = 'is-completed';
+            else if (status === 'Closed') statusClass = 'is-closed';
+
+            let starActiveClass = item.is_favourite ? 'active' : '';
+            let starIcon = item.is_favourite ? 'bi-star-fill' : 'bi-star';
+            let progress = parseInt(item.completed_percentage) || 0;
+            let custName = item.customer ? (item.customer.company_name || item.customer.name) : 'No Customer';
+            let servName = item.service ? item.service.name : 'General Service';
+            let desc = item.description || 'No description provided.';
+            let startDate = item.start_date || 'N/A';
+            let endDate = item.end_date || 'N/A';
+
+            html += `
+              <div class="proj-card" data-id="${item.id}">
+                <button type="button" class="favourite-btn ${starActiveClass}" onclick="toggleFavourite(${item.id}, this, event)" title="Star Project">
+                  <i class="bi ${starIcon}"></i>
+                </button>
+
+                <div class="proj-customer-chip" title="${custName}">
+                  <i class="bi bi-building"></i> ${custName}
+                </div>
+
+                <div>
+                  <span class="proj-service-badge"><i class="bi bi-gear me-1"></i>${servName}</span>
+                </div>
+
+                <div class="proj-title" title="${item.project_name}">
+                  ${item.project_name}
+                </div>
+
+                <div class="proj-desc" title="${desc}">
+                  ${desc}
+                </div>
+
+                <div class="proj-dates">
+                  <div><i class="bi bi-calendar-event me-1"></i>${startDate}</div>
+                  <span class="text-muted">→</span>
+                  <div><i class="bi bi-calendar-check me-1"></i>${endDate}</div>
+                </div>
+
+                <div class="proj-progress-wrap">
+                  <div class="proj-progress-head">
+                    <span class="text-muted" style="font-size: 11px;">PROGRESS</span>
+                    <div class="d-inline-flex align-items-center gap-1">
+                      <span class="text-primary fw-bold">${progress}%</span>
+                      <i class="bi bi-pencil-square text-muted cursor-pointer" onclick="openProgressModal(${item.id}, ${progress}, event)" title="Update Progress" style="font-size: 11px; cursor: pointer;"></i>
+                    </div>
+                  </div>
+                  <div class="proj-progress-bar">
+                    <div class="proj-progress-fill" style="width: ${progress}%;"></div>
+                  </div>
+                </div>
+
+                <div class="proj-card-footer">
+                  <select class="proj-status-select ${statusClass} no-nx-select" onchange="updateProjectStatus(${item.id}, this, event)">
+                    <option value="Ongoing" ${status === 'Ongoing' ? 'selected' : ''}>Ongoing</option>
+                    <option value="Completed" ${status === 'Completed' ? 'selected' : ''}>Completed</option>
+                    <option value="Closed" ${status === 'Closed' ? 'selected' : ''}>Closed</option>
+                  </select>
+
+                  <div class="proj-actions">
+                    <a href="/project-tracking/${item.id}" class="proj-act-btn is-view" title="View Project Details" onclick="event.stopPropagation();">
+                      <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <button type="button" class="proj-act-btn is-edit" onclick="openEditModal(${item.id}, event)" title="Edit Project">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                    <button type="button" class="proj-act-btn is-delete" onclick="confirmDeleteProject(${item.id}, event)" title="Delete Project">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+        });
+
         $('#projectsGrid').html(html);
     }
 
-    window.toggleFavourite = function(projectId, btn) {
-        event.stopPropagation();
+    // ── Click Card to Open Detail Page ──
+    $(document).on('click', '.proj-card', function(e) {
+        if ($(e.target).closest('button, select, a, input, .favourite-btn, .proj-act-btn').length) return;
+        const id = $(this).data('id');
+        if (id) {
+            window.location.href = `/project-tracking/${id}`;
+        }
+    });
+
+    // ── Toggle Favourite ──
+    window.toggleFavourite = function(projectId, btn, evt) {
+        if (evt) evt.stopPropagation();
         $.ajax({
             url: `/projects/${projectId}/toggle-favourite`,
             type: 'POST',
-            data: {
-                _token: $('meta[name="csrf-token"]').attr('content')
-            },
+            data: { _token: $('meta[name="csrf-token"]').attr('content') },
             success: function(response) {
                 if(response.success) {
                     if(response.is_favourite) {
@@ -839,156 +921,52 @@ $(document).ready(function() {
                         $(btn).removeClass('active pop');
                         $(btn).find('i').removeClass('bi-star-fill').addClass('bi-star');
                     }
-                    
-                    // Remove animation class after finish
-                    setTimeout(() => {
-                        $(btn).removeClass('pop');
-                    }, 400);
-                    
-                    if((filterStarred && !response.is_favourite) || (!filterStarred && response.is_favourite)) {
-                        fetchProjects(currentCustomerId);
+                    setTimeout(() => { $(btn).removeClass('pop'); }, 350);
+
+                    if (filterStarred && !response.is_favourite) {
+                        fetchProjects();
                     }
                 }
             }
         });
-    }
+    };
 
-    window.updateProjectStatus = function(id, selectElement) {
+    // ── Update Project Status (Dropdown on card) ──
+    window.updateProjectStatus = function(id, selectElement, evt) {
+        if (evt) evt.stopPropagation();
         let newStatus = $(selectElement).val();
-        
-        // Optimistic UI update for color
-        $(selectElement).removeClass('pending in_progress completed');
-        if(newStatus == 'Closed') $(selectElement).addClass('pending');
-        else if(newStatus == 'Ongoing') $(selectElement).addClass('in_progress');
-        else if(newStatus == 'Completed') $(selectElement).addClass('completed');
+
+        $(selectElement).removeClass('is-ongoing is-completed is-closed');
+        if (newStatus === 'Ongoing') $(selectElement).addClass('is-ongoing');
+        else if (newStatus === 'Completed') $(selectElement).addClass('is-completed');
+        else if (newStatus === 'Closed') $(selectElement).addClass('is-closed');
 
         $.ajax({
-            url: `/projects/${id}/update-status`, 
+            url: `/projects/${id}/update-status`,
             type: 'PUT',
             data: {
                 _token: $('meta[name="csrf-token"]').attr('content'),
                 status: newStatus
             },
             success: function(response) {
-                if(response.success) {
-                    // updated
-                } else {
-                    alert('Failed to update status');
+                if(!response.success) {
+                    alert(response.message || 'Failed to update status');
+                    fetchProjects();
                 }
             },
             error: function() {
-               alert('Error updating status');
+                alert('Error updating status');
+                fetchProjects();
             }
         });
-    }
+    };
 
-    function renderPagination(response, targetId) {
-        let links = '';
-        if(response.links && response.last_page > 1) {
-            response.links.forEach(link => {
-                let activeClass = link.active ? 'active' : '';
-                let disabledClass = link.url ? '' : 'disabled';
-                // Clean label
-                let label = link.label.replace('&laquo;', '«').replace('&raquo;', '»');
-                links += `<li class="page-item ${activeClass} ${disabledClass}">
-                    <a class="page-link" href="${link.url}">${label}</a>
-                </li>`;
-            });
-        } else {
-            links = '';
-        }
-        $(targetId).html(links);
-    }
-
-    // --- CRUD ---
-
-    function saveProject() {
-        let form = document.getElementById('projectForm');
-        let formData = new FormData(form);
-        
-        $.ajax({
-            url: "{{ route('projects.store') }}",
-            type: "POST",
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function(response) {
-                $('#addProjectModal').modal('hide');
-                form.reset();
-                // Refresh projects list regardless of customer
-                fetchProjects(currentCustomerId);
-            },
-            error: function(xhr) { 
-                if (xhr.status === 422) {
-                    let errors = Object.values(xhr.responseJSON.errors).join("\n");
-                    alert(errors);
-                } else {
-                    alert('Error processing request'); 
-                }
-            }
-        });
-    }
-    
-    function updateProject() {
-        let id = $('#edit_project_id').val();
-         let formData = {
-            project_name: $('#edit_project_name').val(),
-            customer_id: $('#edit_customer_id').val(),
-            service_id: $('#edit_service_id').val(),
-            status: $('#edit_project_status').val(),
-            completed_percentage: $('#edit_completed_percentage').val(),
-            start_date: $('#edit_start_date').val(),
-            end_date: $('#edit_end_date').val(),
-            description: $('#edit_description').val(),
-             _token: $('meta[name="csrf-token"]').attr('content')
-        };
-        $.ajax({
-            url: `/projects/${id}`,
-            type: "PUT",
-            data: formData,
-            success: function(response) {
-                $('#editProjectModal').modal('hide');
-                fetchProjects(currentCustomerId);
-            },
-            error: function(xhr) { alert('Error updating project'); }
-        });
-    }
-    
-    function deleteProject(id) {
-        $.ajax({
-            url: `/projects/${id}`,
-            type: "DELETE",
-            data: { _token: $('meta[name="csrf-token"]').attr('content') },
-            success: function(response) {
-                fetchProjects(currentCustomerId);
-                // If we were in task view of this project, go back
-                if(currentView === 'projectTasks' && currentProjectId == id) {
-                    $('#backBtn').click();
-                }
-            },
-            error: function(xhr) { alert('Error deleting project'); }
-        });
-    }
-    
-    function populateEditModal(project) {
-        $('#edit_project_id').val(project.id);
-        $('#edit_project_name').val(project.project_name);
-        $('#edit_customer_id').val(project.customer_id);
-        $('#edit_service_id').val(project.service_id);
-        $('#edit_project_status').val(project.status);
-        $('#edit_completed_percentage').val(project.completed_percentage || 0);
-        $('#edit_start_date').val(project.start_date);
-        $('#edit_end_date').val(project.end_date);
-        $('#edit_description').val(project.description);
-        $('#editProjectModal').modal('show');
-    }
-
-    // --- Progress Update ---
-    window.openProgressModal = function(id, percentage) {
-        // Prevent card click
-        event.stopPropagation();
+    // ── Update Progress Modal ──
+    window.openProgressModal = function(id, percentage, evt) {
+        if (evt) evt.stopPropagation();
         $('#progress_project_id').val(id);
         $('#new_percentage').val(percentage);
+        $('#quick_progress_val').text(percentage + '%');
         $('#updateProgressModal').modal('show');
     };
 
@@ -996,7 +974,7 @@ $(document).ready(function() {
         e.preventDefault();
         let id = $('#progress_project_id').val();
         let percentage = $('#new_percentage').val();
-        
+
         $.ajax({
             url: `/projects/${id}/progress`,
             type: 'PATCH',
@@ -1004,117 +982,148 @@ $(document).ready(function() {
                 _token: $('meta[name="csrf-token"]').attr('content'),
                 completed_percentage: percentage
             },
-            success: function(response) {
+            success: function() {
                 $('#updateProgressModal').modal('hide');
-                // Refresh list
-                fetchProjects(currentCustomerId);
+                fetchProjects();
             },
-            error: function() { alert('Failed to update progress'); }
+            error: function() {
+                alert('Failed to update progress');
+            }
         });
     });
 
-    // --- Task Assignment Logic ---
-    
-    let globalUsers = [];
-    let globalStatuses = [];
-    let globalPriorities = [];
-    let taskOptionsLoaded = false;
-
-    function loadTaskOptions() {
-        if(taskOptionsLoaded) return;
-        
-        // Load Users
-        $.get("{{ route('task.users') }}", function(data) {
-            globalUsers = Array.isArray(data) ? data : [];
-            renderUserCheckboxes();
-        });
-
-        // Load Statuses
-        $.get("{{ route('task.statuses') }}", function(data) {
-            globalStatuses = data;
-            let options = '<option value="">Select Status</option>';
-            data.forEach(s => {
-                options += `<option value="${s.id}">${s.name}</option>`;
-            });
-            $('#task_status_id').html(options);
-            
-            // Default to Pending if found
-            const pending = data.find(s => s.name.toLowerCase() === 'pending');
-            if(pending) $('#task_status_id').val(pending.id);
-        });
-
-        // Load Priorities
-        $.get("{{ route('task.priorities') }}", function(data) {
-            globalPriorities = data;
-            let options = '<option value="">Select Priority</option>';
-            data.forEach(p => {
-                options += `<option value="${p.id}">${p.name}</option>`;
-            });
-            $('#task_priority_id').html(options);
-        });
-        
-        taskOptionsLoaded = true;
-    }
-
-    function renderUserCheckboxes() {
-        if(!globalUsers.length) {
-            $('#assignUsersGrid').html('<small class="text-danger">No users found</small>');
+    // ── Add Project Submission ──
+    $('#saveProjectBtn').on('click', function(e) {
+        e.preventDefault();
+        let form = document.getElementById('projectForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
             return;
         }
-        let html = '';
-        globalUsers.forEach(user => {
-             html += `
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" name="user_ids[]" value="${user.id}" id="user_${user.id}">
-                    <label class="form-check-label" for="user_${user.id}">
-                        ${user.name}
-                    </label>
-                </div>
-             `;
+
+        let formData = new FormData(form);
+        let btn = $(this);
+        btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Saving...');
+
+        $.ajax({
+            url: "{{ route('projects.store') }}",
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function() {
+                $('#addProjectModal').modal('hide');
+                form.reset();
+                $('#add_progress_val').text('0%');
+                btn.prop('disabled', false).text('Save Project');
+                fetchProjects();
+            },
+            error: function(xhr) {
+                btn.prop('disabled', false).text('Save Project');
+                if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {
+                    let errs = Object.values(xhr.responseJSON.errors).flat().join('\n');
+                    alert(errs);
+                } else {
+                    alert('Error saving project.');
+                }
+            }
         });
-        $('#assignUsersGrid').html(html);
-    }
+    });
 
-    $(document).on('click', '.assign-task-btn', function(e) {
-        e.stopPropagation();
-        const projectId = $(this).data('id');
-        const customerId = $(this).data('customer');
-        
-        // $('#task_customer_project_id').val(projectId); // Removed hidden input logic
-        
-        // Set Customer Select
-        // We need to make sure the customer options are loaded in the task modal too.
-        // We can just copy options from #customer_id
-        if($('#task_customer_id option').length <= 1) {
-             $('#task_customer_id').html($('#customer_id').html());
+    // ── Edit Project Modal & Submission ──
+    window.openEditModal = function(id, evt) {
+        if (evt) evt.stopPropagation();
+        let project = projectDataCache[id];
+        if (!project) return;
+
+        $('#edit_project_id').val(project.id);
+        $('#edit_project_name').val(project.project_name);
+        $('#edit_customer_id').val(project.customer_id);
+        $('#edit_service_id').val(project.service_id);
+        $('#edit_project_status').val(project.status || 'Ongoing');
+        $('#edit_completed_percentage').val(project.completed_percentage || 0);
+        $('#edit_progress_val').text((project.completed_percentage || 0) + '%');
+        $('#edit_start_date').val(project.start_date || '');
+        $('#edit_end_date').val(project.end_date || '');
+        $('#edit_description').val(project.description || '');
+
+        $('#editProjectModal').modal('show');
+    };
+
+    $('#updateProjectBtn').on('click', function(e) {
+        e.preventDefault();
+        let id = $('#edit_project_id').val();
+        let btn = $(this);
+        btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Saving...');
+
+        let payload = {
+            _token: $('meta[name="csrf-token"]').attr('content'),
+            project_name: $('#edit_project_name').val(),
+            customer_id: $('#edit_customer_id').val(),
+            service_id: $('#edit_service_id').val(),
+            status: $('#edit_project_status').val(),
+            completed_percentage: $('#edit_completed_percentage').val(),
+            start_date: $('#edit_start_date').val(),
+            end_date: $('#edit_end_date').val(),
+            description: $('#edit_description').val()
+        };
+
+        $.ajax({
+            url: `/projects/${id}`,
+            type: "PUT",
+            data: payload,
+            success: function() {
+                $('#editProjectModal').modal('hide');
+                btn.prop('disabled', false).text('Save Changes');
+                fetchProjects();
+            },
+            error: function(xhr) {
+                btn.prop('disabled', false).text('Save Changes');
+                if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {
+                    let errs = Object.values(xhr.responseJSON.errors).flat().join('\n');
+                    alert(errs);
+                } else {
+                    alert('Error updating project.');
+                }
+            }
+        });
+    });
+
+    // ── Delete Project ──
+    window.confirmDeleteProject = function(id, evt) {
+        if (evt) evt.stopPropagation();
+        if (confirm('Are you sure you want to delete this project? This will permanently remove its tracking details.')) {
+            $.ajax({
+                url: `/projects/${id}`,
+                type: "DELETE",
+                data: { _token: $('meta[name="csrf-token"]').attr('content') },
+                success: function() {
+                    fetchProjects();
+                },
+                error: function() {
+                    alert('Error deleting project.');
+                }
+            });
         }
-        $('#task_customer_id').val(customerId);
-        
-        // Load projects
-        loadCustomerProjects(customerId, '#task_customer_project_id', projectId);
-        
-        // Clear other fields
-        $('#task_name').val('');
-        $('#task_description').val('');
-        $('#task_due_date').val('');
-        $('input[name="user_ids[]"]').prop('checked', false);
-        $('#type_task').prop('checked', true);
-        
-        // Load options if not loaded
-        loadTaskOptions();
-        
-        $('#createTaskModal').modal('show');
-    });
+    };
 
-    // --- Click Handler for Projects ---
-    $(document).on('click', '.project-card', function(e) {
-        // Prevent if clicking action buttons or selects (like Edit/Delete/Status)
-        if ($(e.target).closest('button, select, .status-select').length) return;
-        
-        const projectId = $(this).data('id');
-        // Navigate to the dedicated project details page
-        window.location.href = `/project-tracking/${projectId}`;
-    });
+    // ── Render Pagination Links ──
+    function renderPagination(response, targetId) {
+        let links = '';
+        if (response && response.links && response.last_page > 1) {
+            response.links.forEach(link => {
+                let activeClass = link.active ? 'active' : '';
+                let disabledClass = link.url ? '' : 'disabled';
+                let label = link.label.replace('&laquo;', '«').replace('&raquo;', '»');
+                links += `
+                  <li class="page-item ${activeClass} ${disabledClass}">
+                    <a class="page-link" href="${link.url || '#'}" style="border-radius: 6px; margin: 0 2px; font-weight: 600; font-size: 12px; color: ${link.active ? '#fff' : '#475569'}; background: ${link.active ? 'linear-gradient(135deg, #1D74F9 0%, #A811F7 100%)' : '#fff'}; border-color: ${link.active ? 'transparent' : '#E2E8F0'};">${label}</a>
+                  </li>
+                `;
+            });
+        }
+        $(targetId).html(links);
+    }
 
 });
 </script>

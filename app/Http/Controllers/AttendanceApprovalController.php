@@ -61,11 +61,28 @@ class AttendanceApprovalController extends Controller
                   ->where('is_attendance', 1);
             });
 
-        if ($request->search) {
+        if ($request->filled('search')) {
             $searchTerm = $request->search;
-            $empQuery->whereHas('user', function($q) use ($searchTerm) {
-                $q->where('name', 'like', "%{$searchTerm}%");
+            $empQuery->where(function ($q) use ($searchTerm) {
+                $q->where('employee_code', 'like', "%{$searchTerm}%")
+                  ->orWhereHas('user', function ($uq) use ($searchTerm) {
+                      $uq->where('name', 'like', "%{$searchTerm}%");
+                  });
             });
+        }
+
+        if ($request->filled('approval_filter') && $request->approval_filter !== 'all') {
+            $filter = $request->approval_filter;
+            if ($filter === 'pending') {
+                $pendingUserIds = Attendance::whereDate('date', $date)->where('is_approved', 0)->pluck('user_id');
+                $empQuery->whereHas('user', fn($q) => $q->whereIn('id', $pendingUserIds));
+            } elseif ($filter === 'approved') {
+                $approvedUserIds = Attendance::whereDate('date', $date)->where('is_approved', 1)->pluck('user_id');
+                $empQuery->whereHas('user', fn($q) => $q->whereIn('id', $approvedUserIds));
+            } elseif ($filter === 'missing') {
+                $punchedUserIds = Attendance::whereDate('date', $date)->pluck('user_id');
+                $empQuery->whereHas('user', fn($q) => $q->whereNotIn('id', $punchedUserIds));
+            }
         }
 
         $employees = $empQuery->orderBy('employee_code')->paginate(20);
@@ -111,7 +128,7 @@ class AttendanceApprovalController extends Controller
                 })
                 ->first();
 
-            $shift = $employee->getShiftForDate(today());
+            $shift = $employee->getShiftForDate($date);
             $shiftIn = $shift ? Carbon::parse($shift->start_time)->format('H:i') : '';
             $shiftOut = $shift ? Carbon::parse($shift->end_time)->format('H:i') : '';
 
@@ -222,12 +239,18 @@ class AttendanceApprovalController extends Controller
         })->filter(); // Remove any null users if relationships are broken
 
         $pendingCount = Attendance::whereDate('date', $date)->where('is_approved', 0)->count();
+        $approvedCount = Attendance::whereDate('date', $date)->where('is_approved', 1)->count();
+        $punchedCount = Attendance::whereDate('date', $date)->count();
         $isLockedForDate = Attendance::whereDate('date', $date)->where('is_locked', 1)->exists();
 
         return response()->json([
             'data' => $employees->items(),
             'total' => $employees->total(),
+            'from' => $employees->firstItem() ?? 0,
+            'to' => $employees->lastItem() ?? 0,
             'pending_count' => $pendingCount,
+            'approved_count' => $approvedCount,
+            'punched_count' => $punchedCount,
             'is_locked_for_date' => $isLockedForDate,
             'current_page' => $employees->currentPage(),
             'last_page' => $employees->lastPage(),
@@ -721,7 +744,7 @@ class AttendanceApprovalController extends Controller
         }
 
         $employee = $user->employee;
-        $shift = $employee->getShiftForDate(today());
+        $shift = $employee->getShiftForDate($date);
 
         // 1. Determine if it's a weekly off or holiday
         $isHoliday = Holiday::where('holiday_date', $date)->exists();

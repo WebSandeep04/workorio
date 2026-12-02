@@ -189,7 +189,7 @@ class WorklogController extends Controller
             'project_name' => 'required|string',
             'service_id' => 'required|exists:services,id',
             'module_id' => 'required|exists:modules,id',
-            'hours' => 'required|integer|min:0|max:24',
+            'hours' => 'required|integer|min:0|max:12',
             'minutes' => 'required|integer|min:0|max:59',
             'description' => 'required|string|max:1000']);
 
@@ -205,6 +205,20 @@ class WorklogController extends Controller
         // Get entry type for session storage (validation moved to final submit)
         $entryType = EntryType::find($request->entry_type_id);
         $totalMinutes = ($request->hours * 60) + $request->minutes;
+
+        if ($totalMinutes <= 0) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Please enter hours or minutes spent.'
+            ], 422);
+        }
+
+        if ($totalMinutes > 720) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Maximum 12 hours allowed per entry.'
+            ], 422);
+        }
 
         // Check for duplicate entry
         $existingWorklog = Worklog::where('work_date', $request->work_date)
@@ -227,6 +241,19 @@ class WorklogController extends Controller
         // Add to session
         $sessionKey = 'worklog_entries_' . $user->id;
         $entries = Session::get($sessionKey, []);
+
+        $existingDayMins = 0;
+        foreach ($entries as $existingEntry) {
+            if (($existingEntry['work_date'] ?? null) === $request->work_date) {
+                $existingDayMins += (int) ($existingEntry['total_minutes'] ?? 0);
+            }
+        }
+        if (($existingDayMins + $totalMinutes) > 720) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Total timesheet time for a single day cannot exceed 12 hours.'
+            ], 422);
+        }
         
         // Find matching customer_project for traceability
         $customerProject = CustomerProject::where('customer_id', $request->customer_id)
@@ -342,11 +369,18 @@ class WorklogController extends Controller
             $totalMinutes += $entry['total_minutes'];
         }
 
-        // Check if total time is at least equal to entry type (but allow exceeding)
+        // Check if total time is at least equal to entry type (but allow exceeding up to 12h)
         if ($totalMinutes < $expectedMinutes) {
             return response()->json([
                 'success' => false,
                 'message' => "Total logged time ({$this->formatMinutes($totalMinutes)}) is less than {$entryType->name} working hours ({$entryType->working_hours}h). Please add more entries."
+            ], 422);
+        }
+
+        if ($totalMinutes > 720) {
+            return response()->json([
+                'success' => false,
+                'message' => "Total logged time ({$this->formatMinutes($totalMinutes)}) exceeds the maximum limit of 12h 0m per day."
             ], 422);
         }
 
@@ -1219,46 +1253,18 @@ class WorklogController extends Controller
         $targetDate = $firstMissingDate ?? $today;
         $targetAtt = $firstMissingDate ? $getAttInfo($firstMissingDate) : $todayAtt;
 
-        // 4. Entry types + smart suggestion based on worked minutes
+        // 4. Entry types (default to 8h / Full Day)
         $entryTypes = EntryType::orderBy('working_hours', 'desc')->get(['id', 'name', 'working_hours']);
         $suggestedEntryTypeId = null;
         if ($entryTypes->isNotEmpty()) {
-            $targetMins = (int) $targetAtt['work_minutes'];
-            if ($targetMins > 0) {
-                $sortedAsc = $entryTypes->sortBy('working_hours')->values();
-                $picked = $sortedAsc->first();
-                foreach ($sortedAsc as $et) {
-                    if (($et->working_hours * 60) <= ($targetMins + 45)) {
-                        $picked = $et;
-                    }
-                }
-                $suggestedEntryTypeId = $picked->id;
-            } else {
-                $suggestedEntryTypeId = $entryTypes->first()->id;
-            }
+            $fullDay = $entryTypes->first(fn ($et) => (float) $et->working_hours == 8.0);
+            $suggestedEntryTypeId = ($fullDay ?? $entryTypes->first())->id;
         }
 
         // 5. Current session draft (shared with /worklog)
         $sessionEntries = array_values(Session::get('worklog_entries_' . $user->id, []));
 
-        // 6. Recent unique Customer / Project / Service / Module combos for 1-click fill
-        $recentCombos = Worklog::where('user_id', $user->id)
-            ->orderByDesc('id')
-            ->limit(30)
-            ->get([
-                'customer_id',
-                'customer_name',
-                'customer_project_name',
-                'service_id',
-                'service_name',
-                'module_id',
-                'module_name',
-            ])
-            ->unique(fn ($w) => ($w->customer_id ?? '') . '|' . ($w->customer_project_name ?? '') . '|' . ($w->service_id ?? '') . '|' . ($w->module_id ?? ''))
-            ->take(5)
-            ->values();
-
-        // 7. Today's / pending tasks helper (non-blocking reminder + inline update)
+        // 6. Today's / pending tasks helper (non-blocking reminder + inline update)
         $todayTasks = [];
         $taskStatuses = [];
         if (\Illuminate\Support\Facades\Schema::hasTable('tasks')) {
@@ -1328,7 +1334,6 @@ class WorklogController extends Controller
             'entry_types' => $entryTypes,
             'suggested_entry_type_id' => $suggestedEntryTypeId,
             'session_entries' => $sessionEntries,
-            'recent_combos' => $recentCombos,
             'today_tasks' => $todayTasks,
             'task_statuses' => $taskStatuses,
         ]);

@@ -37,7 +37,7 @@
     <!-- Top Dashboard Header Row -->
     <div class="dash-top-bar">
         <div class="wbar">
-            <h2>Welcome back, {{ $firstName }}! 👋</h2>
+            <h2>Welcome back, <span class="gradient-brand-word">{{ $firstName }}!</span> 👋</h2>
             <p>Here is your business overview for today.</p>
         </div>
 
@@ -798,7 +798,9 @@
             <a href="{{ route('worklog') }}" class="qts-fullpage-link" title="Open Full Timesheet Page" target="_self">
                 <i class="bi bi-box-arrow-up-right"></i>
             </a>
-            <button type="button" class="qts-close-btn" onclick="closeQuickTimesheetDrawer()" aria-label="Close drawer">&times;</button>
+            <button type="button" class="qts-close-btn" onclick="closeQuickTimesheetDrawer()" aria-label="Close drawer">
+                <i class="bi bi-x-lg"></i>
+            </button>
         </div>
     </div>
 
@@ -831,12 +833,6 @@
                 <i id="qts-tasks-chev" class="bi bi-chevron-down"></i>
             </button>
             <div id="qts-tasks-list" class="qts-tasks-list" style="display:none;"></div>
-        </div>
-
-        <!-- Compact 1-Line Recent Projects -->
-        <div id="qts-recent-wrap" class="qts-recent-wrap" style="display:none;">
-            <span class="qts-recent-lbl">Recent</span>
-            <div id="qts-recent-chips" class="qts-recent-chips"></div>
         </div>
 
         <!-- Clean Work Entry Form -->
@@ -884,11 +880,11 @@
                 </div>
                 <div class="qts-grid-2">
                     <div class="qts-unit-field">
-                        <input type="number" id="qts-hours" class="form-control" min="0" max="24" value="0" placeholder="0" oninput="qtsRenderProgress()" required>
+                        <input type="number" id="qts-hours" class="form-control" min="0" max="12" value="0" placeholder="0" oninput="qtsClampTime('h')" required>
                         <span class="qts-unit-lbl">hrs</span>
                     </div>
                     <div class="qts-unit-field">
-                        <input type="number" id="qts-minutes" class="form-control" min="0" max="59" value="0" placeholder="0" oninput="qtsRenderProgress()" required>
+                        <input type="number" id="qts-minutes" class="form-control" min="0" max="59" value="0" placeholder="0" oninput="qtsClampTime('m')" required>
                         <span class="qts-unit-lbl">min</span>
                     </div>
                 </div>
@@ -935,51 +931,10 @@
 </aside>
 @endif
 
-<div id="work-flash-box" class="work-flash-box" role="region" aria-label="Today's Work Alerts" style="display:none;">
-    <div class="wf-head">
-        <div class="wf-head-left">
-            <span class="wf-live-dot"></span>
-            <span class="wf-kicker" id="wf-kicker">TODAY'S WORK</span>
-            <span class="wf-paused-pill" id="wf-paused-pill">Paused</span>
-        </div>
-        <div class="wf-head-right">
-            <div class="wf-nav-group" id="wf-nav-group">
-                <button type="button" class="wf-icon-btn" id="wf-prev-btn" onclick="stepWorkFlash(-1)" title="Previous alert" aria-label="Previous alert"><i class="bi bi-chevron-left"></i></button>
-                <span class="wf-counter" id="wf-counter">1 / 1</span>
-                <button type="button" class="wf-icon-btn" id="wf-next-btn" onclick="stepWorkFlash(1)" title="Next alert" aria-label="Next alert"><i class="bi bi-chevron-right"></i></button>
-            </div>
-            <div class="wf-snooze-wrap">
-                <button type="button" class="wf-hide-btn" id="wf-hide-btn" onclick="toggleWorkFlashSnooze(event)" title="Hide alerts">
-                    <i class="bi bi-eye-slash"></i>
-                    <span>Hide</span>
-                    <i class="bi bi-chevron-down wf-hide-chev"></i>
-                </button>
-                <div class="wf-snooze-menu" id="wf-snooze-menu" role="menu">
-                    <div class="wf-snooze-title">Hide alerts for</div>
-                    <button type="button" class="wf-snooze-opt" onclick="snoozeWorkFlash('1h')"><i class="bi bi-clock"></i><span>1 Hour</span></button>
-                    <button type="button" class="wf-snooze-opt" onclick="snoozeWorkFlash('3h')"><i class="bi bi-clock"></i><span>3 Hours</span></button>
-                    <button type="button" class="wf-snooze-opt" onclick="snoozeWorkFlash('6h')"><i class="bi bi-clock-history"></i><span>6 Hours</span></button>
-                    <button type="button" class="wf-snooze-opt wf-snooze-day" onclick="snoozeWorkFlash('day')"><i class="bi bi-moon-stars"></i><span>Whole Day</span></button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="wf-body" id="wf-body"></div>
-    <div class="wf-foot">
-        <span class="wf-foot-note" id="wf-foot-note">Updates live • Hover to pause</span>
-        <button type="button" class="wf-action-btn" id="wf-action-btn"></button>
-    </div>
-    <div class="wf-progress-track">
-        <div class="wf-progress-fill" id="wf-progress-fill"></div>
-    </div>
-</div>
-<button type="button" id="work-flash-restore" class="work-flash-restore" onclick="unhideWorkFlash()" style="display:none;" title="Show Today's Work Alerts">
-    <i class="bi bi-bell"></i>
-    <span>Alerts (<span id="wf-restore-count">0</span>)</span>
-</button>
 @endsection
 
 @push('styles')
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}?v={{ file_exists(public_path('css/dashboard.css')) ? filemtime(public_path('css/dashboard.css')) : '1' }}">
 @endpush
 
@@ -1349,7 +1304,7 @@ function sw(role,btn){
 
   const titleEl = document.querySelector('.wbar h2');
   if (titleEl) {
-      titleEl.innerHTML = window.isTeamView ? 'Welcome back, Team Viewer! 👋' : 'Welcome back, {{ $firstName }}! 👋';
+      titleEl.innerHTML = window.isTeamView ? 'Welcome back, <span class="gradient-brand-word">Team Viewer!</span> 👋' : 'Welcome back, <span class="gradient-brand-word">{{ $firstName }}!</span> 👋';
   }
 
   const subtitleEl = document.querySelector('.wbar p');
@@ -2232,7 +2187,7 @@ function renderTasks(containerId, tasks) {
                 <div class="tdue">${escHtml(label)} • Due ${escHtml(due)}</div>
             </div>
             <div class="tk-row-actions">
-                <button type="button" class="tk-act-btn tk-act-add" onclick="event.stopPropagation();openTaskQuickModal('${safeId}')" title="Update Status & Add Remark" aria-label="Update Status and Add Remark"><i class="bi bi-plus-lg"></i></button>
+                <button type="button" class="tk-act-btn tk-act-add" onclick="event.stopPropagation();openTaskQuickModal('${safeId}')" title="Update Status & Add Remark" aria-label="Update Status and Add Remark"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg></button>
             </div>
         </div>`;
     });
@@ -3118,13 +3073,10 @@ function qtsRenderDrawer(forceDate, preserveSelections) {
     // 5. Tasks Helper Strip
     qtsRenderTasksBox(d);
 
-    // 6. Recent Combos
-    qtsRenderRecentChips(d);
-
-    // 7. Draft Entries + Mismatch Check
+    // 6. Draft Entries + Mismatch Check
     qtsRenderDrafts(d, selectedDate);
 
-    // 8. Progress + Footer Hint
+    // 7. Progress + Footer Hint
     qtsRenderProgress();
 }
 
@@ -3276,61 +3228,6 @@ function qtsSaveTaskRemark(taskId) {
             showDashAttToast('error', (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to save remark.');
         }
     });
-}
-
-function qtsRenderRecentChips(d) {
-    var combos = Array.isArray(d.recent_combos) ? d.recent_combos : [];
-    var wrap = document.getElementById('qts-recent-wrap');
-    if (!wrap) return;
-    if (combos.length === 0) {
-        wrap.style.display = 'none';
-        return;
-    }
-    var html = combos.slice(0, 4).map(function (c, idx) {
-        var proj = c.customer_project_name || c.service_name || '';
-        var cust = c.customer_name || '';
-        var label = cust + (proj ? ' • ' + proj : '');
-        return '<button type="button" class="qts-recent-chip" onclick="qtsApplyRecentCombo(' + idx + ')" title="' + escHtml(cust + ' — ' + proj + ' (' + (c.module_name || '') + ')') + '">' +
-            escHtml(label) +
-        '</button>';
-    }).join('');
-    $('#qts-recent-chips').html(html);
-    wrap.style.display = 'flex';
-}
-
-function qtsApplyRecentCombo(idx) {
-    var combos = (window.qtsData && Array.isArray(window.qtsData.recent_combos)) ? window.qtsData.recent_combos : [];
-    var c = combos[idx];
-    if (!c || !c.customer_id) return;
-
-    var doChain = function () {
-        $('#qts-customer').val(String(c.customer_id));
-        qtsSyncSelect('#qts-customer');
-        qtsLoadProjects(c.customer_id, function () {
-            if (c.customer_project_name) {
-                $('#qts-project').val(String(c.customer_project_name));
-                qtsSyncSelect('#qts-project');
-            }
-            qtsLoadServices(c.customer_id, c.customer_project_name || '', function () {
-                if (c.service_id) {
-                    $('#qts-service').val(String(c.service_id));
-                    qtsSyncSelect('#qts-service');
-                    qtsLoadModules(c.service_id, function () {
-                        if (c.module_id) {
-                            $('#qts-module').val(String(c.module_id));
-                            qtsSyncSelect('#qts-module');
-                        }
-                    });
-                }
-            });
-        });
-    };
-
-    if (!window.qtsCustomersLoaded) {
-        qtsLoadCustomers(doChain);
-    } else {
-        doChain();
-    }
 }
 
 function qtsLoadCustomers(cb) {
@@ -3524,6 +3421,26 @@ function qtsRenderProgress() {
     }
 }
 
+function qtsClampTime(which) {
+    var hEl = document.getElementById('qts-hours');
+    var mEl = document.getElementById('qts-minutes');
+    if (hEl && hEl.value !== '') {
+        var hv = parseInt(String(hEl.value).replace(/[^\d-]/g, ''), 10);
+        if (isNaN(hv) || hv < 0) hv = 0;
+        if (hv > 12) hv = 12;
+        if (String(hv) !== String(hEl.value)) hEl.value = hv;
+    }
+    if (mEl && mEl.value !== '') {
+        var mv = parseInt(String(mEl.value).replace(/[^\d-]/g, ''), 10);
+        if (isNaN(mv) || mv < 0) mv = 0;
+        if (mv > 59) mv = 59;
+        var curH = parseInt(hEl ? hEl.value : '0', 10) || 0;
+        if (curH >= 12 && mv > 0) mv = 0;
+        if (String(mv) !== String(mEl.value)) mEl.value = mv;
+    }
+    qtsRenderProgress();
+}
+
 function qtsAddEntry(e) {
     if (e) e.preventDefault();
     var workDate = $('#qts-date').val();
@@ -3542,6 +3459,19 @@ function qtsAddEntry(e) {
     }
     if (hours === 0 && minutes === 0) {
         showDashAttToast('error', 'Please enter hours or minutes spent.');
+        return;
+    }
+    var entryTotalMins = (hours * 60) + minutes;
+    if (entryTotalMins > 720) {
+        showDashAttToast('error', 'Maximum 12 hours allowed.');
+        return;
+    }
+    var existingEntries = (window.qtsData && Array.isArray(window.qtsData.session_entries)) ? window.qtsData.session_entries : [];
+    var existingDayMins = existingEntries
+        .filter(function (item) { return item.work_date === workDate; })
+        .reduce(function (sum, item) { return sum + (Number(item.total_minutes) || 0); }, 0);
+    if ((existingDayMins + entryTotalMins) > 720) {
+        showDashAttToast('error', 'Total time for a day cannot exceed 12 hours.');
         return;
     }
 
@@ -4493,62 +4423,12 @@ function stepWorkFlash(delta) {
 }
 
 function refreshWorkFlash(forceShow) {
-    var box = document.getElementById('work-flash-box');
-    var restore = document.getElementById('work-flash-restore');
-    var restoreCnt = document.getElementById('wf-restore-count');
-    if (!box) return;
-
-    var prevKey = (wfItems[wfIndex] && wfItems[wfIndex].key) ? wfItems[wfIndex].key : null;
-    wfItems = buildWorkFlashItems();
-
-    if (!wfItems.length) {
-        clearTimeout(wfTimer);
-        box.style.display = 'none';
-        if (restore) restore.style.display = 'none';
-        return;
-    }
-
-    if (prevKey) {
-        var matchedIdx = wfItems.findIndex(function (it) { return it.key === prevKey; });
-        wfIndex = matchedIdx !== -1 ? matchedIdx : 0;
-    } else {
-        wfIndex = 0;
-    }
-
-    if (isWorkFlashSnoozed()) {
-        clearTimeout(wfTimer);
-        box.style.display = 'none';
-        if (restore) {
-            if (restoreCnt) restoreCnt.textContent = String(wfItems.length);
-            restore.style.display = 'inline-flex';
-        }
-        return;
-    }
-
-    if (restore) restore.style.display = 'none';
-    var wasHidden = box.style.display === 'none';
-    box.style.display = 'block';
-    renderWorkFlashSlide(wasHidden || !!forceShow);
-
-    var note = document.getElementById('wf-foot-note');
-    if (note && !wfHovered) {
-        note.textContent = wfItems.length > 1 ? 'Updates live • Hover to pause' : 'Updates live';
-    }
-
-    clearTimeout(wfTimer);
-    if (!wfHovered && !wfMenuOpen && wfItems.length > 1) {
-        wfStartedAt = Date.now();
-        wfTimer = setTimeout(advanceWorkFlash, WORK_FLASH_DURATION);
-    } else if (wfHovered || wfMenuOpen) {
-        pauseWorkFlash(false);
-    }
+    // Alert popup completely removed per user request
+    return;
 }
 
 function scheduleWorkFlashRefresh() {
-    clearTimeout(wfDebounceTimer);
-    wfDebounceTimer = setTimeout(function () {
-        refreshWorkFlash(false);
-    }, 180);
+    return;
 }
 
 $(function () {

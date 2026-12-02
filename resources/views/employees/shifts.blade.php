@@ -4,24 +4,73 @@
 @section('page_title', 'Manage Shifts')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
 <link href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css" rel="stylesheet">
 <link href="https://cdn.datatables.net/select/1.3.4/css/select.bootstrap5.min.css" rel="stylesheet">
 <style>
-    .card { box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); border: none; margin-bottom: 1rem; }
-    .card-header { background-color: #f8f9fa; border-bottom: 1px solid #eee; font-weight: 600; }
+    .emp-workspace-wrap {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #0F172A;
+    }
+    .card { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); border: 1px solid #E2E8F0; border-radius: 12px; margin-bottom: 1rem; }
+    .card-header { background-color: #F8FAFC; border-bottom: 1px solid #E2E8F0; font-weight: 700; color: #0F172A; font-size: 14px; padding: 12px 18px; }
     .history-timeline { position: relative; padding: 20px 0; }
     .timeline-item { padding-left: 30px; position: relative; margin-bottom: 20px; }
-    .timeline-item::before { content: ''; position: absolute; left: 0; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: #0d6efd; z-index: 2; }
-    .timeline-item::after { content: ''; position: absolute; left: 5px; top: 10px; width: 2px; height: calc(100% + 15px); background: #dee2e6; z-index: 1; }
+    .timeline-item::before { content: ''; position: absolute; left: 0; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: #1D74F9; z-index: 2; }
+    .timeline-item::after { content: ''; position: absolute; left: 5px; top: 10px; width: 2px; height: calc(100% + 15px); background: #E2E8F0; z-index: 1; }
     .timeline-item:last-child::after { display: none; }
-    .timeline-date { font-weight: bold; color: #495057; font-size: 0.9rem; margin-bottom: 2px; }
-    .timeline-content { background: #f8f9fa; padding: 10px; border-radius: 6px; border: 1px solid #e9ecef; }
-    .shift-btn{background-color: #434afa;}
+    .timeline-date { font-weight: 700; color: #475569; font-size: 0.85rem; margin-bottom: 2px; }
+    .timeline-content { background: #F8FAFC; padding: 10px 12px; border-radius: 8px; border: 1px solid #E2E8F0; }
+    .shift-btn {
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25);
+      color: #FFFFFF;
+    }
+    .shift-btn:hover {
+      background: linear-gradient(135deg, #1765DB 0%, #900ED4 100%);
+      color: #FFFFFF;
+    }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid p-3">
+<div class="container-fluid emp-workspace-wrap p-0">
+
+  <!-- Workspace Breadcrumb & Header -->
+  <div class="lms-top-bar mb-3">
+    <div class="lms-title-group">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge" style="background: rgba(29, 116, 249, 0.08); color: #1D74F9; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">SalesHub / Workforce</span>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <span style="color: #64748B; font-size: 12px; font-weight: 600;">Manage Shifts</span>
+      </div>
+      <h2 style="font-size: 22px; font-weight: 800; margin: 0; color: #0F172A; display: flex; align-items: center; gap: 8px;">
+        <span class="lms-grad-word">Manage</span>
+        <span>Employee Shifts</span>
+      </h2>
+      <p style="font-size: 13px; color: #64748B; margin: 3px 0 0;">Bulk assign shifts and inspect historical shift transitions.</p>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <div class="lms-ws-tabs">
+        <a href="{{ route('employees.index') }}" class="lms-ws-tab" style="text-decoration: none;">
+          <i class="bi bi-person-lines-fill"></i>
+          <span>Employees</span>
+        </a>
+        <a href="{{ route('employee-shifts.index') }}" class="lms-ws-tab active" style="text-decoration: none;">
+          <i class="bi bi-clock-history"></i>
+          <span>Manage Shifts</span>
+        </a>
+        <a href="{{ route('employees.approvals') }}" class="lms-ws-tab" style="text-decoration: none;">
+          <i class="bi bi-check2-circle"></i>
+          <span>Approvals</span>
+        </a>
+      </div>
+    </div>
+  </div>
     <!-- Assignment Panel -->
     <div class="card mb-4">
         <div class="card-header">Assign Shifts</div>

@@ -4,284 +4,177 @@
 @section('page_title', 'Converted Calls')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-    .calling-page {
-        padding: 0.5rem;
-        background: #f7f8fc;
+    .calling-page-container {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        padding: 10px 14px 28px;
+        color: #111827;
     }
-
-    /* Hero Metrics */
-    .hero-metrics {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.75rem;
-        margin-bottom: 1rem;
-    }
-
-    .hero-metric-card {
-        background: #fff;
-        border-radius: 10px;
-        border: 1px solid #eceef3;
-        padding: 0.75rem 1rem;
-        width: 100%;
-        box-shadow: 0px 4px 4px 0px #0000000A;
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        transition: all 0.3s ease;
-    }
-
-    .hero-metric-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0px 8px 8px 0px #0000000A;
-    }
-
-    .hero-metric-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
+    .remark-badge-btn {
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-    }
-
-    .hero-metric-icon img {
-        width: 24px;
-        height: 24px;
-        object-fit: contain;
-    }
-
-    .icon-sky { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-    .icon-amber { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
-    .icon-emerald { background: linear-gradient(135deg, #34d399, #10b981); }
-
-    .hero-metric-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        flex-grow: 1;
-        min-width: 0;
-    }
-
-    .metric-label {
-        display: block;
-        font-size: 0.65rem;
-        color: #000;
-        /* text-transform: uppercase; removed */
-        letter-spacing: 0.05em;
-        margin-bottom: 0.2rem;
-        font-weight: 600;
-        font-family: Montserrat;
-    }
-
-    .metric-value {
-        font-size: 1.2rem;
-        font-weight: 700;
-        line-height: 1.2;
-        display: block;
-        color: #101828;
-        font-family: Montserrat;
-    }
-
-    /* Filter Box */
-    .filterBox {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-        gap: 0.5rem;
-        background: #434AFA;
-        padding: 0.75rem;
-        border-radius: 5px;
-        color: #fff;
-        border: 1px solid #434AFA;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-        margin-bottom: 1rem;
-        justify-items: stretch;
-        font-family: Montserrat, sans-serif;
-    }
-
-    .form-label-modern {
-        color: #fff;
-        font-size: 10px;
-        font-weight: 600;
-        margin-bottom: 0.25rem;
-        display: flex;
-        align-items: center;
-        gap: 0.25rem;
-        /* text-transform: uppercase; removed */
-        letter-spacing: 0.05em;
-        font-family: Montserrat, sans-serif;
-    }
-
-    .form-control-modern {
-        border: 1px solid rgba(255, 255, 255, 0.4);
+        gap: 5px;
+        padding: 4px 10px;
+        background: #F1F5F9;
+        color: #1D74F9;
         border-radius: 6px;
-        padding: 0.35rem 0.5rem;
-        background: #fff;
-        color: #000;
-        font-size: 10px;
-        font-family: Montserrat, sans-serif;
-        width: 100%;
-    }
-
-    .filter-reset-btn {
-        border: 2px solid rgba(255, 255, 255, 0.4);
-        border-radius: 6px;
-        background: rgba(255, 255, 255, 0.18);
-        color: white;
-        padding: 0.35rem 0.5rem;
+        font-size: 11.5px;
         font-weight: 600;
-        font-size: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.35rem;
-        transition: all 0.3s ease;
+        text-decoration: none;
+        transition: all 0.15s ease;
+        max-width: 170px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
-    .filter-reset-btn:hover { background: rgba(255, 255, 255, 0.28); }
-
-    /* Search Section */
-    .table-search-field {
-        width: 100%;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        background: #f4f5f7;
-        border: 1px solid #e5e7eb;
-        border-radius: 2px;
-        padding: 0.35rem 0.9rem;
-        margin-bottom: 1rem;
+    .remark-badge-btn:hover {
+        background: #EFF6FF;
+        color: #1D4ED8;
+        transform: translateY(-1px);
     }
-    .table-search-field i { color: #9ca3af; font-size: 0.85rem; }
-    .table-search-field input { border: none; background: transparent; font-size: 0.85rem; width: 100%; outline: none; font-family: Montserrat; }
-
-    /* Table System */
-    .data-table-card { border-radius: 5px; border: 1px solid #f2f4f7; background: #fff; box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08); overflow: hidden; margin-bottom: 1rem; }
-    .table-scroll { width: 100%; overflow-x: auto; padding: 0.5rem 0.75rem 1rem; }
-    .custom-table { border-collapse: separate; border-spacing: 0; width: 100%; font-family: Montserrat; }
-    .custom-table thead th { background: #fff; color: #000; font-size: 0.65rem; letter-spacing: 0.08em; /* text-transform: uppercase; removed */ font-weight: 700; padding: 0.6rem 0.75rem; border-bottom: 1px solid #f1f3f5; position: sticky; top: 0; z-index: 5; white-space: nowrap; box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important; }
-    .custom-table tbody td { font-size: 0.85rem; padding: 0.65rem 0.75rem; color: #1f2937; border-bottom: 1px solid #f4f4f6; white-space: nowrap; }
-    .custom-table tbody tr:hover { background: #f8f9ff; transform: translateY(-1px); }
-    
-    .remark-link { color: #434AFA; text-decoration: none; font-weight: 500; }
-    .remark-link:hover { text-decoration: underline; }
-
-    .assign-select {
-        font-size: 11px;
-        padding: 4px 6px;
-        border-radius: 4px;
-        border: 1px solid #d0d5dd;
-        font-family: Montserrat;
-        width: 140px;
-    }
-
-    .pagination .page-link { color: #434afa; border: 2px solid #e0e0e0; border-radius: 6px; padding: 0.25rem 0.5rem; margin: 0 2px; font-size: 10px; font-family: Montserrat; }
-    .pagination .page-item.active .page-link { background: #434afa; border-color: #434afa; color: white; box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3); }
-
-    .table-range-meta { font-size: 0.75rem; color: #6b7280; margin: 0.35rem 0 0.75rem; font-family: Montserrat; }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2 calling-page">
-    <!-- Hero Metrics -->
-    <div class="hero-metrics">
-        <div class="hero-metric-card">
-            <div class="hero-metric-icon icon-sky">
-                <img src="{{ asset('img/icons/call.png') }}" alt="Total Assigned">
+<div class="calling-page-container">
+    <!-- Unified Calling Scope Bar -->
+    @include('calling.partials.scope-bar')
+
+    <!-- Modern KPI Cards -->
+    <div class="lms-kpi-grid cols-3 mb-3">
+        <!-- Total Converted -->
+        <div class="lms-kpi-card">
+            <div class="lms-kpi-top">
+                <span class="lms-kpi-label">TOTAL CONVERTED</span>
+                <div class="sc-icon c-emerald">
+                    <i class="bi bi-stars"></i>
+                </div>
             </div>
-            <div class="hero-metric-content">
-                <span class="metric-label">Total Converted</span>
-                <span class="metric-value" id="totalAssigned">0</span>
+            <div class="lms-kpi-val" id="totalAssigned">0</div>
+            <div class="lms-kpi-foot">
+                <span class="lms-kpi-badge done">
+                    <i class="bi bi-check-circle"></i> Converted Leads
+                </span>
             </div>
         </div>
-        <div class="hero-metric-card">
-            <div class="hero-metric-icon icon-amber">
-                <img src="{{ asset('img/icons/underprocess.png') }}" alt="Active Filters">
+
+        <!-- Active Filters -->
+        <div class="lms-kpi-card">
+            <div class="lms-kpi-top">
+                <span class="lms-kpi-label">ACTIVE FILTERS</span>
+                <div class="sc-icon c-amber">
+                    <i class="bi bi-funnel"></i>
+                </div>
             </div>
-            <div class="hero-metric-content">
-                <span class="metric-label">Active Filters</span>
-                <span class="metric-value" id="activeFilters">0</span>
+            <div class="lms-kpi-val" id="activeFilters">0</div>
+            <div class="lms-kpi-foot">
+                <span class="lms-kpi-badge pending">
+                    <i class="bi bi-sliders"></i> Filter Criteria
+                </span>
             </div>
         </div>
-        <div class="hero-metric-card">
-            <div class="hero-metric-icon icon-emerald">
-                <img src="{{ asset('img/icons/tick.png') }}" alt="Latest Update">
+
+        <!-- Latest Update -->
+        <div class="lms-kpi-card">
+            <div class="lms-kpi-top">
+                <span class="lms-kpi-label">LATEST UPDATE</span>
+                <div class="sc-icon c-blue">
+                    <i class="bi bi-clock-history"></i>
+                </div>
             </div>
-            <div class="hero-metric-content">
-                <span class="metric-label">Latest update</span>
-                <span class="metric-value" id="lastUpdated">--</span>
+            <div class="lms-kpi-val" id="lastUpdated" style="font-size: 18px; line-height: 1.4;">--</div>
+            <div class="lms-kpi-foot">
+                <span class="lms-kpi-badge neutral">
+                    <i class="bi bi-arrow-repeat"></i> Live Synced
+                </span>
             </div>
         </div>
     </div>
 
-    <div class="filterBox">
-        <div>
-            <label for="filter_state" class="form-label-modern"><i class="bi bi-geo-alt"></i> State</label>
-            <select id="filter_state" class="form-control-modern">
-                <option value="">All States</option>
-            </select>
+    <!-- Search & Filter Controls Bar -->
+    <div class="lms-sub-bar">
+        <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 550px;">
+            <div class="lms-table-search flex-grow-1" style="position: relative;">
+                <i class="bi bi-search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 14px;"></i>
+                <input type="text" id="filter_name" placeholder="Search by name, owner, contact, company..." style="width: 100%; height: 38px; padding-left: 38px; padding-right: 12px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; font-size: 13px; color: #1E293B; outline: none;">
+            </div>
         </div>
-        <div>
-            <label for="filter_city" class="form-label-modern"><i class="bi bi-buildings"></i> City</label>
-            <select id="filter_city" class="form-control-modern">
-                <option value="">All Cities</option>
-            </select>
-        </div>
-        <div>
-            <label for="filter_calling_type" class="form-label-modern"><i class="bi bi-telephone"></i> Calling Type</label>
-            <select id="filter_calling_type" class="form-control-modern">
-                <option value="">All Types</option>
-            </select>
-        </div>
-        <div>
-            <label class="form-label-modern" style="visibility: hidden;">Reset</label>
-            <button id="resetFilters" class="filter-reset-btn w-100">
+
+        <div class="d-flex align-items-center gap-2">
+            <button type="button" id="toggleFilterBtn" class="lms-btn-filter" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;">
+                <i class="bi bi-sliders2"></i> Filters
+                <span id="filterCountBadge" style="display: none; padding: 1px 6px; font-size: 10px; border-radius: 10px; background: #1D74F9; color: #fff; font-weight: 700;">0</span>
+            </button>
+            <button type="button" id="resetFilters" class="btn btn-sm btn-light border" style="height: 38px; border-radius: 9px; font-size: 12px; font-weight: 600; color: #64748B; padding: 0 12px;">
                 <i class="bi bi-arrow-counterclockwise"></i> Reset
             </button>
         </div>
     </div>
 
-    <div class="table-search-field">
-        <i class="bi bi-search"></i>
-        <input type="text" id="filter_name" placeholder="Search by name, contact, or owner..." />
+    <!-- Modern Collapsible Filter Drawer -->
+    <div id="filterDrawer" class="lms-filter-drawer" style="display: none; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-geo-alt me-1 text-primary"></i> State</label>
+                <select id="filter_state" class="form-select form-select-sm" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+                    <option value="">All States</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-buildings me-1 text-primary"></i> City</label>
+                <select id="filter_city" class="form-select form-select-sm" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+                    <option value="">All Cities</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-telephone me-1 text-primary"></i> Calling Type</label>
+                <select id="filter_calling_type" class="form-select form-select-sm" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+                    <option value="">All Types</option>
+                </select>
+            </div>
+        </div>
     </div>
 
-    <div class="data-table-card">
-        <div class="table-scroll">
-            <table class="table custom-table" id="callingTable">
+    <!-- Modern Table Wrap -->
+    <div class="lms-table-wrap">
+        <div class="table-responsive" style="margin: 0; padding: 0; overflow-x: auto; -webkit-overflow-scrolling: touch;">
+            <table class="table lms-table align-middle m-0" id="callingTable">
                 <thead>
                     <tr>
-                        <th>Campaign</th>
-                        <th>Lead Name</th>
-                        <th>Company</th>
-                        <th>Contact Person</th>
-                        <th>Owner</th>
-                        <th>Assigned To</th>
-                        <th>Legal Status</th>
-                        <th>GST No</th>
-                        <th>Turnover</th>
-                        <th>State</th>
-                        <th>City</th>
-                        <th>Phone</th>
-                        <th style="width: 160px;">Remarks</th>
+                        <th style="padding: 12px 14px; background: #F4F7FC; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; white-space: nowrap;">Campaign</th>
+                        <th style="padding: 12px 14px; background: #F4F7FC; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; white-space: nowrap;">Lead Name</th>
+                        <th style="padding: 12px 14px; background: #F4F7FC; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; white-space: nowrap;">Company</th>
+                        <th style="padding: 12px 14px; background: #F4F7FC; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; white-space: nowrap;">Contact Person</th>
+                        <th style="padding: 12px 14px; background: #F4F7FC; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; white-space: nowrap;">Owner</th>
+                        <th style="padding: 12px 14px; background: #F4F7FC; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; white-space: nowrap;">Assigned To</th>
+                        <th style="padding: 12px 14px; background: #F4F7FC; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; white-space: nowrap;">Legal Status</th>
+                        <th style="padding: 12px 14px; background: #F4F7FC; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; white-space: nowrap;">GST No</th>
+                        <th style="padding: 12px 14px; background: #F4F7FC; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; white-space: nowrap;">Turnover</th>
+                        <th style="padding: 12px 14px; background: #F4F7FC; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; white-space: nowrap;">State</th>
+                        <th style="padding: 12px 14px; background: #F4F7FC; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; white-space: nowrap;">City</th>
+                        <th style="padding: 12px 14px; background: #F4F7FC; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; white-space: nowrap;">Phone</th>
+                        <th style="padding: 12px 14px; background: #F4F7FC; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #E2E8F0; white-space: nowrap; width: 160px;">Remarks</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr><td colspan="10" class="text-center p-4 text-muted">Awaiting data stream...</td></tr>
+                <tbody style="font-size: 13px; color: #1E293B;">
+                    <tr><td colspan="13" class="text-center py-5 text-muted">Awaiting converted calls...</td></tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <div class="d-flex justify-content-between align-items-center mt-2 px-1">
-        <div class="table-range-meta" id="rangeInfo">Showing 0-0 from 0 data</div>
-        <ul class="pagination mb-0" id="paginationLinks"></ul>
+    <!-- Table Meta & Pagination -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3">
+        <div class="text-muted small" id="rangeInfo" style="font-size: 12px; font-weight: 500;">Showing 0-0 from 0 data</div>
+        <ul class="pagination pagination-sm m-0" id="paginationLinks" style="gap: 4px;"></ul>
     </div>
 </div>
 
 @include('partials.calling-details-modal')
-
 @endsection
 
 @push('scripts')
@@ -290,6 +183,12 @@
         const $tbody = $('#callingTable tbody');
 
         $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
+
+        // Filter drawer toggle
+        $('#toggleFilterBtn').on('click', function() {
+            $('#filterDrawer').slideToggle(200);
+            $(this).toggleClass('active');
+        });
 
         function loadFilterData() {
             $.get('{{ route("calling.converted.filter-options") }}', function(resp) {
@@ -303,7 +202,6 @@
             });
         }
 
-
         function loadCitiesByState(stateId) {
             if (!stateId) { $('#filter_city').html('<option value="">All Cities</option>'); return; }
             $.get('{{ route("calling.converted.cities", ["stateId" => ":id"]) }}'.replace(':id', stateId), function(cities){
@@ -313,34 +211,43 @@
             });
         }
 
-
         function renderRows(rows) {
             var html = '';
             if (rows && rows.length) {
                 rows.forEach(function(r){
-                    let remarkText = r.latest_remark ? r.latest_remark.substring(0, 15) + (r.latest_remark.length > 15 ? '...' : '') : 'Remarks';
-                    html += `<tr>
-                        <td>${r.campaign_name || 'Legacy'}</td>
-                        <td>${r.name || '-'}</td>
-                        <td>${r.company_name || '-'}</td>
-                        <td>${r.contact_person || '-'}</td>
-                        <td class="text-primary">${r.current_owner_name || 'Unassigned'}</td>
-                        <td class="text-success fw-semibold">${r.assigned_to_name || '-'}</td>
-                        <td>${r.legal_status || '-'}</td>
-                        <td>${r.gst_number || '-'}</td>
-                        <td>${r.turnover || '-'}</td>
-                        <td>${r.state || '-'}</td>
-                        <td>${r.city || '-'}</td>
-                        <td>${r.phone || '-'}</td>
+                    let remarkText = r.latest_remark ? (r.latest_remark.length > 15 ? r.latest_remark.substring(0, 15) + '...' : r.latest_remark) : 'Add remark';
+                    let legalBadge = (r.legal_status && r.legal_status !== '-') 
+                        ? `<span class="badge" style="background: #F8FAFC; border: 1px solid #E2E8F0; color: #475569; font-weight: 600; padding: 4px 8px; border-radius: 6px; font-size: 11px;">${r.legal_status}</span>` 
+                        : '<span class="text-muted">—</span>';
+                    let turnoverBadge = (r.turnover && r.turnover !== '-')
+                        ? `<span class="badge" style="background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; font-weight: 600; font-size: 11px; padding: 3px 8px; border-radius: 6px;">${r.turnover}</span>`
+                        : '<span class="text-muted">—</span>';
+                    let gstBadge = (r.gst_number && r.gst_number !== '-')
+                        ? `<span style="font-family: monospace; font-size: 11.5px; color: #64748B; background: #F8FAFC; padding: 2px 6px; border-radius: 4px; border: 1px solid #E2E8F0;">${r.gst_number}</span>`
+                        : '<span class="text-muted">—</span>';
+
+                    html += `<tr id="row-${r.id}-${r.calling_campaign_id}">
+                        <td><span class="badge" style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #DBEAFE; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 6px;"><i class="bi bi-layers me-1 text-primary"></i>${r.campaign_name || 'Standard'}</span></td>
+                        <td><span class="fw-bold text-dark" style="color: #0F172A; font-size: 13.5px;">${r.name || '-'}</span></td>
+                        <td><span style="color: #334155; font-weight: 500;">${r.company_name || '-'}</span></td>
+                        <td><span style="color: #475569;"><i class="bi bi-person text-muted me-1"></i>${r.contact_person || '-'}</span></td>
+                        <td><span class="badge" style="background: #EFF6FF; color: #1D74F9; font-weight: 600; padding: 4px 8px; border-radius: 6px; font-size: 11px;"><i class="bi bi-person-badge me-1 text-primary"></i>${r.current_owner_name || 'Unassigned'}</span></td>
+                        <td><span class="badge" style="background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; font-weight: 600; padding: 4px 8px; border-radius: 6px; font-size: 11px;"><i class="bi bi-check2-circle me-1 text-success"></i>${r.assigned_to_name || '-'}</span></td>
+                        <td>${legalBadge}</td>
+                        <td>${gstBadge}</td>
+                        <td>${turnoverBadge}</td>
+                        <td><span style="color: #475569; font-size: 12.5px;">${r.state || '-'}</span></td>
+                        <td><span style="color: #475569; font-size: 12.5px;">${r.city || '-'}</span></td>
+                        <td><span style="font-family: monospace; font-weight: 600; color: #0F172A; font-size: 12.5px;"><i class="bi bi-telephone text-muted me-1"></i>${r.phone || '-'}</span></td>
                         <td>
-                            <a href="javascript:void(0)" class="remark-link" onclick="showCallingDetails(${r.id})">
-                                <i class="bi bi-chat-left-dots-fill"></i> ${remarkText}
+                            <a href="javascript:void(0)" class="remark-badge-btn" onclick="showCallingDetails(${r.id})" title="${r.latest_remark || ''}">
+                                <i class="bi bi-chat-left-dots text-primary"></i> <span>${remarkText}</span>
                             </a>
                         </td>
                     </tr>`;
                 });
             } else {
-                html = '<tr><td colspan="10" class="text-center p-5 text-muted">Empty assignment list.</td></tr>';
+                html = '<tr><td colspan="13" class="text-center py-5 text-muted"><i class="bi bi-inbox fs-3 d-block mb-2 text-secondary"></i>No converted calls found.</td></tr>';
             }
             $tbody.html(html);
         }
@@ -352,6 +259,13 @@
             var typeId = $('#filter_calling_type').val();
             const appliedCount = [name, stateId, cityId, typeId].filter(Boolean).length;
             $('#activeFilters').text(appliedCount);
+            if (appliedCount > 0) {
+                $('#filterCountBadge').text(appliedCount).show();
+                $('#toggleFilterBtn').css({'border-color': '#1D74F9', 'color': '#1D74F9'});
+            } else {
+                $('#filterCountBadge').hide();
+                $('#toggleFilterBtn').css({'border-color': '#E2E8F0', 'color': '#475569'});
+            }
 
             $.post('{{ route("calling.converted.filter") }}?page=' + page, {
                 name: name, state_id: stateId, city_id: cityId, calling_type_id: typeId
@@ -365,14 +279,34 @@
 
         function buildPagination(data) {
             const $container = $('#paginationLinks'); $container.empty();
-            if (data.last_page <= 1) return;
-            $container.append(`<li class="page-item ${data.current_page === 1 ? 'disabled' : ''}"><a class="page-link" href="#" data-page="${data.current_page - 1}"><i class="bi bi-chevron-left"></i> Previous</a></li>`);
-            $container.append(`<li class="page-item active"><span class="page-link">${data.current_page} / ${data.last_page}</span></li>`);
-            $container.append(`<li class="page-item ${data.current_page === data.last_page ? 'disabled' : ''}"><a class="page-link" href="#" data-page="${data.current_page + 1}">Next <i class="bi bi-chevron-right"></i></a></li>`);
+            if (data.last_page <= 1) {
+                $('#rangeInfo').text(`Showing ${data.from || 0}-${data.to || 0} from ${data.total || 0} data`);
+                return;
+            }
+
+            let current = data.current_page;
+            let last = data.last_page;
+
+            $container.append(`<li class="page-item ${current === 1 ? 'disabled' : ''}"><a class="page-link" href="#" data-page="${current - 1}" style="border-radius: 7px; border: 1px solid #E2E8F0; color: #475569; font-weight: 600; padding: 4px 10px;"><i class="bi bi-chevron-left"></i></a></li>`);
+            
+            let start = Math.max(1, current - 2);
+            let end = Math.min(last, current + 2);
+
+            for (let p = start; p <= end; p++) {
+                const isActive = p === current;
+                $container.append(`
+                    <li class="page-item ${isActive ? 'active' : ''}">
+                        <a class="page-link" href="#" data-page="${p}" style="border-radius: 7px; ${isActive ? 'background: #1D74F9; border-color: #1D74F9; color: #fff; font-weight: 700;' : 'border: 1px solid #E2E8F0; color: #475569; font-weight: 500;'} padding: 4px 10px;">${p}</a>
+                    </li>
+                `);
+            }
+
+            $container.append(`<li class="page-item ${current === last ? 'disabled' : ''}"><a class="page-link" href="#" data-page="${current + 1}" style="border-radius: 7px; border: 1px solid #E2E8F0; color: #475569; font-weight: 600; padding: 4px 10px;"><i class="bi bi-chevron-right"></i></a></li>`);
             $('#rangeInfo').text(`Showing ${data.from || 0}-${data.to || 0} from ${data.total || 0} data`);
         }
 
-        loadFilterData(); loadData(1);
+        loadFilterData(); 
+        loadData(1);
 
         $('#filter_state').on('change', function(){ loadCitiesByState($(this).val()); loadData(1); });
         $('#filter_city').on('change', () => loadData(1));

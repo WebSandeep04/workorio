@@ -4,425 +4,333 @@
 @section('page_title', 'Form Builder - Lead Forms')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
 <style>
-  /* Import fonts */
-  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
-
-  /* Global font family */
-  body {
-    font-family: 'Montserrat', sans-serif !important;
-    background-color: #f4f5f7;
+  .fb-workspace-wrap {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #0F172A;
   }
 
-.data-table-card .custom-table thead th {  
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
-   
-  }
-  .container-fluid {
-    padding: 0.5rem;
-    padding-right: 0.5rem;
-    margin-right: 0;
-  }
-
-  /* Summary Card CSS matching todayfollowups */
-  .summary-cards {
+  .fb-kpi-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
   }
 
-  .summary-card {
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.5rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 70px;
+  .fb-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 1rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .summary-card:hover {
+  .fb-kpi-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0px 8px 8px 0px #0000000A;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
   }
 
-  .summary-card-icon {
-    width: 40px;
-    height: 40px;
+  .fb-kpi-icon {
+    width: 44px;
+    height: 44px;
     border-radius: 10px;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 1.25rem;
+    background: #FAF5FF;
+    color: #9333EA;
     flex-shrink: 0;
   }
 
-  .summary-card-icon img {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-  }
-  
-  .icon-violet { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
-
-  .summary-card-content {
+  .fb-control-bar {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    flex-grow: 1;
-    min-width: 0;
+    gap: 0.75rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
   }
 
-  .summary-card-label {
-    font-size: 9px;
-    font-weight: 600;
-    text-transform: uppercase;
-    margin-bottom: 0.25rem;
-    color: #000;
-    flex-shrink: 0;
-    line-height: 1.2;
-    font-family: Montserrat;
-  }
-
-  .summary-card-value {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin: 0;
-    flex-grow: 1;
-    display: flex;
-    align-items: center;
-    line-height: 1;
-    color: #101828;
-    font-family: Montserrat;
-  }
-
-  /* Table Search */
-  .table-search {
-    width: 100%;
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .table-search-field {
+  .fb-search-box {
+    position: relative;
     flex: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    min-width: 240px;
+    max-width: 480px;
   }
 
-  .table-search-field i {
-    color: #9ca3af;
-    font-size: 0.85rem;
+  .fb-search-box i.bi-search {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94A3B8;
+    font-size: 14px;
+    pointer-events: none;
   }
 
-  .table-search-field input {
-    border: none;
-    background: transparent;
-    font-size: 0.85rem;
+  .fb-search-input {
     width: 100%;
+    padding: 7px 12px 7px 34px;
+    background: #F8FAFD;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #0F172A;
     outline: none;
-    color: #111827;
-  }
-  
-  .table-search-btn {
-    padding: 0.35rem 1.25rem;
-    background: #434AFA;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .table-search-btn:hover {
-    background: #3538d4;
-    color: white;
-    box-shadow: 0 2px 5px rgba(67, 74, 250, 0.3);
-  }
-
-  /* Table CSS */
-  .modern-card {
-    padding: 0;
-    margin-bottom: 0.5rem;
-  }
-
-  .data-table-card {
-    border-radius: 5px;
-    border: 1px solid #f2f4f7;
-    background: #fff;
-    box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
-    overflow: hidden;
-    font-family: Montserrat;
-  }
-
-  .data-table-card .modern-card-body {
-    padding: 0;
-  }
-
-  .data-table-card .table-responsive {
-    border-radius: 5px;
-    border: none;
-    box-shadow: none;
-    padding: 0.5rem 0.75rem 1rem;
-    overflow-x: auto;
-    background: transparent;
-  }
-  
-  .data-table-card .table-responsive::-webkit-scrollbar {
-    height: 8px;
-    background-color: #f1f5f9;
-    border-radius: 4px;
-  }
-
-  .data-table-card .table-responsive::-webkit-scrollbar-thumb {
-    background: #434AFA;
-    border-radius: 4px;
-  }
-  
-  .data-table-card .custom-table {
-    border-collapse: separate;
-    border-spacing: 0 0;
-    width: 100%;
-    font-size: 0.85rem;
-    background: transparent;
-    table-layout: auto;
-    border-spacing: 3px 0;
-  }
-
-  .data-table-card .custom-table thead th {
-    background: #ffffff;
-    color: #000;
-    font-size: 0.65rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 0.75rem 0.5rem;
-    text-align: left;
-    border: none;
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    white-space: nowrap;
-    font-family: Montserrat, sans-serif;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-    border-radius: 3px;
-    margin-bottom: 5px;
-    border-right: 1px solid #f1f3f5;
-  }
-  
-  .data-table-card .custom-table thead th:last-child {
-    border-right: none;
-  }
-
-  .data-table-card .custom-table tbody td {
-    font-size: 0.85rem;
-    padding: 0.75rem 0.5rem;
-    color: #333;
-    background: #ffffff;
-    white-space: nowrap;
-    vertical-align: middle;
-    font-family: Montserrat, sans-serif;
-    border-bottom: 1px solid #f1f5f9;
-  }
-  
-  .data-table-card .custom-table tbody tr:hover td {
-    background-color: #f8faff;
-  }
-  
-  /* Action Buttons (User Specific) */
-  .action-btn {
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 6px;
-    background: #434AFA;
-    border: 1px solid transparent;
-    color: #ffffff;
-    font-size: 0.9rem;
-    margin-right: 4px;
     transition: all 0.2s ease;
   }
-  .action-btn:hover {
-    background-color: #3538d4;
-    color: white;
+
+  .fb-search-input:focus {
+    background: #FFFFFF;
+    border-color: #1D74F9;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
+  }
+
+  .fb-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.18s ease;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .fb-action-btn:hover {
     transform: translateY(-1px);
   }
-  
-  .badge-field-count {
-        background-color: #e0e7ff; 
-        color: #434afa;
-        font-weight: 500;
-        padding: 0.35em 0.65em;
-        border-radius: 4px;
-        font-size: 0.75rem;
+
+  .fb-action-btn.embed  { background: #EFF6FF; color: #1D74F9; border-color: #BFDBFE; }
+  .fb-action-btn.config { background: #ECFDF5; color: #059669; border-color: #A7F3D0; }
+  .fb-action-btn.edit   { background: #F5F3FF; color: #7C3AED; border-color: #DDD6FE; }
+  .fb-action-btn.del    { background: #FEF2F2; color: #DC2626; border-color: #FECACA; }
+
+  .fb-action-btn.embed:hover  { background: #1D74F9; color: #FFFFFF; border-color: #1D74F9; }
+  .fb-action-btn.config:hover { background: #059669; color: #FFFFFF; border-color: #059669; }
+  .fb-action-btn.edit:hover   { background: #7C3AED; color: #FFFFFF; border-color: #7C3AED; }
+  .fb-action-btn.del:hover    { background: #DC2626; color: #FFFFFF; border-color: #DC2626; }
+
+  .fb-pagination-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    flex-wrap: wrap;
+    gap: 8px;
   }
-  .pagination .page-link {
-    color: #434afa;
-    border: 2px solid #e0e0e0;
+
+  .fb-page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
     border-radius: 6px;
-    padding: 0.25rem 0.5rem;
-    margin: 0 2px;
-    font-size: 10px;
-    transition: all 0.3s ease;
-    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    min-width: 32px;
+    height: 32px;
   }
 
-  .pagination .page-item.active .page-link {
-    background: #434afa;
-    border-color: #434afa;
-    color: white;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
+  .fb-page-link:hover {
+    color: #1D74F9;
+    border-color: #93C5FD;
+    background: #EFF6FF;
   }
 
-  .pagination .page-link:hover {
-    background: rgba(67, 74, 250, 0.15);
-    border-color: #434afa;
-    transform: translateY(-1px);
+  .page-item.active .fb-page-link {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(29, 116, 249, 0.3);
+  }
+
+  .page-item.disabled .fb-page-link {
+    color: #94A3B8;
+    background: #F8FAFD;
+    border-color: #E2E8F0;
+    pointer-events: none;
   }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2">
-    
+<div class="container-fluid fb-workspace-wrap p-0">
+
   @if(!empty($needs_migration))
-  <div class="alert alert-warning d-flex align-items-center mb-2" role="alert">
-      <i class="bi bi-exclamation-triangle me-2"></i>
+  <div class="alert alert-warning d-flex align-items-center mb-3" role="alert" style="border-radius: 10px;">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
       <div>
           Form Builder table is not created yet. Please run <code>php artisan migrate</code> and reload this page.
       </div>
   </div>
   @endif
 
-  <!-- Summary Cards -->
-  <div class="summary-cards mb-3">
-    <div class="summary-card card-1" style="max-width: 250px;">
-      <div class="summary-card-icon icon-violet">
-         <!-- Using static image as requested -->
-        <img src="{{ asset('img/icons/pending.png') }}" alt="Total Forms" onerror="this.onerror=null;this.src='{{ asset('img/icons/file.png') }}';">
+  <!-- Workspace Breadcrumb & Header -->
+  <div class="lms-top-bar mb-3">
+    <div class="lms-title-group">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge" style="background: rgba(29, 116, 249, 0.08); color: #1D74F9; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">SalesHub / LMS</span>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <span style="color: #64748B; font-size: 12px; font-weight: 600;">Lead Forms</span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">TOTAL FORMS</div>
-        <div class="summary-card-value">{{ $forms->total() }}</div>
+      <h2 style="font-size: 22px; font-weight: 800; margin: 0; color: #0F172A; display: flex; align-items: center; gap: 8px;">
+        <span class="lms-grad-word">Form Builder</span>
+        <span>Workspace</span>
+      </h2>
+      <p style="font-size: 13px; color: #64748B; margin: 3px 0 0;">Design custom lead capture forms, configure database mappings, and generate embed codes.</p>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <a href="{{ route('formbuilder.create') }}" class="btn btn-sm d-inline-flex align-items-center gap-2 text-white" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 9px; padding: 8px 18px; font-weight: 700; font-size: 13px; box-shadow: 0 4px 14px rgba(29, 116, 249, 0.28); text-decoration: none;">
+        <i class="bi bi-plus-lg"></i>
+        <span>Create Form</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Summary KPI Row -->
+  <div class="fb-kpi-row">
+    <div class="fb-kpi-card">
+      <div class="fb-kpi-icon">
+        <i class="bi bi-ui-checks-grid"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Total Forms</div>
+        <div style="font-size: 22px; font-weight: 800; color: #0F172A; line-height: 1.2;">{{ $forms->total() }}</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Active Lead Pipelines</div>
       </div>
     </div>
   </div>
 
-  <!-- Top Action Bar -->
-  <div class="table-search mb-2">
-    <div class="table-search-field">
+  <!-- Search & Control Bar -->
+  <div class="fb-control-bar">
+    <div class="fb-search-box">
       <i class="bi bi-search"></i>
-      <input type="text" id="search" placeholder="Search forms..." onkeyup="filterForms()" />
+      <input type="text" class="fb-search-input" id="search" placeholder="Search forms by name..." onkeyup="filterForms()" autocomplete="off">
     </div>
-    <a href="{{ route('formbuilder.create') }}" class="table-search-btn">
-      <i class="bi bi-plus me-1"></i>Add
-    </a>
+    <div class="d-flex align-items-center gap-2 text-muted" style="font-size: 12.5px;">
+      <i class="bi bi-info-circle text-primary"></i>
+      <span>Click embed icon to get iframe / public form URL</span>
+    </div>
   </div>
 
-  <!-- Data Table -->
-  <div class="modern-card data-table-card">
-    <div class="modern-card-body">
-      @if($forms->count() > 0)
-      <div class="table-responsive">
-        <table class="table custom-table" id="formsTable">
-          <thead>
-            <tr>
-              <th class="text-start ps-3">Form Name</th>
-              <th>Fields Count</th>
-              <th>Created At</th>
-              <th>Last Updated</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            @foreach($forms as $form)
-            <tr>
-              <td class="text-start ps-3">
-                <div class="fw-semibold text-dark">{{ $form->name }}</div>
-              </td>
-              <td>
-                <span class="badge badge-field-count">{{ count($form->fields ?? []) }} fields</span>
-              </td>
-              <td>{{ $form->created_at->format('d M Y') }}</td>
-              <td>
-                {{ $form->updated_at->format('d M Y') }} <small class="text-muted">{{ $form->updated_at->format('h:i A') }}</small>
-              </td>
-              <td>
-                <a href="{{ route('formbuilder.view', $form->id) }}" class="action-btn" title="View & Embed" data-bs-toggle="tooltip">
-                    <i class="bi bi-code-slash"></i>
+  <!-- Data Table Card -->
+  <div class="lms-table-wrap">
+    @if($forms->count() > 0)
+    <div class="table-responsive">
+      <table class="table lms-table align-middle m-0" id="formsTable">
+        <thead>
+          <tr>
+            <th class="ps-4">Form Name</th>
+            <th>Fields Count</th>
+            <th>Created At</th>
+            <th>Last Updated</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach($forms as $form)
+          <tr>
+            <td class="ps-4">
+              <div class="d-flex align-items-center gap-2">
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: #EFF6FF; color: #1D74F9; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; border: 1px solid #DBEAFE;">
+                  <i class="bi bi-file-earmark-text"></i>
+                </div>
+                <span class="fw-bold text-dark" style="font-size: 13.5px;">{{ $form->name }}</span>
+              </div>
+            </td>
+            <td>
+              <span class="badge" style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #DBEAFE; font-weight: 600; font-size: 11.5px; padding: 4px 10px; border-radius: 6px;">
+                {{ count($form->fields ?? []) }} fields
+              </span>
+            </td>
+            <td style="color: #475569; font-size: 13px;">{{ $form->created_at->format('d M Y') }}</td>
+            <td style="color: #475569; font-size: 13px;">
+              {{ $form->updated_at->format('d M Y') }}
+              <span class="text-muted ms-1" style="font-size: 11.5px;">{{ $form->updated_at->format('h:i A') }}</span>
+            </td>
+            <td class="text-center">
+              <div class="d-inline-flex align-items-center gap-1">
+                <a href="{{ route('formbuilder.view', $form->id) }}" class="fb-action-btn embed" title="View & Embed Code" data-bs-toggle="tooltip">
+                  <i class="bi bi-code-slash"></i>
                 </a>
-                <a href="{{ route('formbuilder.config', $form->id) }}" class="action-btn" title="Database Config" data-bs-toggle="tooltip">
-                    <i class="bi bi-database-gear"></i>
+                <a href="{{ route('formbuilder.config', $form->id) }}" class="fb-action-btn config" title="Database Config" data-bs-toggle="tooltip">
+                  <i class="bi bi-database-gear"></i>
                 </a>
-                <a href="{{ route('formbuilder.edit', $form->id) }}" class="action-btn" title="Edit Form" data-bs-toggle="tooltip">
-                    <i class="bi bi-pencil"></i>
+                <a href="{{ route('formbuilder.edit', $form->id) }}" class="fb-action-btn edit" title="Edit Form" data-bs-toggle="tooltip">
+                  <i class="bi bi-pencil"></i>
                 </a>
-                <button type="button" class="action-btn btn-delete web-ripple" onclick="deleteForm({{ $form->id }}, '{{ $form->name }}')" title="Delete" data-bs-toggle="tooltip">
-                    <i class="bi bi-trash"></i>
+                <button type="button" class="fb-action-btn del" onclick="deleteForm({{ $form->id }}, '{{ $form->name }}')" title="Delete Form" data-bs-toggle="tooltip">
+                  <i class="bi bi-trash"></i>
                 </button>
-              </td>
-            </tr>
-            @endforeach
-          </tbody>
-        </table>
-      </div>
+              </div>
+            </td>
+          </tr>
+          @endforeach
+        </tbody>
+      </table>
     </div>
-  </div>
 
-  <div class="mt-2 text-muted small ms-1">
-       Page {{ $forms->currentPage() }} of {{ $forms->lastPage() }} • Showing {{ $forms->firstItem() }}-{{ $forms->lastItem() }} of {{ $forms->total() }}
-  </div>
-
-  <div class="mt-2 d-flex justify-content-center">
-    <nav>
-        <ul class="pagination pagination-sm mb-0">
-             <li class="page-item {{ $forms->onFirstPage() ? 'disabled' : '' }}">
-                 <a class="page-link" href="{{ $forms->previousPageUrl() }}"><i class="bi bi-chevron-left"></i> Previous</a>
-             </li>
-             <li class="page-item active">
-                 <span class="page-link">{{ $forms->currentPage() }} / {{ $forms->lastPage() }}</span>
-             </li>
-             <li class="page-item {{ $forms->hasMorePages() ? '' : 'disabled' }}">
-                 <a class="page-link" href="{{ $forms->nextPageUrl() }}">Next <i class="bi bi-chevron-right"></i></a>
-             </li>
+    <!-- Pagination & Info -->
+    <div class="fb-pagination-wrap">
+      <div class="text-muted" style="font-size: 12.5px;">
+        Showing <strong>{{ $forms->firstItem() }}–{{ $forms->lastItem() }}</strong> of <strong>{{ $forms->total() }}</strong> forms (Page {{ $forms->currentPage() }} of {{ $forms->lastPage() }})
+      </div>
+      <nav>
+        <ul class="pagination pagination-sm m-0" style="gap: 4px;">
+          <li class="page-item {{ $forms->onFirstPage() ? 'disabled' : '' }}">
+            <a class="fb-page-link" href="{{ $forms->previousPageUrl() }}">
+              <i class="bi bi-chevron-left me-1"></i> Previous
+            </a>
+          </li>
+          <li class="page-item active">
+            <span class="fb-page-link">{{ $forms->currentPage() }} / {{ $forms->lastPage() }}</span>
+          </li>
+          <li class="page-item {{ $forms->hasMorePages() ? '' : 'disabled' }}">
+            <a class="fb-page-link" href="{{ $forms->nextPageUrl() }}">
+              Next <i class="bi bi-chevron-right ms-1"></i>
+            </a>
+          </li>
         </ul>
-     </nav>
-  </div>
-      @else
-      <div class="text-center py-5">
-        <div class="mb-3">
-            <i class="bi bi-clipboard-plus text-primary opacity-25" style="font-size: 4rem;"></i>
-        </div>
-        <h5 class="text-secondary fw-normal">No forms created yet</h5>
-        <p class="text-muted small mb-4">Create your first lead form to get started.</p>
-        <a href="{{ route('formbuilder.create') }}" class="table-search-btn">
-            Create Form
-        </a>
-      </div>
-      @endif
+      </nav>
     </div>
+
+    @else
+    <div class="text-center py-5">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: #F1F5F9; color: #94A3B8; display: inline-flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;">
+        <i class="bi bi-clipboard-plus"></i>
+      </div>
+      <h6 class="fw-bold text-dark mb-1">No forms created yet</h6>
+      <p class="text-muted mb-3" style="font-size: 12.5px;">Create your first lead capture form to get started.</p>
+      <a href="{{ route('formbuilder.create') }}" class="btn btn-sm text-white" style="border-radius: 8px; font-weight: 600; font-size: 12.5px; background: linear-gradient(135deg, #1D74F9, #A811F7); border: none; padding: 7px 16px;">
+        <i class="bi bi-plus-lg me-1"></i> Create Form
+      </a>
+    </div>
+    @endif
   </div>
 </div>
 @endsection
@@ -437,7 +345,6 @@ function filterForms() {
     if (!table) return;
     tr = table.getElementsByTagName("tr");
     for (i = 0; i < tr.length; i++) {
-        // Search in the Name column (index 0)
         td = tr[i].getElementsByTagName("td")[0];
         if (td) {
             txtValue = td.textContent || td.innerText;
@@ -446,7 +353,7 @@ function filterForms() {
             } else {
                 tr[i].style.display = "none";
             }
-        }       
+        }
     }
 }
 
@@ -454,7 +361,7 @@ async function deleteForm(id, name) {
     if (!confirm(`Are you sure you want to delete "${name}"?`)) {
         return;
     }
-    
+
     try {
         const res = await fetch(`{{ url('/form-builder') }}/${id}`, {
             method: 'DELETE',
@@ -463,10 +370,9 @@ async function deleteForm(id, name) {
                 'X-CSRF-TOKEN': `{{ csrf_token() }}`
             }
         });
-        
+
         const data = await res.json();
         if (res.ok && data.success) {
-            // alert('Form deleted successfully'); // Optional: nicer UI notifications
             location.reload();
         } else {
             throw new Error(data.message || 'Failed to delete form');

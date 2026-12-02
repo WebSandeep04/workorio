@@ -25,10 +25,12 @@ class PettyCashController extends Controller
         // Search logic
         if ($request->has('search') && !empty($request->search)) {
             $search = $request->search;
-            $query->whereHas('expense', function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%");
-            })->orWhereHas('department', function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%");
+            $query->where(function ($q) use ($search) {
+                $q->whereHas('expense', function ($sub) use ($search) {
+                    $sub->where('name', 'like', "%{$search}%");
+                })->orWhereHas('department', function ($sub) use ($search) {
+                    $sub->where('name', 'like', "%{$search}%");
+                })->orWhere('remark', 'like', "%{$search}%");
             });
         }
 
@@ -148,7 +150,7 @@ class PettyCashController extends Controller
     {
         $request->validate([
             'expense_id' => 'required|exists:expenses,id',
-            'department_id' => 'required|exists:departments,id',
+            'department_id' => 'nullable|exists:departments,id',
             'price' => 'required|numeric|min:0',
             'is_approved' => 'boolean',
             'remark' => 'nullable|string',
@@ -157,7 +159,7 @@ class PettyCashController extends Controller
         $entry = PettyCashData::findOrFail($id);
         $entry->update([
             'expense_id' => $request->expense_id,
-            'department_id' => $request->department_id,
+            'department_id' => $request->department_id ?? $entry->department_id,
             'price' => $request->price,
             'is_approved' => $request->is_approved ?? $entry->is_approved,
             'remark' => $request->remark,
@@ -185,7 +187,8 @@ class PettyCashController extends Controller
 
     public function approvals()
     {
-        return view('pettycash.approvals');
+        $departments = \App\Models\Department::all();
+        return view('pettycash.approvals', compact('departments'));
     }
 
     public function approveBulk(Request $request)

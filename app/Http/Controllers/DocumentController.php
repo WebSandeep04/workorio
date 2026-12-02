@@ -48,9 +48,16 @@ class DocumentController extends Controller
      */
     public function index()
     {
-        $categories = DocumentCategory::active()->ordered()->get();
+        $categories = DocumentCategory::active()
+            ->withCount([
+                'subcategories' => fn($q) => $q->where('is_active', true),
+                'documents' => fn($q) => $q->where('is_active', true),
+            ])
+            ->ordered()
+            ->get();
+        $totalStorageBytes = Document::where('is_active', true)->sum('file_size');
         $canManage = $this->hasManagePermission();
-        return view('document.index', compact('categories', 'canManage'));
+        return view('document.index', compact('categories', 'canManage', 'totalStorageBytes'));
     }
 
     /**
@@ -184,6 +191,8 @@ class DocumentController extends Controller
                     'id' => $document->id,
                     'title' => $document->title,
                     'description' => $document->description,
+                    'file_extension' => strtolower($document->file_extension ?? ''),
+                    'original_filename' => $document->original_filename,
                     'file_size' => $document->file_size,
                     'formatted_file_size' => $document->formatted_file_size,
                     'created_at' => $document->created_at->toISOString(),
@@ -515,6 +524,14 @@ class DocumentController extends Controller
     {
         try {
             $category = DocumentCategory::findOrFail($id);
+
+            if ($category->subcategories()->count() > 0 || $category->documents()->count() > 0) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Cannot delete category that contains subfolders or documents'
+                ], 422);
+            }
+
             $category->delete();
 
             return response()->json([
@@ -756,12 +773,12 @@ class DocumentController extends Controller
         try {
             $request->validate([
                 'category_id' => 'required|exists:document_categories,id',
-                'user_ids' => 'required|array',
+                'user_ids' => 'nullable|array',
                 'user_ids.*' => 'exists:users,id'
             ]);
 
             $categoryId = $request->category_id;
-            $userIds = $request->user_ids;
+            $userIds = $request->input('user_ids', []);
 
             // Use transaction for data integrity
             DB::transaction(function() use ($categoryId, $userIds) {
@@ -865,12 +882,12 @@ class DocumentController extends Controller
         try {
             $request->validate([
                 'subcategory_id' => 'required|exists:document_subcategories,id',
-                'user_ids' => 'required|array',
+                'user_ids' => 'nullable|array',
                 'user_ids.*' => 'exists:users,id'
             ]);
 
             $subcategoryId = $request->subcategory_id;
-            $userIds = $request->user_ids;
+            $userIds = $request->input('user_ids', []);
 
             // Get subcategory to get category_id
             $subcategory = DocumentSubcategory::findOrFail($subcategoryId);
@@ -988,12 +1005,12 @@ class DocumentController extends Controller
         try {
             $request->validate([
                 'document_id' => 'required|exists:documents,id',
-                'user_ids' => 'required|array',
+                'user_ids' => 'nullable|array',
                 'user_ids.*' => 'exists:users,id'
             ]);
 
             $documentId = $request->document_id;
-            $userIds = $request->user_ids;
+            $userIds = $request->input('user_ids', []);
 
             // Get document to get category_id and subcategory_id
             $document = Document::findOrFail($documentId);
@@ -1079,33 +1096,53 @@ class DocumentController extends Controller
     public function showUserAccess()
     {
         try {
-            // Get current user (you may need to adjust this based on your authentication)
-            $userId = session('user_id') ?? auth()->id() ?? 1; // Fallback to user ID 1 for testing
-            
+            $userId = session('user_id') ?? auth()->id() ?? 1;
             $user = User::find($userId);
-            
+
             if (!$user) {
                 abort(404, 'User not found');
             }
-            
-            // Get all categories the user has access to
-            $categories = DocumentCategory::whereHas('categoryAccess', function($query) use ($userId) {
-                $query->where('user_id', $userId);
-            })
-            ->with(['subcategories.subcategoryAccess' => function($query) use ($userId) {
-                $query->where('user_id', $userId);
-            }])
-            ->with(['subcategories.documents' => function($query) use ($userId) {
-                $query->whereHas('documentAccess', function($subQuery) use ($userId) {
-                    $subQuery->where('user_id', $userId);
-                });
-            }])
-            ->active()
-            ->ordered()
-            ->get();
-            
-            return view('document.user-access', compact('user', 'categories'));
-            
+
+            $canManage = $this->hasManagePermission();
+            $isAdmin = ($user->role_id == 1);
+
+            if ($isAdmin) {
+                $categories = DocumentCategory::active()
+                    ->withCount([
+                        'subcategories' => fn($q) => $q->where('is_active', true),
+                        'documents' => fn($q) => $q->where('is_active', true),
+                    ])
+                    ->ordered()
+                    ->get();
+            } else {
+                $categories = DocumentCategory::whereHas('categoryAccess', function($query) use ($userId) {
+                    $query->where('user_id', $userId);
+                })
+                ->withCount([
+                    'subcategories' => function($query) use ($userId) {
+                        $query->where('is_active', true)
+                            ->whereHas('subcategoryAccess', fn($q) => $q->where('user_id', $userId));
+                    },
+                    'documents' => function($query) use ($userId) {
+                        $query->where('is_active', true)
+                            ->whereHas('documentAccess', fn($q) => $q->where('user_id', $userId));
+                    }
+                ])
+                ->with(['subcategories.subcategoryAccess' => function($query) use ($userId) {
+                    $query->where('user_id', $userId);
+                }])
+                ->with(['subcategories.documents' => function($query) use ($userId) {
+                    $query->whereHas('documentAccess', function($subQuery) use ($userId) {
+                        $subQuery->where('user_id', $userId);
+                    });
+                }])
+                ->active()
+                ->ordered()
+                ->get();
+            }
+
+            return view('document.user-access', compact('user', 'categories', 'canManage', 'isAdmin'));
+
         } catch (\Exception $e) {
             \Log::error('Error in showUserAccess', [
                 'error' => $e->getMessage(),

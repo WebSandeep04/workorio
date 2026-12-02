@@ -21,9 +21,13 @@ use Carbon\Carbon;
 
 class PaymentFollowupController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('payment-followup');
+        if ($request->wantsJson() || $request->ajax()) {
+            return view('payment-followup');
+        }
+
+        return redirect()->route('alldata', ['tab' => 'payments']);
     }
 
     // Get customers who have invoices (Payment Followup)

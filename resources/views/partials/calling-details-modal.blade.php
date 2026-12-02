@@ -1,53 +1,61 @@
-<!-- Calling Details and Remarks Modal -->
-<div class="modal fade" id="callingDetailsModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl">
-        <div class="modal-content" style="border-radius: 12px; overflow: hidden; border: none;">
-            <div class="modal-header" style="background: #434AFA; padding: 1rem 1.5rem;">
-                <h5 class="modal-title text-white fw-bold" style="font-family: Montserrat; font-size: 1.1rem;">
-                    <i class="bi bi-person-badge-fill me-2"></i> Lead Profile & History
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+<!-- Modern Calling Details and Remarks Modal (Frosted Glassmorphism) -->
+<div class="modal fade lms-glass-modal" id="callingDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content" style="border-radius: 18px; border: 1px solid rgba(226, 232, 240, 0.9); box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.28); background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); overflow: hidden; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;">
+            
+            <!-- Header -->
+            <div class="modal-header py-3 px-4" style="background: linear-gradient(135deg, rgba(29, 116, 249, 0.05) 0%, rgba(168, 17, 247, 0.05) 100%); border-bottom: 1px solid #E2E8F0;">
+                <div class="d-flex align-items-center gap-2">
+                    <div style="width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #1D74F9, #A811F7); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px;">
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+                    <div>
+                        <h5 class="modal-title fw-bold m-0" style="font-size: 16px; color: #0F172A;">Lead Profile & Interaction Dossier</h5>
+                        <p class="m-0 text-muted" style="font-size: 11.5px;">Comprehensive contact profile and agent history</p>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="font-size: 12px;"></button>
             </div>
             
-            <div class="modal-body" style="background: #f8f9fa; padding: 1.5rem;">
+            <div class="modal-body p-4" style="background: #F8FAFC;">
                 <!-- Lead Summary Card -->
-                <div class="card mb-4" style="border: none; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-                    <div class="card-header bg-white border-0 py-3">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <h6 class="mb-0 fw-bold text-dark" style="font-family: Montserrat;">LEAD SUMMARY</h6>
-                            <span class="badge status-pill" id="cdModalStatus" style="background: #e0e7ff; color: #434AFA; padding: 6px 12px; border-radius: 20px; font-size: 0.75rem;">-</span>
-                        </div>
+                <div class="card mb-3 border-0 shadow-sm" style="border-radius: 12px; border: 1px solid #E2E8F0 !important; background: #FFFFFF;">
+                    <div class="card-header py-2.5 px-3 bg-white d-flex justify-content-between align-items-center" style="border-bottom: 1px solid #EDF2F7;">
+                        <span class="fw-bold" style="font-size: 13px; color: #1E293B;">
+                            <i class="bi bi-info-circle me-1 text-primary"></i> Lead Overview
+                        </span>
+                        <span class="badge" id="cdModalStatus" style="background: #ECFDF5; color: #065F46; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 20px;">-</span>
                     </div>
-                    <div class="card-body pt-0">
+                    <div class="card-body p-3">
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <h5 class="fw-bold mb-1" id="cdModalName" style="color: #101828; font-family: Montserrat;">-</h5>
-                                <div class="text-muted small mb-3" style="font-family: Montserrat;">
-                                    <i class="bi bi-megaphone me-1"></i> Campaign: <span id="cdModalCampaign" class="fw-bold">-</span>
+                                <h5 class="fw-bold mb-1 text-dark" id="cdModalName" style="font-size: 16px;">-</h5>
+                                <div class="text-muted small mb-2">
+                                    <i class="bi bi-megaphone me-1 text-primary"></i> Campaign: <span id="cdModalCampaign" class="fw-bold text-dark">-</span>
                                 </div>
-                                <div class="d-flex flex-column gap-2 small">
+                                <div class="d-flex flex-column gap-1.5 small text-secondary mt-2 pt-2 border-top">
                                     <div class="d-flex align-items-center gap-2">
-                                        <div style="width: 24px; color: #434AFA;"><i class="bi bi-telephone-fill"></i></div>
-                                        <span id="cdModalPhone">-</span>
+                                        <i class="bi bi-telephone text-primary"></i>
+                                        <span id="cdModalPhone" class="text-dark fw-medium">-</span>
                                     </div>
                                     <div class="d-flex align-items-center gap-2">
-                                        <div style="width: 24px; color: #434AFA;"><i class="bi bi-envelope-fill"></i></div>
-                                        <span id="cdModalEmail">-</span>
+                                        <i class="bi bi-envelope text-primary"></i>
+                                        <span id="cdModalEmail" class="text-dark fw-medium">-</span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6 border-start ps-4">
-                                <div class="d-flex flex-column gap-3 small">
+                            <div class="col-md-6 border-start-md ps-md-3">
+                                <div class="d-flex flex-column gap-2 small text-secondary">
                                     <div class="d-flex align-items-start gap-2">
-                                        <div style="width: 24px; color: #434AFA;"><i class="bi bi-geo-alt-fill"></i></div>
+                                        <i class="bi bi-geo-alt text-danger mt-1"></i>
                                         <div>
-                                            <div id="cdModalCityState" class="fw-semibold">-</div>
-                                            <div id="cdModalAddress" class="text-muted" style="font-size: 0.7rem;">-</div>
+                                            <div id="cdModalCityState" class="fw-semibold text-dark">-</div>
+                                            <div id="cdModalAddress" class="text-muted" style="font-size: 11px;">-</div>
                                         </div>
                                     </div>
-                                    <div class="d-flex align-items-center gap-2 mt-auto">
-                                        <div style="width: 24px; color: #434AFA;"><i class="bi bi-calendar-check-fill"></i></div>
-                                        <div>Created On: <span class="fw-semibold" id="cdModalCreated">-</span></div>
+                                    <div class="d-flex align-items-center gap-2 mt-auto pt-2 border-top">
+                                        <i class="bi bi-calendar-check text-success"></i>
+                                        <div>Created On: <span class="fw-semibold text-dark" id="cdModalCreated">-</span></div>
                                     </div>
                                 </div>
                             </div>
@@ -56,79 +64,27 @@
                 </div>
 
                 <!-- Remarks History Timeline -->
-                <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-                    <div class="card-header bg-white border-0 py-3">
-                        <h6 class="mb-0 fw-bold text-dark" style="font-family: Montserrat;">INTERACTION HISTORY</h6>
+                <div class="card border-0 shadow-sm" style="border-radius: 12px; border: 1px solid #E2E8F0 !important; background: #FFFFFF;">
+                    <div class="card-header py-2.5 px-3 bg-white" style="border-bottom: 1px solid #EDF2F7;">
+                        <span class="fw-bold" style="font-size: 13px; color: #1E293B;">
+                            <i class="bi bi-clock-history me-1 text-primary"></i> Interaction History Timeline
+                        </span>
                     </div>
-                    <div class="card-body pt-0">
-                        <div id="cdRemarksList" class="remarks-timeline" style="max-height: 350px; overflow-y: auto; padding-right: 10px;">
-                            <!-- Remarks injected here -->
+                    <div class="card-body p-3">
+                        <div id="cdRemarksList" class="remarks-timeline-modern" style="max-height: 350px; overflow-y: auto; padding-right: 4px;">
+                            <!-- Injected remarks -->
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Footer -->
+            <div class="modal-footer py-2 px-4 bg-white" style="border-top: 1px solid #E2E8F0;">
+                <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal" style="border-radius: 8px; font-size: 12px; font-weight: 600;">Close</button>
+            </div>
         </div>
     </div>
 </div>
-
-<style>
-.remarks-timeline {
-    position: relative;
-    padding-left: 20px;
-}
-.remark-item {
-    position: relative;
-    padding-bottom: 1.5rem;
-    border-left: 2px solid #e5e7eb;
-    padding-left: 25px;
-}
-.remark-item:last-child {
-    border-left: 2px solid transparent;
-    padding-bottom: 0;
-}
-.remark-item::before {
-    content: '';
-    position: absolute;
-    left: -7px;
-    top: 0;
-    width: 12px;
-    height: 12px;
-    background: #434AFA;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    box-shadow: 0 0 0 1px #434AFA;
-}
-.remark-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-}
-.remark-date {
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: #434AFA;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-.remark-user {
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: #64748b;
-    background: #f1f5f9;
-    padding: 2px 8px;
-    border-radius: 4px;
-}
-.remark-content {
-    background: #fff;
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    color: #334155;
-    border: 1px solid #f1f5f9;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
-}
-</style>
 
 <script>
 window.showCallingDetails = function(id) {
@@ -138,7 +94,7 @@ window.showCallingDetails = function(id) {
 
     $.get('{{ route("calling.assigned.lead-details", ["id" => ":id"]) }}'.replace(':id', id))
     .done(function(resp) {
-        const lead = resp.lead;
+        const lead = resp.lead || {};
         $('#cdModalName').text(lead.name || '-');
         $('#cdModalCampaign').text(lead.campaign_name || 'Individual Upload');
         $('#cdModalStatus').text(lead.status_name || 'Fresh');
@@ -152,12 +108,12 @@ window.showCallingDetails = function(id) {
         if (resp.remarks && resp.remarks.length) {
             resp.remarks.forEach(r => {
                 html += `
-                    <div class="remark-item">
-                        <div class="remark-header">
-                            <span class="remark-date">${r.date}</span>
-                            <span class="remark-user"><i class="bi bi-person me-1"></i> ${r.user}</span>
+                    <div class="timeline-item">
+                        <div class="d-flex align-items-center justify-content-between mb-1">
+                            <span class="timeline-date-badge"><i class="bi bi-calendar3"></i> ${r.date}</span>
+                            <span class="badge" style="background: #F1F5F9; color: #475569; font-size: 11px; font-weight: 600;"><i class="bi bi-person me-1"></i> ${r.user}</span>
                         </div>
-                        <div class="remark-content">${r.remark}</div>
+                        <div class="timeline-content-bubble">${r.remark}</div>
                     </div>
                 `;
             });
@@ -167,7 +123,7 @@ window.showCallingDetails = function(id) {
         list.html(html);
     })
     .fail(function() {
-        list.html('<div class="text-center py-4 text-danger small"><i class="bi bi-exclamation-triangle-fill"></i> System failure: Unable to retrieve remarks.</div>');
+        list.html('<div class="text-center py-4 text-danger small"><i class="bi bi-exclamation-triangle-fill me-1"></i> Unable to retrieve remarks history.</div>');
     });
 };
 </script>

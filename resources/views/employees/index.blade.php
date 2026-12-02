@@ -1,819 +1,1178 @@
 @extends('layouts.app')
 
-@section('title', 'Employees')
+@section('title', 'Employees Directory')
 @section('page_title', 'Employees')
 
 @push('styles')
-  <style>
-    .container-fluid {
-      padding: 0.5rem;
-      padding-right: 0.5rem;
-      margin-right: 0;
-    }
-
-    .summary-cards,
-    .status-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .summary-card,
-    .status-card {
-      background: #fff;
-      border-radius: 10px;
-      border: 1px solid #eceef3;
-      padding: 0.4rem;
-      box-shadow: 0px 4px 4px 0px #0000000A;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      min-height: 55px;
-      height: 55px;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .metric-arrow {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      color: #000;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      position: absolute;
-      right: 6px;
-      bottom: 6px;
-      font-size: 0.8rem;
-    }
-
-    .metric-arrow:hover {
-      background: #5b59f7;
-      color: #fff;
-    }
-
-    .summary-card-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .summary-card-icon img {
-      width: 20px;
-      height: 20px;
-      object-fit: contain;
-    }
-
-    .icon-sunrise {
-      background: linear-gradient(135deg, #f97316, #fb923c);
-    }
-
-    .icon-amber {
-      background: linear-gradient(135deg, #f59e0b, #fbbf24);
-    }
-
-    .icon-emerald {
-      background: linear-gradient(135deg, #34d399, #10b981);
-    }
-
-    .icon-rose {
-      background: linear-gradient(135deg, #fb7185, #f43f5e);
-    }
-
-    .icon-sky {
-      background: linear-gradient(135deg, #3b82f6, #60a5fa);
-    }
-
-    .icon-violet {
-      background: linear-gradient(135deg, #8b5cf6, #a78bfa);
-    }
-
-    .summary-card-content {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex-grow: 1;
-      min-width: 0;
-    }
-
-    .summary-card::before,
-    .status-card::before {
-      display: none;
-    }
-
-    .summary-card:hover,
-    .status-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0px 8px 8px 0px #0000000A;
-    }
-
-    .summary-card.card-1 {
-      background: #fff;
-    }
-
-    .summary-card.card-2 {
-      background: #fff;
-    }
-
-    .summary-card.card-3 {
-      background: #fff;
-    }
-
-    .summary-card.card-4 {
-      background: #fff;
-    }
-
-    .summary-card.card-5 {
-      background: #fff;
-    }
-
-    /* Status cards - all white background like dashboard */
-    .status-card:nth-child(6n+1),
-    .status-card:nth-child(6n+2),
-    .status-card:nth-child(6n+3),
-    .status-card:nth-child(6n+4),
-    .status-card:nth-child(6n+5),
-    .status-card:nth-child(6n+6),
-    .status-card:nth-child(6n+7),
-    .status-card:nth-child(6n+8),
-    .status-card:nth-child(6n+9),
-    .status-card:nth-child(6n+10),
-    .status-card:nth-child(6n+11),
-    .status-card:nth-child(6n+12) {
-      background: #fff;
-    }
-
-    .summary-card-label,
-    .status-card-label {
-      font-size: 8px;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 0.15rem;
-      color: #000;
-      flex-shrink: 0;
-      line-height: 1.1;
-      font-family: Montserrat;
-    }
-
-    .summary-card-value,
-    .status-card-value {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin: 0;
-      flex-grow: 1;
-      display: flex;
-      align-items: center;
-      line-height: 1;
-      color: #101828;
-      font-family: Montserrat;
-    }
-
-    .status-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .filterBox {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 0.5rem;
-      background: #434AFA;
-      padding: 0.75rem;
-      color: #fff;
-      border-radius: 5px;
-      flex-wrap: wrap;
-      box-shadow: 0 2px 10px rgba(67, 74, 250, 0.3);
-      margin-bottom: 0.5rem;
-      border: 1px solid #434AFA;
-      font-family: Montserrat, sans-serif;
-    }
-
-    .filterBox .form-label-modern {
-      color: #fff;
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      font-size: 10px;
-      font-family: Montserrat, sans-serif;
-    }
-
-    .filterBox .form-control-modern {
-      border: 2px solid rgba(255, 255, 255, 0.4);
-      border-radius: 2px;
-      padding: 0.35rem 0.5rem;
-      background: rgba(255, 255, 255, 0.98);
-      color: #000;
-      transition: all 0.3s ease;
-      font-size: 10px;
-      font-family: Montserrat, sans-serif;
-    }
-
-    .filterBox .form-control-modern option {
-      color: #000;
-      background: #fff;
-      font-family: Montserrat, sans-serif;
-    }
-
-    .filterBox .form-control-modern:focus {
-      outline: none;
-      border-color: #fff;
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
-      transform: translateY(-1px);
-      color: #000;
-    }
-
-    .filterBox .form-control-modern:hover {
-      border-color: rgba(255, 255, 255, 0.6);
-      background: #fff;
-    }
-
-    .table-range-meta {
-      font-size: 0.75rem;
-      color: #6b7280;
-      margin: 0.35rem 0 0.75rem;
-    }
-
-    .table-search {
-      width: 100%;
-      margin-bottom: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .table-search-field {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: #f4f5f7;
-      border: 1px solid #e5e7eb;
-      border-radius: 2px;
-      padding: 0.35rem 0.9rem;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    }
-
-    .table-search-btn {
-      padding: 0.35rem 1rem;
-      background: #434afa;
-      color: white;
-      border: none;
-      border-radius: 2px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .table-search-btn:hover {
-      background: #3538d4;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(67, 74, 250, 0.4);
-      color: white;
-      text-decoration: none;
-    }
-
-    .table-search-btn:active {
-      transform: translateY(0);
-      background: #2d30b8;
-    }
-
-    .table-search-field i {
-      color: #9ca3af;
-      font-size: 0.85rem;
-    }
-
-    .table-search-field input {
-      border: none;
-      background: transparent;
-      font-size: 0.85rem;
-      width: 100%;
-      outline: none;
-      color: #111827;
-    }
-
-    .modern-card {
-      padding: 0;
-      margin-bottom: 0.5rem;
-    }
-
-    .modern-card-body {
-      padding: 0.5rem;
-    }
-
-    .custom-table {
-      border-collapse: separate;
-      border-spacing: 0;
-      width: 100%;
-      background: white;
-      border-radius: 0px;
-      overflow: hidden;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    }
-
-    .custom-table th {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-      font-weight: 600;
-      font-size: 9px;
-      padding: 0;
-      text-align: center;
-      border: none;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-    }
-
-    .custom-table td {
-      font-size: 9px;
-      padding: 0;
-      vertical-align: middle;
-      text-align: center;
-      border-bottom: 1px solid #e9ecef;
-      transition: all 0.3s ease;
-    }
-
-    .custom-table tbody tr {
-      transition: all 0.3s ease;
-    }
-
-    .custom-table tbody tr:hover {
-      background: rgba(102, 126, 234, 0.08);
-      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
-    }
-
-    .custom-table tbody tr:nth-child(even) {
-      background-color: #f8f9fa;
-    }
-
-    .assign-select {
-      font-size: 9px;
-      padding: 2px 4px;
-      border: 1px solid #e0e0e0;
-      border-radius: 4px;
-      background: white;
-      width: 100%;
-      max-width: 120px;
-      transition: all 0.3s ease;
-      cursor: pointer;
-    }
-
-    .assign-select:focus {
-      outline: none;
-      border-color: #667eea;
-      box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.3);
-    }
-
-    .bulk-assignment-controls {
-      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-      border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-      padding: 0.5rem;
-      margin: 0.5rem 0;
-    }
-
-    .bulk-assignment-controls .form-select {
-      border: 2px solid #667eea;
-      border-radius: 6px;
-      padding: 0.25rem 0.5rem;
-      font-size: 10px;
-    }
-
-    .bulk-assignment-controls .btn-primary {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      border: none;
-      border-radius: 6px;
-      padding: 0.25rem 0.75rem;
-      font-size: 10px;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-      transition: all 0.3s ease;
-    }
-
-    .bulk-assignment-controls .btn-primary:hover {
-      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
-    }
-
-    .lead-checkbox {
-      width: 14px;
-      height: 14px;
-      cursor: pointer;
-      accent-color: #667eea;
-    }
-
-    .status-badge {
-      display: inline-block;
-      color: #000;
-      font-size: 0.85rem;
-      font-weight: normal;
-      font-family: Montserrat, sans-serif;
-    }
-
-    .custom-table .badge {
-      font-size: 9px;
-      padding: 2px 6px;
-    }
-
-    .pagination .page-link {
-      color: #434afa;
-      border: 2px solid #e0e0e0;
-      border-radius: 6px;
-      padding: 0.25rem 0.5rem;
-      margin: 0 2px;
-      font-size: 10px;
-      transition: all 0.3s ease;
-      font-weight: 500;
-    }
-
-    .pagination .page-item.active .page-link {
-      background: #434afa;
-      border-color: #434afa;
-      color: white;
-      box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-    }
-
-    .pagination .page-link:hover {
-      background: rgba(67, 74, 250, 0.15);
-      border-color: #434afa;
-      transform: translateY(-1px);
-    }
-
-    .table-responsive {
-      border-radius: 5px;
-      overflow: hidden;
-      background: white;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    }
-
-    .data-table-card {
-      border-radius: 5px;
-      border: 1px solid #f2f4f7;
-      background: #fff;
-      box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
-      overflow: hidden;
-    }
-
-    .data-table-card .modern-card-body {
-      padding: 0;
-    }
-
-    .data-table-card .table-responsive {
-      border-radius: 18px;
-      border: none;
-      box-shadow: none;
-      padding: 0.5rem 0.75rem 1rem;
-      overflow-x: auto;
-      background: transparent;
-    }
-
-    .data-table-card .table-responsive::-webkit-scrollbar {
-      height: 8px;
-    }
-
-    .data-table-card .table-responsive::-webkit-scrollbar-track {
-      background: #e4e7ec;
-      border-radius: 999px;
-    }
-
-    .data-table-card .table-responsive::-webkit-scrollbar-thumb {
-      background: #434AFA;
-      border-radius: 999px;
-    }
-
-    .data-table-card .table-responsive {
-      scrollbar-color: #434AFA #e4e7ec;
-    }
-
-    .data-table-card .custom-table {
-      border-collapse: separate;
-      border-spacing: 0;
-      width: 100%;
-      font-size: 0.85rem;
-      background: transparent;
-      table-layout: auto;
-      min-width: 100%;
-    }
-
-    .data-table-card .custom-table thead th {
-      background: #fff;
-      color: #000;
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 700;
-      padding: 0.6rem 0.75rem;
-      text-align: left;
-      border-bottom: 1px solid #f1f3f5;
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      font-family: Montserrat;
-    }
-
-    .data-table-card .custom-table thead th,
-    .data-table-card .custom-table tbody td {
-      white-space: nowrap;
-    }
-
-    .data-table-card .custom-table tbody td {
-      font-size: 0.85rem;
-      padding: 0.65rem 0.75rem;
-      color: #000;
-      border-bottom: 1px solid #f4f4f6;
-      text-align: left;
-      background: transparent;
-      font-family: Montserrat;
-    }
-
-    .data-table-card .custom-table tbody tr {
-      transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-    }
-
-    .data-table-card .custom-table tbody tr:hover {
-      background: #f8f9ff;
-      box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08);
-      transform: translateY(-1px);
-    }
-
-    .data-table-card .custom-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .data-table-card .custom-table tbody td .text-danger,
-    .data-table-card .custom-table tbody td .priority-high,
-    .data-table-card .custom-table tbody td .highlight-high {
-      color: #ef4444;
-      font-weight: 600;
-    }
-
-    .remark-link {
-      color: #667eea;
-      text-decoration: none;
-      font-weight: 500;
-      transition: all 0.3s ease;
-    }
-
-    .remark-link:hover {
-      color: #764ba2;
-      text-decoration: underline;
-    }
-
-    .loading-state {
-      text-align: center;
-      padding: 1rem;
-      color: #667eea;
-      font-size: 10px;
-    }
-
-    .loading-state i {
-      font-size: 1rem;
-      animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-      from {
-        transform: rotate(0deg);
-      }
-
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 1rem;
-      color: #6c757d;
-      font-size: 10px;
-    }
-
-    .empty-state i {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-      opacity: 0.5;
-    }
-
-    @media (max-width: 767px) {
-      .container-fluid {
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-      }
-
-      .summary-cards,
-      .status-cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .data-table-card .custom-table tbody td {
-        font-size: 0.75rem
-      }
-
-      .table-search {
-        flex-direction: row;
-        gap: 0.5rem;
-      }
-
-      .table-search-btn {
-        width: auto;
-        padding: 0.35rem 0.75rem;
-      }
-
-      .table-search-field {
-        width: 100%;
-      }
-    }
-
-
-    /* Modal Styles */
-    .modal-content {
-      border-radius: 0px !important;
-      border: none;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-      overflow: hidden;
-    }
-
-    .modal-header {
-      border-radius: 0px !important;
-      background: #434AFA !important;
-      color: white;
-      border-bottom: none;
-      padding: 0.6rem 1rem;
-    }
-
-    .modal-footer {
-      border-top: 1px solid #f0f0f0;
-      padding: 0.6rem 1rem;
-      background: #fff;
-    }
-
-    .form-label-modern {
-      color: #434AFA;
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      font-size: 0.75rem;
-      font-family: Montserrat, sans-serif;
-    }
-
-    .form-control-modern,
-    .form-select-modern {
-      border: 1px solid #e0e0e0;
-      border-radius: 4px;
-      padding: 0.4rem 0.6rem;
-      transition: all 0.3s ease;
-      font-size: 0.8rem;
-      font-family: Montserrat, sans-serif;
-    }
-
-    .form-control-modern:focus,
-    .form-select-modern:focus {
-      border-color: #434AFA;
-      box-shadow: 0 0 0 2px rgba(67, 74, 250, 0.1);
-      outline: none;
-    }
-
-    .btn-modern {
-      padding: 0.4rem 1.2rem;
-      border-radius: 4px;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
-      font-family: Montserrat, sans-serif;
-    }
-
-    .btn-modern-primary {
-      background: #434AFA;
-      color: white;
-    }
-
-    .btn-modern-primary:hover {
-      background: #3538d4;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(67, 74, 250, 0.2);
-      color: white;
-    }
-
-    /* Profile Avatar Styles */
-    .profile-page-avatar {
-      width: 100px;
-      height: 100px;
-      margin: 0 auto 1rem;
-      position: relative;
-      cursor: pointer;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 3px solid #fff;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    }
-
-    .profile-page-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .avatar-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    .profile-page-avatar:hover .avatar-overlay {
-      opacity: 1;
-    }
-  </style>
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
+<style>
+  .emp-workspace-wrap {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #0F172A;
+  }
+
+  /* ── KPI Grid ── */
+  .sm-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .sm-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .sm-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  .sm-kpi-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    background: #EFF6FF;
+    color: #1D74F9;
+    flex-shrink: 0;
+  }
+
+  /* ── Control Bar ── */
+  .sm-control-bar {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+  }
+
+  .sm-search-box {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+    max-width: 360px;
+  }
+
+  .sm-search-box i.bi-search {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94A3B8;
+    font-size: 14px;
+    pointer-events: none;
+  }
+
+  .sm-search-input {
+    width: 100%;
+    padding: 7px 12px 7px 34px;
+    background: #F8FAFD;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #0F172A;
+    outline: none;
+    transition: all 0.2s ease;
+  }
+
+  .sm-search-input:focus {
+    background: #FFFFFF;
+    border-color: #1D74F9;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
+  }
+
+  .emp-filter-select {
+    height: 34px;
+    border-radius: 8px;
+    border-color: #E2E8F0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+    background-color: #F8FAFD;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .emp-filter-select:focus {
+    border-color: #1D74F9;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
+  }
+
+  /* ── Employee Table Elements ── */
+  .emp-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    background: linear-gradient(135deg, rgba(29, 116, 249, 0.12), rgba(168, 17, 247, 0.12));
+    color: #1D74F9;
+    border: 1px solid rgba(29, 116, 249, 0.2);
+    flex-shrink: 0;
+  }
+
+  .emp-avatar-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid #E2E8F0;
+    flex-shrink: 0;
+  }
+
+  .emp-code-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #64748B;
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    border-radius: 5px;
+    padding: 0 5px;
+    margin-top: 2px;
+  }
+
+  .emp-contact-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+  }
+
+  .emp-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #475569;
+    max-width: 175px;
+  }
+
+  .emp-contact-item i {
+    font-size: 11px;
+    color: #94A3B8;
+  }
+
+  .emp-branch-badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1E293B;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 2px 8px;
+  }
+
+  .badge-office {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #DBEAFE;
+    font-size: 10.5px;
+    font-weight: 700;
+    border-radius: 5px;
+    padding: 2px 6px;
+  }
+
+  .badge-remote {
+    background: #F5F3FF;
+    color: #6D28D9;
+    border: 1px solid #EDE9FE;
+    font-size: 10.5px;
+    font-weight: 700;
+    border-radius: 5px;
+    padding: 2px 6px;
+  }
+
+  .emp-badge-app {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .emp-badge-app.is-approved {
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+  }
+  .emp-badge-app.is-pending {
+    background: #FFFBEB;
+    color: #B45309;
+    border: 1px solid #FDE68A;
+  }
+  .emp-badge-app.is-rejected {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+  }
+
+  .emp-docs-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #EFF6FF;
+    color: #1D74F9;
+    border: 1px solid #BFDBFE;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .emp-docs-pill:hover {
+    background: #DBEAFE;
+    border-color: #93C5FD;
+  }
+
+  .emp-action-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    background: #FFFFFF;
+  }
+  .emp-action-btn.is-edit {
+    color: #1D74F9;
+    border-color: #DBEAFE;
+    background: #EFF6FF;
+  }
+  .emp-action-btn.is-edit:hover {
+    background: #1D74F9;
+    color: #FFFFFF;
+  }
+  .emp-action-btn.is-docs {
+    color: #7C3AED;
+    border-color: #EDE9FE;
+    background: #FAF5FF;
+  }
+  .emp-action-btn.is-docs:hover {
+    background: #7C3AED;
+    color: #FFFFFF;
+  }
+  .emp-action-btn.is-delete {
+    color: #DC2626;
+    border-color: #FEE2E2;
+    background: #FEF2F2;
+  }
+  .emp-action-btn.is-delete:hover {
+    background: #DC2626;
+    color: #FFFFFF;
+  }
+  .emp-action-btn.is-disabled {
+    color: #94A3B8;
+    background: #F1F5F9;
+    border-color: #E2E8F0;
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .emp-pagination-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #employeePagination .page-link {
+    color: #475569;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0 2px;
+  }
+  #employeePagination .page-link:hover {
+    color: #1D74F9;
+    border-color: #93C5FD;
+    background: #EFF6FF;
+  }
+  #employeePagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(29, 116, 249, 0.3);
+  }
+
+  /* ── Modal Modernization ── */
+  .emp-modal .modal-content {
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
+  }
+  .emp-modal .modal-header {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #FFFFFF;
+    padding: 12px 18px;
+    border-bottom: none;
+  }
+  .emp-modal .modal-body {
+    background: #F8FAFD;
+    padding: 16px 20px;
+    max-height: calc(85vh - 120px);
+    overflow-y: auto;
+  }
+  .emp-modal .modal-footer {
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    padding: 12px 20px;
+  }
+
+  .emp-modal-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .emp-modal-card:last-child {
+    margin-bottom: 0;
+  }
+
+  .emp-section-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1E293B;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 16px 0 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px dashed #CBD5E1;
+    padding-bottom: 5px;
+  }
+  .emp-section-title:first-child {
+    margin-top: 0;
+  }
+  .emp-section-title i {
+    color: #1D74F9;
+  }
+
+  .emp-modal .form-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 3px;
+  }
+  .emp-modal .form-control,
+  .emp-modal .form-select {
+    border-radius: 7px;
+    border-color: #CBD5E1;
+    font-size: 12.5px;
+    padding: 6px 10px;
+  }
+  .emp-modal .form-control:focus,
+  .emp-modal .form-select:focus {
+    border-color: #1D74F9;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
+  }
+
+  .profile-page-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    margin: 0 auto 12px;
+    border: 3px solid #EFF6FF;
+    box-shadow: 0 4px 12px rgba(29, 116, 249, 0.15);
+  }
+  .profile-page-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .avatar-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.65);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 2px 0;
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .profile-page-avatar:hover .avatar-overlay {
+    opacity: 1;
+  }
+
+  .upload-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #1D74F9;
+    text-decoration: none;
+    margin-top: 4px;
+  }
+  .upload-link:hover {
+    color: #1E40AF;
+    text-decoration: underline;
+  }
+</style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2">
-    <!-- Search and Action -->
-    <div class="table-search mb-2">
-        <div class="table-search-field">
-            <i class="bi bi-search"></i>
-            <input type="text" id="employeeSearch" placeholder="Search by name, email, phone..." onkeyup="filterEmployees()">
-        </div>
-        <button type="button" class="table-search-btn" id="openEmployeeModal">
-            <i class="bi bi-plus me-1"></i>Add
-        </button>
+<div class="container-fluid emp-workspace-wrap p-0">
+
+  <!-- Workspace Breadcrumb & Header -->
+  <div class="lms-top-bar mb-3">
+    <div class="lms-title-group">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge" style="background: rgba(29, 116, 249, 0.08); color: #1D74F9; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">SalesHub / Workforce</span>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <span style="color: #64748B; font-size: 12px; font-weight: 600;">Employees</span>
+      </div>
+      <h2 style="font-size: 22px; font-weight: 800; margin: 0; color: #0F172A; display: flex; align-items: center; gap: 8px;">
+        <span class="lms-grad-word">Employees</span>
+        <span>Directory</span>
+      </h2>
+      <p style="font-size: 13px; color: #64748B; margin: 3px 0 0;">Manage employee profiles, designations, department allocation, and documents.</p>
     </div>
 
-    <!-- Table Card -->
-    <div class="modern-card data-table-card">
-        <div class="modern-card-body">
-            <div class="alert alert-danger d-none" id="employeeTableError"></div>
-            <div class="table-responsive">
-                <table class="table custom-table" id="employeeTable">
-                    <thead>
-                        <tr>
-                            <th>Code</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Phone</th>
-                            <th>Branch</th>
-                            <th>Department</th>
-                            <th>Designation</th>
-                            <th>Employment Type</th>
-                            <th>Shift</th>
-                            <th>Country</th>
-                            <th>State</th>
-                            <th>City</th>
-                            <th>Join Date</th>
-                            <th>Working Type</th>
-                            <th>Status</th>
-                            <th>Approval</th>
-                            <th>Docs</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="employeeTableBody">
-                        <tr><td colspan="18" class="loading-state"><i class="bi bi-arrow-repeat"></i><p class="mt-2 mb-0">Loading employees...</p></td></tr>
-                    </tbody>
-                </table>
+    <div class="d-flex align-items-center gap-2">
+      <!-- Segmented Scope Switcher -->
+      <div class="lms-ws-tabs me-1">
+        <a href="{{ route('employees.index') }}" class="lms-ws-tab active" style="text-decoration: none;">
+          <i class="bi bi-person-lines-fill"></i>
+          <span>Employees</span>
+        </a>
+        <a href="{{ route('employee-shifts.index') }}" class="lms-ws-tab" style="text-decoration: none;">
+          <i class="bi bi-clock-history"></i>
+          <span>Manage Shifts</span>
+        </a>
+        <a href="{{ route('employees.approvals') }}" class="lms-ws-tab" style="text-decoration: none;">
+          <i class="bi bi-check2-circle"></i>
+          <span>Approvals</span>
+        </a>
+      </div>
+
+      <!-- Add Employee Button -->
+      <button type="button" class="btn btn-sm text-white fw-bold d-inline-flex align-items-center gap-1" id="openEmployeeModal" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px; padding: 7px 16px; font-size: 12.5px; box-shadow: 0 4px 12px rgba(29, 116, 249, 0.28); white-space: nowrap;">
+        <i class="bi bi-person-plus-fill"></i> Add Employee
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary KPI Row -->
+  <div class="sm-kpi-row">
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon">
+        <i class="bi bi-people-fill"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Total Staff</div>
+        <div style="font-size: 22px; font-weight: 800; color: #0F172A; line-height: 1.2;" id="kpiTotalEmployees">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Registered Employees</div>
+      </div>
+    </div>
+
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #ECFDF5; color: #059669;">
+        <i class="bi bi-check-circle-fill"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Active Staff</div>
+        <div style="font-size: 22px; font-weight: 800; color: #059669; line-height: 1.2;" id="kpiActiveEmployees">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Currently Employed</div>
+      </div>
+    </div>
+
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #FFFBEB; color: #D97706;">
+        <i class="bi bi-clock-history"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Pending Approvals</div>
+        <div style="font-size: 22px; font-weight: 800; color: #D97706; line-height: 1.2;" id="kpiPendingApprovals">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Verification Needed</div>
+      </div>
+    </div>
+
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #FAF5FF; color: #7C3AED;">
+        <i class="bi bi-diagram-3-fill"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Departments</div>
+        <div style="font-size: 22px; font-weight: 800; color: #7C3AED; line-height: 1.2;" id="kpiTotalDepts">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Active Divisions</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search & Filter Bar -->
+  <div class="lms-sub-bar">
+    <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 480px;">
+      <div class="lms-table-search flex-grow-1" style="position: relative;">
+        <i class="bi bi-search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 14px;"></i>
+        <input type="text" id="employeeSearch" placeholder="Search by name, code, email, phone..." autocomplete="off" style="width: 100%; height: 38px; padding-left: 38px; padding-right: 12px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; font-size: 13px; color: #1E293B; outline: none; transition: border-color 0.15s ease;">
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" id="toggleFilterBtn" class="lms-btn-filter" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;">
+        <i class="bi bi-sliders2"></i> Filters
+        <span id="filterCountBadge" style="display: none; padding: 1px 6px; font-size: 10px; border-radius: 10px; background: #1D74F9; color: #fff; font-weight: 700;">0</span>
+      </button>
+      <button type="button" id="resetFiltersBtn" class="btn btn-sm btn-light border" style="height: 38px; border-radius: 9px; font-size: 12px; font-weight: 600; color: #64748B; padding: 0 12px;">
+        <i class="bi bi-arrow-counterclockwise"></i> Reset
+      </button>
+      <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" id="btnRefreshEmployees" style="height: 38px; border-radius: 9px; font-weight: 600; font-size: 12px; padding: 0 12px;">
+        <i class="bi bi-arrow-clockwise"></i> Refresh
+      </button>
+    </div>
+  </div>
+
+  <!-- Modern Collapsible Filter Drawer -->
+  <div id="filterDrawer" class="lms-filter-drawer" style="display: none; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
+    <div class="row g-3">
+      <div class="col-md-3">
+        <label for="filterBranch" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-building me-1 text-primary"></i> Branch</label>
+        <select id="filterBranch" class="form-select form-select-sm no-nx-select" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Branches</option>
+          @foreach($branches as $b)
+            <option value="{{ $b->id }}">{{ $b->name }}</option>
+          @endforeach
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label for="filterDept" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-diagram-3 me-1 text-primary"></i> Department</label>
+        <select id="filterDept" class="form-select form-select-sm no-nx-select" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Departments</option>
+          @foreach($departments as $d)
+            <option value="{{ $d->id }}">{{ $d->name }}</option>
+          @endforeach
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label for="filterStatus" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-tag me-1 text-primary"></i> Status</label>
+        <select id="filterStatus" class="form-select form-select-sm no-nx-select" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Statuses</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+          <option value="probation">Probation</option>
+          <option value="released">Released</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label for="filterApproval" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-check2-circle me-1 text-primary"></i> Approval</label>
+        <select id="filterApproval" class="form-select form-select-sm no-nx-select" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="">All Approvals</option>
+          <option value="approved">Approved</option>
+          <option value="pending">Pending</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modern Table Wrap -->
+  <div class="lms-table-wrap">
+    <div class="alert alert-danger d-none m-3" id="employeeTableError"></div>
+    <div class="table-responsive">
+      <table class="table lms-table align-middle m-0" id="employeeTable">
+        <thead>
+          <tr>
+            <th class="ps-3" style="min-width: 200px;">Employee</th>
+            <th style="min-width: 180px;">Contact</th>
+            <th style="min-width: 160px;">Department & Role</th>
+            <th style="min-width: 140px;">Branch & Shift</th>
+            <th style="min-width: 130px;">Joining & Type</th>
+            <th style="width: 110px;">Status</th>
+            <th style="width: 110px;">Approval</th>
+            <th class="text-center" style="width: 90px;">Docs</th>
+            <th class="text-center pe-3" style="width: 110px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="employeeTableBody">
+          <tr>
+            <td colspan="9" class="text-center py-5 text-muted">
+              <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>Loading employees directory...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination & Meta -->
+    <div class="emp-pagination-wrap">
+      <div class="text-muted" style="font-size: 12.5px;" id="employeeCountInfo">
+        Showing 0 data
+      </div>
+      <ul class="pagination pagination-sm m-0" id="employeePagination"></ul>
+    </div>
+  </div>
+
+{{-- Employee Modal --}}
+<div class="modal fade" id="employeeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable emp-modal">
+        <div class="modal-content">
+            <div class="modal-header d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-person-badge-fill fs-5"></i>
+                    <h5 class="modal-title mb-0 fw-bold" id="employeeModalLabel" style="font-size: 15px;">Add Employee</h5>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="employeeForm">
+                    <input type="hidden" id="employee_id">
+                    
+                    {{-- Profile Picture Upload --}}
+                    <div class="row justify-content-center mb-3">
+                        <div class="col-auto">
+                            <div class="profile-page-avatar" onclick="document.getElementById('modal_profile_picture_input').click()">
+                                <img id="modal_profile_preview" src="{{ asset('img/avatar.png') }}" alt="Profile Picture">
+                                <div class="avatar-overlay">
+                                    <i class="bi bi-camera"></i>
+                                </div>
+                            </div>
+                            <input type="file" id="modal_profile_picture_input" class="d-none" accept="image/*">
+                        </div>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-md-4">
+                            <label class="form-label">Employee Code</label>
+                            <input type="text" id="employee_code" class="form-control form-control-sm" placeholder="Auto-generated" readonly>
+                            <small class="text-muted">Auto-generated after save.</small>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">Name <span class="text-danger">*</span></label>
+                            <input type="text" id="employee_name" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="employee_email" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="text" id="employee_phone" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Branch</label>
+                            <select id="employee_branch" class="form-select form-select-sm">
+                                <option value="">Select Branch</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Department</label>
+                            <select id="employee_department_select" class="form-select form-select-sm">
+                                <option value="">Select Department</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Designation</label>
+                            <select id="employee_designation_select" class="form-select form-select-sm">
+                                <option value="">Select Designation</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Employment Type</label>
+                            <select id="employee_employment_type_select" class="form-select form-select-sm">
+                                <option value="">Select Employment Type</option>
+                            </select>
+                        </div>
+                        <div class="col-md-8" id="shift_container">
+                            <label class="form-label">Shift</label>
+                            <select id="employee_shift_select" class="form-select form-select-sm">
+                                <option value="">Select Shift</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4" id="login_toggle_container">
+                            <label class="form-label">Login</label>
+                            <div class="form-check form-switch mt-1">
+                                <input class="form-check-input" type="checkbox" id="employee_is_login">
+                                <label class="form-check-label" for="employee_is_login">Is Login Enabled</label>
+                            </div>
+                        </div>
+                        <div class="col-12" id="login_credentials_section" style="display: none;">
+                            <div class="row g-2 mt-1 p-2 border rounded bg-light">
+                                <div class="col-md-4">
+                                    <label class="form-label">User Name <span class="text-danger">*</span></label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" id="employee_username" class="form-control" placeholder="Enter username">
+                                        <button class="btn btn-outline-secondary" type="button" onclick="generateRandomUsername()" title="Generate Random Username"><i class="bi bi-arrow-repeat"></i></button>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Password <span class="text-danger">*</span></label>
+                                    <input type="password" id="employee_password" class="form-control form-control-sm" placeholder="Enter password for user">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Role <span class="text-danger">*</span></label>
+                                    <select id="employee_role" class="form-select form-select-sm">
+                                        <option value="">Select Role</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="col-12"><div class="emp-section-title"><i class="bi bi-currency-rupee"></i> Payroll & Salary Information</div></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Salary Structure</label>
+                            <select id="employee_salary_structure" class="form-select form-select-sm">
+                                <option value="">Select Salary Structure</option>
+                                @foreach($salaryStructures as $structure)
+                                    <option value="{{ $structure->id }}">{{ $structure->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Gross Salary</label>
+                            <input type="number" step="0.01" min="0" id="employee_gross_salary" class="form-control form-control-sm" placeholder="e.g. 50000">
+                        </div>
+
+                        <div class="col-12 mt-2" id="salary_components_container" style="display: none;">
+                            <div class="card bg-light border-0 p-3 rounded">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="fw-semibold text-primary small"><i class="bi bi-diagram-3 me-1"></i> Salary Component Breakdown</span>
+                                    <small class="text-muted">Enter individual amounts or let Gross Salary distribute automatically</small>
+                                </div>
+                                <div class="row g-2" id="salary_components_inputs">
+                                    <!-- Dynamic component inputs injected here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-2">
+                            <div class="p-2 border rounded bg-white d-flex align-items-center justify-content-between gap-3">
+                                <div>
+                                    <span class="fw-semibold text-secondary small d-block">Statutory Deductions (PF & ESI)</span>
+                                    <small class="text-muted" style="font-size: 0.75rem;">Enable or disable statutory coverage for this employee</small>
+                                </div>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="form-check form-switch mb-0">
+                                        <input class="form-check-input" type="checkbox" id="employee_is_pf_applicable" checked>
+                                        <label class="form-check-label small fw-medium" for="employee_is_pf_applicable">Deduct PF</label>
+                                    </div>
+                                    <div class="form-check form-switch mb-0">
+                                        <input class="form-check-input" type="checkbox" id="employee_is_esi_applicable" checked>
+                                        <label class="form-check-label small fw-medium" for="employee_is_esi_applicable">Deduct ESI</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="col-12"><div class="emp-section-title"><i class="bi bi-person-lines-fill"></i> Personal Information</div></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Date of Birth</label>
+                            <input type="date" id="employee_dob" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Anniversary Date</label>
+                            <input type="date" id="employee_anniversary" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Personal Email</label>
+                            <input type="email" id="employee_personal_email" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Date of Joining</label>
+                            <input type="date" id="employee_doj" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Status</label>
+                            <select id="employee_status" class="form-select form-select-sm">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="probation">Probation</option>
+                                <option value="released">Released</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Work Location</label>
+                            <input type="text" id="employee_work_location" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Working Type</label>
+                            <select id="employee_working_type" class="form-select form-select-sm">
+                                <option value="">Select</option>
+                                <option value="Office">Office</option>
+                                <option value="Remote">Remote</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Place Allowed</label>
+                            <div class="form-check form-switch mt-1">
+                                <input class="form-check-input" type="checkbox" id="employee_place_allowed">
+                                <label class="form-check-label" for="employee_place_allowed">Allow Specific Places</label>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-primary mt-1 d-none" id="btnSelectPlaces">
+                                <i class="bi bi-geo-alt"></i> Select Places
+                            </button>
+                            <div id="selected_places_count" class="small text-muted mt-1 d-none">0 places selected</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Tracking</label>
+                            <div class="form-check form-switch mt-1">
+                                <input class="form-check-input" type="checkbox" id="employee_is_tracking">
+                                <label class="form-check-label" for="employee_is_tracking">Enable Tracking</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Field Attendance</label>
+                            <div class="form-check form-switch mt-1">
+                                <input class="form-check-input" type="checkbox" id="employee_field_attendance_enable">
+                                <label class="form-check-label" for="employee_field_attendance_enable">Enable Field Attendance</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Blood Group</label>
+                            <input type="text" id="employee_blood_group" class="form-control form-control-sm" placeholder="e.g. O+">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Marital Status</label>
+                            <select id="employee_marital_status" class="form-select form-select-sm">
+                                <option value="">Select</option>
+                                <option value="Single">Single</option>
+                                <option value="Married">Married</option>
+                                <option value="Divorced">Divorced</option>
+                                <option value="Widowed">Widowed</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Spouse Name</label>
+                            <input type="text" id="employee_spouse_name" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Number of Dependents</label>
+                            <input type="number" min="0" id="employee_dependents" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-12">
+                            <div class="col-12"><div class="emp-section-title"><i class="bi bi-shield-check"></i> Identification Documents</div></div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Passport Number</label>
+                            <input type="text" id="employee_passport_number" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Passport Expiry</label>
+                            <input type="date" id="employee_passport_expiry" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Aadhaar Number</label>
+                            <input type="text" id="employee_aadhaar_number" class="form-control form-control-sm">
+                            <div class="mt-1" id="aadhaar_upload_container">
+                                <input type="file" id="employee_aadhaar_document" class="d-none" accept="image/*,.pdf">
+                                <a href="#" class="upload-link" onclick="document.getElementById('employee_aadhaar_document').click(); return false;">
+                                    <i class="bi bi-upload me-1"></i>Upload Aadhaar
+                                </a>
+                            </div>
+                            <div id="aadhaar_document_list" class="mt-2"></div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">PAN Number</label>
+                            <input type="text" id="employee_pan_number" class="form-control form-control-sm">
+                            <div class="mt-1" id="pan_upload_container">
+                                <input type="file" id="employee_pan_document" class="d-none" accept="image/*,.pdf">
+                                <a href="#" class="upload-link" onclick="document.getElementById('employee_pan_document').click(); return false;">
+                                    <i class="bi bi-upload me-1"></i>Upload PAN
+                                </a>
+                            </div>
+                            <div id="pan_document_list" class="mt-2"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="col-12"><div class="emp-section-title"><i class="bi bi-mortarboard"></i> Education Details</div></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Highest Qualification</label>
+                            <input type="text" id="employee_highest_qualification" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Institution Name</label>
+                            <input type="text" id="employee_institution_name" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Field of Study</label>
+                            <input type="text" id="employee_field_of_study" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Graduation Year</label>
+                            <input type="text" id="employee_graduation_year" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Grade / Percentage</label>
+                            <input type="text" id="employee_grade" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-9">
+                            <label class="form-label">&nbsp;</label>
+                            <div id="education_upload_container">
+                                <input type="file" id="employee_education_document" class="d-none" accept="image/*,.pdf">
+                                <a href="#" class="upload-link" onclick="document.getElementById('employee_education_document').click(); return false;">
+                                    <i class="bi bi-upload me-1"></i>Upload Education Documents
+                                </a>
+                            </div>
+                            <div id="education_document_list" class="mt-2"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="col-12"><div class="emp-section-title"><i class="bi bi-briefcase"></i> Previous Employment & Skills</div></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Previous Employer</label>
+                            <input type="text" id="employee_previous_employer" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Previous Job Title</label>
+                            <input type="text" id="employee_previous_job_title" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Experience (Years)</label>
+                            <input type="number" step="0.1" min="0" id="employee_experience_years" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Key Skills</label>
+                            <textarea id="employee_skills" rows="2" class="form-control form-control-sm"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <div class="col-12"><div class="emp-section-title"><i class="bi bi-bank"></i> Banking & Statutory</div></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Bank Name</label>
+                            <input type="text" id="employee_bank_name" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Account Number</label>
+                            <input type="text" id="employee_bank_account" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">IFSC Code</label>
+                            <input type="text" id="employee_ifsc" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">UAN Number</label>
+                            <input type="text" id="employee_uan" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">PF Number</label>
+                            <input type="text" id="employee_pf" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">ESI Number</label>
+                            <input type="text" id="employee_esi" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-12">
+                            <div class="col-12"><div class="emp-section-title"><i class="bi bi-heart-pulse"></i> Health & Insurance</div></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Insurance Provider</label>
+                            <input type="text" id="employee_insurance_provider" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Policy Number</label>
+                            <input type="text" id="employee_insurance_policy" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Valid Till</label>
+                            <input type="date" id="employee_insurance_valid" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Medical Conditions</label>
+                            <textarea id="employee_medical_conditions" rows="2" class="form-control form-control-sm"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Allergies</label>
+                            <textarea id="employee_allergies" rows="2" class="form-control form-control-sm"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <input type="text" id="employee_address" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">State</label>
+                            <select id="employee_state_select" class="form-select form-select-sm">
+                                <option value="">Select State</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">City</label>
+                            <select id="employee_city_select" class="form-select form-select-sm">
+                                <option value="">Select City</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Country</label>
+                            <select id="employee_country_select" class="form-select form-select-sm">
+                                <option value="">Select Country</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Postal Code</label>
+                            <input type="text" id="employee_postal" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Emergency Contact Name</label>
+                            <input type="text" id="employee_emergency_name" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Emergency Contact Relationship</label>
+                            <input type="text" id="employee_emergency_relation" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Emergency Contact Phone</label>
+                            <input type="text" id="employee_emergency_phone" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Notes</label>
+                            <textarea id="employee_notes" rows="2" class="form-control form-control-sm"></textarea>
+                        </div>
+                    </div>
+                </form>
+                <div class="alert alert-danger d-none mt-3" id="employeeError"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal" style="border-radius: 7px; font-weight: 600; padding: 6px 14px;">Close</button>
+                <button type="button" class="btn btn-sm text-white fw-bold" id="saveEmployeeBtn" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px; padding: 6px 18px; box-shadow: 0 3px 10px rgba(29, 116, 249, 0.25);">Save Employee</button>
             </div>
         </div>
     </div>
+</div>
 
-    <div class="table-range-meta" id="employeeCountInfo">
-        Showing 0 data
+{{-- Document Modal --}}
+<div class="modal fade" id="documentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable emp-modal">
+        <div class="modal-content">
+            <div class="modal-header d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-folder2-open fs-5"></i>
+                    <h6 class="modal-title mb-0 fw-bold" style="font-size: 15px;">Documents for <span id="documentEmployeeName" class="badge ms-1" style="background: rgba(255,255,255,0.22); color: #fff; font-size: 12px; font-weight: 700;"></span></h6>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="document_employee_id">
+                <form id="documentForm" class="border rounded p-3 mb-3 bg-light">
+                    <div class="row g-2">
+                        <div class="col-md-4">
+                            <label class="form-label">Document Name <span class="text-danger">*</span></label>
+                            <input type="text" name="document_name" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Document Type</label>
+                            <input type="text" name="document_type" class="form-control form-control-sm" placeholder="Offer Letter / ID Card">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">File <span class="text-danger">*</span></label>
+                            <input type="file" name="file" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Issued At</label>
+                            <input type="date" name="issued_at" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Expires At</label>
+                            <input type="date" name="expires_at" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Notes</label>
+                            <input type="text" name="notes" class="form-control form-control-sm">
+                        </div>
+                    </div>
+                </form>
+                <div class="d-flex justify-content-end mb-3">
+                    <button class="btn btn-sm btn-primary" id="uploadDocumentBtn"><i class="bi bi-upload me-1"></i>Upload</button>
+                </div>
+                <div class="alert alert-danger d-none" id="docError"></div>
+                <div class="table-responsive border rounded">
+                    <table class="table table-sm table-striped mb-0">
+                        <thead class="table-secondary text-center">
+                            <tr>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Issued</th>
+                                <th>Expires</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="docListBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
+ </div>
+
+ {{-- Places Selection Modal --}}
+ <div class="modal fade" id="placesModal" tabindex="-1" aria-hidden="true" style="z-index: 1060;">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable emp-modal">
+        <div class="modal-content">
+            <div class="modal-header d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-geo-alt-fill fs-5"></i>
+                    <h6 class="modal-title mb-0 fw-bold" style="font-size: 15px;">Select Allowed Places</h6>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <input type="text" id="placeSearch" class="form-control form-control-sm" placeholder="Search places...">
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="selectAllPlaces">
+                        <label class="form-check-label" for="selectAllPlaces">Select All</label>
+                    </div>
+                </div>
+                <div id="placesList" class="list-group">
+                    {{-- Places will be loaded here --}}
+                    <div class="text-center py-3"><div class="spinner-border spinner-border-sm text-primary" role="status"></div> Loading...</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-sm btn-primary" id="btnConfirmPlaces">Done</button>
+            </div>
+        </div>
+    </div>
+ </div>
+
 </div>
 @endsection
 
@@ -980,86 +1339,267 @@
             .replace(/'/g, '&#039;');
     }
 
+        let filteredEmployees = [];
+    let currentPage = 1;
+    let itemsPerPage = 15;
+
+    function updateEmployeeKPIs(rows) {
+        const total = rows.length;
+        let active = 0;
+        let approved = 0;
+        let pendingApproval = 0;
+        const depts = new Set();
+
+        rows.forEach(r => {
+            if ((r.status || '').toLowerCase() === 'active') active++;
+            const appStatus = (r.approval_status || 'pending').toLowerCase();
+            if (appStatus === 'approved') approved++;
+            else if (appStatus === 'pending') pendingApproval++;
+            const deptName = (r.department_relation && r.department_relation.name) || r.department;
+            if (deptName) depts.add(deptName);
+        });
+
+        $('#kpiTotalEmployees').text(total);
+        $('#kpiActiveEmployees').text(active);
+        $('#kpiPendingApprovals').text(pendingApproval);
+        $('#kpiTotalDepts').text(depts.size);
+    }
+
     function renderEmployees(rows) {
-        if (!rows || rows.length === 0) {
-            $('#employeeTableBody').html('<tr><td colspan="17" class="empty-state"><i class="bi bi-inbox"></i><p>No employees found</p></td></tr>');
-             $('#employeeCountInfo').text('Showing 0 data');
+        filteredEmployees = rows || [];
+        const total = filteredEmployees.length;
+        const start = (currentPage - 1) * itemsPerPage;
+        const end = Math.min(start + itemsPerPage, total);
+        const pageData = filteredEmployees.slice(start, end);
+
+        if (total === 0) {
+            $('#employeeTableBody').html('<tr><td colspan="9" class="text-center py-5 text-muted"><i class="bi bi-inbox fs-4 d-block mb-1"></i>No employees found</td></tr>');
+            $('#employeeCountInfo').html('Showing <strong>0</strong> employees');
+            renderPagination(0);
             return;
         }
+
         let html = '';
-        rows.forEach(function (row) {
-            // Update cache just in case, though usually done on load
-            if(!employeeCache[row.id]) employeeCache[row.id] = row;
+        pageData.forEach(function (row) {
+            if (!employeeCache[row.id]) employeeCache[row.id] = row;
+
+            const initial = (row.name || '?').trim().charAt(0).toUpperCase();
+            const avatarHtml = row.profile_picture
+                ? `<img src="${storageBase}/${escapeHtml(row.profile_picture)}" alt="${escapeHtml(row.name)}" class="emp-avatar-img">`
+                : `<div class="emp-avatar">${initial}</div>`;
+
+            // Contact
+            const emailHtml = row.email ? `<div class="emp-contact-item text-truncate" title="${escapeHtml(row.email)}"><i class="bi bi-envelope"></i> ${escapeHtml(row.email)}</div>` : '';
+            const phoneHtml = row.phone ? `<div class="emp-contact-item"><i class="bi bi-telephone"></i> ${escapeHtml(row.phone)}</div>` : '';
+
+            // Org
+            const deptName = (row.department_relation && row.department_relation.name) || row.department || '—';
+            const desigName = (row.designation_relation && row.designation_relation.title) || row.designation || '';
+
+            // Branch & Shift
+            const branchName = (row.branch && row.branch.name) || '—';
+            const shiftName = (row.shift_relation && row.shift_relation.name) || '';
+
+            // Join Date & Working Type
+            const joinDate = row.date_of_joining ? row.date_of_joining.toString().substring(0, 10) : '—';
+            const workType = row.working_type ? `<span class="badge ${row.working_type === 'Remote' ? 'badge-remote' : 'badge-office'}">${escapeHtml(row.working_type)}</span>` : '';
+
+            // Status
+            const statusClass = (row.status || '').toLowerCase() === 'active' ? 'close-won' : 'no-status';
+            const statusPill = `<span class="lms-table-status-pill ${statusClass}"><span class="st-dot"></span>${escapeHtml(row.status || 'Inactive')}</span>`;
+
+            // Approval
+            const appStatus = (row.approval_status || 'pending').toLowerCase();
+            let approvalBadge = '';
+            if (appStatus === 'approved') {
+                approvalBadge = '<span class="emp-badge-app is-approved"><i class="bi bi-check2-circle"></i> Approved</span>';
+            } else if (appStatus === 'rejected') {
+                approvalBadge = `<span class="emp-badge-app is-rejected" title="${escapeHtml(row.rejection_reason || '')}"><i class="bi bi-x-circle"></i> Rejected</span>`;
+            } else {
+                approvalBadge = '<span class="emp-badge-app is-pending"><i class="bi bi-clock-history"></i> Pending</span>';
+            }
+
+            // Docs count
+            const docCount = row.documents_count || 0;
+            const docsBtn = `<button type="button" class="emp-docs-pill docs-employee border-0" data-id="${row.id}" data-name="${escapeHtml(row.name)}" title="Manage Documents">
+                <i class="bi bi-files"></i> ${docCount} Docs
+            </button>`;
+
+            // Actions
+            const editBtn = `<button type="button" class="emp-action-btn is-edit edit-employee" data-id="${row.id}" title="Edit Profile">
+                <i class="bi bi-pencil-square"></i>
+            </button>`;
             
+            const docsActionBtn = `<button type="button" class="emp-action-btn is-docs docs-employee" data-id="${row.id}" data-name="${escapeHtml(row.name)}" title="Documents">
+                <i class="bi bi-file-earmark-arrow-up"></i>
+            </button>`;
+
+            let deleteBtn = '';
+            if (appStatus !== 'approved') {
+                deleteBtn = `<button type="button" class="emp-action-btn is-delete delete-employee" data-id="${row.id}" title="Delete Employee">
+                    <i class="bi bi-trash3"></i>
+                </button>`;
+            } else {
+                deleteBtn = `<button type="button" class="emp-action-btn is-disabled" title="Approved employee cannot be deleted" disabled>
+                    <i class="bi bi-trash3"></i>
+                </button>`;
+            }
+
             html += `<tr>
-                <td>${escapeHtml(row.employee_code)}</td>
-                <td>${escapeHtml(row.name)}</td>
-                <td>${escapeHtml(row.email || '')}</td>
-                <td>${escapeHtml(row.phone || '')}</td>
-                <td>${escapeHtml((row.branch && row.branch.name) || '')}</td>
-                <td>${escapeHtml((row.department_relation && row.department_relation.name) || row.department || '')}</td>
-                <td>${escapeHtml((row.designation_relation && row.designation_relation.title) || row.designation || '')}</td>
-                <td>${escapeHtml((row.employment_type_relation && row.employment_type_relation.name) || row.employment_type || '')}</td>
-                <td>${escapeHtml((row.shift_relation && row.shift_relation.name) || '')}</td>
-                <td>${escapeHtml((row.country_relation && row.country_relation.name) || row.country || '')}</td>
-                <td>${escapeHtml((row.state_relation && row.state_relation.state_name) || row.state || '')}</td>
-                <td>${escapeHtml((row.city_relation && row.city_relation.city_name) || row.city || '')}</td>
-                <td>${row.date_of_joining ? row.date_of_joining.toString().substring(0, 10) : ''}</td>
-                <td>${row.working_type ? `<span class="badge ${row.working_type === 'Remote' ? 'bg-info' : 'bg-primary'}">${escapeHtml(row.working_type)}</span>` : '-'}</td>
-                <td><span class="badge ${row.status === 'active' ? 'bg-success' : 'bg-secondary'}">${escapeHtml(row.status || '')}</span></td>
-                <td>
-                    ${(() => {
-                        const appStatus = (row.approval_status || 'pending').toLowerCase();
-                        if (appStatus === 'approved') return '<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Approved</span>';
-                        if (appStatus === 'rejected') return '<span class="badge bg-danger" title="' + escapeHtml(row.rejection_reason || '') + '"><i class="bi bi-x-circle me-1"></i>Rejected</span>';
-                        return '<span class="badge bg-warning text-dark"><i class="bi bi-clock-history me-1"></i>Pending</span>';
-                    })()}
+                <td class="ps-3">
+                    <div class="d-flex align-items-center gap-2">
+                        ${avatarHtml}
+                        <div class="min-w-0">
+                            <div class="fw-bold text-dark text-truncate" style="font-size: 13.5px;" title="${escapeHtml(row.name)}">${escapeHtml(row.name)}</div>
+                            <span class="emp-code-badge">${escapeHtml(row.employee_code || 'EMP')}</span>
+                        </div>
+                    </div>
                 </td>
-                <td class="text-center">${row.documents_count || 0}</td>
-                <td class="text-center">
-                    <div class="btn-group btn-group-sm">
-                        <button class="btn btn-primary edit-employee" data-id="${row.id}" title="Edit Employee"><i class="bi bi-pencil"></i></button>
-                        ${(row.approval_status || 'pending').toLowerCase() !== 'approved' ? `
-                            <button class="btn btn-danger delete-employee" data-id="${row.id}" title="Delete Employee"><i class="bi bi-trash"></i></button>
-                        ` : `
-                            <button class="btn btn-secondary disabled" title="Approved employee cannot be deleted" style="opacity: 0.45; cursor: not-allowed;"><i class="bi bi-trash"></i></button>
-                        `}
+                <td>
+                    <div class="emp-contact-stack">
+                        ${emailHtml}
+                        ${phoneHtml}
+                        ${!emailHtml && !phoneHtml ? '<span class="text-muted small">—</span>' : ''}
+                    </div>
+                </td>
+                <td>
+                    <div class="fw-bold text-dark" style="font-size: 12.5px;">${escapeHtml(deptName)}</div>
+                    ${desigName ? `<div class="text-muted" style="font-size: 11.5px;">${escapeHtml(desigName)}</div>` : ''}
+                </td>
+                <td>
+                    <span class="emp-branch-badge">${escapeHtml(branchName)}</span>
+                    ${shiftName ? `<div class="text-muted mt-1" style="font-size: 11px;"><i class="bi bi-clock me-1"></i>${escapeHtml(shiftName)}</div>` : ''}
+                </td>
+                <td>
+                    <div style="font-size: 12px; font-weight: 600; color: #475569;">${escapeHtml(joinDate)}</div>
+                    ${workType ? `<div class="mt-1">${workType}</div>` : ''}
+                </td>
+                <td>${statusPill}</td>
+                <td>${approvalBadge}</td>
+                <td class="text-center">${docsBtn}</td>
+                <td class="text-center pe-3">
+                    <div class="d-inline-flex align-items-center gap-1">
+                        ${editBtn}
+                        ${docsActionBtn}
+                        ${deleteBtn}
                     </div>
                 </td>
             </tr>`;
         });
+
         $('#employeeTableBody').html(html);
-        $('#employeeCountInfo').text(`Showing ${rows.length} data`);
+        $('#employeeCountInfo').html(`Showing <strong>${total > 0 ? start + 1 : 0}–${end}</strong> of <strong>${total}</strong> employees`);
+        renderPagination(total);
     }
 
+    function renderPagination(total) {
+        const totalPages = Math.ceil(total / itemsPerPage);
+        let pagHtml = '';
+        if (totalPages > 1) {
+            if (currentPage > 1) pagHtml += `<li class="page-item"><a class="page-link" onclick="changeEmpPage(${currentPage-1})"><i class="bi bi-chevron-left"></i></a></li>`;
+
+            if (totalPages <= 7) {
+                for(let i=1; i<=totalPages; i++) pagHtml += `<li class="page-item ${i===currentPage?'active':''}"><a class="page-link" onclick="changeEmpPage(${i})">${i}</a></li>`;
+            } else {
+                pagHtml += `<li class="page-item ${1===currentPage?'active':''}"><a class="page-link" onclick="changeEmpPage(1)">1</a></li>`;
+                if(currentPage > 3) pagHtml += `<li class="page-item disabled"><span class="page-link">…</span></li>`;
+
+                let s = Math.max(2, currentPage - 1);
+                let e = Math.min(totalPages - 1, currentPage + 1);
+                for(let i=s; i<=e; i++) pagHtml += `<li class="page-item ${i===currentPage?'active':''}"><a class="page-link" onclick="changeEmpPage(${i})">${i}</a></li>`;
+
+                if(currentPage < totalPages - 2) pagHtml += `<li class="page-item disabled"><span class="page-link">…</span></li>`;
+                pagHtml += `<li class="page-item ${totalPages===currentPage?'active':''}"><a class="page-link" onclick="changeEmpPage(${totalPages})">${totalPages}</a></li>`;
+            }
+
+            if (currentPage < totalPages) pagHtml += `<li class="page-item"><a class="page-link" onclick="changeEmpPage(${currentPage+1})"><i class="bi bi-chevron-right"></i></a></li>`;
+        }
+        $('#employeePagination').html(pagHtml);
+    }
+
+    window.changeEmpPage = function(p) { currentPage = p; renderEmployees(filteredEmployees); };
+
     window.filterEmployees = function() {
-        const query = $('#employeeSearch').val().toLowerCase();
+        const q = ($('#employeeSearch').val() || '').toLowerCase().trim();
+        const branchVal = $('#filterBranch').val() || '';
+        const deptVal = $('#filterDept').val() || '';
+        const statusVal = $('#filterStatus').val() || '';
+        const approvalVal = $('#filterApproval').val() || '';
+
         const filtered = allEmployees.filter(emp => {
-            return (emp.name && emp.name.toLowerCase().includes(query)) ||
-                   (emp.email && emp.email.toLowerCase().includes(query)) ||
-                   (emp.phone && emp.phone.toLowerCase().includes(query)) ||
-                   (emp.employee_code && emp.employee_code.toLowerCase().includes(query));
+            const matchesQuery = !q ||
+                (emp.name && emp.name.toLowerCase().includes(q)) ||
+                (emp.email && emp.email.toLowerCase().includes(q)) ||
+                (emp.phone && emp.phone.toLowerCase().includes(q)) ||
+                (emp.employee_code && emp.employee_code.toLowerCase().includes(q));
+
+            const matchesBranch = !branchVal || String(emp.branch_id || (emp.branch && emp.branch.id) || '') === String(branchVal);
+            const matchesDept = !deptVal || String(emp.department_id || (emp.department_relation && emp.department_relation.id) || '') === String(deptVal);
+            const matchesStatus = !statusVal || (emp.status || '').toLowerCase() === statusVal.toLowerCase();
+            const matchesApproval = !approvalVal || (emp.approval_status || 'pending').toLowerCase() === approvalVal.toLowerCase();
+
+            return matchesQuery && matchesBranch && matchesDept && matchesStatus && matchesApproval;
         });
+
+        currentPage = 1;
+        updateFilterBadge();
         renderEmployees(filtered);
     };
 
+    function updateFilterBadge() {
+        const count = [
+            $('#filterBranch').val(),
+            $('#filterDept').val(),
+            $('#filterStatus').val(),
+            $('#filterApproval').val()
+        ].filter(Boolean).length;
+        if (count > 0) {
+            $('#filterCountBadge').text(count).show();
+            $('#toggleFilterBtn').css({'border-color': '#1D74F9', 'color': '#1D74F9'});
+        } else {
+            $('#filterCountBadge').hide();
+            $('#toggleFilterBtn').css({'border-color': '#E2E8F0', 'color': '#475569'});
+        }
+    }
+
+    // Filter event listeners
+    $('#employeeSearch').on('keyup', filterEmployees);
+    $('#filterBranch, #filterDept, #filterStatus, #filterApproval').on('change', function() {
+        updateFilterBadge();
+        filterEmployees();
+    });
+    $('#toggleFilterBtn').on('click', function() {
+        $('#filterDrawer').slideToggle(200);
+        $(this).toggleClass('active');
+    });
+    $('#resetFiltersBtn').on('click', function() {
+        $('#filterBranch').val('');
+        $('#filterDept').val('');
+        $('#filterStatus').val('');
+        $('#filterApproval').val('');
+        $('#employeeSearch').val('');
+        updateFilterBadge();
+        filterEmployees();
+    });
+    $('#btnRefreshEmployees').on('click', loadEmployees);
+
     function loadEmployees() {
-        $('#employeeTableBody').html('<tr><td colspan="18" class="loading-state"><i class="bi bi-arrow-repeat"></i><p class="mt-2 mb-0">Loading employees...</p></td></tr>');
+        $('#employeeTableBody').html('<tr><td colspan="9" class="text-center py-5 text-muted"><div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>Loading employees directory...</td></tr>');
         $.get(listUrl)
             .done(function (rows) {
                 allEmployees = rows || [];
-                // Populate cache
                 employeeCache = {};
                 allEmployees.forEach(row => { employeeCache[row.id] = row; });
                 
-                renderEmployees(allEmployees);
+                updateEmployeeKPIs(allEmployees);
+                filterEmployees();
             })
             .fail(function () {
-                $('#employeeTableBody').html('<tr><td colspan="18" class="text-center text-danger">Failed to load employees</td></tr>');
+                $('#employeeTableBody').html('<tr><td colspan="9" class="text-center py-4 text-danger"><i class="bi bi-exclamation-triangle me-1"></i> Failed to load employees</td></tr>');
             });
     }
 
-    function collectEmployeeForm() {
+function collectEmployeeForm() {
         const branchId = $('#employee_branch').val();
         const departmentSelect = $('#employee_department_select');
         const designationSelect = $('#employee_designation_select');
@@ -2057,763 +2597,4 @@
     $(document).ready(loadEmployees);
 })();
 </script>
-
-<style>
-/* Employee Modal Styling */
-.employee-modal-content {
-    border-radius: 10px;
-    border: none;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-}
-
-.employee-modal-header {
-    background: white;
-    color: #1f2937;
-    border-bottom: 1px solid #e5e7eb;
-    padding: 0.75rem 1.25rem;
-    border-radius: 10px 10px 0 0;
-}
-
-.employee-modal-header .modal-title {
-    font-weight: 600;
-    font-size: 1rem;
-    font-family: Montserrat;
-    color: #1f2937;
-}
-
-.modal-body {
-    padding: 1rem 1.25rem;
-}
-
-/* Slim Form Styling */
-.modal-body .row {
-    margin-bottom: 0.5rem;
-}
-
-.modal-body .form-label {
-    font-size: 0.8rem;
-    font-weight: 500;
-    margin-bottom: 0.25rem;
-    color: #495057;
-}
-
-.modal-body .form-control-sm,
-.modal-body .form-select-sm {
-    font-size: 0.85rem;
-    padding: 0.35rem 0.65rem;
-    border-radius: 5px;
-    border: 1px solid #ced4da;
-}
-
-.modal-body textarea.form-control-sm {
-    font-size: 0.85rem;
-    padding: 0.35rem 0.65rem;
-}
-
-/* Upload Link Styling */
-.upload-link {
-    color: #434AFA;
-    text-decoration: none;
-    font-size: 0.8rem;
-    display: inline-flex;
-    align-items: center;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    transition: all 0.2s ease;
-    border: 1px solid transparent;
-    font-family: Montserrat;
-    font-weight: 500;
-}
-
-.upload-link:hover {
-    color: #3538d4;
-    background: #f0f4ff;
-    border-color: #434AFA;
-    text-decoration: none;
-}
-
-.upload-link i {
-    font-size: 0.75rem;
-}
-
-/* Existing Documents List Styling */
-.existing-documents-list {
-    margin-top: 0.5rem;
-}
-
-.document-item-card {
-    background: #f8f9fa;
-    border: 1px solid #e9ecef;
-    border-radius: 5px;
-    padding: 0.5rem 0.75rem;
-    margin-bottom: 0.4rem;
-    transition: all 0.2s ease;
-}
-
-.document-item-card:hover {
-    border-color: #667eea;
-    background: #f0f4ff;
-}
-
-.document-item-card .fw-semibold {
-    font-size: 0.8rem;
-    font-weight: 500;
-}
-
-.document-item-card .text-muted {
-    font-size: 0.7rem;
-}
-
-.document-item-card .btn-group {
-    gap: 0.2rem;
-}
-
-.document-item-card .btn {
-    border-radius: 4px;
-    padding: 0.2rem 0.4rem;
-    font-size: 0.75rem;
-    line-height: 1.2;
-}
-
-.document-item-card .btn-outline-primary:hover {
-    background: #434AFA;
-    border-color: #434AFA;
-    color: white;
-}
-
-.document-item-card .btn-outline-danger:hover {
-    background: #dc3545;
-    border-color: #dc3545;
-    color: white;
-}
-
-/* Form Section Headers */
-.modal-body h6.fw-bold.text-primary {
-    color: #434AFA !important;
-    font-size: 0.9rem;
-    font-weight: 600;
-    padding-bottom: 0.35rem;
-    border-bottom: 2px solid #e5e7eb;
-    margin-bottom: 0.75rem;
-    margin-top: 0.5rem;
-    font-family: Montserrat;
-}
-
-.modal-body hr {
-    margin: 0.75rem 0;
-    opacity: 0.3;
-    border-color: #e5e7eb;
-}
-
-/* Form Controls Focus */
-.modal-body .form-control-sm:focus,
-.modal-body .form-select-sm:focus {
-    border-color: #434AFA;
-    box-shadow: 0 0 0 0.15rem rgba(67, 74, 250, 0.2);
-    outline: none;
-}
-
-/* Modal Footer */
-.modal-footer {
-    border-top: 1px solid #e9ecef;
-    padding: 0.75rem 1.25rem;
-    background: #f8f9fa;
-    border-radius: 0 0 10px 10px;
-}
-
-.modal-footer .btn {
-    border-radius: 5px;
-    padding: 0.4rem 1.25rem;
-    font-weight: 500;
-    font-size: 0.85rem;
-}
-
-.modal-footer .btn-primary {
-    background: #434AFA;
-    border: none;
-    font-family: Montserrat;
-    font-weight: 500;
-}
-
-.modal-footer .btn-primary:hover {
-    background: #3538d4;
-    transform: translateY(-1px);
-    box-shadow: 0 3px 8px rgba(67, 74, 250, 0.25);
-}
-
-.modal-footer .btn-secondary {
-    font-family: Montserrat;
-    font-weight: 500;
-}
-
-/* Scrollbar Styling */
-.modal-dialog-scrollable .modal-body {
-    scrollbar-width: thin;
-    scrollbar-color: #667eea #f1f1f1;
-}
-
-.modal-dialog-scrollable .modal-body::-webkit-scrollbar {
-    width: 8px;
-}
-
-.modal-dialog-scrollable .modal-body::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 10px;
-}
-
-.modal-dialog-scrollable .modal-body::-webkit-scrollbar-thumb {
-    background: #434AFA;
-    border-radius: 10px;
-}
-
-.modal-dialog-scrollable .modal-body::-webkit-scrollbar-thumb:hover {
-    background: #3538d4;
-}
-
-.modal-dialog-scrollable .modal-body {
-    scrollbar-color: #434AFA #f1f1f1;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .employee-modal-content {
-        margin: 0.5rem;
-    }
-    
-    .document-item-card {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-    
-    .document-item-card .d-flex {
-        flex-direction: column;
-        align-items: flex-start !important;
-    }
-}
-</style>
 @endpush
-
-{{-- Employee Modal --}}
-<div class="modal fade" id="employeeModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
-        <div class="modal-content">
-            <div class="modal-header employee-modal-header">
-                <h5 class="modal-title mb-0" id="employeeModalLabel" style="font-family: Montserrat;"><i class="bi bi-person-plus me-2"></i>Add Employee</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <form id="employeeForm">
-                    <input type="hidden" id="employee_id">
-                    
-                    {{-- Profile Picture Upload --}}
-                    <div class="row justify-content-center mb-3">
-                        <div class="col-auto">
-                            <div class="profile-page-avatar" onclick="document.getElementById('modal_profile_picture_input').click()">
-                                <img id="modal_profile_preview" src="{{ asset('img/avatar.png') }}" alt="Profile Picture">
-                                <div class="avatar-overlay">
-                                    <i class="bi bi-camera"></i>
-                                </div>
-                            </div>
-                            <input type="file" id="modal_profile_picture_input" class="d-none" accept="image/*">
-                        </div>
-                    </div>
-
-                    <div class="row g-2">
-                        <div class="col-md-4">
-                            <label class="form-label">Employee Code</label>
-                            <input type="text" id="employee_code" class="form-control form-control-sm" placeholder="Auto-generated" readonly>
-                            <small class="text-muted">Auto-generated after save.</small>
-                        </div>
-                        <div class="col-md-8">
-                            <label class="form-label">Name <span class="text-danger">*</span></label>
-                            <input type="text" id="employee_name" class="form-control form-control-sm" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Email</label>
-                            <input type="email" id="employee_email" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Phone</label>
-                            <input type="text" id="employee_phone" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Branch</label>
-                            <select id="employee_branch" class="form-select form-select-sm">
-                                <option value="">Select Branch</option>
-                            </select>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Department</label>
-                            <select id="employee_department_select" class="form-select form-select-sm">
-                                <option value="">Select Department</option>
-                            </select>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Designation</label>
-                            <select id="employee_designation_select" class="form-select form-select-sm">
-                                <option value="">Select Designation</option>
-                            </select>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Employment Type</label>
-                            <select id="employee_employment_type_select" class="form-select form-select-sm">
-                                <option value="">Select Employment Type</option>
-                            </select>
-                        </div>
-                        <div class="col-md-8" id="shift_container">
-                            <label class="form-label">Shift</label>
-                            <select id="employee_shift_select" class="form-select form-select-sm">
-                                <option value="">Select Shift</option>
-                            </select>
-                        </div>
-                        <div class="col-md-4" id="login_toggle_container">
-                            <label class="form-label">Login</label>
-                            <div class="form-check form-switch mt-1">
-                                <input class="form-check-input" type="checkbox" id="employee_is_login">
-                                <label class="form-check-label" for="employee_is_login">Is Login Enabled</label>
-                            </div>
-                        </div>
-                        <div class="col-12" id="login_credentials_section" style="display: none;">
-                            <div class="row g-2 mt-1 p-2 border rounded bg-light">
-                                <div class="col-md-4">
-                                    <label class="form-label">User Name <span class="text-danger">*</span></label>
-                                    <div class="input-group input-group-sm">
-                                        <input type="text" id="employee_username" class="form-control" placeholder="Enter username">
-                                        <button class="btn btn-outline-secondary" type="button" onclick="generateRandomUsername()" title="Generate Random Username"><i class="bi bi-arrow-repeat"></i></button>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <label class="form-label">Password <span class="text-danger">*</span></label>
-                                    <input type="password" id="employee_password" class="form-control form-control-sm" placeholder="Enter password for user">
-                                </div>
-                                <div class="col-md-4">
-                                    <label class="form-label">Role <span class="text-danger">*</span></label>
-                                    <select id="employee_role" class="form-select form-select-sm">
-                                        <option value="">Select Role</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <hr>
-                            <h6 class="fw-bold text-primary mb-2">Payroll & Salary Information</h6>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Salary Structure</label>
-                            <select id="employee_salary_structure" class="form-select form-select-sm">
-                                <option value="">Select Salary Structure</option>
-                                @foreach($salaryStructures as $structure)
-                                    <option value="{{ $structure->id }}">{{ $structure->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Gross Salary</label>
-                            <input type="number" step="0.01" min="0" id="employee_gross_salary" class="form-control form-control-sm" placeholder="e.g. 50000">
-                        </div>
-
-                        <div class="col-12 mt-2" id="salary_components_container" style="display: none;">
-                            <div class="card bg-light border-0 p-3 rounded">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="fw-semibold text-primary small"><i class="bi bi-diagram-3 me-1"></i> Salary Component Breakdown</span>
-                                    <small class="text-muted">Enter individual amounts or let Gross Salary distribute automatically</small>
-                                </div>
-                                <div class="row g-2" id="salary_components_inputs">
-                                    <!-- Dynamic component inputs injected here -->
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 mt-2">
-                            <div class="p-2 border rounded bg-white d-flex align-items-center justify-content-between gap-3">
-                                <div>
-                                    <span class="fw-semibold text-secondary small d-block">Statutory Deductions (PF & ESI)</span>
-                                    <small class="text-muted" style="font-size: 0.75rem;">Enable or disable statutory coverage for this employee</small>
-                                </div>
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="form-check form-switch mb-0">
-                                        <input class="form-check-input" type="checkbox" id="employee_is_pf_applicable" checked>
-                                        <label class="form-check-label small fw-medium" for="employee_is_pf_applicable">Deduct PF</label>
-                                    </div>
-                                    <div class="form-check form-switch mb-0">
-                                        <input class="form-check-input" type="checkbox" id="employee_is_esi_applicable" checked>
-                                        <label class="form-check-label small fw-medium" for="employee_is_esi_applicable">Deduct ESI</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12">
-                            <hr>
-                            <h6 class="fw-bold text-primary mb-2">Personal Information</h6>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Date of Birth</label>
-                            <input type="date" id="employee_dob" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Anniversary Date</label>
-                            <input type="date" id="employee_anniversary" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Personal Email</label>
-                            <input type="email" id="employee_personal_email" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Date of Joining</label>
-                            <input type="date" id="employee_doj" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Status</label>
-                            <select id="employee_status" class="form-select form-select-sm">
-                                <option value="active">Active</option>
-                                <option value="inactive">Inactive</option>
-                                <option value="probation">Probation</option>
-                                <option value="released">Released</option>
-                            </select>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Work Location</label>
-                            <input type="text" id="employee_work_location" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Working Type</label>
-                            <select id="employee_working_type" class="form-select form-select-sm">
-                                <option value="">Select</option>
-                                <option value="Office">Office</option>
-                                <option value="Remote">Remote</option>
-                            </select>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Place Allowed</label>
-                            <div class="form-check form-switch mt-1">
-                                <input class="form-check-input" type="checkbox" id="employee_place_allowed">
-                                <label class="form-check-label" for="employee_place_allowed">Allow Specific Places</label>
-                            </div>
-                            <button type="button" class="btn btn-sm btn-outline-primary mt-1 d-none" id="btnSelectPlaces">
-                                <i class="bi bi-geo-alt"></i> Select Places
-                            </button>
-                            <div id="selected_places_count" class="small text-muted mt-1 d-none">0 places selected</div>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Tracking</label>
-                            <div class="form-check form-switch mt-1">
-                                <input class="form-check-input" type="checkbox" id="employee_is_tracking">
-                                <label class="form-check-label" for="employee_is_tracking">Enable Tracking</label>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Field Attendance</label>
-                            <div class="form-check form-switch mt-1">
-                                <input class="form-check-input" type="checkbox" id="employee_field_attendance_enable">
-                                <label class="form-check-label" for="employee_field_attendance_enable">Enable Field Attendance</label>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Blood Group</label>
-                            <input type="text" id="employee_blood_group" class="form-control form-control-sm" placeholder="e.g. O+">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Marital Status</label>
-                            <select id="employee_marital_status" class="form-select form-select-sm">
-                                <option value="">Select</option>
-                                <option value="Single">Single</option>
-                                <option value="Married">Married</option>
-                                <option value="Divorced">Divorced</option>
-                                <option value="Widowed">Widowed</option>
-                            </select>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Spouse Name</label>
-                            <input type="text" id="employee_spouse_name" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Number of Dependents</label>
-                            <input type="number" min="0" id="employee_dependents" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-12">
-                            <hr>
-                            <h6 class="fw-bold text-primary mb-2">Identification Documents</h6>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">Passport Number</label>
-                            <input type="text" id="employee_passport_number" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">Passport Expiry</label>
-                            <input type="date" id="employee_passport_expiry" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">Aadhaar Number</label>
-                            <input type="text" id="employee_aadhaar_number" class="form-control form-control-sm">
-                            <div class="mt-1" id="aadhaar_upload_container">
-                                <input type="file" id="employee_aadhaar_document" class="d-none" accept="image/*,.pdf">
-                                <a href="#" class="upload-link" onclick="document.getElementById('employee_aadhaar_document').click(); return false;">
-                                    <i class="bi bi-upload me-1"></i>Upload Aadhaar
-                                </a>
-                            </div>
-                            <div id="aadhaar_document_list" class="mt-2"></div>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">PAN Number</label>
-                            <input type="text" id="employee_pan_number" class="form-control form-control-sm">
-                            <div class="mt-1" id="pan_upload_container">
-                                <input type="file" id="employee_pan_document" class="d-none" accept="image/*,.pdf">
-                                <a href="#" class="upload-link" onclick="document.getElementById('employee_pan_document').click(); return false;">
-                                    <i class="bi bi-upload me-1"></i>Upload PAN
-                                </a>
-                            </div>
-                            <div id="pan_document_list" class="mt-2"></div>
-                        </div>
-                        <div class="col-12">
-                            <hr>
-                            <h6 class="fw-bold text-primary mb-2">Education Details</h6>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Highest Qualification</label>
-                            <input type="text" id="employee_highest_qualification" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Institution Name</label>
-                            <input type="text" id="employee_institution_name" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Field of Study</label>
-                            <input type="text" id="employee_field_of_study" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">Graduation Year</label>
-                            <input type="text" id="employee_graduation_year" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">Grade / Percentage</label>
-                            <input type="text" id="employee_grade" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-9">
-                            <label class="form-label">&nbsp;</label>
-                            <div id="education_upload_container">
-                                <input type="file" id="employee_education_document" class="d-none" accept="image/*,.pdf">
-                                <a href="#" class="upload-link" onclick="document.getElementById('employee_education_document').click(); return false;">
-                                    <i class="bi bi-upload me-1"></i>Upload Education Documents
-                                </a>
-                            </div>
-                            <div id="education_document_list" class="mt-2"></div>
-                        </div>
-                        <div class="col-12">
-                            <hr>
-                            <h6 class="fw-bold text-primary mb-2">Previous Employment & Skills</h6>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Previous Employer</label>
-                            <input type="text" id="employee_previous_employer" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Previous Job Title</label>
-                            <input type="text" id="employee_previous_job_title" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Experience (Years)</label>
-                            <input type="number" step="0.1" min="0" id="employee_experience_years" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label">Key Skills</label>
-                            <textarea id="employee_skills" rows="2" class="form-control form-control-sm"></textarea>
-                        </div>
-                        <div class="col-12">
-                            <hr>
-                            <h6 class="fw-bold text-primary mb-2">Banking & Payroll</h6>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Bank Name</label>
-                            <input type="text" id="employee_bank_name" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Account Number</label>
-                            <input type="text" id="employee_bank_account" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">IFSC Code</label>
-                            <input type="text" id="employee_ifsc" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">UAN Number</label>
-                            <input type="text" id="employee_uan" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">PF Number</label>
-                            <input type="text" id="employee_pf" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">ESI Number</label>
-                            <input type="text" id="employee_esi" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-12">
-                            <hr>
-                            <h6 class="fw-bold text-primary mb-2">Health & Insurance</h6>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Insurance Provider</label>
-                            <input type="text" id="employee_insurance_provider" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Policy Number</label>
-                            <input type="text" id="employee_insurance_policy" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Valid Till</label>
-                            <input type="date" id="employee_insurance_valid" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Medical Conditions</label>
-                            <textarea id="employee_medical_conditions" rows="2" class="form-control form-control-sm"></textarea>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Allergies</label>
-                            <textarea id="employee_allergies" rows="2" class="form-control form-control-sm"></textarea>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label">Address</label>
-                            <input type="text" id="employee_address" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">State</label>
-                            <select id="employee_state_select" class="form-select form-select-sm">
-                                <option value="">Select State</option>
-                            </select>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">City</label>
-                            <select id="employee_city_select" class="form-select form-select-sm">
-                                <option value="">Select City</option>
-                            </select>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">Country</label>
-                            <select id="employee_country_select" class="form-select form-select-sm">
-                                <option value="">Select Country</option>
-                            </select>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">Postal Code</label>
-                            <input type="text" id="employee_postal" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Emergency Contact Name</label>
-                            <input type="text" id="employee_emergency_name" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Emergency Contact Relationship</label>
-                            <input type="text" id="employee_emergency_relation" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Emergency Contact Phone</label>
-                            <input type="text" id="employee_emergency_phone" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label">Notes</label>
-                            <textarea id="employee_notes" rows="2" class="form-control form-control-sm"></textarea>
-                        </div>
-                    </div>
-                </form>
-                <div class="alert alert-danger d-none mt-3" id="employeeError"></div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-sm btn-primary" id="saveEmployeeBtn">Save</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-{{-- Document Modal --}}
-<div class="modal fade" id="documentModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h6 class="modal-title mb-0">Documents for <span id="documentEmployeeName"></span></h6>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <input type="hidden" id="document_employee_id">
-                <form id="documentForm" class="border rounded p-3 mb-3 bg-light">
-                    <div class="row g-2">
-                        <div class="col-md-4">
-                            <label class="form-label">Document Name <span class="text-danger">*</span></label>
-                            <input type="text" name="document_name" class="form-control form-control-sm" required>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Document Type</label>
-                            <input type="text" name="document_type" class="form-control form-control-sm" placeholder="Offer Letter / ID Card">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">File <span class="text-danger">*</span></label>
-                            <input type="file" name="file" class="form-control form-control-sm" required>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">Issued At</label>
-                            <input type="date" name="issued_at" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">Expires At</label>
-                            <input type="date" name="expires_at" class="form-control form-control-sm">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Notes</label>
-                            <input type="text" name="notes" class="form-control form-control-sm">
-                        </div>
-                    </div>
-                </form>
-                <div class="d-flex justify-content-end mb-3">
-                    <button class="btn btn-sm btn-primary" id="uploadDocumentBtn"><i class="bi bi-upload me-1"></i>Upload</button>
-                </div>
-                <div class="alert alert-danger d-none" id="docError"></div>
-                <div class="table-responsive border rounded">
-                    <table class="table table-sm table-striped mb-0">
-                        <thead class="table-secondary text-center">
-                            <tr>
-                                <th>Name</th>
-                                <th>Type</th>
-                                <th>Issued</th>
-                                <th>Expires</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="docListBody">
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
- </div>
-
- {{-- Places Selection Modal --}}
- <div class="modal fade" id="placesModal" tabindex="-1" aria-hidden="true" style="z-index: 1060;">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h6 class="modal-title">Select Allowed Places</h6>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="mb-3">
-                    <input type="text" id="placeSearch" class="form-control form-control-sm" placeholder="Search places...">
-                </div>
-                <div class="d-flex justify-content-between mb-2">
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="selectAllPlaces">
-                        <label class="form-check-label" for="selectAllPlaces">Select All</label>
-                    </div>
-                </div>
-                <div id="placesList" class="list-group">
-                    {{-- Places will be loaded here --}}
-                    <div class="text-center py-3"><div class="spinner-border spinner-border-sm text-primary" role="status"></div> Loading...</div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-sm btn-primary" id="btnConfirmPlaces">Done</button>
-            </div>
-        </div>
-    </div>
- </div>

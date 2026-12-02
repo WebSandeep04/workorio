@@ -21,9 +21,13 @@ class QuotationController extends Controller
     /**
      * Display the quotation management page
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('quotation.index');
+        if ($request->wantsJson() || $request->ajax()) {
+            return view('quotation.index');
+        }
+
+        return redirect()->route('alldata', ['tab' => 'quotations']);
     }
 
     /**
@@ -98,6 +102,18 @@ class QuotationController extends Controller
             });
         }
 
+        // Compute summary totals on the filtered query before pagination
+        $summaryBase = clone $query;
+        $amountCol = Schema::hasColumn('quotations', 'total_amount')
+            ? 'q.total_amount'
+            : (Schema::hasColumn('quotations', 'grand_total') ? 'q.grand_total' : null);
+
+        $overallValue = $amountCol ? (float) (clone $summaryBase)->sum($amountCol) : 0.0;
+        $thisMonthCount = (clone $summaryBase)
+            ->whereMonth('q.created_at', Carbon::now()->month)
+            ->whereYear('q.created_at', Carbon::now()->year)
+            ->count();
+
         $rows = $query->orderByDesc('q.id')->paginate(request('per_page', 10));
 
         // Post-process the collection inside the paginator
@@ -127,7 +143,14 @@ class QuotationController extends Controller
             return $r;
         });
 
-        return response()->json($rows);
+        $payload = $rows->toArray();
+        $payload['summary'] = [
+            'total_quotations' => (int) $rows->total(),
+            'overall_value' => $overallValue,
+            'this_month' => (int) $thisMonthCount,
+        ];
+
+        return response()->json($payload);
     }
 
     /**

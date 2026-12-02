@@ -5,10 +5,11 @@
 @section('page_title', 'Sales Product')
 
 @push('styles')
+  <link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
   <style>
     .container-fluid {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      padding: 6px 4px 20px;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 6px 12px 24px;
       margin-right: 0;
       color: #09090B;
     }
@@ -670,18 +671,36 @@
     }
 
     .blur-active {
-      filter: blur(2px);
-      transition: filter 0.3s ease;
-      pointer-events: none;
+      filter: blur(6px) saturate(160%) brightness(0.88) !important;
+      opacity: 0.65 !important;
+      transition: filter 0.25s ease, opacity 0.25s ease !important;
+      pointer-events: none !important;
+    }
+
+    #addLeadModal .modal-content {
+      background: rgba(255, 255, 255, 0.98) !important;
+      border: 1px solid rgba(226, 232, 240, 0.9) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+      overflow: hidden;
     }
 
     #addProspectusModal .modal-content {
+      background: rgba(255, 255, 255, 0.96) !important;
+      backdrop-filter: blur(20px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.8) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 30px 60px -12px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.5) !important;
       filter: none !important;
-      pointer-events: auto;
+      pointer-events: auto !important;
+      overflow: hidden;
     }
 
     .modal-backdrop.show {
-      background-color: rgba(15, 23, 42, 0.5);
+      background-color: rgba(15, 23, 42, 0.45) !important;
+      backdrop-filter: blur(8px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(150%) !important;
     }
 
     .prospect-search-wrapper {
@@ -752,10 +771,11 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="{{ asset('css/hostinger-ui.css') }}?v={{ file_exists(public_path('css/hostinger-ui.css')) ? filemtime(public_path('css/hostinger-ui.css')) : '1' }}">
 @endpush
 
 @section('content')
-  <div class="container-fluid px-2">
+  <div class="container-fluid px-2 lms-canvas-container">
     <!-- Summary Cards (Nexora Micro-Dot Style matching Dashboard) -->
     <div class="summary-cards">
       <a href="{{ route('alldata.today-followups') }}" class="sc">
@@ -1254,7 +1274,7 @@
                 }
                 assignToColumn = `
                                 <td>
-                                    <select class="assign-select" data-lead-id="${record.id}" onchange="reassignLead(${record.id}, this.value)">
+                                    <select class="form-select assign-select" data-nx-select="true" data-lead-id="${record.id}">
                                         ${dropdownOptions}
                                     </select>
                                 </td>
@@ -1415,7 +1435,7 @@
                 }
                 assignToColumn = `
                                 <td>
-                                    <select class="assign-select" data-lead-id="${record.id}" onchange="reassignLead(${record.id}, this.value)">
+                                    <select class="form-select assign-select" data-nx-select="true" data-lead-id="${record.id}">
                                         ${dropdownOptions}
                                     </select>
                                 </td>
@@ -1678,7 +1698,7 @@
                 }
                 assignToColumn = `
                                 <td>
-                                    <select class="assign-select" data-lead-id="${record.id}" onchange="reassignLead(${record.id}, this.value)">
+                                    <select class="form-select assign-select" data-nx-select="true" data-lead-id="${record.id}">
                                         ${dropdownOptions}
                                     </select>
                                 </td>
@@ -1795,7 +1815,7 @@
                 }
                 assignToColumn = `
                                 <td>
-                                    <select class="assign-select" data-lead-id="${record.id}" onchange="reassignLead(${record.id}, this.value)">
+                                    <select class="form-select assign-select" data-nx-select="true" data-lead-id="${record.id}">
                                         ${dropdownOptions}
                                     </select>
                                 </td>
@@ -1891,8 +1911,21 @@
       });
     }
 
+    window._reassigningAllDataLeads = window._reassigningAllDataLeads || {};
+
+    $(document).on('change', '#alldatatable .assign-select', function () {
+      const leadId = $(this).data('lead-id');
+      const newUserId = $(this).val();
+      if (leadId && newUserId) {
+        reassignLead(leadId, newUserId);
+      }
+    });
+
     function reassignLead(leadId, newUserId) {
       if (!newUserId) return;
+      const key = String(leadId);
+      if (window._reassigningAllDataLeads[key]) return;
+      window._reassigningAllDataLeads[key] = true;
 
       $.ajax({
         url: '{{ route("alldata.reassign") }}',
@@ -1913,6 +1946,9 @@
         error: function (xhr, status, error) {
           console.error('Error reassigning lead:', xhr.responseText);
           showAlert('error', 'Error reassigning lead. Please try again.');
+        },
+        complete: function () {
+          delete window._reassigningAllDataLeads[key];
         }
       });
     }

@@ -282,7 +282,9 @@ class EmployeeController extends Controller
 
     public function approvals()
     {
-        return view('employees.approvals');
+        $departments = Department::orderBy('name')->get();
+        $branches = Branch::orderBy('name')->get();
+        return view('employees.approvals', compact('departments', 'branches'));
     }
 
     public function approvalsFetch(Request $request): JsonResponse
@@ -299,7 +301,13 @@ class EmployeeController extends Controller
         ])->withCount('documents');
 
         if ($status && $status !== 'all') {
-            $query->where('approval_status', $status);
+            if ($status === 'pending') {
+                $query->where(function ($q) {
+                    $q->where('approval_status', 'pending')->orWhereNull('approval_status');
+                });
+            } else {
+                $query->where('approval_status', $status);
+            }
         }
 
         $employees = $query->orderByRaw("CASE WHEN approval_status = 'pending' THEN 1 WHEN approval_status IS NULL THEN 1 WHEN approval_status = 'rejected' THEN 2 ELSE 3 END")

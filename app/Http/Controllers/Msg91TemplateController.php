@@ -66,25 +66,54 @@ class Msg91TemplateController extends Controller
                     }
                 }
 
-                // Apply Search
-                $search = $request->input('search');
-                if ($search) {
-                    $formatted = array_filter($formatted, function($item) use ($search) {
-                        return stripos($item['name'], $search) !== false || stripos($item['category'], $search) !== false;
+                $categories = array_values(array_unique(array_filter(array_column($formatted, 'category'))));
+                sort($categories);
+
+                // Apply Status Filter
+                $statusFilter = strtolower((string) $request->input('status', ''));
+                if ($statusFilter && $statusFilter !== 'all') {
+                    $formatted = array_filter($formatted, function($item) use ($statusFilter) {
+                        $s = strtolower($item['status'] ?? 'pending');
+                        if ($statusFilter === 'approved') return $s === 'approved';
+                        if ($statusFilter === 'rejected') return $s === 'rejected';
+                        if ($statusFilter === 'pending') return !in_array($s, ['approved', 'rejected']);
+                        if ($statusFilter === 'other') return $s !== 'approved';
+                        return $s === $statusFilter;
                     });
-                    // Re-index array
+                    $formatted = array_values($formatted);
+                }
+
+                // Apply Category Filter
+                $categoryFilter = trim((string) $request->input('category', ''));
+                if ($categoryFilter !== '') {
+                    $formatted = array_filter($formatted, function($item) use ($categoryFilter) {
+                        return strtolower($item['category'] ?? '') === strtolower($categoryFilter);
+                    });
+                    $formatted = array_values($formatted);
+                }
+
+                // Apply Search
+                $search = trim((string) $request->input('search', ''));
+                if ($search !== '') {
+                    $formatted = array_filter($formatted, function($item) use ($search) {
+                        return stripos($item['name'], $search) !== false
+                            || stripos($item['category'], $search) !== false
+                            || stripos($item['language'], $search) !== false;
+                    });
                     $formatted = array_values($formatted);
                 }
 
                 // Apply Pagination
-                $page = (int)$request->input('page', 1);
+                $page = max(1, (int)$request->input('page', 1));
                 $perPage = 10;
                 $offset = ($page - 1) * $perPage;
                 $paginatedData = array_slice($formatted, $offset, $perPage);
-                $totalPages = ceil(count($formatted) / $perPage);
+                $totalFiltered = count($formatted);
+                $totalPages = max(1, (int) ceil($totalFiltered / $perPage));
 
                 return response()->json([
                     'success' => true,
+                    'categories' => $categories,
                     'summary' => [
                         'total' => $total,
                         'approved' => $approved,
@@ -94,7 +123,9 @@ class Msg91TemplateController extends Controller
                         'data' => $paginatedData,
                         'current_page' => $page,
                         'last_page' => $totalPages,
-                        'total' => count($formatted)
+                        'total' => $totalFiltered,
+                        'from' => count($paginatedData) ? $offset + 1 : 0,
+                        'to' => $offset + count($paginatedData)
                     ]
                 ]);
             }

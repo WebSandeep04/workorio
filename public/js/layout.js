@@ -132,6 +132,173 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }, 100);
 
+  // Hostinger-Style Live Sidebar Menu Search
+  const sidebarSearchInput = document.getElementById('sidebarMenuSearch');
+  const sidebarSearchClear = document.getElementById('sidebarSearchClear');
+  const sidebarSearchExpandBtn = document.getElementById('sidebarSearchExpandBtn');
+  const sidebarSearchEmpty = document.getElementById('sidebarSearchEmpty');
+  const sidebarNav = document.getElementById('sidebarNavAccordion');
+
+  if (sidebarSearchExpandBtn && sidebar && content && sidebarSearchInput) {
+    sidebarSearchExpandBtn.addEventListener('click', function () {
+      if (sidebar.classList.contains('collapsed') && isDesktop()) {
+        sidebar.classList.remove('collapsed');
+        content.classList.remove('expanded');
+        syncToggleState();
+        setTimeout(() => sidebarSearchInput.focus(), 230);
+      } else {
+        sidebarSearchInput.focus();
+      }
+    });
+  }
+
+  if (sidebarSearchInput && sidebarNav) {
+    let savedOpenState = null;
+
+    const snapshotCollapseState = () => {
+      const state = new Map();
+      sidebarNav.querySelectorAll('.hub-collapse-body, .sub-nav-collapse').forEach(el => {
+        state.set(el.id, el.classList.contains('show'));
+      });
+      return state;
+    };
+
+    const setCollapseVisual = (collapseEl, triggerEl, open) => {
+      if (!collapseEl) return;
+      collapseEl.classList.toggle('show', open);
+      collapseEl.style.height = '';
+      if (triggerEl) {
+        triggerEl.classList.toggle('collapsed', !open);
+        triggerEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+    };
+
+    const restoreSidebarSearch = () => {
+      sidebarNav.querySelectorAll('.sidebar-primary-group, .sidebar-primary-group > a, .hub-group-accordion, .hub-nav-list > a, .menu-accordion, .sub-nav-item').forEach(el => {
+        el.style.display = '';
+      });
+      if (savedOpenState) {
+        sidebarNav.querySelectorAll('.hub-collapse-body, .sub-nav-collapse').forEach(el => {
+          const wasOpen = !!savedOpenState.get(el.id);
+          const trigger = sidebarNav.querySelector('[data-bs-target="#' + el.id + '"]');
+          setCollapseVisual(el, trigger, wasOpen);
+        });
+        savedOpenState = null;
+      }
+      if (sidebarSearchEmpty) sidebarSearchEmpty.style.display = 'none';
+      if (sidebarSearchClear) sidebarSearchClear.style.display = 'none';
+      checkScrollable();
+    };
+
+    const applySidebarSearch = () => {
+      const q = (sidebarSearchInput.value || '').trim().toLowerCase();
+      if (!q) {
+        restoreSidebarSearch();
+        return;
+      }
+
+      if (!savedOpenState) {
+        savedOpenState = snapshotCollapseState();
+      }
+      if (sidebarSearchClear) sidebarSearchClear.style.display = 'inline-flex';
+
+      let totalMatches = 0;
+
+      // Primary top link (Dashboard / Tenant Management)
+      const primaryGroup = sidebarNav.querySelector('.sidebar-primary-group');
+      if (primaryGroup) {
+        let primaryHasMatch = false;
+        primaryGroup.querySelectorAll(':scope > a').forEach(link => {
+          const text = ((link.dataset.navLabel || '') + ' ' + (link.textContent || '')).toLowerCase();
+          const match = text.includes(q);
+          link.style.display = match ? '' : 'none';
+          if (match) {
+            primaryHasMatch = true;
+            totalMatches++;
+          }
+        });
+        primaryGroup.style.display = primaryHasMatch ? '' : 'none';
+      }
+
+      // Hubs -> Sections -> Sub-items
+      sidebarNav.querySelectorAll('.hub-group-accordion').forEach(hubEl => {
+        const hubLabel = (hubEl.dataset.hubLabel || '').toLowerCase();
+        const hubTrigger = hubEl.querySelector(':scope > .hub-header-trigger');
+        const hubCollapse = hubEl.querySelector(':scope > .hub-collapse-body');
+        const hubMatchesDirectly = hubLabel.includes(q);
+
+        let hubHasVisibleChild = false;
+
+        // Direct standalone links inside hub
+        hubEl.querySelectorAll('.hub-nav-list > a.sidebar-nav-item').forEach(link => {
+          const text = ((link.dataset.navLabel || '') + ' ' + (link.textContent || '')).toLowerCase();
+          const match = hubMatchesDirectly || text.includes(q);
+          link.style.display = match ? '' : 'none';
+          if (match) {
+            hubHasVisibleChild = true;
+            totalMatches++;
+          }
+        });
+
+        // Accordion sections inside hub
+        hubEl.querySelectorAll('.menu-accordion').forEach(secEl => {
+          const secLabel = (secEl.dataset.sectionLabel || '').toLowerCase();
+          const secTrigger = secEl.querySelector(':scope > .sidebar-collapse-trigger');
+          const secCollapse = secEl.querySelector(':scope > .sub-nav-collapse');
+          const secMatchesDirectly = hubMatchesDirectly || secLabel.includes(q);
+
+          let secHasVisibleItem = false;
+          secEl.querySelectorAll('.sub-nav-item').forEach(item => {
+            const text = ((item.dataset.navLabel || '') + ' ' + (item.textContent || '')).toLowerCase();
+            const match = secMatchesDirectly || text.includes(q);
+            item.style.display = match ? '' : 'none';
+            if (match) {
+              secHasVisibleItem = true;
+              totalMatches++;
+            }
+          });
+
+          if (secHasVisibleItem) {
+            secEl.style.display = '';
+            setCollapseVisual(secCollapse, secTrigger, true);
+            hubHasVisibleChild = true;
+          } else {
+            secEl.style.display = 'none';
+          }
+        });
+
+        if (hubHasVisibleChild) {
+          hubEl.style.display = '';
+          setCollapseVisual(hubCollapse, hubTrigger, true);
+        } else {
+          hubEl.style.display = 'none';
+        }
+      });
+
+      if (sidebarSearchEmpty) {
+        sidebarSearchEmpty.style.display = totalMatches === 0 ? 'flex' : 'none';
+      }
+      checkScrollable();
+    };
+
+    sidebarSearchInput.addEventListener('input', applySidebarSearch);
+    sidebarSearchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        sidebarSearchInput.value = '';
+        restoreSidebarSearch();
+        sidebarSearchInput.blur();
+      }
+    });
+
+    if (sidebarSearchClear) {
+      sidebarSearchClear.addEventListener('click', function () {
+        sidebarSearchInput.value = '';
+        restoreSidebarSearch();
+        sidebarSearchInput.focus();
+      });
+    }
+  }
+
   // Global Synced Top Horizontal Scrollbar for wide .table-responsive tables
   function initTopTableScroll(el) {
     if (!el || el.dataset.nxTopScroll === '1') return;

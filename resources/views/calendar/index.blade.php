@@ -1,41 +1,416 @@
 @extends('layouts.app')
 
-@section('title', 'Calendar')
+@section('title', 'Social Media Calendar')
 @section('page_title', 'Calendar')
 
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
+<style>
+  .sm-workspace-wrap {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #0F172A;
+  }
+
+  .sm-cal-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+  }
+
+  .sm-cal-toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .sm-cal-tools {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .sm-month-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .sm-nav-btn {
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+
+  .sm-nav-btn.is-icon {
+    width: 30px;
+    padding: 0;
+  }
+
+  .sm-nav-btn:hover {
+    background: #EFF6FF;
+    color: #1D74F9;
+    border-color: #BFDBFE;
+  }
+
+  .sm-cal-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+  }
+
+  .sm-cal-table thead th {
+    background: #F8FAFD;
+    color: #64748B;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 7px 6px;
+    text-align: center;
+    border-bottom: 1px solid #E2E8F0;
+    border-right: 1px solid #F1F5F9;
+  }
+
+  .sm-cal-table thead th:last-child {
+    border-right: none;
+  }
+
+  .sm-cal-table tbody td {
+    vertical-align: top;
+    height: 86px;
+    padding: 4px 5px;
+    border-bottom: 1px solid #F1F5F9;
+    border-right: 1px solid #F1F5F9;
+    background: #FFFFFF;
+    overflow: hidden;
+    transition: background-color 0.15s ease;
+  }
+
+  .sm-cal-table tbody td:last-child {
+    border-right: none;
+  }
+
+  .sm-cal-table tbody td.day-empty {
+    background: #FAFCFE;
+  }
+
+  .sm-cal-table tbody td.day-cell {
+    cursor: pointer;
+  }
+
+  .sm-cal-table tbody td.day-cell:hover {
+    background: #F0F5FF;
+  }
+
+  .sm-day-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 1px;
+  }
+
+  .sm-day-num.is-today {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(29, 116, 249, 0.3);
+  }
+
+  .sm-event-pill {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    padding: 0 6px;
+    margin-top: 2px;
+    border-radius: 4px;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #DBEAFE;
+    border-left: 3px solid #1D74F9;
+    text-align: left;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .sm-event-pill.is-reel {
+    background: #F5F3FF;
+    color: #6D28D9;
+    border-color: #DDD6FE;
+    border-left-color: #8B5CF6;
+  }
+
+  .sm-event-pill.is-festival {
+    background: #ECFDF5;
+    color: #047857;
+    border-color: #A7F3D0;
+    border-left-color: #10B981;
+  }
+
+  .sm-event-more {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #7C3AED;
+    background: #FAF5FF;
+    border: 1px solid #EDE9FE;
+    border-radius: 5px;
+    padding: 0 6px;
+    margin-top: 3px;
+  }
+
+  /***** Calendar Modal Polishing (Ultra-Compact) *****/
+  #dayHandlesModal .modal-dialog {
+    max-width: 820px;
+  }
+  #dayHandlesModal .modal-content {
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+  }
+  #dayHandlesModal .modal-header {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-bottom: none;
+  }
+  #dayHandlesModal .modal-body {
+    background: #F8FAFD;
+    padding: 10px 14px;
+    max-height: calc(85vh - 110px);
+    overflow-y: auto;
+  }
+  .sm-client-card {
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 7px 11px;
+    background: #FFFFFF;
+    margin-bottom: 7px;
+    transition: all .15s ease;
+  }
+  .sm-client-card:last-child {
+    margin-bottom: 0;
+  }
+  .sm-client-card:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .sm-client-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #EFF6FF;
+    color: #1D74F9;
+    font-size: 10px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sm-client-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0F172A;
+  }
+  .sm-status-select {
+    height: 28px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 24px 2px 8px;
+    border-radius: 6px;
+    border-color: #CBD5E1;
+    background-color: #FFFFFF;
+  }
+  .sm-handle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    background: #F8FAFC;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    margin: 0;
+    transition: all 0.15s ease;
+  }
+  .sm-handle-chip:hover {
+    border-color: #CBD5E1;
+    background: #F1F5F9;
+  }
+  .sm-handle-chip.is-checked {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+    color: #1D74F9;
+  }
+  .sm-handle-chip .date-handle-checkbox {
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #1D74F9;
+  }
+  .sm-desc-row {
+    border-top: 1px dashed #F1F5F9;
+  }
+  .sm-note-label {
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .sm-desc-input {
+    font-size: 11.5px !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 2px 8px !important;
+    border-radius: 5px !important;
+    border-color: #E2E8F0 !important;
+    background: #F8FAFC !important;
+    resize: none;
+    line-height: 1.4 !important;
+  }
+  .sm-desc-input:focus {
+    background: #FFFFFF !important;
+    border-color: #93C5FD !important;
+    box-shadow: 0 0 0 2px rgba(29, 116, 249, 0.1) !important;
+  }
+  .checklist-card {
+    margin-top: 6px;
+    padding: 8px 10px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+  }
+  .checklist-title {
+    font-size: 11px;
+    color: #475569;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .checklist-scroll {
+    max-height: 90px;
+    overflow-y: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 6px;
+    background: #FFFFFF;
+    font-size: 11.5px;
+  }
+  .checklist-scroll .form-check {
+    margin-bottom: 4px;
+  }
+</style>
+@endpush
+
 @section('content')
-<div class="container mt-2">
-    <div class="card shadow-sm">
-        <div class="card-header d-flex align-items-center position-relative" style="background: #434AFA; color: white; min-height: 50px;">
-            <h6 class="mb-0 position-absolute start-0 ms-3 d-none d-md-block"><i class="bi bi-calendar3 me-2"></i>Calendar</h6>
-            <div class="d-flex gap-2 align-items-center mx-auto">
-                <button id="prevMonth" class="btn btn-sm btn-light">◀</button>
-                <span id="monthLabel" class="fw-semibold small bg-white text-dark px-2 py-1 rounded"></span>
-                <button id="nextMonth" class="btn btn-sm btn-light">▶</button>
-            </div>
-        </div>
-        <div class="card-body">
-            <div id="calendarGrid" class="table-responsive"></div>
-        </div>
+<div class="container-fluid sm-workspace-wrap p-0">
+
+  <!-- Workspace Breadcrumb & Header -->
+  <div class="lms-top-bar mb-3">
+    <div class="lms-title-group">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge" style="background: rgba(29, 116, 249, 0.08); color: #1D74F9; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">SalesHub</span>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <span style="color: #64748B; font-size: 12px; font-weight: 600;">Social Media</span>
+      </div>
+      <h2 style="font-size: 22px; font-weight: 800; margin: 0; color: #0F172A; display: flex; align-items: center; gap: 8px;">
+        <span class="lms-grad-word">Social Media</span>
+        <span>Calendar</span>
+      </h2>
+      <p style="font-size: 13px; color: #64748B; margin: 3px 0 0;">Plan social campaigns, inspect daily client events, and update handle checklists.</p>
     </div>
+
+    <!-- Segmented Scope Switcher -->
+    <div class="lms-ws-tabs">
+      <a href="{{ route('calendar.index') }}" class="lms-ws-tab active" style="text-decoration: none;">
+        <i class="bi bi-calendar3"></i>
+        <span>Calendar</span>
+      </a>
+      <a href="{{ route('calendar-client-event.links') }}" class="lms-ws-tab" style="text-decoration: none;">
+        <i class="bi bi-diagram-2"></i>
+        <span>Manage Calendar</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Calendar Card -->
+  <div class="sm-cal-card">
+    <div class="sm-cal-toolbar">
+      <div class="sm-month-title">
+        <div style="width: 34px; height: 34px; border-radius: 9px; background: #EFF6FF; color: #1D74F9; display: inline-flex; align-items: center; justify-content: center; font-size: 16px;">
+          <i class="bi bi-calendar-event"></i>
+        </div>
+        <span id="monthLabel"></span>
+      </div>
+
+      <div class="sm-cal-tools">
+        <div class="d-none d-xxl-flex align-items-center gap-2 me-1" style="font-size: 10.5px; font-weight: 600; color: #64748B; white-space: nowrap;">
+          <span class="d-inline-flex align-items-center gap-1"><span style="width:8px;height:8px;border-radius:2px;background:#1D74F9;display:inline-block;"></span>Flyer</span>
+          <span class="d-inline-flex align-items-center gap-1"><span style="width:8px;height:8px;border-radius:2px;background:#8B5CF6;display:inline-block;"></span>Reel</span>
+          <span class="d-inline-flex align-items-center gap-1"><span style="width:8px;height:8px;border-radius:2px;background:#10B981;display:inline-block;"></span>Event</span>
+        </div>
+        <select id="calClientFilter" class="form-select form-select-sm" style="width: 140px; height: 30px; border-radius: 8px; border-color: #E2E8F0; font-size: 12px; font-weight: 600; padding-top: 0; padding-bottom: 0;">
+          <option value="">All Clients</option>
+        </select>
+        <button id="prevMonth" class="sm-nav-btn is-icon" type="button" title="Previous month">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <button id="todayBtn" class="sm-nav-btn" type="button">
+          Today
+        </button>
+        <button id="nextMonth" class="sm-nav-btn is-icon" type="button" title="Next month">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="calendarGrid" class="table-responsive"></div>
+  </div>
 </div>
 @endsection
-
-<style>
-/***** Calendar Modal Polishing *****/
-#eventDetailsModal .modal-body { background: #f8fafc; }
-.client-block { border: 1px solid #eef2f7; border-radius: 10px; padding: 10px; background: #fff; transition: box-shadow .2s ease; }
-.client-block:hover { box-shadow: 0 2px 10px rgba(16,24,40,.08); }
-.client-header { display:flex; align-items:center; justify-content:space-between; gap: 10px; }
-.client-name { font-weight: 600; color: #0f172a; }
-.status-select { min-width: 180px; }
-.handle-item { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border:1px solid #e5e7eb; border-radius: 999px; background:#fff; margin: 2px 6px 6px 0; }
-.handle-item .form-check-input { margin:0; }
-.checklist-card { margin-top: 8px; }
-.checklist-title { font-size: 12px; color:#6c757d; margin-bottom:6px; display:flex; align-items:center; gap:6px; }
-.checklist-scroll { height: 120px; overflow-y: auto; border:1px solid #e5e7eb; border-radius:8px; padding:8px; background:#fff; }
-.checklist-scroll .form-check { margin-bottom: 6px; }
-</style>
 
 @push('scripts')
 <script>
@@ -62,6 +437,15 @@
         return `${date.getFullYear()}-${m}-${d}`;
     }
 
+    let selectedClientFilter = '';
+
+    function getEventPillClass(title) {
+        const lower = (title || '').toLowerCase();
+        if (lower.includes('reel') || lower.includes('video')) return 'is-reel';
+        if (lower.includes('flyer') || lower.includes('post') || lower.includes('creative')) return '';
+        return 'is-festival';
+    }
+
     function loadEvents(year, month){
         const first = new Date(year, month, 1);
         const last = new Date(year, month+1, 0);
@@ -69,12 +453,30 @@
         const to = ymd(last);
         return $.get("{{ route('calendar.grid') }}", { from, to }).then(function(data){
             eventsByDate = {};
+            const clientSet = new Set();
             (data||[]).forEach(function(e){
                 if(e.event_date){
                     eventsByDate[e.event_date] = eventsByDate[e.event_date] || [];
                     eventsByDate[e.event_date].push(e);
                 }
+                const title = (e.title || '').trim();
+                const dashIdx = title.indexOf(' - ');
+                if (dashIdx > 0) {
+                    clientSet.add(title.slice(0, dashIdx).trim());
+                }
             });
+            const $cf = $('#calClientFilter');
+            const prevVal = $cf.val() || selectedClientFilter;
+            $cf.empty().append('<option value="">All Clients</option>');
+            Array.from(clientSet).sort().forEach(function(cName){
+                $cf.append(`<option value="${escapeHtml(cName)}">${escapeHtml(cName)}</option>`);
+            });
+            if (prevVal && clientSet.has(prevVal)) {
+                $cf.val(prevVal);
+                selectedClientFilter = prevVal;
+            } else {
+                selectedClientFilter = '';
+            }
         });
     }
 
@@ -83,8 +485,8 @@
         const firstDay = new Date(year, month, 1);
         const lastDay = new Date(year, month+1, 0);
         const startWeekDay = firstDay.getDay(); // 0 = Sun
-        let html = '<table class="table table-sm table-bordered text-center" style="table-layout:fixed; font-size:12px">';
-        html += '<thead class="table-light"><tr>'+
+        let html = '<table class="sm-cal-table">';
+        html += '<thead><tr>'+
             '<th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>'+
             '</tr></thead><tbody>';
         let date = 1;
@@ -92,27 +494,29 @@
             html += '<tr>';
             for (let j=0; j<7; j++) {
                 if (i === 0 && j < startWeekDay) {
-                    html += '<td class="bg-light" style="height:85px"></td>';
+                    html += '<td class="day-empty"></td>';
                 } else if (date > lastDay.getDate()) {
-                    html += '<td class="bg-light" style="height:85px"></td>';
+                    html += '<td class="day-empty"></td>';
                 } else {
                     const cellDate = new Date(year, month, date);
                     const key = ymd(cellDate);
                     const isToday = key === ymd(new Date());
-                    const events = eventsByDate[key] || [];
+                    let events = eventsByDate[key] || [];
+                    if (selectedClientFilter) {
+                        events = events.filter(e => (e.title || '').startsWith(selectedClientFilter + ' - '));
+                    }
                     let eventsHtml = '';
                     if(events.length > 0){
                         const list = events.slice(0,3).map((e) => {
                             const safe = escapeHtml(e.title || '');
-                            return `<div class="d-flex align-items-center" style="font-size:10px; margin-top:2px; text-align:left; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;">
-                                        <span title="${safe}">${safe.length>30? safe.slice(0,30)+'…': safe}</span>
-                                    </div>`;
+                            const cls = getEventPillClass(e.title);
+                            return `<span class="sm-event-pill ${cls}" title="${safe}">${safe}</span>`;
                         }).join('');
-                        const extra = events.length > 3 ? `<div style="font-size:10px; color:#6c757d; margin-top:2px;">+${events.length-3} more</div>` : '';
-                        eventsHtml = `<div style="margin-top:2px;">${list}${extra}</div>`;
+                        const extra = events.length > 3 ? `<div class="text-start"><span class="sm-event-more">+${events.length-3} more</span></div>` : '';
+                        eventsHtml = `<div>${list}${extra}</div>`;
                     }
-                    html += `<td class="day-cell" data-date="${key}" style="vertical-align:top; height:85px; cursor:pointer; ${isToday? 'outline:2px solid #0d6efd; outline-offset:-2px; border-radius:6px;':''}">`+
-                            `<div style="font-weight:600; font-size:11px; color:#6c757d; text-align:left">${date}</div>`+
+                    html += `<td class="day-cell" data-date="${key}">`+
+                            `<div class="text-start"><span class="sm-day-num ${isToday ? 'is-today' : ''}">${date}</span></div>`+
                             eventsHtml+
                             `</td>`;
                     date++;
@@ -125,11 +529,23 @@
         $('#calendarGrid').html(html);
     }
 
+    $('#calClientFilter').on('change', function(){
+        selectedClientFilter = $(this).val() || '';
+        renderCalendar(currentYear, currentMonth);
+    });
+
     function refresh(){
         loadEvents(currentYear, currentMonth).then(function(){
             renderCalendar(currentYear, currentMonth);
         });
     }
+
+    $('#todayBtn').on('click', function(){
+        const now = new Date();
+        currentMonth = now.getMonth();
+        currentYear = now.getFullYear();
+        refresh();
+    });
 
     $('#prevMonth').on('click', function(){
         currentMonth--;
@@ -173,7 +589,7 @@
             
             let blocks = '';
             if (clients.length === 0){
-                blocks = '<div class="text-muted">No clients for this date</div>';
+                blocks = '<div class="text-muted text-center py-4" style="font-size: 13px;"><i class="bi bi-calendar-x me-1"></i> No clients scheduled for this date</div>';
             } else {
                 clients.forEach(function(c, idx){
                     const checkedIds = checkedHandles[c.id] || [];
@@ -181,36 +597,52 @@
                     const currentDescription = clientDescriptions[c.id] || '';
                     
                     // Build status dropdown
-                    let statusOptions = '<option value="">Select Status</option>';
+                    let statusOptions = '<option value="">Status...</option>';
                     statuses.forEach(function(s){
                         const selected = (currentStatusId && (currentStatusId == s.id)) ? 'selected' : '';
                         statusOptions += `<option value="${s.id}" ${selected}>${escapeHtml(s.name)}</option>`;
                     });
                     
-                    const list = (clientHandles[c.id] || []).map(function(h){
-                        const id = `dh_${c.id}_${h.id}`;
-                        const isChecked = checkedIds.indexOf(h.id) !== -1;
-                        return `<div class=\"form-check form-check-inline me-2 mb-1\">\
-                                  <input class=\"form-check-input date-handle-checkbox\" type=\"checkbox\" id=\"${id}\" data-client-id=\"${c.id}\" data-handle-id=\"${h.id}\" ${isChecked ? 'checked' : ''}>\
-                                  <label class=\"form-check-label\" for=\"${id}\">${escapeHtml(h.name)}</label>\
-                                </div>`;
-                    }).join('');
-                    blocks += `<div class=\"mb-3 client-status-block\" data-client-id=\"${c.id}\">\
-                        <div class=\"d-flex justify-content-between align-items-center mb-2\">\
-                            <div class=\"fw-semibold\">${escapeHtml(c.name)}</div>\
-                            <select class=\"form-select form-select-sm date-client-status\" style=\"min-width: 180px;\" data-client-id=\"${c.id}\">\
-                                ${statusOptions}\
-                            </select>\
+                    const handles = clientHandles[c.id] || [];
+                    let list = '';
+                    if (handles.length > 0) {
+                        list = handles.map(function(h){
+                            const id = `dh_${c.id}_${h.id}`;
+                            const isChecked = checkedIds.indexOf(h.id) !== -1;
+                            return `<label class="sm-handle-chip ${isChecked ? 'is-checked' : ''}" for="${id}">\
+                                      <input class="form-check-input date-handle-checkbox" type="checkbox" id="${id}" data-client-id="${c.id}" data-handle-id="${h.id}" ${isChecked ? 'checked' : ''}>\
+                                      <span>${escapeHtml(h.name)}</span>\
+                                    </label>`;
+                        }).join('');
+                    } else {
+                        list = '<span class="text-muted" style="font-size: 11px;">No social handles</span>';
+                    }
+
+                    // Avatar initials
+                    const initials = (c.name || '').substring(0, 2).toUpperCase();
+
+                    blocks += `<div class="client-status-block sm-client-card" data-client-id="${c.id}">\
+                        <div class="sm-card-top d-flex align-items-center justify-content-between gap-2">\
+                            <div class="d-flex align-items-center gap-2" style="min-width: 120px; max-width: 170px; flex-shrink: 0;">\
+                                <span class="sm-client-avatar">${initials}</span>\
+                                <span class="sm-client-title text-truncate" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}</span>\
+                            </div>\
+                            <div class="sm-handles-wrap d-flex flex-wrap align-items-center gap-1 flex-grow-1 px-1">\
+                                ${list}\
+                            </div>\
+                            <div style="width: 130px; flex-shrink: 0;">\
+                                <select class="form-select form-select-sm date-client-status sm-status-select" data-client-id="${c.id}">\
+                                    ${statusOptions}\
+                                </select>\
+                            </div>\
                         </div>\
-                        <div class=\"checklist-container-${c.id}\" style=\"display: none;\"></div>\
-                        <div class=\"missed-reason-container-${c.id}\" style=\"display: none;\"></div>\
-                        <div class=\"mt-2\">${list || '<span class="text-muted">No social handles</span>'}</div>\
-                        <div class=\"mt-2\">\
-                            <label class=\"form-label small fw-semibold\">Description:</label>\
-                            <textarea class=\"form-control form-control-sm date-client-description\" rows=\"2\" data-client-id=\"${c.id}\" placeholder=\"Enter description...\">${escapeHtml(currentDescription || '')}</textarea>\
+                        <div class="checklist-container-${c.id}" style="display: none;"></div>\
+                        <div class="missed-reason-container-${c.id}" style="display: none;"></div>\
+                        <div class="sm-desc-row mt-1 pt-1 d-flex align-items-center gap-2">\
+                            <span class="sm-note-label text-muted"><i class="bi bi-chat-left-text"></i> Note:</span>\
+                            <textarea class="form-control form-control-sm date-client-description sm-desc-input" rows="1" data-client-id="${c.id}" placeholder="Post notes / description (auto-saves)...">${escapeHtml(currentDescription || '')}</textarea>\
                         </div>\
                     </div>`;
-                    if (idx !== clients.length-1) blocks += '<hr class="my-2">';
                 });
             }
             $('#dayModalBody').html(blocks);
@@ -225,6 +657,7 @@
         const clientId = $checkbox.data('client-id');
         const handleId = $checkbox.data('handle-id');
         const isChecked = $checkbox.is(':checked');
+        $checkbox.closest('.sm-handle-chip').toggleClass('is-checked', isChecked);
         
         if (!currentModalDate) {
             alert('Date not set');
@@ -245,12 +678,14 @@
                 if (!resp || !resp.success){
                     // Revert checkbox if save failed
                     $checkbox.prop('checked', !isChecked);
+                    $checkbox.closest('.sm-handle-chip').toggleClass('is-checked', !isChecked);
                     alert(resp.message || 'Failed to save');
                 }
             },
             error: function(xhr){
                 // Revert checkbox on error
                 $checkbox.prop('checked', !isChecked);
+                $checkbox.closest('.sm-handle-chip').toggleClass('is-checked', !isChecked);
                 let errorMsg = 'Failed to save';
                 if (xhr.responseJSON && xhr.responseJSON.message) {
                     errorMsg = xhr.responseJSON.message;
@@ -560,19 +995,20 @@
 
 <!-- Day Handles Modal -->
 <div class="modal fade" id="dayHandlesModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #0d6efd, #1e90ff); color: white;">
+      <div class="modal-header d-flex justify-content-between align-items-center">
         <div class="d-flex align-items-center gap-2">
-            <div class="fw-semibold">Social Handles</div>
-            <span class="small" id="dayModalDate"></span>
+            <i class="bi bi-share-fill"></i>
+            <div class="fw-bold" style="font-size: 15px;">Social Handles</div>
+            <span class="badge" id="dayModalDate" style="background: rgba(255,255,255,0.22); color: #fff; font-size: 11.5px; font-weight: 700; border-radius: 6px; padding: 3px 8px;"></span>
         </div>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body" id="dayModalBody"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+      <div class="modal-footer" style="background: #FFFFFF; border-top: 1px solid #E2E8F0; padding: 10px 18px;">
+        <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal" style="border-radius: 7px; font-weight: 600; padding: 6px 14px;">Close</button>
       </div>
     </div>
   </div>
-  </div>
+</div>

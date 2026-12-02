@@ -3,479 +3,102 @@
 @section('title', 'External Junk Leads')
 @section('page_title', 'External Junk Leads')
 
-  @push('styles')
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
 <style>
-.data-table-card .custom-table thead th {  
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
-   
-  }
+  .btn-gradient-dark { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); color: #fff; border: none; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; }
+  .btn-delete { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; }
+  .btn-delete:hover { background: #DC2626; color: #fff; }
+  #imj_pagination .page-link { color: #475569; border: 1px solid #E2E8F0; border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+  #imj_pagination .page-item.active .page-link { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border-color: transparent; color: #fff; }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2">
-    <div class="junk-hero-card shadow-sm">
-        <div>
-            <p class="eyebrow-text">Cleanup</p>
-            <h2 class="hero-title">External Junk Leads</h2>
-            <p class="hero-subtitle">Review and restore valuable leads or remove the noise. Keep your pipeline fresh and intentional.</p>
-        </div>
-        <button class="btn btn-refresh" id="imj_refresh">
-            <i class="bi bi-arrow-repeat me-1"></i>Refresh
-        </button>
+<div class="container-fluid imj-workspace-wrap p-0" style="font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+
+  <!-- Workspace Breadcrumb & Header -->
+  <div class="lms-top-bar mb-3">
+    <div class="lms-title-group">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge" style="background: rgba(29, 116, 249, 0.08); color: #1D74F9; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">SalesHub / LMS</span>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <span style="color: #64748B; font-size: 12px; font-weight: 600;">External Junk Leads</span>
+      </div>
+      <h2 style="font-size: 22px; font-weight: 800; margin: 0; color: #0F172A; display: flex; align-items: center; gap: 8px;">
+        <span class="lms-grad-word">External Junk</span>
+        <span>Leads</span>
+      </h2>
+      <p style="font-size: 13px; color: #64748B; margin: 3px 0 0;">Review and restore valuable inquiries or permanently remove noise from your external lead pipeline.</p>
     </div>
 
-    <div class="junk-counter-card-wrapper">
-        <div class="junk-counter-card">
-            <div class="junk-counter-icon icon-rose">
-                <img src="{{ asset('img/icons/pending.png') }}" alt="Total Junk">
-            </div>
-            <div class="junk-counter-content">
-                <span class="counter-label">Total Junk Leads</span>
-                <span class="counter-value" id="junkCounter">0</span>
-            </div>
-        </div>
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2" id="imj_refresh" style="border-radius: 8px; font-weight: 600; font-size: 12.5px; padding: 7px 14px;">
+        <i class="bi bi-arrow-clockwise"></i>
+        <span>Refresh</span>
+      </button>
     </div>
+  </div>
 
-    <div class="table-search mb-2">
-        <div class="table-search-field">
-            <i class="bi bi-search"></i>
-            <input type="text" id="imj_search" placeholder="Search subject, contact, email, city..." />
-        </div>
+  <!-- Summary KPI Row -->
+  <div class="mb-3" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem;">
+    <div class="lms-kpi-card" style="cursor: default; flex-direction: row; align-items: center; min-height: auto; padding: 1rem 1.2rem; gap: 1rem;">
+      <div style="width: 44px; height: 44px; border-radius: 10px; background: #FFF1F2; color: #F43F5E; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
+        <i class="bi bi-trash3-fill"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Total Junk Leads</div>
+        <div style="font-size: 22px; font-weight: 800; color: #0F172A; line-height: 1.2;" id="junkCounter">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Quarantined Inquiries</div>
+      </div>
     </div>
+  </div>
 
-    <div class="modern-card data-table-card">
-        <div class="modern-card-body">
-            <div class="table-scroll">
-                <table class="table custom-table" id="imj_table">
-                <thead>
-                    <tr>
-                        <th>Query Time</th>
-                        <th>Subject</th>
-                        <th>Product</th>
-                        <th>Junk Reason</th>
-                        <th>Contact</th>
-                        <th>Email</th>
-                        <th>Company</th>
-                        <th>City</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td colspan="9" class="text-center text-muted py-4">
-                            <i class="bi bi-arrow-repeat me-2"></i>Loading junk leads...
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-            </div>
-        </div>
+  <!-- Search & Control Bar -->
+  <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);">
+    <div style="position: relative; flex: 1; max-width: 480px;">
+      <i class="bi bi-search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 14px;"></i>
+      <input type="text" id="imj_search" placeholder="Search subject, contact, email, city..." style="width: 100%; padding: 7px 12px 7px 34px; background: #F8FAFD; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 13px; color: #0F172A; outline: none;">
     </div>
+  </div>
 
-    <div class="table-range-meta" id="indiamartJunkRangeInfo">
-        Showing 0-0 from 0 data
+  <!-- Data Table Card -->
+  <div class="lms-table-wrap">
+    <div class="table-responsive">
+      <table class="table lms-table align-middle m-0" id="imj_table">
+        <thead>
+          <tr>
+            <th>Query Time</th>
+            <th>Subject</th>
+            <th>Product</th>
+            <th>Junk Reason</th>
+            <th>Contact</th>
+            <th>Email</th>
+            <th>Company</th>
+            <th>City</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="9" class="text-center text-muted py-5">
+              <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>Loading junk leads...
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-</div>
+  </div>
 
-<div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="imj_pagination"></ul>
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3">
+    <div class="text-muted small" id="indiamartJunkRangeInfo" style="font-size: 12.5px;">
+      Showing 0-0 from 0 data
+    </div>
+    <ul class="pagination pagination-sm m-0" id="imj_pagination" style="gap: 4px;"></ul>
+  </div>
 </div>
 @endsection
 
-@push('styles')
-<style>
-  .container-fluid {
-    padding: 0.5rem;
-  }
-
-  .junk-hero-card {
-    background: transparent;
-    border-radius: 0;
-    color: inherit;
-    padding: 0;
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 1rem;
-  }
-
-  .junk-hero-card > div:first-child {
-    display: none;
-  }
-
-  .btn-refresh {
-    display: none;
-  }
-
-  .junk-counter-card-wrapper {
-    margin-bottom: 1rem;
-  }
-
-  .junk-counter-card {
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.5rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 70px;
-    transition: all 0.3s ease;
-  }
-
-  .junk-counter-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0px 8px 8px 0px #0000000A;
-  }
-
-  .junk-counter-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .junk-counter-icon img {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-  }
-
-  .icon-rose { background: linear-gradient(135deg, #fb7185, #f43f5e); }
-
-  .junk-counter-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
-    min-width: 0;
-  }
-
-  .counter-label {
-    font-size: 9px;
-    font-weight: 600;
-    text-transform: uppercase;
-    margin-bottom: 0.25rem;
-    color: #000;
-    flex-shrink: 0;
-    line-height: 1.2;
-    font-family: Montserrat;
-  }
-
-  .counter-value {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin: 0;
-    flex-grow: 1;
-    display: flex;
-    align-items: center;
-    line-height: 1;
-    color: #000;
-    font-family: Montserrat;
-  }
-
-  .filterBox {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    padding: 0.75rem;
-    color: white;
-    border-radius: 5px;
-    flex-wrap: wrap;
-    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
-    margin-bottom: 0.5rem;
-  }
-
-  .form-label-modern {
-    color: white;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 10px;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-  }
-
-  .form-control-modern {
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    border-radius: 2px;
-    padding: 0.35rem 0.5rem;
-    background: rgba(255, 255, 255, 0.98);
-    color: #333;
-    transition: all 0.3s ease;
-    font-size: 10px;
-    width: 100%;
-  }
-
-  .form-control-modern:focus {
-    outline: none;
-    border-color: white;
-    background: white;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
-    transform: translateY(-1px);
-  }
-
-  .form-control-modern:hover {
-    border-color: rgba(255, 255, 255, 0.6);
-    background: white;
-  }
-
-  .table-range-meta {
-    font-size: 0.75rem;
-    color: #6b7280;
-    margin: 0.35rem 0 0.75rem;
-  }
-
-  .table-search {
-    width: 100%;
-    margin-bottom: 0.5rem;
-  }
-
-  .table-search-field {
-    width: 100%;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-
-  .table-search-field i {
-    color: #9ca3af;
-    font-size: 0.85rem;
-  }
-
-  .table-search-field input {
-    border: none;
-    background: transparent;
-    font-size: 0.85rem;
-    width: 100%;
-    outline: none;
-    color: #111827;
-  }
-
-  .modern-card {
-    padding: 0;
-    margin-bottom: 0.5rem;
-  }
-
-  .modern-card-body {
-    padding: 0.5rem;
-  }
-
-  .table-responsive {
-    border-radius: 5px;
-    overflow: hidden;
-    background: white;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-  }
-
-  .data-table-card {
-    border-radius: 5px;
-    border: 1px solid #f2f4f7;
-    background: #fff;
-    box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
-    overflow: hidden;
-  }
-
-  .data-table-card .modern-card-body {
-    padding: 0;
-  }
-
-  .data-table-card .table-scroll {
-    width: 100%;
-    overflow-x: auto;
-    padding: 0.5rem 0.75rem 1rem;
-    margin-bottom: 0;
-    background: transparent;
-  }
-
-  .data-table-card .table-scroll::-webkit-scrollbar {
-    height: 8px;
-  }
-
-  .data-table-card .table-scroll::-webkit-scrollbar-track {
-    background: #e4e7ec;
-    border-radius: 999px;
-  }
-
-  .data-table-card .table-scroll::-webkit-scrollbar-thumb {
-    background: #434AFA;
-    border-radius: 999px;
-  }
-
-  .data-table-card .table-scroll {
-    scrollbar-color: #434AFA #e4e7ec;
-  }
-
-  .data-table-card .custom-table {
-    border-collapse: separate;
-    border-spacing: 0;
-    width: 100%;
-    min-width: 950px;
-    background: transparent;
-    font-size: 0.85rem;
-    table-layout: auto;
-  }
-
-  .data-table-card .custom-table thead th {
-    background: #fff;
-    color: #000;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-    border-bottom: 1px solid #f1f3f5;
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    white-space: nowrap;
-    font-family: Montserrat;
-  }
-
-  .data-table-card .custom-table tbody td {
-    font-size: 0.85rem;
-    padding: 0.65rem 0.75rem;
-    color: #000;
-    border-bottom: 1px solid #f4f4f6;
-    text-align: left;
-    background: transparent;
-    white-space: nowrap;
-    font-family: Montserrat;
-  }
-
-  .data-table-card .custom-table tbody td:first-child,
-  .data-table-card .custom-table tbody td:nth-child(2) {
-    font-weight: 600;
-    color: #111827;
-  }
-
-  .data-table-card .custom-table tbody tr {
-    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  }
-
-  .data-table-card .custom-table tbody tr:hover {
-    background: #f8f9ff;
-    box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08);
-    transform: translateY(-1px);
-  }
-
-  .data-table-card .custom-table tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  .data-table-card .custom-table tbody td:nth-child(1) { min-width: 160px; }
-  .data-table-card .custom-table tbody td:nth-child(2) { min-width: 220px; }
-  .data-table-card .custom-table tbody td:nth-child(3) { min-width: 180px; }
-  .data-table-card .custom-table tbody td:nth-child(4) { min-width: 150px; }
-  .data-table-card .custom-table tbody td:nth-child(5) { min-width: 160px; }
-  .data-table-card .custom-table tbody td:nth-child(6) { min-width: 160px; }
-  .data-table-card .custom-table tbody td:nth-child(7) { min-width: 160px; }
-  .data-table-card .custom-table tbody td:nth-child(8) { min-width: 150px; }
-  .data-table-card .custom-table tbody td:nth-child(9) { min-width: 180px; }
-
-  .badge-reason {
-    display: inline-block;
-    padding: 0.2rem 0.45rem;
-    border-radius: 4px;
-    font-size: 9px;
-    font-weight: 600;
-    color: #764ba2;
-    background: rgba(118, 75, 162, 0.12);
-    border: none;
-    cursor: pointer;
-  }
-
-  .table-actions .btn {
-    font-size: 9px;
-    padding: 0.2rem 0.4rem;
-    border-radius: 4px;
-  }
-
-  .btn-restore {
-    background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%);
-    color: white;
-    border: none;
-  }
-
-  .btn-delete {
-    border: none;
-    background: #434AFA;
-    color: white;
-  }
-
-  .pagination .page-link {
-    color: #434afa;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
-    padding: 0.25rem 0.5rem;
-    margin: 0 2px;
-    font-size: 10px;
-    transition: all 0.3s ease;
-    font-weight: 500;
-  }
-
-  .pagination .page-item.active .page-link {
-    background: #434afa;
-    border-color: #434afa;
-    color: white;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-  }
-
-  .pagination .page-link:hover {
-    background: rgba(67, 74, 250, 0.15);
-    border-color: #434afa;
-    transform: translateY(-1px);
-  }
-
-  .modal-confirm-modern .modal-content {
-    border: none;
-    border-radius: 0;
-    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.35);
-  }
-
-  .modal-confirm-modern .warning-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: rgba(239, 68, 68, 0.15);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ef4444;
-    font-size: 1.2rem;
-    margin-bottom: 0.6rem;
-  }
-
-  .modal-confirm-modern .modal-footer {
-    border: none;
-  }
-
-  .btn-gradient-dark {
-    background: #434AFA;
-    color: white;
-    border: none;
-    padding: 0.2rem 0.4rem;
-    border-radius: 4px;
-    font-size: 9px;
-    font-weight: 600;
-  }
-</style>
-@endpush
 
 @push('scripts')
 <script>

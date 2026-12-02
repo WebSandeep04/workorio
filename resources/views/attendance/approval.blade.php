@@ -4,401 +4,394 @@
 @section('page_title', 'Attendance Approval')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  .container-fluid {
-    padding: 0.5rem;
-    padding-right: 0.5rem;
-    margin-right: 0;
+  .att-workspace,
+  .lms-top-bar,
+  .modal {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
 
-  /* Table Header - no uppercase, specific shadow */
-  .data-table-card .custom-table thead th {
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
-    text-transform: none !important; /* REQUESTED CHANGE: Remove uppercase */
-    font-size: 0.75rem !important; /* Slightly larger for readability if mixed case */
-    letter-spacing: normal !important;
+  .att-workspace {
+    padding: 0 1.25rem 2rem;
+    color: #0F172A;
   }
 
-  /* Summary Cards */
-  .summary-cards {
+  /* ── KPI Summary Cards ── */
+  .sm-kpi-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
   }
-
-  .summary-card {
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.4rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 55px;
-    height: 55px;
+  .sm-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 13px 16px;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-
-  .summary-card:hover {
+  .sm-kpi-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0px 8px 8px 0px #0000000A;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+  }
+  .sm-kpi-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
   }
 
-  .summary-card-icon {
+  /* ── Employee Avatar & Badges ── */
+  .emp-avatar {
     width: 32px;
     height: 32px;
-    border-radius: 10px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #EFF6FF 0%, #F3E8FF 100%);
+    color: #1D74F9;
+    font-size: 11px;
+    font-weight: 800;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    border: 1px solid #DBEAFE;
     flex-shrink: 0;
   }
-
-  .summary-card-icon i {
-    font-size: 1.25rem;
-  }
-
-  .icon-amber { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
-
-  .summary-card-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
-    min-width: 0;
-  }
-
-  .summary-card-label {
-    font-size: 8px;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 0.15rem;
-    color: #000;
-    flex-shrink: 0;
-    line-height: 1.1;
-    font-family: Montserrat;
-  }
-
-  .summary-card-value {
-    font-size: 0.9rem;
-    font-weight: 700;
-    margin: 0;
-    flex-grow: 1;
-    display: flex;
-    align-items: center;
-    line-height: 1;
-    color: #101828;
-    font-family: Montserrat;
-  }
-
-  .table-search {
-    width: 100%;
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    justify-content: space-between;
-    flex-wrap: wrap; /* Allow wrapping on small screens */
-  }
-
-  .table-search-field {
-    flex: 1;
-    min-width: 200px;
+  .soft-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+  .soft-pill.is-success { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+  .soft-pill.is-primary { background: #EFF6FF; color: #1D74F9; border: 1px solid #DBEAFE; }
+  .soft-pill.is-danger  { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+  .soft-pill.is-info    { background: #F0F9FF; color: #0284C7; border: 1px solid #BAE6FD; }
+  .soft-pill.is-muted   { background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; }
+  .soft-pill.is-warning { background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; }
+
+  .row-absent-soft {
+    background: #FFFBFB !important;
   }
 
-  .table-search-field i {
-    color: #9ca3af;
-    font-size: 0.85rem;
+  /* ── Action Buttons ── */
+  .proj-act-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    background: #FFFFFF;
   }
+  .proj-act-btn.is-edit {
+    color: #1D74F9;
+    background: #EFF6FF;
+    border-color: #DBEAFE;
+  }
+  .proj-act-btn.is-edit:hover { background: #1D74F9; color: #FFFFFF; }
+  .proj-act-btn.is-warn {
+    color: #D97706;
+    background: #FFFBEB;
+    border-color: #FDE68A;
+  }
+  .proj-act-btn.is-warn:hover { background: #D97706; color: #FFFFFF; }
+  .proj-act-btn.is-delete {
+    color: #DC2626;
+    background: #FEF2F2;
+    border-color: #FEE2E2;
+  }
+  .proj-act-btn.is-delete:hover { background: #DC2626; color: #FFFFFF; }
+  .proj-act-btn.is-manual {
+    color: #475569;
+    background: #F1F5F9;
+    border-color: #E2E8F0;
+  }
+  .proj-act-btn.is-manual:hover { background: #334155; color: #FFFFFF; }
 
-  .table-search-field input {
-    border: none;
-    background: transparent;
-    font-size: 0.85rem;
-    width: 100%;
-    outline: none;
-    color: #111827;
-  }
-  
-  /* Date Filter Input Style */
-  .date-filter-input {
-      background: #f4f5f7;
-      border: 1px solid #e5e7eb;
-      border-radius: 2px;
-      padding: 0.35rem 0.5rem;
-      font-size: 0.85rem;
-      color: #111827;
-      font-family: Montserrat;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-  .date-filter-input:focus {
-      outline: none;
-      border-color: #434afa;
-  }
-
-  .btn-custom-primary {
-    background-color: #434afa;
-    color: white;
-    border: none;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-    padding: 0.35rem 1rem;
-    border-radius: 2px;
-    font-size: 0.85rem;
+  /* ── Pagination ── */
+  .pagination .page-link {
+    color: #475569;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    padding: 4px 10px;
+    margin: 0 2px;
+    font-size: 12px;
     font-weight: 600;
   }
-  
-  .btn-custom-primary:hover {
-     background-color: #3538d4;
-     color: white;
-     box-shadow: 0 4px 12px rgba(67, 74, 250, 0.4);
-  }
-  
-  .btn-custom-primary:disabled {
-      background-color: #a0a3f5;
-      cursor: not-allowed;
-      box-shadow: none;
-  }
-
-  .modern-card {
-    padding: 0;
-    margin-bottom: 0.5rem;
-  }
-
-  .modern-card-body {
-    padding: 0.5rem;
-  }
-
-  .data-table-card {
-    border-radius: 5px;
-    border: 1px solid #f2f4f7;
-    background: #fff;
-    box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
-    overflow: hidden;
-  }
-
-  .data-table-card .table-responsive {
-    border-radius: 18px;
-    border: none;
-    box-shadow: none;
-    padding: 0.5rem 0.75rem 1rem;
-    overflow-x: auto;
-    background: transparent;
-  }
-
-  .data-table-card .custom-table {
-    border-collapse: separate;
-    border-spacing: 0;
-    width: 100%;
-    font-size: 0.85rem;
-    background: transparent;
-    table-layout: auto;
-    min-width: 100%;
-  }
-
-  .data-table-card .custom-table thead th {
-    background: #fff;
-    color: #000;
-    font-size: 0.65rem;
-    font-weight: 700;
-    padding: 0.4rem 0.5rem;
-    text-align: left;
-    border-bottom: 1px solid #f1f3f5;
-    font-family: Montserrat;
-  }
-
-  .data-table-card .custom-table tbody td {
-    font-size: 0.75rem;
-    padding: 0.3rem 0.5rem;
-    color: #000;
-    border-bottom: 1px solid #f4f4f6;
-    text-align: left;
-    background: transparent;
-    font-family: Montserrat;
-  }
-
-  .data-table-card .custom-table tbody tr:hover {
-    background: #f8f9ff;
-    box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08);
-  }
-
-  .btn-action {
-    background: transparent !important;
-    border: none !important;
-    padding: 0.25rem;
-    color: #6c757d;
-    transition: all 0.2s ease;
-    cursor: pointer;
-  }
-
-  .btn-action:hover {
-    color: #434afa;
-    transform: scale(1.1);
-  }
-
-  .pagination .page-link {
-    color: #434afa;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
-    padding: 0.25rem 0.5rem;
-    margin: 0 2px;
-    font-size: 10px;
-    transition: all 0.3s ease;
-    font-weight: 500;
-  }
-
   .pagination .page-item.active .page-link {
-    background: #434afa;
-    border-color: #434afa;
-    color: white;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
+    background: #1D74F9;
+    border-color: #1D74F9;
+    color: #FFFFFF;
   }
 
-  .pagination .page-link:hover {
-    background: rgba(67, 74, 250, 0.15);
-    border-color: #434afa;
-    transform: translateY(-1px);
+  /* ── Hostinger Modals ── */
+  .proj-modal .modal-content {
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
   }
-  
-  .spin {
-    animation: spin 1s linear infinite;
+  .proj-modal .modal-header {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #FFFFFF;
+    padding: 14px 20px;
+    border-bottom: none;
   }
-  
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+  .proj-modal .modal-header.is-danger {
+    background: linear-gradient(135deg, #DC2626 0%, #E11D48 100%);
+  }
+  .proj-modal .modal-body {
+    background: #F8FAFD;
+    padding: 20px;
+  }
+  .proj-modal .modal-footer {
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    padding: 12px 20px;
+  }
+  .proj-modal .form-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 4px;
+  }
+  .proj-modal .form-control,
+  .proj-modal .form-select {
+    border-radius: 8px;
+    border-color: #CBD5E1;
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+  .proj-modal .form-control:focus,
+  .proj-modal .form-select:focus {
+    border-color: #1D74F9;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
   }
 
-  .badge-emergency {
-      background-color: #ef4444;
-      color: white;
-      font-size: 0.65rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-left: 5px;
-  }
+  .spin { animation: spin 1s linear infinite; display: inline-block; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2">
+<div class="container-fluid att-workspace">
+  <div id="alertBox"></div>
 
-  <!-- Summary Cards -->
-  <div class="summary-cards">
-      <div class="summary-card card-4">
-        <div class="summary-card-icon icon-amber">
-          <i class="bi bi-person-check fs-5 text-white"></i>
-        </div>
-        <div class="summary-card-content">
-          <div class="summary-card-label">Pending Approvals</div>
-          <div class="summary-card-value text-dark" id="stat_pending_count">0</div>
-        </div>
+  <!-- Workspace Breadcrumb & Header Bar -->
+  <div class="lms-top-bar mb-3">
+    <div class="lms-title-group">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge" style="background: rgba(29, 116, 249, 0.08); color: #1D74F9; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">SalesHub / Workforce</span>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <a href="{{ route('attendance') }}" style="color: #64748B; text-decoration: none; font-weight: 600; font-size: 12px;">Attendance</a>
+        <span style="color: #94A3B8; font-size: 12px;">/</span>
+        <span style="color: #0F172A; font-size: 12px; font-weight: 700;">Approval</span>
       </div>
+      <h2 style="font-size: 22px; font-weight: 800; margin: 0; color: #0F172A; display: flex; align-items: center; gap: 8px;">
+        <span class="lms-grad-word">Attendance</span>
+        <span>Approval</span>
+      </h2>
+      <p style="font-size: 13px; color: #64748B; margin: 3px 0 0;">Verify daily punches, adjust timings, handle leave overlaps, and post daily attendance.</p>
+    </div>
+
+    <div class="d-flex align-items-center flex-wrap gap-2">
+      <div class="lms-ws-tabs">
+        <a href="{{ route('attendance') }}" class="lms-ws-tab" style="text-decoration: none;">
+          <i class="bi bi-person-check"></i>
+          <span>Mark Attendance</span>
+        </a>
+        <a href="{{ route('attendance.approval') }}" class="lms-ws-tab active" style="text-decoration: none;">
+          <i class="bi bi-check2-circle"></i>
+          <span>Approval</span>
+        </a>
+        <a href="{{ route('attendance.unlock') }}" class="lms-ws-tab" style="text-decoration: none;">
+          <i class="bi bi-unlock"></i>
+          <span>Unlock Logs</span>
+        </a>
+      </div>
+
+      <button type="button" id="btnPostDaily" onclick="postDailyAttendance()" class="btn btn-sm text-white fw-bold d-inline-flex align-items-center gap-1" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px; height: 36px; padding: 0 15px; font-size: 12.5px; box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25); white-space: nowrap;">
+        <i class="bi bi-send-fill"></i> Post Daily Attendance
+      </button>
+    </div>
   </div>
 
-  <!-- Actions & Search -->
-  <div class="table-search mb-2">
-    <!-- Date Filter -->
-    <div class="d-flex align-items-center gap-2">
-        <input type="date" id="filterDate" class="date-filter-input" value="{{ \Carbon\Carbon::today()->toDateString() }}" title="Filter by Date" onchange="fetchAttendance(1)">
-    </div>
-
-    <div class="table-search-field mx-2">
-      <i class="bi bi-search"></i>
-      <input type="text" id="searchInput" placeholder="Search employee..." />
-    </div>
-    
-    <div class="d-flex gap-2">
-      <button class="btn btn-custom-primary btn-sm" id="btnPostDaily" onclick="postDailyAttendance()">
-        <i class="bi bi-send-fill me-1"></i> Post Daily Attendance
-      </button>
-      <button class="btn btn-outline-secondary btn-sm" onclick="resetAndRefresh()" style="font-size: 0.85rem; border-radius: 2px;" title="Reset Filters & Refresh">
-        <i class="bi bi-arrow-clockwise"></i>
-      </button>
-    </div>
-  </div>
-
-  <div class="modern-card data-table-card">
-    <div class="modern-card-body">
-      <div class="table-responsive">
-        <table class="table custom-table" id="attendanceTable">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Employee</th>
-              <th>In</th>
-              <th>Out</th>
-              <th>Status</th>
-              <th class="text-center">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td colspan="7" class="text-center py-4">
-                <i class="bi bi-arrow-repeat spin"></i> Loading data...
-              </td>
-            </tr>
-          </tbody>
-        </table>
+  <!-- Live KPI Summary Row -->
+  <div class="sm-kpi-row">
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #EFF6FF; color: #1D74F9;">
+        <i class="bi bi-people-fill"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Total Staff</div>
+        <div style="font-size: 22px; font-weight: 800; color: #0F172A; line-height: 1.2;" id="stat_total_count">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Matching active employees</div>
       </div>
     </div>
+
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #FAF5FF; color: #7C3AED;">
+        <i class="bi bi-fingerprint"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Punched In</div>
+        <div style="font-size: 22px; font-weight: 800; color: #7C3AED; line-height: 1.2;" id="stat_punched_count">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Attendance logged on date</div>
+      </div>
+    </div>
+
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #FFFBEB; color: #D97706;">
+        <i class="bi bi-hourglass-split"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Pending Approvals</div>
+        <div style="font-size: 22px; font-weight: 800; color: #D97706; line-height: 1.2;" id="stat_pending_count">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Awaiting posting</div>
+      </div>
+    </div>
+
+    <div class="sm-kpi-card">
+      <div class="sm-kpi-icon" style="background: #ECFDF5; color: #059669;">
+        <i class="bi bi-check-circle-fill"></i>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;">Approved / Posted</div>
+        <div style="font-size: 22px; font-weight: 800; color: #059669; line-height: 1.2;" id="stat_approved_count">0</div>
+        <div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">Verified for selected date</div>
+      </div>
+    </div>
   </div>
 
-  <div class="mt-2 d-flex justify-content-center">
+  <!-- Search & Control Toolbar -->
+  <div class="lms-sub-bar">
+    <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 480px;">
+      <div class="lms-table-search flex-grow-1" style="position: relative;">
+        <i class="bi bi-search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 14px;"></i>
+        <input type="text" id="searchInput" placeholder="Search by employee name or code..." autocomplete="off" style="width: 100%; height: 38px; padding-left: 38px; padding-right: 12px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; font-size: 13px; color: #1E293B; outline: none;">
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center flex-wrap gap-2">
+      <div class="d-inline-flex align-items-center gap-1">
+        <input type="date" id="filterDate" value="{{ \Carbon\Carbon::today()->toDateString() }}" title="Filter by Date" style="height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; font-size: 13px; font-weight: 600; color: #1E293B; outline: none;">
+      </div>
+      <button type="button" id="toggleFilterBtn" class="lms-btn-filter" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569; font-size: 13px; font-weight: 600; cursor: pointer;">
+        <i class="bi bi-sliders2"></i> Filters
+        <span id="filterCountBadge" style="display: none; padding: 1px 6px; font-size: 10px; border-radius: 10px; background: #1D74F9; color: #fff; font-weight: 700;">0</span>
+      </button>
+      <button type="button" id="resetFiltersBtn" onclick="resetAndRefresh()" class="btn btn-sm btn-light border" style="height: 38px; border-radius: 9px; font-size: 12px; font-weight: 600; color: #64748B; padding: 0 12px;">
+        <i class="bi bi-arrow-counterclockwise"></i> Reset
+      </button>
+      <button type="button" id="btnRefreshAttendance" onclick="fetchAttendance(1)" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" style="height: 38px; border-radius: 9px; font-weight: 600; font-size: 12px; padding: 0 12px;">
+        <i class="bi bi-arrow-clockwise"></i> Refresh
+      </button>
+    </div>
+  </div>
+
+  <!-- Collapsible Filter Drawer -->
+  <div id="filterDrawer" class="lms-filter-drawer" style="display: none; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label for="filterApprovalState" class="form-label text-muted small fw-semibold mb-1"><i class="bi bi-funnel me-1 text-primary"></i> Record Filter</label>
+        <select class="form-select form-select-sm no-nx-select" id="filterApprovalState" style="border-radius: 8px; border-color: #E2E8F0; font-size: 12.5px;">
+          <option value="all">All Records</option>
+          <option value="pending">Pending Punches</option>
+          <option value="approved">Approved Punches</option>
+          <option value="missing">No Punch / Absent</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attendance Approvals Table -->
+  <div class="lms-table-wrap">
+    <div class="table-responsive" style="max-height: calc(100vh - 320px); overflow-y: auto;">
+      <table class="table lms-table align-middle m-0" id="attendanceTable">
+        <thead>
+          <tr>
+            <th class="ps-3" style="width: 115px;">Date</th>
+            <th style="min-width: 210px;">Employee</th>
+            <th style="min-width: 145px;">Punch In</th>
+            <th style="min-width: 145px;">Punch Out</th>
+            <th style="min-width: 190px;">Status & Hours</th>
+            <th class="text-end pe-3" style="min-width: 130px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="6" class="text-center py-5 text-muted">
+              <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>Loading attendance records...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 px-1">
+    <div class="text-muted small" id="attendanceRangeInfo">Showing 0-0 of 0 entries</div>
     <div id="paginationLinks"></div>
   </div>
 </div>
 
 <!-- Edit Time Modal -->
-<div class="modal fade" id="editTimeModal" tabindex="-1">
+<div class="modal fade proj-modal" id="editTimeModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-sm">
-    <div class="modal-content border-0">
-      <div class="modal-header bg-primary text-white p-2">
-        <h6 class="modal-title ms-2">Edit Punch Times</h6>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold mb-0"><i class="bi bi-clock-history me-2"></i>Edit Punch Times</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form id="editTimeForm">
         @csrf
         <input type="hidden" id="edit_attendance_id">
-        <div class="modal-body p-3">
+        <div class="modal-body">
           <div class="mb-3">
-            <label class="form-label small fw-bold">Punch In Time</label>
-            <input type="time" class="form-control form-control-sm" name="in_time" id="edit_in_time" required>
+            <label class="form-label">Punch In Time <span class="text-danger">*</span></label>
+            <input type="time" class="form-control" name="in_time" id="edit_in_time" required>
           </div>
           <div class="mb-3">
-            <label class="small fw-bold">Punch Out Time</label>
-            <input type="time" class="form-control form-control-sm" name="out_time" id="edit_out_time">
+            <label class="form-label">Punch Out Time</label>
+            <input type="time" class="form-control" name="out_time" id="edit_out_time">
           </div>
           <div class="mb-3">
-            <label class="form-label small fw-bold">Force Status (Override)</label>
-            <select class="form-select form-select-sm" name="force_status" id="edit_force_status">
-                <option value="">-- Auto Calculate --</option>
-                <option value="present">Present</option>
-                <option value="absent">Absent</option>
-                <option value="halfday">Half Day</option>
+            <label class="form-label">Force Status (Override)</label>
+            <select class="form-select no-nx-select" name="force_status" id="edit_force_status">
+              <option value="">-- Auto Calculate --</option>
+              <option value="present">Present</option>
+              <option value="absent">Absent</option>
+              <option value="halfday">Half Day</option>
             </select>
           </div>
-          <div class="mb-1">
-            <label class="form-label small fw-bold text-danger">Reason for Change <span class="text-danger">*</span></label>
-            <textarea class="form-control form-control-sm" name="reason" id="edit_reason" rows="2" required placeholder="e.g. Forgot to punch in..."></textarea>
-            <small class="text-muted" style="font-size: 0.65rem;">Minimum 5 characters required.</small>
+          <div class="mb-0">
+            <label class="form-label">Reason for Change <span class="text-danger">*</span></label>
+            <textarea class="form-control" name="reason" id="edit_reason" rows="2" required placeholder="e.g. Forgot to punch in..."></textarea>
+            <small class="text-muted" style="font-size: 11px;">Minimum 5 characters required.</small>
           </div>
         </div>
-        <div class="modal-footer p-2 d-flex justify-content-center border-0">
-          <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-sm btn-primary px-3">Update & Log</button>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal" style="border-radius: 8px; font-weight: 600;">Cancel</button>
+          <button type="submit" class="btn btn-sm text-white fw-bold px-3" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px;">Update & Log</button>
         </div>
       </form>
     </div>
@@ -406,106 +399,105 @@
 </div>
 
 <!-- Quick Leave Modal -->
-<div class="modal fade" id="quickLeaveModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered modal-sm">
-    <div class="modal-content border-0">
-      <div class="modal-header bg-info text-white p-2">
-        <h6 class="modal-title ms-2">Convert Absence to Leave</h6>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+<div class="modal fade proj-modal" id="quickLeaveModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold mb-0"><i class="bi bi-calendar-plus me-2"></i>Convert Absence to Leave</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form id="quickLeaveForm">
         @csrf
         <input type="hidden" id="ql_user_id" name="user_id">
-        <div class="modal-body p-3">
+        <input type="hidden" id="ql_sl_start" name="start_time">
+        <input type="hidden" id="ql_sl_end" name="end_time">
+        <div class="modal-body">
           <div class="mb-3">
-            <label class="form-label small fw-bold">Select Leave Type</label>
-            <select class="form-select form-select-sm" name="leave_type_id" id="ql_leave_type" required onchange="toggleQuickLeaveCategory()">
-                <option value="">Loading balances...</option>
+            <label class="form-label">Select Leave Type <span class="text-danger">*</span></label>
+            <select class="form-select no-nx-select" name="leave_type_id" id="ql_leave_type" required onchange="toggleQuickLeaveCategory()">
+              <option value="">Loading balances...</option>
             </select>
           </div>
-          
+
           <div class="mb-3" id="ql_category_container" style="display:none;">
-            <label class="form-label small fw-bold">Leave Category</label>
+            <label class="form-label">Leave Category</label>
             <div class="d-flex gap-3">
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" name="leave_category" id="ql_cat_full" value="full" checked onchange="togglePartialDayFields()">
-                    <label class="form-check-label small" for="ql_cat_full">Full Day</label>
-                </div>
-                <div class="form-check" id="ql_hd_option">
-                    <input class="form-check-input" type="radio" name="leave_category" id="ql_cat_half" value="half" onchange="togglePartialDayFields()">
-                    <label class="form-check-label small" for="ql_cat_half">Half Day</label>
-                </div>
-                <div class="form-check" id="ql_sl_option">
-                    <input class="form-check-input" type="radio" name="leave_category" id="ql_cat_short" value="short" onchange="togglePartialDayFields()">
-                    <label class="form-check-label small" for="ql_cat_short">Short Leave</label>
-                </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="leave_category" id="ql_cat_full" value="full" checked onchange="togglePartialDayFields()">
+                <label class="form-check-label small fw-semibold" for="ql_cat_full">Full Day</label>
+              </div>
+              <div class="form-check" id="ql_hd_option">
+                <input class="form-check-input" type="radio" name="leave_category" id="ql_cat_half" value="half" onchange="togglePartialDayFields()">
+                <label class="form-check-label small fw-semibold" for="ql_cat_half">Half Day</label>
+              </div>
+              <div class="form-check" id="ql_sl_option">
+                <input class="form-check-input" type="radio" name="leave_category" id="ql_cat_short" value="short" onchange="togglePartialDayFields()">
+                <label class="form-check-label small fw-semibold" for="ql_cat_short">Short Leave</label>
+              </div>
             </div>
           </div>
 
           <div id="ql_hd_fields" style="display:none;" class="mb-3">
-            <label class="form-label small fw-bold">Half Day Period</label>
-            <select class="form-select form-select-sm" name="half_day_period">
-                <option value="pre_lunch">Pre-Lunch</option>
-                <option value="post_lunch">Post-Lunch</option>
+            <label class="form-label">Half Day Period</label>
+            <select class="form-select no-nx-select" name="half_day_period">
+              <option value="pre_lunch">Pre-Lunch</option>
+              <option value="post_lunch">Post-Lunch</option>
             </select>
           </div>
 
           <div id="ql_sl_fields" style="display:none;" class="mb-3">
-            <span class="small text-muted"><i class="bi bi-info-circle"></i> A standard short leave allowance will be applied automatically.</span>
+            <span class="small text-muted"><i class="bi bi-info-circle me-1"></i> A standard short leave allowance will be applied automatically.</span>
           </div>
 
-          <div class="mb-1">
-            <label class="form-label small fw-bold">Reason/Remarks <span class="text-danger">*</span></label>
-            <textarea class="form-control form-control-sm" name="reason" id="ql_reason" rows="2" required placeholder="Reason for adjusting absence..."></textarea>
+          <div class="mb-0">
+            <label class="form-label">Reason / Remarks <span class="text-danger">*</span></label>
+            <textarea class="form-control" name="reason" id="ql_reason" rows="2" required placeholder="Reason for adjusting absence..."></textarea>
           </div>
         </div>
-        <div class="modal-footer p-2 d-flex justify-content-center border-0">
-          <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-sm btn-info text-white px-3">Apply & Approve</button>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal" style="border-radius: 8px; font-weight: 600;">Cancel</button>
+          <button type="submit" class="btn btn-sm text-white fw-bold px-3" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px;">Apply & Approve</button>
         </div>
       </form>
     </div>
   </div>
 </div>
 
-<div class="table-range-meta" id="attendanceRangeInfo" style="font-size:0.75rem; color:#6b7280; padding: 0.5rem 1rem;">Showing 0-0 of 0 entries</div>
-</div>
-
 <!-- Manual Attendance Modal -->
-<div class="modal fade" id="manualAttendanceModal" tabindex="-1">
+<div class="modal fade proj-modal" id="manualAttendanceModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-sm">
-    <div class="modal-content border-0">
-      <div class="modal-header bg-dark text-white p-2">
-        <h6 class="modal-title ms-2">Mark Manual Attendance</h6>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold mb-0"><i class="bi bi-plus-circle me-2"></i>Mark Manual Attendance</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form id="manualAttendanceForm">
         @csrf
         <input type="hidden" id="ma_user_id" name="user_id">
-        <div class="modal-body p-3">
+        <div class="modal-body">
           <div class="mb-3">
-            <label class="form-label small fw-bold">Punch In Time <span class="text-danger">*</span></label>
-            <input type="time" class="form-control form-control-sm" name="in_time" id="ma_in_time" required>
+            <label class="form-label">Punch In Time <span class="text-danger">*</span></label>
+            <input type="time" class="form-control" name="in_time" id="ma_in_time" required>
           </div>
           <div class="mb-3">
-            <label class="small fw-bold">Punch Out Time</label>
-            <input type="time" class="form-control form-control-sm" name="out_time" id="ma_out_time">
+            <label class="form-label">Punch Out Time</label>
+            <input type="time" class="form-control" name="out_time" id="ma_out_time">
           </div>
           <div class="mb-3">
-            <label class="form-label small fw-bold">Movement Type</label>
-            <select class="form-select form-select-sm" name="movement_type" id="ma_movement_type">
-                <option value="office">Office</option>
-                <option value="field">Field</option>
-                <option value="wfh">WFH</option>
+            <label class="form-label">Movement Type</label>
+            <select class="form-select no-nx-select" name="movement_type" id="ma_movement_type">
+              <option value="office">Office</option>
+              <option value="field">Field</option>
+              <option value="wfh">WFH</option>
             </select>
           </div>
-          <div class="alert alert-warning p-2 mb-0" style="font-size: 0.65rem;">
+          <div class="alert alert-warning p-2 mb-0 border-0" style="font-size: 11.5px; border-radius: 8px;">
             <i class="bi bi-info-circle-fill me-1"></i> Marking attendance will automatically approve the record.
           </div>
         </div>
-        <div class="modal-footer p-2 d-flex justify-content-center border-0">
-          <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-sm btn-dark px-3">Mark Present</button>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal" style="border-radius: 8px; font-weight: 600;">Cancel</button>
+          <button type="submit" class="btn btn-sm text-white fw-bold px-3" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px;">Mark Present</button>
         </div>
       </form>
     </div>
@@ -513,55 +505,94 @@
 </div>
 
 <!-- Reject Attendance Modal -->
-<div class="modal fade" id="rejectAttendanceModal" tabindex="-1">
+<div class="modal fade proj-modal" id="rejectAttendanceModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-sm">
-    <div class="modal-content border-0">
-      <div class="modal-header bg-danger text-white p-2">
-        <h6 class="modal-title ms-2">Reject Attendance</h6>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+    <div class="modal-content">
+      <div class="modal-header is-danger">
+        <h6 class="modal-title fw-bold mb-0"><i class="bi bi-x-circle me-2"></i>Reject Attendance</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form id="rejectAttendanceForm">
         @csrf
         <input type="hidden" id="reject_attendance_id">
-        <div class="modal-body p-3">
-          <div class="mb-3">
-            <label class="form-label small fw-bold">Reason for Rejection</label>
-            <textarea class="form-control form-control-sm" name="reason" id="reject_reason_text" rows="3" required placeholder="Enter reason..."></textarea>
+        <div class="modal-body">
+          <div class="mb-0">
+            <label class="form-label">Reason for Rejection <span class="text-danger">*</span></label>
+            <textarea class="form-control" name="reason" id="reject_reason_text" rows="3" required placeholder="Enter reason..."></textarea>
           </div>
         </div>
-        <div class="modal-footer p-2 d-flex justify-content-center border-0">
-          <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-sm btn-danger px-3">Reject</button>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal" style="border-radius: 8px; font-weight: 600;">Cancel</button>
+          <button type="submit" class="btn btn-sm btn-danger fw-bold px-3" style="border-radius: 8px;">Reject</button>
         </div>
       </form>
     </div>
   </div>
 </div>
-
 @endsection
 
 @push('scripts')
 <script>
-$(document).ready(function() {
+function escapeHtml(text) {
+    if (text === null || text === undefined) return '';
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
 
+function getInitials(name) {
+    if (!name) return 'E';
+    const parts = name.trim().split(/\s+/);
+    return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+}
+
+function showAlert(type, message) {
+    const alertType = type === 'error' ? 'danger' : type;
+    const icon = alertType === 'success' ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill';
+    $('#alertBox').html(`
+        <div class="alert alert-${alertType} alert-dismissible fade show border-0 shadow-sm mb-3" role="alert" style="border-radius: 10px; font-size: 13px;">
+            <i class="bi ${icon} me-2"></i>${escapeHtml(message)}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    `);
+    setTimeout(() => { $('#alertBox .alert').alert('close'); }, 5000);
+}
+
+function updateFilterBadge() {
+    let count = 0;
+    if ($('#filterApprovalState').val() !== 'all') count++;
+    if (count > 0) {
+        $('#filterCountBadge').text(count).show();
+    } else {
+        $('#filterCountBadge').hide();
+    }
+}
+
+$(document).ready(function() {
     let currentPage = 1;
+
+    $('#toggleFilterBtn').on('click', function() {
+        $('#filterDrawer').slideToggle(200);
+    });
+
+    $('#filterApprovalState').on('change', function() {
+        updateFilterBadge();
+        fetchAttendance(1);
+    });
 
     window.fetchAttendance = function(page = 1) {
         currentPage = page;
-        let searchTerm = $('#searchInput').val();
-        let dateFilter = $('#filterDate').val();
-        
-        // Disable bulk btn
-        $('#checkAll').prop('checked', false);
-        $('#selectedCount').text(0);
-        $('#btnBulkApprove').hide(); 
-        // toggleBulkButton(); // Remove this as we manually hid it above for immediate effect
+        const searchTerm = $('#searchInput').val();
+        const dateFilter = $('#filterDate').val();
+        const approvalFilter = $('#filterApprovalState').val() || 'all';
 
-        // Show loading state
         $('#attendanceTable tbody').html(`
            <tr>
-               <td colspan="7" class="text-center py-4 text-muted">
-                   <i class="bi bi-arrow-repeat spin" style="font-size: 1.2rem;"></i> Loading records...
+               <td colspan="6" class="text-center py-5 text-muted">
+                   <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div> Loading attendance records...
                </td>
            </tr>
         `);
@@ -569,203 +600,204 @@ $(document).ready(function() {
         $.ajax({
             url: "{{ route('attendance.approval.fetch') }}",
             type: 'GET',
-            data: { 
-                page: page, 
+            data: {
+                page: page,
                 search: searchTerm,
-                date: dateFilter
+                date: dateFilter,
+                approval_filter: approvalFilter
             },
             success: function(response) {
-                let rows = '';
-                let data = response.data;
+                const data = response.data || [];
+                $('#stat_total_count').text(response.total || 0);
+                $('#stat_punched_count').text(response.punched_count || 0);
                 $('#stat_pending_count').text(response.pending_count || 0);
+                $('#stat_approved_count').text(response.approved_count || 0);
+                $('#attendanceRangeInfo').text(`Showing ${response.from || 0}-${response.to || 0} of ${response.total || 0} entries`);
+
                 if (response.is_locked_for_date) {
-                    $('#attendanceTable tbody').html(`<tr><td colspan="7" class="text-center py-4 text-danger fw-bold"><i class="bi bi-lock-fill"></i> Data is locked for today</td></tr>`);
+                    $('#btnPostDaily').prop('disabled', true).css('opacity', 0.65);
+                    $('#attendanceTable tbody').html(`
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2" style="width: 48px; height: 48px; background: #FEF2F2; color: #DC2626; font-size: 20px;">
+                                    <i class="bi bi-lock-fill"></i>
+                                </div>
+                                <div class="fw-bold text-danger">Attendance is locked for this date</div>
+                                <div class="text-muted small mb-2">Posted daily attendance must be unlocked before modifications can be made.</div>
+                                <a href="{{ route('attendance.unlock') }}" class="btn btn-sm btn-outline-danger" style="border-radius: 8px; font-weight: 600;">
+                                    <i class="bi bi-unlock me-1"></i> Go to Unlock Attendance
+                                </a>
+                            </td>
+                        </tr>
+                    `);
                     $('#paginationLinks').empty();
                     return;
                 }
 
+                $('#btnPostDaily').prop('disabled', false).css('opacity', 1);
+
+                let rows = '';
                 if (data.length > 0) {
                     data.forEach(function(item) {
-                        let emergencyBadge = item.is_emergency ? '<span class="badge-emergency">Provisional</span>' : '';
-                        let wfhBadge = item.is_wfh ? '<span class="badge bg-secondary text-white ms-1" style="font-size: 0.6rem; vertical-align: middle;">WFH</span>' : '';
-                        
-                        // Helper for badges
-                        let getBadge = (type) => {
+                        const emergencyBadge = item.is_emergency ? '<span class="soft-pill is-danger ms-1" style="font-size: 10px; padding: 1px 6px;">Provisional</span>' : '';
+                        const wfhBadge = item.is_wfh ? '<span class="soft-pill is-muted ms-1" style="font-size: 10px; padding: 1px 6px;">WFH</span>' : '';
+
+                        const getMovementBadge = (type) => {
                             if (!type) return '';
-                            let cls = (type === 'field') ? 'bg-info' : 'bg-primary';
-                            return `<span class="badge ${cls} me-1" style="font-size: 0.6rem; text-transform: capitalize;">${type}</span>`;
+                            const cls = (type === 'field') ? 'is-info' : 'is-primary';
+                            return `<span class="soft-pill ${cls} me-1" style="font-size: 10px; padding: 2px 6px;">${escapeHtml(type)}</span>`;
                         };
 
-                        let inEntry = `${getBadge(item.in_type)} ${item.in_time}`;
-                        let outEntry = `${getBadge(item.out_type)} ${item.out_time}`;
-
-                        // Determine Status Badge based on Calculated Status
-                        let statusBadge = '';
-                        let actions = '';
-                        let checkbox = '';
-                        let rowClass = '';
+                        const inEntry = `${getMovementBadge(item.in_type)} <span class="fw-semibold text-dark">${escapeHtml(item.in_time)}</span>`;
+                        const outEntry = `${getMovementBadge(item.out_type)} <span class="fw-semibold text-dark">${escapeHtml(item.out_time)}</span>`;
 
                         const statusColors = {
-                            'present': 'bg-success',
-                            'present with sl': 'bg-success',
-                            'present with hd': 'bg-success',
-                            'present (partial leave)': 'bg-success',
-                            'halfday': 'bg-primary text-white',
-                            'absent by less hr': 'bg-danger-soft text-danger border-danger',
-                            'absent': 'bg-danger-soft text-danger border-danger',
-                            'weekly off': 'bg-info text-white',
-                            'holiday': 'bg-info text-white',
-                            'leave': 'bg-info text-white',
-                            'short leave': 'bg-info text-white',
-                            'restricted holiday': 'bg-info text-white',
-                            'weekly off working': 'bg-success',
-                            'holiday working': 'bg-success'
+                            'present': 'is-success',
+                            'present with sl': 'is-success',
+                            'present with hd': 'is-success',
+                            'present (partial leave)': 'is-success',
+                            'halfday': 'is-primary',
+                            'absent by less hr': 'is-danger',
+                            'absent': 'is-danger',
+                            'weekly off': 'is-info',
+                            'holiday': 'is-info',
+                            'leave': 'is-info',
+                            'short leave': 'is-info',
+                            'restricted holiday': 'is-info',
+                            'weekly off working': 'is-success',
+                            'holiday working': 'is-success',
+                            'on leave': 'is-info',
+                            'pending leave': 'is-warning'
                         };
 
-                        let bgColor = statusColors[item.status.toLowerCase()] || 'bg-secondary';
-                        statusBadge = `<span class="badge ${bgColor}" style="font-size: 0.7rem; text-transform: capitalize;">${item.status}</span>`;
-                        
+                        const statusLower = (item.status || 'na').toLowerCase();
+                        const pillCls = statusColors[statusLower] || 'is-muted';
+                        let statusBadge = `<span class="soft-pill ${pillCls}">${escapeHtml(item.status || 'NA')}</span>`;
+
                         if (item.hours > 0) {
-                            statusBadge += `<br><small class="text-muted fw-bold" style="font-size:0.65rem;">⏱️ ${item.hours} hrs</small>`;
+                            statusBadge += `<div class="text-muted fw-bold mt-1" style="font-size: 11px;"><i class="bi bi-clock me-1"></i>${item.hours} hrs</div>`;
                         }
 
-                        // Add Overlap Warning
                         if (item.leave_details) {
-                            statusBadge += `<br><small class="text-danger fw-bold" style="font-size:0.6rem;">⚠️ ${item.leave_details}</small>`;
+                            statusBadge += `<div class="text-danger fw-semibold mt-1" style="font-size: 11px;"><i class="bi bi-exclamation-triangle-fill me-1"></i>${escapeHtml(item.leave_details)}</div>`;
                             if (item.leave_id) {
-                                statusBadge += ` <button class="btn btn-xs btn-outline-danger p-0 px-1 ms-1" style="font-size: 0.55rem;" onclick="processEarlyReturn(${item.leave_id})" title="Curtail Leave & Mark as Early Return">Early Return</button>`;
+                                statusBadge += `<button type="button" class="btn btn-xs btn-outline-danger mt-1 py-0 px-2" style="font-size: 10.5px; border-radius: 6px; font-weight: 600;" onclick="processEarlyReturn(${item.leave_id})" title="Curtail Leave & Mark as Early Return">Early Return</button>`;
                             }
                         }
 
-                        // Add Adjusted Info
                         if (item.is_edited) {
-                            let logTitle = item.edit_history.map(h => `${h.at}: ${h.reason} (by ${h.by})`).join('\n');
-                            statusBadge += `<br><span class="text-primary" style="cursor:help; font-size:0.7rem;" title="${logTitle}"><i class="bi bi-info-circle-fill"></i> Adjusted</span>`;
+                            const logTitle = (item.edit_history || []).map(h => `${h.at}: ${h.reason} (by ${h.by})`).join('\n');
+                            statusBadge += `<div class="mt-1"><span class="text-primary fw-semibold" style="cursor: help; font-size: 11px;" title="${escapeHtml(logTitle)}"><i class="bi bi-info-circle-fill me-1"></i>Adjusted</span></div>`;
                         }
 
-                        // Always allow editing times if attendance exists
+                        let actions = '';
                         if (item.id) {
-                            actions = `
-                                <button class="btn-action text-primary ms-1" title="Edit Times" onclick="editTimes(${item.id}, '${item.in_time_raw}', '${item.out_time_raw}', '${item.computed_status || ''}', ${item.is_overridden ? 'true' : 'false'})">
+                            actions += `
+                                <button type="button" class="proj-act-btn is-edit" title="Edit Times" onclick="editTimes(${item.id}, '${escapeHtml(item.in_time_raw)}', '${escapeHtml(item.out_time_raw)}', '${escapeHtml(item.computed_status || '')}', ${item.is_overridden ? 'true' : 'false'})">
                                     <i class="bi bi-pencil"></i>
                                 </button>
-                                <button class="btn-action text-danger ms-1" title="Void Attendance (Make Absent)" onclick="voidAttendance(${item.id})">
+                            `;
+                            if (item.is_overridden) {
+                                actions += `
+                                    <button type="button" class="proj-act-btn is-warn" title="Recalculate (Clear Override)" onclick="recalculateAttendance(${item.id})">
+                                        <i class="bi bi-arrow-repeat"></i>
+                                    </button>
+                                `;
+                            }
+                            actions += `
+                                <button type="button" class="proj-act-btn is-delete" title="Void Attendance (Make Absent)" onclick="voidAttendance(${item.id})">
                                     <i class="bi bi-trash"></i>
                                 </button>
                             `;
-                            
-                            // Add a small indicator for approval status
+
                             if (item.is_approved == 1) {
-                                actions += `<i class="bi bi-check-circle-fill text-success ms-1" title="Approved"></i>`;
+                                actions += `<span class="ms-1 text-success" title="Approved" style="font-size: 15px;"><i class="bi bi-check-circle-fill"></i></span>`;
                             } else if (item.is_approved == 2) {
-                                actions += `<i class="bi bi-x-circle-fill text-danger ms-1" title="Rejected"></i>`;
+                                actions += `<span class="ms-1 text-danger" title="Rejected" style="font-size: 15px;"><i class="bi bi-x-circle-fill"></i></span>`;
                             }
-                        } else {
-                            // No attendance yet, allow manual punch
-                            actions = `
-                                <button class="btn-action text-dark ms-1" title="Manual Punch In" onclick="openManualAttendance(${item.user_id}, '${item.shift_in}', '${item.shift_out}')">
+                        } else if (item.user_id) {
+                            actions += `
+                                <button type="button" class="proj-act-btn is-manual" title="Manual Punch In" onclick="openManualAttendance(${item.user_id}, '${escapeHtml(item.shift_in || '')}', '${escapeHtml(item.shift_out || '')}')">
                                     <i class="bi bi-plus-circle"></i>
                                 </button>
                             `;
                         }
 
-                        const isAlreadyPresent = item.status.toLowerCase().includes('present');
+                        const isAlreadyPresent = statusLower.includes('present');
                         const hasLeave = item.leave_details !== null && item.leave_details !== '';
+                        let rowClass = '';
 
-                        if ((item.status.toLowerCase() === 'absent' || item.status.toLowerCase() === 'absent by less hr' || item.status.toLowerCase() === 'halfday' || item.status.toLowerCase() === 'na' || item.is_early_out) && !hasLeave && !isAlreadyPresent) {
+                        if (item.user_id && (statusLower === 'absent' || statusLower === 'absent by less hr' || statusLower === 'halfday' || statusLower === 'na' || item.is_early_out) && !hasLeave && !isAlreadyPresent) {
                             let slParams = `${item.user_id}`;
                             if (item.is_early_out) {
-                                slParams = `${item.user_id}, true, '${item.suggested_sl_start}', '${item.suggested_sl_end}'`;
+                                slParams = `${item.user_id}, true, '${escapeHtml(item.suggested_sl_start)}', '${escapeHtml(item.suggested_sl_end)}'`;
                             }
-                            statusBadge += `<br><button class="btn btn-xs btn-outline-info p-0 px-1 mt-1" style="font-size: 0.55rem;" onclick="openQuickLeave(${slParams})" title="Apply leave for this employee">Apply Leave</button>`;
-                            
-                            if (item.status.toLowerCase() === 'absent' || item.status.toLowerCase() === 'absent by less hr') {
-                                rowClass = 'bg-light-red';
+                            statusBadge += `<div class="mt-1"><button type="button" class="btn btn-xs btn-outline-primary py-0 px-2" style="font-size: 10.5px; border-radius: 6px; font-weight: 600;" onclick="openQuickLeave(${slParams})" title="Apply leave for this employee"><i class="bi bi-calendar-plus me-1"></i>Apply Leave</button></div>`;
+
+                            if (statusLower === 'absent' || statusLower === 'absent by less hr') {
+                                rowClass = 'row-absent-soft';
                             }
                         }
 
                         rows += `
                             <tr class="${rowClass}">
-                                <td style="font-size: 0.7rem;">${item.date}</td>
+                                <td class="ps-3"><span style="font-size: 12px; font-weight: 600; color: #475569;">${escapeHtml(item.date)}</span></td>
                                 <td>
-                                    <div class="d-flex flex-column">
-                                        <span class="fw-bold">${item.user_name}</span>
-                                        <div>${emergencyBadge} ${wfhBadge}</div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="emp-avatar">${getInitials(item.user_name)}</span>
+                                        <div>
+                                            <div class="fw-bold text-dark" style="font-size: 13px;">${escapeHtml(item.user_name)} ${emergencyBadge} ${wfhBadge}</div>
+                                            <div class="text-muted" style="font-size: 11px;">${escapeHtml(item.emp_id || '-')}</div>
+                                        </div>
                                     </div>
                                 </td>
                                 <td>${inEntry}</td>
                                 <td>${outEntry}</td>
                                 <td>${statusBadge}</td>
-                                <td class="text-center">${actions}</td>
+                                <td class="text-end pe-3">
+                                    <div class="d-inline-flex align-items-center gap-1">${actions || '-'}</div>
+                                </td>
                             </tr>
                         `;
                     });
                 } else {
-                    rows = `<tr><td colspan="7" class="text-center py-4 text-muted">No pending approvals found</td></tr>`;
+                    rows = `<tr><td colspan="6" class="text-center py-5 text-muted">No attendance records found matching your criteria.</td></tr>`;
                 }
-                
+
                 $('#attendanceTable tbody').html(rows);
-                
-                // Render Pagination
-                let links = '';
+
                 if (response.links) {
-                  let linkHtml = '';
-                  response.links.forEach(link => {
-                    if (link.url) {
-                         let activeClass = link.active ? 'active' : '';
-                         // Replace HTML entities for better rendering
-                         let label = String(link.label).replace('&laquo;', '«').replace('&raquo;', '»');
-                         linkHtml += `<li class="page-item ${activeClass}"><a class="page-link" href="#" onclick="event.preventDefault(); fetchAttendance(${link.url.split('page=')[1]})">${label}</a></li>`;
-                    } else {
-                         let label = String(link.label).replace('&laquo;', '«').replace('&raquo;', '»');
-                         linkHtml += `<li class="page-item disabled"><span class="page-link">${label}</span></li>`;
-                    }
-                  });
-                  $('#paginationLinks').html(`<ul class="pagination pagination-sm">${linkHtml}</ul>`);
+                    let linkHtml = '';
+                    response.links.forEach(link => {
+                        const label = String(link.label).replace('&laquo;', '«').replace('&raquo;', '»');
+                        if (link.url) {
+                            const activeClass = link.active ? 'active' : '';
+                            const targetPage = link.url.split('page=')[1];
+                            linkHtml += `<li class="page-item ${activeClass}"><a class="page-link" href="#" onclick="event.preventDefault(); fetchAttendance(${targetPage})">${label}</a></li>`;
+                        } else {
+                            linkHtml += `<li class="page-item disabled"><span class="page-link">${label}</span></li>`;
+                        }
+                    });
+                    $('#paginationLinks').html(`<ul class="pagination pagination-sm mb-0">${linkHtml}</ul>`);
                 }
             },
-            error: function(xhr) {
-                console.error('Error fetching data', xhr);
-                $('#attendanceTable tbody').html(`<tr><td colspan="7" class="text-center py-4 text-danger">Error loading data</td></tr>`);
+            error: function() {
+                $('#attendanceTable tbody').html(`<tr><td colspan="6" class="text-center py-5 text-danger">Error loading attendance records.</td></tr>`);
             }
         });
     }
 
-    // CHECKBOX LOGIC
-    $('#checkAll').on('change', function() {
-        $('.row-checkbox').prop('checked', $(this).prop('checked'));
-        toggleBulkButton();
-    });
-
-    $(document).on('change', '.row-checkbox', function() {
-        toggleBulkButton();
-        // Update header checkbox
-        let allChecked = $('.row-checkbox').length === $('.row-checkbox:checked').length;
-        $('#checkAll').prop('checked', allChecked);
-    });
-
-    function toggleBulkButton() {
-        let count = $('.row-checkbox:checked').length;
-        $('#selectedCount').text(count);
-        if (count > 0) {
-            $('#btnBulkApprove').fadeIn(200);
-        } else {
-            $('#btnBulkApprove').fadeOut(200);
-        }
-    }
-
-    // Edit Times Modal Helper
     window.editTimes = function(id, inRaw, outRaw, computedStatus, isOverridden) {
         $('#edit_attendance_id').val(id);
         $('#edit_in_time').val(inRaw);
         $('#edit_out_time').val(outRaw);
-        
+
         if (isOverridden && computedStatus) {
             $('#edit_force_status').val(computedStatus.toLowerCase());
         } else {
             $('#edit_force_status').val('');
         }
-        
+
         $('#edit_reason').val('');
         $('#editTimeModal').modal('show');
     }
@@ -778,23 +810,23 @@ $(document).ready(function() {
             data: { _token: '{{ csrf_token() }}' },
             success: function(response) {
                 if (response.success) {
+                    showAlert('success', response.message || 'Recalculated successfully.');
                     fetchAttendance(currentPage);
                 } else {
-                    alert('Error: ' + response.message);
+                    showAlert('error', response.message);
                 }
             },
-            error: function(xhr) {
-                alert('Error recalculating attendance.');
+            error: function() {
+                showAlert('error', 'Error recalculating attendance.');
             }
         });
     }
 
-    // Submit Time Edit
     $('#editTimeForm').submit(function(e) {
         e.preventDefault();
-        let id = $('#edit_attendance_id').val();
-        let submitBtn = $(this).find('button[type="submit"]');
-        let originalText = submitBtn.text();
+        const id = $('#edit_attendance_id').val();
+        const submitBtn = $(this).find('button[type="submit"]');
+        const originalText = submitBtn.text();
 
         submitBtn.text('Updating...').prop('disabled', true);
 
@@ -806,6 +838,7 @@ $(document).ready(function() {
                 submitBtn.text(originalText).prop('disabled', false);
                 if (response.success) {
                     $('#editTimeModal').modal('hide');
+                    showAlert('success', response.message || 'Attendance times updated.');
                     fetchAttendance(currentPage);
                 } else {
                     alert('Error: ' + response.message);
@@ -814,9 +847,7 @@ $(document).ready(function() {
             error: function(xhr) {
                 submitBtn.text(originalText).prop('disabled', false);
                 let msg = 'Error updating times';
-                if (xhr.responseJSON && xhr.responseJSON.message) {
-                    msg = xhr.responseJSON.message;
-                }
+                if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
                 alert(msg);
             }
         });
@@ -828,24 +859,23 @@ $(document).ready(function() {
         $.ajax({
             url: "/leave/" + leaveId + "/curtail",
             type: 'POST',
-            data: { 
+            data: {
                 _token: '{{ csrf_token() }}',
                 is_early_return: 1,
-                resume_date: $('#filterDate').val() // The date they actually punched in
+                resume_date: $('#filterDate').val()
             },
             success: function(response) {
                 if (response.success) {
+                    showAlert('success', response.message || 'Leave curtailed for early return.');
                     fetchAttendance(currentPage);
                 } else {
-                    alert('Error: ' + response.message);
+                    showAlert('error', response.message);
                 }
             },
             error: function(xhr) {
                 let msg = 'Error processing early return';
-                if (xhr.responseJSON && xhr.responseJSON.message) {
-                    msg = xhr.responseJSON.message;
-                }
-                alert(msg);
+                if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                showAlert('error', msg);
             }
         });
     }
@@ -855,14 +885,12 @@ $(document).ready(function() {
         $('#ql_reason').val(isEarlyOut ? 'Short leave for early departure' : '');
         $('#ql_sl_start').val(slStart);
         $('#ql_sl_end').val(slEnd);
-        
+
         $('#ql_leave_type').html('<option value="">Loading balances...</option>');
         $('#ql_category_container, #ql_hd_fields, #ql_sl_fields').hide();
         $('#ql_cat_full').prop('checked', true);
-        
+
         if (isEarlyOut) {
-            // We can't automatically select SL yet because balances haven't loaded,
-            // but we can set the radio button for when the type is selected.
             $('#ql_cat_short').prop('checked', true);
         }
 
@@ -872,17 +900,17 @@ $(document).ready(function() {
             if (res.success) {
                 let options = '<option value="">-- Select Type --</option>';
                 res.balances.forEach(b => {
-                    let disabled = b.remaining <= 0 ? 'disabled' : '';
-                    options += `<option value="${b.type_id}" ${disabled} 
-                        data-is-sl="${b.is_sl ? 1 : 0}" 
+                    const disabled = b.remaining <= 0 ? 'disabled' : '';
+                    options += `<option value="${b.type_id}" ${disabled}
+                        data-is-sl="${b.is_sl ? 1 : 0}"
                         data-allow-hd="${b.allow_hd ? 1 : 0}"
                         data-rem="${b.remaining}">
-                        ${b.type_name} (${b.remaining} days left)
+                        ${escapeHtml(b.type_name)} (${b.remaining} days left)
                     </option>`;
                 });
                 $('#ql_leave_type').html(options);
             } else {
-                alert('Error loading balances');
+                showAlert('error', 'Error loading leave balances');
             }
         });
     }
@@ -891,26 +919,21 @@ $(document).ready(function() {
         const selected = $('#ql_leave_type option:selected');
         const isSl = selected.data('is-sl') == 1;
         const allowHd = selected.data('allow-hd') == 1;
-        
+
         if (selected.val()) {
             $('#ql_category_container').show();
             if (isSl) {
                 $('#ql_sl_option').show();
                 $('#ql_cat_short').prop('checked', true);
-                $('#ql_cat_full').parent().hide(); // Hide full day option
+                $('#ql_cat_full').parent().hide();
             } else {
                 $('#ql_sl_option').hide();
-                $('#ql_cat_full').parent().show(); // Ensure full day option is visible
+                $('#ql_cat_full').parent().show();
             }
-            
-            if (allowHd) {
-                $('#ql_hd_option').show();
-            } else {
-                $('#ql_hd_option').hide();
-            }
-            
-            // If currently selected category is hidden, reset to full
-            if ((isSl === false && $('#ql_cat_short').is(':checked')) || (allowHd === false && $('#ql_cat_half').is(':checked'))) {
+
+            $('#ql_hd_option').toggle(allowHd);
+
+            if ((!isSl && $('#ql_cat_short').is(':checked')) || (!allowHd && $('#ql_cat_half').is(':checked'))) {
                 $('#ql_cat_full').prop('checked', true);
             }
         } else {
@@ -923,8 +946,6 @@ $(document).ready(function() {
         const cat = $('input[name="leave_category"]:checked').val();
         $('#ql_hd_fields').toggle(cat === 'half');
         $('#ql_sl_fields').toggle(cat === 'short');
-        
-
     }
 
     $('#quickLeaveForm').submit(function(e) {
@@ -932,8 +953,8 @@ $(document).ready(function() {
         const date = $('#filterDate').val();
         if (!date) return alert('Select date first.');
 
-        let submitBtn = $(this).find('button[type="submit"]');
-        let originalText = submitBtn.text();
+        const submitBtn = $(this).find('button[type="submit"]');
+        const originalText = submitBtn.text();
         submitBtn.text('Processing...').prop('disabled', true);
 
         $.ajax({
@@ -944,6 +965,7 @@ $(document).ready(function() {
                 submitBtn.text(originalText).prop('disabled', false);
                 if (response.success) {
                     $('#quickLeaveModal').modal('hide');
+                    showAlert('success', response.message || 'Leave applied and approved.');
                     fetchAttendance(currentPage);
                 } else {
                     alert('Error: ' + response.message);
@@ -951,7 +973,7 @@ $(document).ready(function() {
             },
             error: function(xhr) {
                 submitBtn.text(originalText).prop('disabled', false);
-                let msg = xhr.responseJSON ? xhr.responseJSON.message : "Error applying leave.";
+                const msg = xhr.responseJSON ? xhr.responseJSON.message : 'Error applying leave.';
                 alert(msg);
             }
         });
@@ -973,14 +995,15 @@ $(document).ready(function() {
             data: { _token: "{{ csrf_token() }}", id: id },
             success: function(response) {
                 if (response.success) {
+                    showAlert('success', response.message || 'Attendance voided.');
                     fetchAttendance(currentPage);
                 } else {
-                    alert('Error: ' + response.message);
+                    showAlert('error', response.message);
                 }
             },
             error: function(xhr) {
-                let msg = xhr.responseJSON ? xhr.responseJSON.message : "Error voiding attendance.";
-                alert(msg);
+                const msg = xhr.responseJSON ? xhr.responseJSON.message : 'Error voiding attendance.';
+                showAlert('error', msg);
             }
         });
     }
@@ -990,8 +1013,8 @@ $(document).ready(function() {
         const date = $('#filterDate').val();
         if (!date) return alert('Select date first.');
 
-        let submitBtn = $(this).find('button[type="submit"]');
-        let originalText = submitBtn.text();
+        const submitBtn = $(this).find('button[type="submit"]');
+        const originalText = submitBtn.text();
         submitBtn.text('Marking...').prop('disabled', true);
 
         $.ajax({
@@ -1002,6 +1025,7 @@ $(document).ready(function() {
                 submitBtn.text(originalText).prop('disabled', false);
                 if (response.success) {
                     $('#manualAttendanceModal').modal('hide');
+                    showAlert('success', response.message || 'Manual attendance marked.');
                     fetchAttendance(currentPage);
                 } else {
                     alert('Error: ' + response.message);
@@ -1009,7 +1033,7 @@ $(document).ready(function() {
             },
             error: function(xhr) {
                 submitBtn.text(originalText).prop('disabled', false);
-                let msg = xhr.responseJSON ? xhr.responseJSON.message : "Error marking attendance.";
+                const msg = xhr.responseJSON ? xhr.responseJSON.message : 'Error marking attendance.';
                 alert(msg);
             }
         });
@@ -1017,107 +1041,61 @@ $(document).ready(function() {
 
     window.postDailyAttendance = function() {
         const date = $('#filterDate').val();
-        console.log("Post Daily Attendance triggered for date:", date);
         if (!date) return alert('Please select a date.');
 
-        if (!confirm(`Are you sure you want to Post all pending attendance for ${date}? This action cannot be undone.`)) {
-            console.log("Posting cancelled by user.");
+        if (!confirm(`Are you sure you want to Post all pending attendance for ${date}? This action locks the date and cannot be undone directly.`)) {
             return;
         }
 
         const btn = $('#btnPostDaily');
         const originalText = btn.html();
-        btn.prop('disabled', true).html('<i class="bi bi-arrow-repeat spin"></i> Posting...');
-        console.log("Sending AJAX request to post daily attendance...");
+        btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Posting...');
 
         $.ajax({
             url: "{{ route('attendance.post-daily') }}",
-            type: "POST",
+            type: 'POST',
             data: {
                 _token: '{{ csrf_token() }}',
                 date: date
             },
             success: function(response) {
-                console.log("Post Daily Attendance Response:", response);
                 btn.prop('disabled', false).html(originalText);
                 if (response.success) {
-                    alert(response.message);
+                    showAlert('success', response.message);
                     fetchAttendance(currentPage);
                 } else {
-                    alert('Error: ' + response.message);
+                    showAlert('error', response.message);
                 }
             },
             error: function(xhr) {
-                console.error("Post Daily Attendance AJAX Error:", xhr);
                 btn.prop('disabled', false).html(originalText);
-                let msg = 'Error posting attendance';
-                if (xhr.responseJSON && xhr.responseJSON.message) {
-                    msg = xhr.responseJSON.message;
-                }
-                alert(msg);
+                const msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Error posting attendance';
+                showAlert('error', msg);
             }
         });
     }
 
-    window.bulkApprove = function() {
-        let ids = [];
-        $('.row-checkbox:checked').each(function() {
-            ids.push($(this).val());
-        });
-
-        if (ids.length === 0) return;
-
-        if (!confirm(`Are you sure you want to approve ${ids.length} records?`)) return;
-
-        $.ajax({
-            url: "{{ route('attendance.approve-bulk') }}",
-            type: "POST",
-            data: {
-                _token: '{{ csrf_token() }}',
-                ids: ids
-            },
-            success: function(response) {
-                if (response.success) {
-                    fetchAttendance(currentPage);
-                } else {
-                    alert('Error: ' + response.message);
-                }
-            },
-            error: function(xhr) {
-                let msg = 'Error processing bulk approval';
-                if (xhr.responseJSON && xhr.responseJSON.message) {
-                    msg = xhr.responseJSON.message;
-                }
-                alert(msg);
-            }
-        });
-    }
-
-    // Search Debounce
     let searchTimeout;
     $('#searchInput').on('keyup', function() {
         clearTimeout(searchTimeout);
         searchTimeout = setTimeout(function() {
             fetchAttendance(1);
-        }, 500);
+        }, 400);
     });
-    
-    // Date input change
+
     $('#filterDate').on('change', function() {
-        console.log('Date Filter Changed:', $(this).val());
         fetchAttendance(1);
     });
 
-    // Reset and Refresh
     window.resetAndRefresh = function() {
-        // Set date filter to today's date
-        let today = new Date().toISOString().split('T')[0];
+        const today = "{{ \Carbon\Carbon::today()->toDateString() }}";
         $('#filterDate').val(today);
-        $('#searchInput').val(''); // Clear search input
+        $('#searchInput').val('');
+        $('#filterApprovalState').val('all');
+        updateFilterBadge();
         fetchAttendance(1);
     }
 
-    // Initial Load
     fetchAttendance();
 });
 </script>

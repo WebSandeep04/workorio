@@ -4,6 +4,7 @@
 @section('page_title', 'Payment Followup')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
 <style>
   .container-fluid {
     padding: 0.5rem;

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AllDataController;
+use App\Http\Controllers\LmsHubController;
 use App\Http\Controllers\AssetCategoryController;
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AssetManagementController;
@@ -616,8 +617,15 @@ Route::middleware(['auth.or.session'])->group(function () {
     // IndiaMART Push API Settings (Software Setup > Sales Setup)
     Route::get('/software-setup/indiamart-settings', [IndiaMartWebhookController::class, 'settingsView'])->name('software-setup.indiamart-settings.index');
 
-    // All Data (Admin)
-    Route::get('/alldata', [AllDataController::class, 'index'])->name('alldata');
+    // Unified LMS Hub (All Data + My/Team/Assigned/Followup + External + Quotations + Payments)
+    Route::get('/alldata', [LmsHubController::class, 'index'])->name('alldata');
+    Route::get('/lms', [LmsHubController::class, 'index'])->name('lms.hub');
+    Route::get('/lms/leads/data', [LmsHubController::class, 'leadsData'])->name('lms.leads.data');
+    Route::get('/lms/leads/summary', [LmsHubController::class, 'leadsSummary'])->name('lms.leads.summary');
+    Route::get('/lms/filter-options', [LmsHubController::class, 'filterOptions'])->name('lms.filter-options');
+    Route::get('/lms/leads/{id}/detail', [LmsHubController::class, 'leadDetail'])->name('lms.leads.detail');
+    Route::post('/lms/leads/quick-followup', [LmsHubController::class, 'saveQuickFollowup'])->name('lms.leads.quick-followup');
+    Route::post('/lms/leads/bulk-reassign', [LmsHubController::class, 'bulkReassign'])->name('lms.leads.bulk-reassign');
     Route::get('/fetchalldata', [AllDataController::class, 'fetchalldata'])->name('fetchalldata');
     Route::get('/alldata/summary-stats', [AllDataController::class, 'getSummaryStats'])->name('alldata.summary-stats');
     Route::get('/alldata/status-counts', [AllDataController::class, 'getStatusCounts'])->name('alldata.status-counts');

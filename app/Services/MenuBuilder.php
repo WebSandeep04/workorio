@@ -154,10 +154,15 @@ class MenuBuilder
 
             // RBAC permission check
             if ($roleName !== 'admin') {
-                if (isset($section['permission']) && !$user->hasPermission($section['permission'])) {
-                    return [];
-                }
-                if (!isset($section['permission'])) {
+                if (isset($section['permission_prefix'])) {
+                    if (!method_exists($user, 'hasPermissionPrefix') || !$user->hasPermissionPrefix($section['permission_prefix'])) {
+                        return [];
+                    }
+                } elseif (isset($section['permission'])) {
+                    if (!$user->hasPermission($section['permission'])) {
+                        return [];
+                    }
+                } else {
                     return [];
                 }
             }

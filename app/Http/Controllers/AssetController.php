@@ -40,10 +40,34 @@ class AssetController extends Controller
             $search = $request->search;
             $query->where(function($q) use ($search) {
                 $q->where('asset_id', 'like', "%{$search}%")
+                  ->orWhere('name', 'like', "%{$search}%")
+                  ->orWhere('remark', 'like', "%{$search}%")
                   ->orWhereHas('category', function($cq) use ($search) {
                       $cq->where('name', 'like', "%{$search}%");
+                  })
+                  ->orWhereHas('supplier', function($sq) use ($search) {
+                      $sq->where('name', 'like', "%{$search}%");
+                  })
+                  ->orWhereHas('assetType', function($tq) use ($search) {
+                      $tq->where('name', 'like', "%{$search}%");
+                  })
+                  ->orWhereHas('currentAssignment.employee', function($eq) use ($search) {
+                      $eq->where('name', 'like', "%{$search}%")
+                         ->orWhere('employee_code', 'like', "%{$search}%");
                   });
             });
+        }
+
+        if ($request->filled('status')) {
+            $status = strtolower($request->status);
+            if ($status === 'overdue') {
+                $query->whereHas('currentAssignment', function($q) {
+                    $q->whereNotNull('return_date')
+                      ->whereDate('return_date', '<', now()->toDateString());
+                });
+            } else {
+                $query->whereRaw('LOWER(status) = ?', [$status]);
+            }
         }
 
         if ($request->filled('category_id')) {
@@ -91,18 +115,18 @@ class AssetController extends Controller
     {
         $request->validate([
             'asset_id' => 'required|string|unique:assets,asset_id',
+            'name' => 'nullable|string|max:255',
             'asset_category_id' => 'required|exists:asset_categories,id',
             'asset_type_id' => 'nullable|exists:asset_types,id',
             'supplier_id' => 'nullable|exists:suppliers,id',
             'status' => 'required|string',
             'remark' => 'nullable|string',
-            'custom_fields' => 'nullable|array' // Field values keyed by field ID or name? Name is better for display, but ID is stable. 
-                                                // Actually, we store user input.
-                                                // Let's expect 'custom_fields' as [field_name => value]
+            'custom_fields' => 'nullable|array'
         ]);
 
         $asset = Asset::create([
             'asset_id' => $request->asset_id,
+            'name' => $request->filled('name') ? trim($request->name) : $request->asset_id,
             'asset_category_id' => $request->asset_category_id,
             'asset_type_id' => $request->asset_type_id,
             'supplier_id' => $request->supplier_id,
@@ -118,6 +142,7 @@ class AssetController extends Controller
     {
         $request->validate([
             'asset_id' => 'required|string|unique:assets,asset_id,' . $id,
+            'name' => 'nullable|string|max:255',
             'asset_category_id' => 'required|exists:asset_categories,id',
             'asset_type_id' => 'nullable|exists:asset_types,id',
             'supplier_id' => 'nullable|exists:suppliers,id',
@@ -129,6 +154,7 @@ class AssetController extends Controller
         $asset = Asset::findOrFail($id);
         $asset->update([
             'asset_id' => $request->asset_id,
+            'name' => $request->filled('name') ? trim($request->name) : ($asset->name ?: $request->asset_id),
             'asset_category_id' => $request->asset_category_id,
             'asset_type_id' => $request->asset_type_id,
             'supplier_id' => $request->supplier_id,

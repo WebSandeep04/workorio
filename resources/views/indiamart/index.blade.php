@@ -4,6 +4,7 @@
 @section('page_title', 'External Leads')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
 <style>
   .data-table-card .custom-table thead th {  
     box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;

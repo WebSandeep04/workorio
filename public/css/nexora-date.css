@@ -297,3 +297,49 @@ input.nx-date-native-hidden {
 .nx-dp-foot-btn.is-today-btn:hover {
     background: #E0E7FF;
 }
+
+/* Month Grid for <input type="month"> */
+.nx-dp-months {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 4px 0;
+}
+
+.nx-dp-month-btn {
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #18181B;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.14s ease;
+}
+
+.nx-dp-month-btn:hover:not(:disabled):not(.is-selected) {
+    background: #F4F4F5;
+    color: #09090B;
+}
+
+.nx-dp-month-btn.is-today:not(.is-selected) {
+    background: #EEF2FF;
+    color: #434AFA;
+    font-weight: 700;
+}
+
+.nx-dp-month-btn.is-selected {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #FFFFFF;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(29, 116, 249, 0.28);
+}
+
+.nx-dp-month-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
