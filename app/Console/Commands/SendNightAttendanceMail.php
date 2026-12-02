@@ -148,10 +148,10 @@ class SendNightAttendanceMail extends Command
                 
                 $todayRow = collect($dailyBreakdown)->last();
                 
-                $todayAtt = $userAtts->firstWhere('date', $todayRow['date']);
+                $todayAtt = $userAtts->first(fn($a) => Carbon::parse($a->date)->toDateString() === $todayRow['date']);
                 $firstMovement = $todayAtt ? $todayAtt->movements->first() : null;
                 $mode = $firstMovement ? ($firstMovement->mode ?? '-') : '-';
-                $place = $firstMovement ? ($firstMovement->place ?? '-') : '-';
+                $place = $this->resolvePlace($firstMovement);
 
                 $todayData = [
                     'user_name' => $user->name,
@@ -172,7 +172,7 @@ class SendNightAttendanceMail extends Command
                 foreach ($dailyBreakdown as $day) {
                     // Include if they had attendance, were absent on a working day (or holiday working/absent), leave, or holiday
                     if ($day['hours'] > 0 || $day['is_leave'] || $day['is_holiday'] || str_contains(strtolower($day['status']), 'absent')) {
-                        $dayAtt = $userAtts->firstWhere('date', $day['date']);
+                        $dayAtt = $userAtts->first(fn($a) => Carbon::parse($a->date)->toDateString() === $day['date']);
                         $dayFirstMov = $dayAtt ? $dayAtt->movements->first() : null;
 
                         $monthlyRecords[] = [
@@ -181,7 +181,7 @@ class SendNightAttendanceMail extends Command
                             'punch_in' => $day['first_in'],
                             'punch_out' => $day['last_out'],
                             'mode' => $dayFirstMov ? ($dayFirstMov->mode ?? '-') : '-',
-                            'place' => $dayFirstMov ? ($dayFirstMov->place ?? '-') : '-',
+                            'place' => $this->resolvePlace($dayFirstMov),
                             'total_hours' => $this->formatHoursMinutes($day['hours']),
                             'late_reason' => $day['late_reason'],
                             'late_by' => $day['late_by'],
@@ -234,6 +234,23 @@ class SendNightAttendanceMail extends Command
         } finally {
             DB::setDefaultConnection('mysql');
         }
+    }
+
+    private function resolvePlace($movement): string
+    {
+        if (!$movement) {
+            return '-';
+        }
+
+        if (!empty($movement->place)) {
+            return $movement->place;
+        }
+
+        if (!empty($movement->latitude) && !empty($movement->longitude)) {
+            return $movement->latitude . ', ' . $movement->longitude;
+        }
+
+        return '-';
     }
 
 
