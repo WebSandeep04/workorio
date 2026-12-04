@@ -199,6 +199,13 @@ Route::middleware(['tenant.db', 'auth:sanctum'])->group(function () {
     Route::get('/calling/converted-calls', [\App\Http\Controllers\Api\CallingApiController::class, 'getConvertedCalls']);
     Route::get('/calling/converted-filters', [\App\Http\Controllers\Api\CallingApiController::class, 'getConvertedCallsFilterOptions']);
 
+    // Tele Calling Device-Verified Attempt Audit Routes
+    Route::post('/calling/attempts/start', [\App\Http\Controllers\Api\CallingApiController::class, 'startCallAttempt']);
+    Route::post('/calling/attempts/{id}/event', [\App\Http\Controllers\Api\CallingApiController::class, 'recordCallAttemptEvent']);
+    Route::post('/calling/attempts/{id}/complete', [\App\Http\Controllers\Api\CallingApiController::class, 'completeCallAttempt']);
+    Route::post('/calling/attempts/sync', [\App\Http\Controllers\Api\CallingApiController::class, 'syncCallAttempts']);
+    Route::get('/calling/attempts', [\App\Http\Controllers\Api\CallingApiController::class, 'getCallAttempts']);
+
     // Prospect Management Routes
     Route::get('/prospects', [\App\Http\Controllers\Api\ProspectusApiController::class, 'index']);
     Route::post('/prospects', [\App\Http\Controllers\Api\ProspectusApiController::class, 'store']);
@@ -397,6 +404,13 @@ Route::middleware(['tenant.db', 'auth:sanctum'])->group(function () {
     Route::post('/calling/assigned/reassign', [\App\Http\Controllers\Api\CallingApiController::class, 'reassignAssignedCallMobile']);
     Route::get('/calling/converted-calls', [\App\Http\Controllers\Api\CallingApiController::class, 'getConvertedCalls']);
     Route::get('/calling/converted-filters', [\App\Http\Controllers\Api\CallingApiController::class, 'getConvertedCallsFilterOptions']);
+
+    // Tele Calling Device-Verified Attempt Audit Routes
+    Route::post('/calling/attempts/start', [\App\Http\Controllers\Api\CallingApiController::class, 'startCallAttempt']);
+    Route::post('/calling/attempts/{id}/event', [\App\Http\Controllers\Api\CallingApiController::class, 'recordCallAttemptEvent']);
+    Route::post('/calling/attempts/{id}/complete', [\App\Http\Controllers\Api\CallingApiController::class, 'completeCallAttempt']);
+    Route::post('/calling/attempts/sync', [\App\Http\Controllers\Api\CallingApiController::class, 'syncCallAttempts']);
+    Route::get('/calling/attempts', [\App\Http\Controllers\Api\CallingApiController::class, 'getCallAttempts']);
 
     // Prospect Management Routes
     Route::get('/prospects', [\App\Http\Controllers\Api\ProspectusApiController::class, 'index']);
