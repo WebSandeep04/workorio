@@ -12,6 +12,7 @@ use App\Models\City;
 use App\Models\CallingType;
 use App\Models\CallingList;
 use App\Models\CallingCampaign;
+use App\Models\CallingCallAttempt;
 use Illuminate\Support\Facades\Validator;
 use App\Models\User;
 use App\Models\WhatsappTemplate;
@@ -1659,6 +1660,417 @@ class CallingApiController extends Controller
             'campaigns' => $campaigns,
             'states' => $states,
             'cities' => $cities
+        ]);
+    }
+
+    /**
+     * Start a new call attempt from mobile client
+     */
+    public function startCallAttempt(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'attempt_uuid' => 'required|string|max:64',
+            'calling_id' => 'required|integer|exists:callings,id',
+            'calling_campaign_id' => 'nullable|integer',
+            'phone_number' => 'required|string|max:30',
+            'device_id' => 'nullable|string|max:255',
+            'initiated_at' => 'nullable|date',
+            'tracking_source' => 'nullable|string|max:50',
+            'metadata' => 'nullable|array',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
+        }
+
+        $user = $request->user();
+
+        // Idempotency check: if attempt_uuid already exists, return existing attempt
+        $existing = CallingCallAttempt::where('attempt_uuid', $request->attempt_uuid)->first();
+        if ($existing) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Call attempt already registered',
+                'data' => $existing
+            ], 200);
+        }
+
+        $attempt = CallingCallAttempt::create([
+            'attempt_uuid' => $request->attempt_uuid,
+            'calling_id' => $request->calling_id,
+            'calling_campaign_id' => $request->calling_campaign_id,
+            'user_id' => $user->id,
+            'phone_number' => $request->phone_number,
+            'device_id' => $request->device_id,
+            'status' => 'initiated',
+            'initiated_at' => $request->initiated_at ? Carbon::parse($request->initiated_at) : Carbon::now(),
+            'tracking_source' => $request->tracking_source ?? 'native_incall',
+            'verification_status' => 'unverified',
+            'metadata' => $request->metadata ?? [],
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Call attempt initiated successfully',
+            'data' => $attempt
+        ], 201);
+    }
+
+    /**
+     * Record a lifecycle transition event (dialing, active)
+     */
+    public function recordCallAttemptEvent(Request $request, $id)
+    {
+        $validator = Validator::make($request->all(), [
+            'event' => 'required|string|in:dialing,active',
+            'timestamp' => 'required|date',
+            'metadata' => 'nullable|array',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
+        }
+
+        $attempt = CallingCallAttempt::where(function ($q) use ($id) {
+            $q->where('id', $id)->orWhere('attempt_uuid', $id);
+        })->first();
+
+        if (!$attempt) {
+            $callingId = $request->input('calling_id');
+            $validCalling = $callingId && DB::table('callings')->where('id', $callingId)->exists();
+            if ($validCalling) {
+                $attempt = CallingCallAttempt::create([
+                    'attempt_uuid' => $id,
+                    'calling_id' => $callingId,
+                    'calling_campaign_id' => $request->input('calling_campaign_id'),
+                    'user_id' => $request->user()->id,
+                    'phone_number' => $request->input('phone_number', ''),
+                    'status' => 'initiated',
+                    'initiated_at' => now(),
+                    'tracking_source' => 'app_detection',
+                    'verification_status' => 'unverified',
+                ]);
+            } else {
+                return response()->json(['success' => false, 'message' => 'Call attempt not found'], 404);
+            }
+        }
+
+        // Prevent modification if already terminal
+        if (in_array($attempt->status, ['disconnected', 'unanswered', 'failed', 'unknown'])) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Call attempt has already terminated and cannot be modified'
+            ], 422);
+        }
+
+        $event = $request->event;
+        $timestamp = Carbon::parse($request->timestamp);
+        $metadata = $attempt->metadata ?? [];
+        if ($request->has('metadata')) {
+            $metadata = array_merge($metadata, $request->metadata);
+            $attempt->metadata = $metadata;
+        }
+
+        if ($event === 'dialing') {
+            $attempt->status = 'dialing';
+            $attempt->dialing_at = $timestamp;
+        } elseif ($event === 'active') {
+            $attempt->status = 'active';
+            $attempt->answered_at = $timestamp;
+            // Carrier Telecom confirms callee answered
+            $attempt->verification_status = 'verified';
+        }
+
+        $attempt->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => "Call attempt updated to {$event}",
+            'data' => $attempt
+        ]);
+    }
+
+    /**
+     * Apply terminal call outcome (pivot status & single audit remark) idempotently.
+     */
+    private function applyCallAttemptOutcome(CallingCallAttempt $attempt): void
+    {
+        $metadata = is_array($attempt->metadata) ? $attempt->metadata : [];
+        if (!empty($metadata['outcome_applied'])) {
+            return;
+        }
+
+        $campaignId = $attempt->calling_campaign_id;
+        if (!$campaignId && $attempt->calling_id) {
+            $pivot = DB::table('calling_campaign_calling')
+                ->where('calling_id', $attempt->calling_id)
+                ->first();
+            if ($pivot) {
+                $campaignId = $pivot->calling_campaign_id;
+                $attempt->calling_campaign_id = $campaignId;
+            }
+        }
+
+        $durationSeconds = (int) $attempt->duration_seconds;
+
+        if ($campaignId) {
+            try {
+                if ($durationSeconds > 0) {
+                    $reachedType = CallingType::firstOrCreate(['name' => 'Reached']);
+
+                    DB::table('calling_campaign_calling')
+                        ->where('calling_id', $attempt->calling_id)
+                        ->where('calling_campaign_id', $campaignId)
+                        ->update([
+                            'calling_type_id' => $reachedType->id,
+                            'updated_at' => now(),
+                        ]);
+
+                    DB::table('calling_remarks')->insert([
+                        'calling_id' => $attempt->calling_id,
+                        'calling_campaign_id' => $campaignId,
+                        'user_id' => $attempt->user_id,
+                        'remark' => "Device-Verified Call Connected: {$durationSeconds}s duration (Status: Reached)",
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                } elseif ($attempt->status === 'unanswered') {
+                    $unansweredType = CallingType::firstOrCreate(['name' => 'Call Not Picked/Dissconnect']);
+
+                    DB::table('calling_campaign_calling')
+                        ->where('calling_id', $attempt->calling_id)
+                        ->where('calling_campaign_id', $campaignId)
+                        ->update([
+                            'calling_type_id' => $unansweredType->id,
+                            'updated_at' => now(),
+                        ]);
+                }
+            } catch (\Exception $e) {
+                \Log::warning("Failed to auto-update call status: " . $e->getMessage());
+            }
+        }
+
+        $metadata['outcome_applied'] = true;
+        $attempt->metadata = $metadata;
+        $attempt->save();
+    }
+
+    /**
+     * Complete and lock a call attempt
+     */
+    public function completeCallAttempt(Request $request, $id)
+    {
+        $validator = Validator::make($request->all(), [
+            'status' => 'required|string|in:disconnected,unanswered,failed,unknown',
+            'disconnected_at' => 'required|date',
+            'answered_at' => 'nullable|date',
+            'duration_seconds' => 'required|integer|min:0',
+            'disconnect_cause' => 'nullable|string|max:100',
+            'verification_status' => 'nullable|string|in:verified,unverified,failed',
+            'metadata' => 'nullable|array',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
+        }
+
+        $result = DB::transaction(function () use ($request, $id) {
+            $attempt = CallingCallAttempt::where(function ($q) use ($id) {
+                $q->where('id', $id)->orWhere('attempt_uuid', $id);
+            })->lockForUpdate()->first();
+
+            if (!$attempt) {
+                $callingId = $request->input('calling_id');
+                $validCalling = $callingId && DB::table('callings')->where('id', $callingId)->exists();
+                if ($validCalling) {
+                    $attempt = CallingCallAttempt::create([
+                        'attempt_uuid' => $id,
+                        'calling_id' => $callingId,
+                        'calling_campaign_id' => $request->input('calling_campaign_id'),
+                        'user_id' => $request->user()->id,
+                        'phone_number' => $request->input('phone_number', ''),
+                        'status' => 'initiated',
+                        'initiated_at' => now(),
+                        'tracking_source' => 'app_detection',
+                        'verification_status' => 'unverified',
+                    ]);
+                } else {
+                    return ['not_found' => true];
+                }
+            }
+
+            // Check if already finalized
+            if (in_array($attempt->status, ['disconnected', 'unanswered', 'failed', 'unknown'])) {
+                return [
+                    'already_finalized' => true,
+                    'attempt' => $attempt,
+                ];
+            }
+
+            $disconnectedAt = Carbon::parse($request->disconnected_at);
+            $answeredAt = $request->answered_at ? Carbon::parse($request->answered_at) : $attempt->answered_at;
+            $durationSeconds = (int) $request->duration_seconds;
+
+            if (!$answeredAt && $durationSeconds > 0) {
+                $answeredAt = $disconnectedAt->copy()->subSeconds($durationSeconds);
+            } elseif ($durationSeconds === 0) {
+                $answeredAt = null;
+            }
+
+            $attempt->status = $request->status;
+            $attempt->answered_at = $answeredAt;
+            $attempt->disconnected_at = $disconnectedAt;
+            $attempt->duration_seconds = $durationSeconds;
+            $attempt->disconnect_cause = $request->disconnect_cause;
+
+            if ($request->has('verification_status')) {
+                $attempt->verification_status = $request->verification_status;
+            } elseif ($answeredAt && $durationSeconds > 0) {
+                $attempt->verification_status = 'verified';
+            }
+
+            if ($request->has('metadata')) {
+                $metadata = $attempt->metadata ?? [];
+                $attempt->metadata = array_merge($metadata, $request->metadata);
+            }
+
+            $attempt->save();
+            $this->applyCallAttemptOutcome($attempt);
+
+            return [
+                'already_finalized' => false,
+                'attempt' => $attempt,
+            ];
+        });
+
+        if (!empty($result['not_found'])) {
+            return response()->json(['success' => false, 'message' => 'Call attempt not found'], 404);
+        }
+
+        if (!empty($result['already_finalized'])) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Call attempt was already finalized',
+                'data' => $result['attempt'],
+            ]);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Call attempt finalized and audited successfully',
+            'data' => $result['attempt'],
+        ]);
+    }
+
+    /**
+     * Batch sync offline call attempts
+     */
+    public function syncCallAttempts(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'attempts' => 'required|array|min:1',
+            'attempts.*.attempt_uuid' => 'required|string|max:64',
+            'attempts.*.calling_id' => 'required|integer',
+            'attempts.*.calling_campaign_id' => 'nullable|integer',
+            'attempts.*.phone_number' => 'required|string|max:30',
+            'attempts.*.status' => 'required|string',
+            'attempts.*.duration_seconds' => 'required|integer|min:0',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['success' => false, 'errors' => $validator->errors()], 422);
+        }
+
+        $user = $request->user();
+        $synced = [];
+
+        foreach ($request->attempts as $item) {
+            $attempt = DB::transaction(function () use ($item, $user) {
+                $existing = CallingCallAttempt::where('attempt_uuid', $item['attempt_uuid'])
+                    ->lockForUpdate()
+                    ->first();
+
+                if ($existing) {
+                    if (!in_array($existing->status, ['disconnected', 'unanswered', 'failed', 'unknown'])) {
+                        $existing->update([
+                            'status' => $item['status'],
+                            'dialing_at' => !empty($item['dialing_at']) ? Carbon::parse($item['dialing_at']) : $existing->dialing_at,
+                            'answered_at' => !empty($item['answered_at']) ? Carbon::parse($item['answered_at']) : $existing->answered_at,
+                            'disconnected_at' => !empty($item['disconnected_at']) ? Carbon::parse($item['disconnected_at']) : $existing->disconnected_at,
+                            'duration_seconds' => (int) $item['duration_seconds'],
+                            'verification_status' => $item['verification_status'] ?? $existing->verification_status,
+                            'disconnect_cause' => $item['disconnect_cause'] ?? $existing->disconnect_cause,
+                        ]);
+                        $this->applyCallAttemptOutcome($existing);
+                    }
+                    return $existing;
+                }
+
+                $newAttempt = CallingCallAttempt::create([
+                    'attempt_uuid' => $item['attempt_uuid'],
+                    'calling_id' => $item['calling_id'],
+                    'calling_campaign_id' => $item['calling_campaign_id'] ?? null,
+                    'user_id' => $user->id,
+                    'phone_number' => $item['phone_number'],
+                    'device_id' => $item['device_id'] ?? null,
+                    'status' => $item['status'],
+                    'initiated_at' => !empty($item['initiated_at']) ? Carbon::parse($item['initiated_at']) : Carbon::now(),
+                    'dialing_at' => !empty($item['dialing_at']) ? Carbon::parse($item['dialing_at']) : null,
+                    'answered_at' => !empty($item['answered_at']) ? Carbon::parse($item['answered_at']) : null,
+                    'disconnected_at' => !empty($item['disconnected_at']) ? Carbon::parse($item['disconnected_at']) : null,
+                    'duration_seconds' => (int) $item['duration_seconds'],
+                    'tracking_source' => $item['tracking_source'] ?? 'native_incall',
+                    'verification_status' => $item['verification_status'] ?? 'unverified',
+                    'disconnect_cause' => $item['disconnect_cause'] ?? null,
+                    'metadata' => $item['metadata'] ?? [],
+                ]);
+
+                if (in_array($newAttempt->status, ['disconnected', 'unanswered', 'failed', 'unknown'])) {
+                    $this->applyCallAttemptOutcome($newAttempt);
+                }
+                return $newAttempt;
+            });
+
+            $synced[] = $attempt;
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => count($synced) . ' call attempts synchronized',
+            'data' => $synced
+        ]);
+    }
+
+    /**
+     * Get call attempt history for contact or agent
+     */
+    public function getCallAttempts(Request $request)
+    {
+        $query = CallingCallAttempt::with(['calling:id,name,phone', 'user:id,name']);
+
+        if ($request->filled('calling_id')) {
+            $query->where('calling_id', $request->calling_id);
+        }
+
+        if ($request->filled('calling_campaign_id')) {
+            $query->where('calling_campaign_id', $request->calling_campaign_id);
+        }
+
+        if ($request->filled('user_id')) {
+            $query->where('user_id', $request->user_id);
+        } else {
+            // Non-admin default: only own attempts unless supervisor
+            $user = $request->user();
+            if ($user->role_id != 1) {
+                $query->where('user_id', $user->id);
+            }
+        }
+
+        $attempts = $query->latest('initiated_at')->paginate($request->get('limit', 20));
+
+        return response()->json([
+            'success' => true,
+            'data' => $attempts
         ]);
     }
 }

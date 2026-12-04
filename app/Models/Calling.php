@@ -62,4 +62,12 @@ class Calling extends Model
     {
         return $this->hasMany(CallingAssignmentLog::class, 'calling_id')->latest();
     }
+
+    /**
+     * Call attempts for this contact
+     */
+    public function callAttempts()
+    {
+        return $this->hasMany(CallingCallAttempt::class, 'calling_id')->latest('initiated_at');
+    }
 }
