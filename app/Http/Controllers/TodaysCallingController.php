@@ -49,7 +49,7 @@ class TodaysCallingController extends Controller
 
     private function getTodaysCallsQuery($userId, $today)
     {
-        $junkTypeId = \App\Models\CallingType::where('name', 'Junk')->value('id');
+        $excludedTypeIds = \App\Models\CallingType::whereIn('name', ['Junk', 'Interested', 'Not Interested'])->pluck('id');
 
         return DB::table('calling_campaign_calling')
             ->join('callings', 'calling_campaign_calling.calling_id', '=', 'callings.id')
@@ -59,9 +59,9 @@ class TodaysCallingController extends Controller
             ->where('calling_campaign_calling.is_locked', 1)
             ->whereNotNull('calling_campaign_calling.next_followup_date')
             ->whereDate('calling_campaign_calling.next_followup_date', '<=', $today)
-            ->where(function($q) use ($junkTypeId) {
-                if ($junkTypeId) {
-                    $q->where('calling_campaign_calling.calling_type_id', '!=', $junkTypeId)
+            ->where(function($q) use ($excludedTypeIds) {
+                if ($excludedTypeIds->isNotEmpty()) {
+                    $q->whereNotIn('calling_campaign_calling.calling_type_id', $excludedTypeIds)
                       ->orWhereNull('calling_campaign_calling.calling_type_id');
                 }
             })
