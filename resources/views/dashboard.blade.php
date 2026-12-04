@@ -48,19 +48,6 @@
                 <button class="rtab" onclick="sw('sales',this)">Teams Dashboard</button>
             </div>
             @endif
-            @if($isAttendance)
-            <div class="my-att-container" id="my-att-container" style="display:none;">
-                <div id="my-att-badge" class="my-att-pill" onclick="toggleMyAttDropdown(event)" title="Click for Attendance Options (Punch Out, Break, Details)"></div>
-                <button type="button" class="my-att-quick-btn" id="my-att-quick-btn" style="display:none;"></button>
-                <div class="my-att-dropdown" id="my-att-dropdown" style="display:none;"></div>
-            </div>
-            @endif
-            @if($canQuickWorklog)
-            <button type="button" id="dash-ts-pill" class="dash-ts-pill" onclick="openQuickTimesheetDrawer()" style="display:none;" title="Open Quick Timesheet">
-                <span class="dash-ts-dot"></span>
-                <span class="dash-ts-text">Timesheet</span>
-            </button>
-            @endif
             <div class="dash-date-pill">
                 <i class="bi bi-calendar3"></i>
                 <strong>{{ date('l, d M Y') }}</strong>
@@ -457,7 +444,6 @@
                 <div class="card">
                     <div class="chead">
                         <span class="ctitle">Pending Approvals</span>
-                        <span class="va" onclick="viewAllApprovals()">View All →</span>
                     </div>
                     <div class="ap-summary-list">
                         @if($isWorklog)
@@ -2173,7 +2159,9 @@ function renderTasks(containerId, tasks) {
         }
         const dot = t.priority === 'High' ? 'r' : (t.priority === 'Medium' ? 'o' : 'g');
         const due = t.due_date ? new Date(t.due_date).toLocaleDateString() : 'No due date';
-        const label = isByMe ? 'Assigned to: ' + (t.assigned_to_name || 'N/A') : 'Assigned by: ' + (t.assigned_by_name || 'N/A');
+        const label = window.isTeamView
+            ? 'Assigned by: ' + (t.assigned_by_name || 'N/A') + ' • Assigned to: ' + (t.assigned_to_name || 'N/A')
+            : (isByMe ? 'Assigned to: ' + (t.assigned_to_name || 'N/A') : 'Assigned by: ' + (t.assigned_by_name || 'N/A'));
         const statusChip = t.status_name
             ? `<span class="tk-status-chip"><span class="tk-st-dot" style="background:${escHtml(t.status_color || '#64748B')}"></span>${escHtml(t.status_name)}</span>`
             : '';
@@ -2185,9 +2173,6 @@ function renderTasks(containerId, tasks) {
                     ${statusChip}
                 </div>
                 <div class="tdue">${escHtml(label)} • Due ${escHtml(due)}</div>
-            </div>
-            <div class="tk-row-actions">
-                <button type="button" class="tk-act-btn tk-act-add" onclick="event.stopPropagation();openTaskQuickModal('${safeId}')" title="Update Status & Add Remark" aria-label="Update Status and Add Remark"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg></button>
             </div>
         </div>`;
     });
