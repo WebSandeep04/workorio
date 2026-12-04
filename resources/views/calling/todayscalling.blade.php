@@ -311,12 +311,13 @@
                             <th>State</th>
                             <th>City</th>
                             <th>Contact</th>
+                            <th>Status</th>
                             <th style="width: 150px;">Assign To</th>
                             <th style="width: 160px;">Remarks</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td colspan="12" class="text-center p-4 text-muted">Awaiting data stream...</td></tr>
+                        <tr><td colspan="13" class="text-center p-4 text-muted">Awaiting data stream...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -457,6 +458,7 @@
                         <td>${r.state || '-'}</td>
                         <td>${r.city || '-'}</td>
                         <td>${r.phone || '-'}</td>
+                        <td>${r.status_name || r.pivot_status || '-'}</td>
                         <td>${dropdown}</td>
                         <td>
                             <a href="/calling/${r.id}/remarks?campaign_id=${r.calling_campaign_id}" class="remark-link" title="${r.latest_remark || ''}">
@@ -570,6 +572,7 @@
                         <td>${r.state || '-'}</td>
                         <td>${r.city || '-'}</td>
                         <td>${r.phone || '-'}</td>
+                        <td>${r.status_name || r.pivot_status || '-'}</td>
                         <td>${dropdown}</td>
                         <td>
                             <a href="/calling/${r.id}/remarks?campaign_id=${r.calling_campaign_id}" class="remark-link" title="${r.latest_remark || ''}">
@@ -579,7 +582,7 @@
                     </tr>`;
                 });
             } else {
-                html = '<tr><td colspan="12" class="text-center p-5 text-muted">No follow-ups due for today.</td></tr>';
+                html = '<tr><td colspan="13" class="text-center p-5 text-muted">No follow-ups due for today.</td></tr>';
             }
             $tbody.html(html);
         }
