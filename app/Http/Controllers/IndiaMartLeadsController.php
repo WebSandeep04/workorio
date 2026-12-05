@@ -76,8 +76,8 @@ class IndiaMartLeadsController extends Controller
             $query->where('query_time', '<=', $dateTo . ' 23:59:59');
         }
 
-        // Sort latest first
-        $query->orderByDesc('query_time')->orderByDesc('id');
+        // Sort latest first (fallback to created_at when query_time is NULL)
+        $query->orderByRaw('COALESCE(query_time, created_at) DESC')->orderByDesc('id');
 
         $paginator = $query->paginate($perPage);
 
@@ -110,7 +110,7 @@ class IndiaMartLeadsController extends Controller
             });
         }
 
-        $query->orderByDesc('query_time')->orderByDesc('id');
+        $query->orderByRaw('COALESCE(query_time, created_at) DESC')->orderByDesc('id');
         $paginator = $query->paginate($perPage);
 
         return response()->json([
