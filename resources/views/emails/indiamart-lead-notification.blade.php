@@ -139,6 +139,11 @@
                 <span class="label">Query Type:</span>
                 <span class="value">{{ $leadData['query_type'] ?? 'N/A' }}</span>
             </div>
+
+            <div class="field">
+                <span class="label">Lead Source:</span>
+                <span class="value">{{ $leadData['lead_source'] ?? ($leadData['source'] ?? 'N/A') }}</span>
+            </div>
             
             @if(!empty($leadData['query_message']))
             <div class="message-box">
