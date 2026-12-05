@@ -550,6 +550,7 @@
 
 @section('content')
 <div class="container-fluid px-2">
+  @include('partials.lms-tabs')
   <div class="summary-cards">
     <div class="summary-card card-1">
       <div class="summary-card-icon icon-sunrise">
