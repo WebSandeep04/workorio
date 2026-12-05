@@ -635,6 +635,7 @@
               <th width="45"><input type="checkbox" id="select_all_leads" class="lead-checkbox"></th>
               <th>Query Time</th>
               <th>Query Type</th>
+              <th>Lead Source</th>
               <th>Subject</th>
               <th>Product</th>
               <th>Remark</th>
@@ -776,6 +777,7 @@
           </td>
           <td>${formatDateTime(r.query_time)}</td>
           <td>${r.query_type ?? 'N/A'}</td>
+          <td>${r.lead_source ?? 'N/A'}</td>
           <td>${r.subject ?? 'N/A'}</td>
           <td>${r.query_product_name ?? r.product_name ?? 'N/A'}</td>
           <td>

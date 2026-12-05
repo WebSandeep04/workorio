@@ -368,6 +368,9 @@ class FormBuilderController extends Controller
         $allowedExact = ['company_name', 'no_of_employees', 'remarks'];
         $allowedPrefixes = ['sender_'];
         $payload = [];
+        if (array_key_exists('lead_source', $existingColumns)) {
+            $payload['lead_source'] = $form->name ?? 'Lead Form';
+        }
         foreach ($validated as $key => $value) {
             $isAllowed = in_array($key, $allowedExact, true);
             if (!$isAllowed) {
@@ -587,6 +590,9 @@ class FormBuilderController extends Controller
         $allowedExact = ['company_name', 'no_of_employees', 'remarks'];
         $allowedPrefixes = ['sender_'];
         $payload = [];
+        if (array_key_exists('lead_source', $existingColumns)) {
+            $payload['lead_source'] = $form->name ?? 'Lead Form';
+        }
         foreach ($validated as $key => $value) {
             $isAllowed = in_array($key, $allowedExact, true);
             if (!$isAllowed) {

@@ -168,6 +168,7 @@ class IndiaMartWebhookController extends Controller
         return [
             'unique_query_id'          => $lead['UNIQUE_QUERY_ID'] ?? $lead['unique_query_id'] ?? null,
             'query_type'               => $lead['QUERY_TYPE'] ?? $lead['query_type'] ?? null,
+            'lead_source'              => 'IndiaMART',
             'query_time'               => $this->parseQueryTime($lead['QUERY_TIME'] ?? $lead['query_time'] ?? null),
             'query_product_name'       => $lead['QUERY_PRODUCT_NAME'] ?? $lead['query_product_name'] ?? ($lead['PRODUCT_NAME'] ?? $lead['product_name'] ?? null),
             'query_message'            => $lead['QUERY_MESSAGE'] ?? $lead['query_message'] ?? null,
