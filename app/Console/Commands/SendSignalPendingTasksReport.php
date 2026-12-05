@@ -109,13 +109,15 @@ class SendSignalPendingTasksReport extends Command
                     ->select(
                         'signal_ai_tasks.*',
                         'signal_whatsapp_msg.chat as chat_name',
-                        'signal_whatsapp_msg.sender as msg_sender'
+                        'signal_whatsapp_msg.sender as msg_sender',
+                        'signal_whatsapp_msg.created_at as msg_created_at'
                     );
             } else {
                 $aiQuery->select(
                     'signal_ai_tasks.*',
                     DB::raw('NULL as chat_name'),
-                    DB::raw('NULL as msg_sender')
+                    DB::raw('NULL as msg_sender'),
+                    DB::raw('NULL as msg_created_at')
                 );
             }
 
@@ -123,6 +125,7 @@ class SendSignalPendingTasksReport extends Command
                 $q->where('signal_ai_tasks.status', 'pending')
                   ->orWhereNull('signal_ai_tasks.status');
             })->get()->map(function ($task) {
+                $msgTime = $task->msg_created_at ?: $task->created_at;
                 return [
                     'id' => $task->id,
                     'task_type' => 'ai',
@@ -134,6 +137,7 @@ class SendSignalPendingTasksReport extends Command
                     'status' => $task->status ?: 'pending',
                     'created_at' => $task->created_at,
                     'created_at_formatted' => $task->created_at ? Carbon::parse($task->created_at)->timezone('Asia/Kolkata')->format('d M Y') : 'N/A',
+                    'last_msg_ago' => $msgTime ? Carbon::parse($msgTime)->timezone('Asia/Kolkata')->diffForHumans() : '-',
                 ];
             });
 
@@ -164,6 +168,10 @@ class SendSignalPendingTasksReport extends Command
 
             // Combine and sort by newest first
             $allTasks = $aiTasks->concat($manualTasks)->sortByDesc('created_at')->values();
+            $latestCreatedAt = $allTasks->first()['created_at'] ?? null;
+            $lastTaskAgo = $latestCreatedAt
+                ? Carbon::parse($latestCreatedAt)->timezone('Asia/Kolkata')->diffForHumans()
+                : 'N/A';
 
             $payload = [
                 'tenant_name' => $tenant->tenant_name,
@@ -172,6 +180,7 @@ class SendSignalPendingTasksReport extends Command
                 'total_pending' => $allTasks->count(),
                 'ai_count' => $aiTasks->count(),
                 'manual_count' => $manualTasks->count(),
+                'last_task_ago' => $lastTaskAgo,
                 'tasks' => $allTasks->toArray(),
                 'app_url' => url('/signal-task'),
             ];

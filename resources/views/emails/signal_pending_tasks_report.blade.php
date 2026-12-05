@@ -144,6 +144,12 @@
             </tr>
         </table>
 
+        <!-- Single Last Task Created Row -->
+        <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 14px; margin-bottom: 14px; font-size: 11px; color: #334155;">
+            <strong>Last Task Created:</strong>
+            <span style="color: #0284c7; font-weight: 700;">{{ $payload['last_task_ago'] ?? 'N/A' }}</span>
+        </div>
+
         <!-- Tasks Table (Compact, legible font, horizontal scroll enabled) -->
         <div class="table-wrap">
             <table class="data-table" cellpadding="0" cellspacing="0" border="0">
