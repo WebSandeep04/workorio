@@ -58,7 +58,11 @@
                     <td style="padding:6px 8px;font-size:11px;color:#6b7280;font-weight:700;">Assigned To</td>
                     <td style="padding:6px 8px;font-size:11px;color:#111827;">{{ $assignedTo ? $assignedTo->name : 'Unassigned' }}</td>
                 </tr>
-                <tr style="background:#ffffff;">
+                <tr style="background:#ffffff;border-bottom:1px solid #e5e7eb;">
+                    <td style="padding:6px 8px;font-size:11px;color:#6b7280;font-weight:700;">Lead Source</td>
+                    <td style="padding:6px 8px;font-size:11px;color:#111827;">{{ optional(optional($lead)->leadSource)->source_name ?? 'N/A' }}</td>
+                </tr>
+                <tr style="background:#f9fafb;">
                     <td style="padding:6px 8px;font-size:11px;color:#6b7280;font-weight:700;">Initial Remark</td>
                     <td style="padding:6px 8px;font-size:11px;color:#111827;white-space:normal;">{{ $remarkText ?? 'N/A' }}</td>
                 </tr>
