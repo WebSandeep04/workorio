@@ -1791,71 +1791,6 @@ class CallingApiController extends Controller
     }
 
     /**
-     * Apply terminal call outcome (pivot status & single audit remark) idempotently.
-     */
-    private function applyCallAttemptOutcome(CallingCallAttempt $attempt): void
-    {
-        $metadata = is_array($attempt->metadata) ? $attempt->metadata : [];
-        if (!empty($metadata['outcome_applied'])) {
-            return;
-        }
-
-        $campaignId = $attempt->calling_campaign_id;
-        if (!$campaignId && $attempt->calling_id) {
-            $pivot = DB::table('calling_campaign_calling')
-                ->where('calling_id', $attempt->calling_id)
-                ->first();
-            if ($pivot) {
-                $campaignId = $pivot->calling_campaign_id;
-                $attempt->calling_campaign_id = $campaignId;
-            }
-        }
-
-        $durationSeconds = (int) $attempt->duration_seconds;
-
-        if ($campaignId) {
-            try {
-                if ($durationSeconds > 0) {
-                    $reachedType = CallingType::firstOrCreate(['name' => 'Reached']);
-
-                    DB::table('calling_campaign_calling')
-                        ->where('calling_id', $attempt->calling_id)
-                        ->where('calling_campaign_id', $campaignId)
-                        ->update([
-                            'calling_type_id' => $reachedType->id,
-                            'updated_at' => now(),
-                        ]);
-
-                    DB::table('calling_remarks')->insert([
-                        'calling_id' => $attempt->calling_id,
-                        'calling_campaign_id' => $campaignId,
-                        'user_id' => $attempt->user_id,
-                        'remark' => "Device-Verified Call Connected: {$durationSeconds}s duration (Status: Reached)",
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ]);
-                } elseif ($attempt->status === 'unanswered') {
-                    $unansweredType = CallingType::firstOrCreate(['name' => 'Call Not Picked/Dissconnect']);
-
-                    DB::table('calling_campaign_calling')
-                        ->where('calling_id', $attempt->calling_id)
-                        ->where('calling_campaign_id', $campaignId)
-                        ->update([
-                            'calling_type_id' => $unansweredType->id,
-                            'updated_at' => now(),
-                        ]);
-                }
-            } catch (\Exception $e) {
-                \Log::warning("Failed to auto-update call status: " . $e->getMessage());
-            }
-        }
-
-        $metadata['outcome_applied'] = true;
-        $attempt->metadata = $metadata;
-        $attempt->save();
-    }
-
-    /**
      * Complete and lock a call attempt
      */
     public function completeCallAttempt(Request $request, $id)
@@ -1935,7 +1870,6 @@ class CallingApiController extends Controller
             }
 
             $attempt->save();
-            $this->applyCallAttemptOutcome($attempt);
 
             return [
                 'already_finalized' => false,
@@ -2001,7 +1935,6 @@ class CallingApiController extends Controller
                             'verification_status' => $item['verification_status'] ?? $existing->verification_status,
                             'disconnect_cause' => $item['disconnect_cause'] ?? $existing->disconnect_cause,
                         ]);
-                        $this->applyCallAttemptOutcome($existing);
                     }
                     return $existing;
                 }
@@ -2025,9 +1958,6 @@ class CallingApiController extends Controller
                     'metadata' => $item['metadata'] ?? [],
                 ]);
 
-                if (in_array($newAttempt->status, ['disconnected', 'unanswered', 'failed', 'unknown'])) {
-                    $this->applyCallAttemptOutcome($newAttempt);
-                }
                 return $newAttempt;
             });
 
