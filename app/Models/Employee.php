@@ -74,6 +74,7 @@ class Employee extends Model
         'is_place_allowed',
         'is_tracking',
         'is_field_attendance_enable',
+        'is_attendance_anywhere',
         'working_type',
         'face_embeddings',
         'is_face_enrolled',
@@ -94,6 +95,7 @@ class Employee extends Model
         'is_place_allowed' => 'boolean',
         'is_tracking' => 'boolean',
         'is_field_attendance_enable' => 'integer',
+        'is_attendance_anywhere' => 'integer',
     ];
 
     public function approver()
