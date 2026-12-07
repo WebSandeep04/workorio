@@ -49,7 +49,7 @@ class TodaysCallingController extends Controller
 
     private function getTodaysCallsQuery($userId, $today)
     {
-        $excludedTypeIds = \App\Models\CallingType::whereIn('name', ['Junk', 'Interested', 'Not Interested'])->pluck('id');
+        $excludedTypeIds = \App\Models\CallingType::whereIn('name', ['Junk', 'Interested', 'Not Interested', "Don't Call Again"])->pluck('id');
 
         return DB::table('calling_campaign_calling')
             ->join('callings', 'calling_campaign_calling.calling_id', '=', 'callings.id')

@@ -904,7 +904,7 @@ class CallingApiController extends Controller
         
         $perPage = $request->get('per_page', 10);
         $today = now()->toDateString();
-        $junkTypeId = CallingType::where('name', 'Junk')->value('id');
+        $excludedTypeIds = CallingType::whereIn('name', ['Junk', 'Interested', 'Not Interested', "Don't Call Again"])->pluck('id');
 
         $query = DB::table('calling_campaign_calling')
             ->join('callings', 'calling_campaign_calling.calling_id', '=', 'callings.id')
@@ -914,9 +914,9 @@ class CallingApiController extends Controller
             ->where('calling_campaign_calling.is_locked', 1)
             ->whereNotNull('calling_campaign_calling.next_followup_date')
             ->whereDate('calling_campaign_calling.next_followup_date', '<=', $today)
-            ->where(function($q) use ($junkTypeId) {
-                if ($junkTypeId) {
-                    $q->where('calling_campaign_calling.calling_type_id', '!=', $junkTypeId)
+            ->where(function($q) use ($excludedTypeIds) {
+                if ($excludedTypeIds->isNotEmpty()) {
+                    $q->whereNotIn('calling_campaign_calling.calling_type_id', $excludedTypeIds)
                       ->orWhereNull('calling_campaign_calling.calling_type_id');
                 }
             });
