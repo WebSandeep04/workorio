@@ -162,9 +162,11 @@ class AuthController extends Controller
                         'employee_id' => $user->employee_id,
                         'image' => $employee && $employee->profile_picture ? url('storage/' . $employee->profile_picture) : null,
                         'is_field_attendance_enable' => $employee && $employee->is_field_attendance_enable ? 1 : 0,
+                        'is_attendance_anywhere' => $employee && $employee->is_attendance_anywhere ? 1 : 0,
                         'employee_details' => $employee ? [
                             'date_of_birth' => $employee->date_of_birth,
                             'is_field_attendance_enable' => $employee->is_field_attendance_enable ? 1 : 0,
+                            'is_attendance_anywhere' => $employee->is_attendance_anywhere ? 1 : 0,
                             'shift' => $shiftDetails
                         ] : null,
                         'feature_flags' => [

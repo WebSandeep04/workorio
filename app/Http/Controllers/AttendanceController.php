@@ -224,7 +224,7 @@ class AttendanceController extends Controller
                     $isEmergency = $request->boolean('emergency_attendance');
 
                     if (empty($request->latitude) || empty($request->longitude)) {
-                        if (!$isEmergency) {
+                        if (!$isEmergency && !$employee->is_attendance_anywhere) {
                             return response()->json([
                                 'success' => false,
                                 'message' => 'Location access is required for attendance. Please enable location services.',
@@ -265,7 +265,7 @@ class AttendanceController extends Controller
                             }
                         }
 
-                        if (!$isWithinRange && !$isEmergency) {
+                        if (!$isWithinRange && !$isEmergency && !$employee->is_attendance_anywhere) {
                             $distStr = number_format($minDistance, 1);
                             return response()->json([
                                 'success' => false,
@@ -598,7 +598,7 @@ class AttendanceController extends Controller
                 $isEmergency = $request->boolean('emergency_attendance');
 
                 if (empty($request->latitude) || empty($request->longitude)) {
-                    if (!$isEmergency) {
+                    if (!$isEmergency && !$employee->is_attendance_anywhere) {
                         return response()->json([
                             'success' => false,
                             'message' => 'Location access is required for attendance. Please enable location services.',
@@ -635,7 +635,7 @@ class AttendanceController extends Controller
                             }
                         }
 
-                        if (!$isWithinRange && !$isEmergency) {
+                        if (!$isWithinRange && !$isEmergency && !$employee->is_attendance_anywhere) {
                             $distStr = number_format($minDistance, 1);
                             return response()->json([
                                 'success' => false,
