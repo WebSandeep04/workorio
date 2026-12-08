@@ -257,11 +257,8 @@ class DemoCalendarController extends Controller
             ->orderByDesc('id');
 
         if ($scope !== 'all' || !$isAdmin) {
-            $query->where(function ($q) use ($currentUserId) {
-                $q->where('booked_by_user_id', $currentUserId)
-                  ->orWhereHas('demoEmployee.user', function ($eq) use ($currentUserId) {
-                      $eq->where('id', $currentUserId);
-                  });
+            $query->whereHas('demoEmployee.user', function ($eq) use ($currentUserId) {
+                $eq->where('id', $currentUserId);
             });
         }
 
@@ -282,10 +279,11 @@ class DemoCalendarController extends Controller
             'cancel_reason' => 'required_if:status,cancelled|nullable|string|max:500',
         ]);
 
-        $booking = DemoBooking::findOrFail($id);
+        $booking = DemoBooking::with('demoEmployee.user:id,employee_id')->findOrFail($id);
         $currentUserId = $this->currentUserId();
+        $assignedUserId = optional(optional($booking->demoEmployee)->user)->id;
 
-        if (!$this->isAdminUser() && (int) $booking->booked_by_user_id !== (int) $currentUserId) {
+        if (!$this->isAdminUser() && (int) $booking->booked_by_user_id !== (int) $currentUserId && (int) $assignedUserId !== (int) $currentUserId) {
             return response()->json(['success' => false, 'message' => 'Unauthorized.'], 403);
         }
 

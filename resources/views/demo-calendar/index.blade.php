@@ -8,11 +8,13 @@
     <!-- Top Tabs -->
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
         <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-sm btn-primary demo-tab-btn" data-tab="calendar" style="background:#434AFA;border-color:#434AFA;border-radius:6px;font-weight:600;">
-                <i class="bi bi-calendar3 me-1"></i> Slot Calendar
-            </button>
-            <button type="button" class="btn btn-sm btn-outline-secondary bg-white text-dark border demo-tab-btn" data-tab="my" style="border-radius:6px;font-weight:600;">
+            @if($myDemoEmployee)
+            <button type="button" class="btn btn-sm btn-primary demo-tab-btn" data-tab="my" style="background:#434AFA;border-color:#434AFA;border-radius:6px;font-weight:600;">
                 <i class="bi bi-person-check me-1"></i> My Bookings
+            </button>
+            @endif
+            <button type="button" class="btn btn-sm {{ $myDemoEmployee ? 'btn-outline-secondary bg-white text-dark border' : 'btn-primary' }} demo-tab-btn" data-tab="calendar" style="{{ $myDemoEmployee ? '' : 'background:#434AFA;border-color:#434AFA;' }}border-radius:6px;font-weight:600;">
+                <i class="bi bi-calendar3 me-1"></i> Book Slot
             </button>
             @if($isAdmin)
             <button type="button" class="btn btn-sm btn-outline-secondary bg-white text-dark border demo-tab-btn" data-tab="all" style="border-radius:6px;font-weight:600;">
@@ -21,14 +23,21 @@
             @endif
         </div>
 
-        <div class="d-flex align-items-center gap-2" id="calendarControls">
-            <input type="date" id="demoDate" class="form-control form-control-sm" value="{{ date('Y-m-d') }}" style="width:155px;">
+        <div class="d-flex align-items-center gap-2">
+            @if($myDemoEmployee)
+            <button type="button" class="btn btn-sm btn-primary fw-semibold" id="btnOpenBusyModal" style="background:#434AFA;border-color:#434AFA;border-radius:6px;display:none;">
+                <i class="bi bi-slash-circle me-1"></i> Mark Busy
+            </button>
+            @endif
+            <div class="d-flex align-items-center gap-2" id="calendarControls">
+                <input type="date" id="demoDate" class="form-control form-control-sm" value="{{ date('Y-m-d') }}" style="width:155px;">
             <select id="demoEmployeeFilter" class="form-select form-select-sm" style="width:200px;">
                 <option value="">All Demo Resources</option>
                 @foreach($demoEmployees as $emp)
                     <option value="{{ $emp->id }}">{{ $emp->name }} ({{ $emp->employee_code }})</option>
                 @endforeach
             </select>
+            </div>
         </div>
     </div>
 
@@ -70,7 +79,23 @@
         </div>
     </div>
 
-    <!-- Tab 2 & 3: Bookings Table (My / All) -->
+    <!-- Tab 2: My Bookings (Today's Demos) -->
+    <div id="tab-my-calendar" style="display:none;">
+        <div class="card border-0 shadow-sm" style="border-radius:12px;">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-2" style="border-bottom:1px solid #f1f5f9;">
+                <div>
+                    <strong style="font-size:15px;">My Demos</strong>
+                    <span class="text-muted ms-2" id="myDemoDateLabel" style="font-size:12.5px;"></span>
+                </div>
+                <input type="date" id="myDemoDate" class="form-control form-control-sm" value="{{ date('Y-m-d') }}" style="width:155px;">
+            </div>
+            <div class="card-body p-3">
+                <div class="border rounded overflow-hidden" id="myCalGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 3: All Bookings (Table View) -->
     <div id="tab-bookings" style="display:none;">
         <div class="card border-0 shadow-sm" style="border-radius:12px;">
             <div class="card-body p-0">
@@ -166,7 +191,7 @@
 </div>
 <!-- Cancel Booking Modal -->
 <div class="modal fade" id="cancelBookingModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-danger text-white">
                 <h5 class="modal-title" style="font-size:15px;font-weight:700;">Cancel Demo Booking</h5>
@@ -186,6 +211,52 @@
         </div>
     </div>
 </div>
+<!-- Mark Busy Modal -->
+<div class="modal fade" id="markBusyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background:#434AFA;color:#fff;">
+                <h5 class="modal-title" style="font-size:15px;font-weight:700;">Mark Busy / Unavailable</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="markBusyForm">
+                <input type="hidden" id="busy_demo_employee_id" value="{{ $myDemoEmployee->id ?? '' }}">
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold" style="font-size:12.5px;">Date <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control form-control-sm" id="busy_block_date" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold" style="font-size:12.5px;">Slot (or Full Day)</label>
+                        <select class="form-select form-select-sm" id="busy_slot_id">
+                            <option value="">Full Day</option>
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold" style="font-size:12.5px;">Reason</label>
+                        <input type="text" class="form-control form-control-sm" id="busy_reason" placeholder="e.g. Out of office / Meeting">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-sm btn-primary fw-semibold" style="background:#434AFA;border-color:#434AFA;">Toggle Busy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- My Booking Detail Modal -->
+<div class="modal fade" id="myBookingDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background:#434AFA;color:#fff;">
+                <h5 class="modal-title" style="font-size:15px;font-weight:700;">Demo Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="myBookingDetailBody" style="font-size:13px;"></div>
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('scripts')
@@ -195,6 +266,7 @@ $(function() {
     const currentUserId = @json($currentUserId);
     let activeTab = 'calendar';
     let lastResourcesData = [];
+    let lastSlotsData = [];
     let calDate = new Date($('#demoDate').val() + 'T00:00:00');
 
     function renderMiniCalendar() {
@@ -237,6 +309,7 @@ $(function() {
         $.get("{{ route('demo-calendar.slots') }}", { date, demo_employee_id }, function(res) {
             lastResourcesData = res.resources || [];
             const slots = res.slots || [];
+            lastSlotsData = slots;
             $('#demoResourceCountBadge').text(`${lastResourcesData.length} Demo Resource(s)`);
 
             if (!slots.length) {
@@ -290,9 +363,148 @@ $(function() {
         });
     }
 
+    let myBookingsCache = [];
+
+    const myDemoEmpId = @json($myDemoEmployee ? $myDemoEmployee->id : null);
+
+    function renderMyCalendar() {
+        const selectedDate = $('#myDemoDate').val();
+        $('#myDemoDateLabel').text(selectedDate);
+        const dayBookings = myBookingsCache.filter(b => b.booking_date && b.booking_date.substring(0, 10) === selectedDate);
+
+        $.get("{{ route('demo-calendar.slots') }}", { date: selectedDate, demo_employee_id: myDemoEmpId }, function(res) {
+            lastSlotsData = res.slots || [];
+            const myRes = (res.resources || [])[0] || null;
+            const slotStates = myRes ? myRes.slots : [];
+
+            let html = '';
+            lastSlotsData.forEach(slot => {
+                const slotBookings = dayBookings.filter(b => Number(b.demo_slot_id) === Number(slot.id));
+                const st = slotStates.find(x => Number(x.slot_id) === Number(slot.id));
+                let eventsHtml = '';
+
+                if (slotBookings.length) {
+                    slotBookings.forEach(b => {
+                        const bg = b.status === 'completed' ? '#16a34a' : (b.status === 'cancelled' ? '#dc2626' : '#434AFA');
+                        const quickBtns = b.status === 'scheduled'
+                            ? `<button type="button" class="btn btn-sm btn-success rounded-pill px-3 py-1 fw-semibold me-1 shadow-sm" style="font-size:11.5px;" onclick="event.stopPropagation();updateBookingStatus(${b.id}, 'completed')"><i class="bi bi-check-circle me-1"></i>Complete</button>
+                               <button type="button" class="btn btn-sm btn-danger rounded-pill px-3 py-1 fw-semibold me-2 shadow-sm" style="font-size:11.5px;" onclick="event.stopPropagation();openCancelModal(${b.id})"><i class="bi bi-x-circle me-1"></i>Cancel</button>`
+                            : '';
+                        eventsHtml += `
+                            <div class="text-white px-3 py-2 mb-1 d-flex justify-content-between align-items-center shadow-sm" style="background:${bg};border-radius:8px;cursor:pointer;" onclick="openMyBookingAction(${b.id})">
+                                <div>
+                                    <div class="fw-bold" style="font-size:13px;">${b.title}</div>
+                                    <div style="font-size:11.5px;opacity:0.9;">Client: ${b.client_name || '-'} ${b.client_phone ? '• ' + b.client_phone : ''}</div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    ${quickBtns}
+                                    <span class="badge bg-white text-dark text-capitalize">${b.status}</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                } else if (st && st.state === 'busy') {
+                    eventsHtml = `
+                        <div class="d-flex justify-content-between align-items-center bg-light border rounded px-3 py-2">
+                            <span class="text-secondary fw-semibold" style="font-size:12.5px;"><i class="bi bi-slash-circle me-1"></i>Busy (${st.block_reason || 'Unavailable'})</span>
+                            <button type="button" class="btn btn-xs btn-outline-secondary" onclick="quickToggleBusy(${slot.id})">Unmark Busy</button>
+                        </div>
+                    `;
+                } else {
+                    eventsHtml = `
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted" style="font-size:12px;opacity:0.6;">No demo scheduled</span>
+                            <button type="button" class="btn btn-xs btn-outline-primary" style="border-color:#434AFA;color:#434AFA;font-size:11.5px;" onclick="openBusyForSlot(${slot.id})">Mark Busy</button>
+                        </div>
+                    `;
+                }
+
+                html += `
+                    <div class="d-flex border-bottom" style="min-height:64px;">
+                        <div class="p-2 bg-light border-end fw-semibold text-muted d-flex align-items-center justify-content-center text-center" style="width:150px;flex-shrink:0;font-size:12px;">
+                            ${slot.label}
+                        </div>
+                        <div class="p-2 flex-grow-1 d-flex flex-column justify-content-center bg-white">
+                            ${eventsHtml}
+                        </div>
+                    </div>
+                `;
+            });
+            $('#myCalGrid').html(html);
+        });
+    }
+
+    window.openBusyForSlot = function(slotId) {
+        $('#busy_block_date').val($('#myDemoDate').val());
+        let slotOpts = '<option value="">Full Day</option>';
+        lastSlotsData.forEach(s => {
+            slotOpts += `<option value="${s.id}">${s.label}</option>`;
+        });
+        $('#busy_slot_id').html(slotOpts).val(slotId);
+        $('#markBusyModal').modal('show');
+    };
+
+    window.quickToggleBusy = function(slotId) {
+        $.post("{{ route('demo-calendar.toggle-busy') }}", {
+            _token: '{{ csrf_token() }}',
+            demo_employee_id: myDemoEmpId,
+            block_date: $('#myDemoDate').val(),
+            demo_slot_id: slotId
+        }, function() {
+            renderMyCalendar();
+        });
+    };
+
+    window.openMyBookingAction = function(id) {
+        const b = myBookingsCache.find(x => Number(x.id) === Number(id));
+        if (!b) return;
+        const badgeCls = b.status === 'completed' ? 'bg-success' : (b.status === 'cancelled' ? 'bg-danger' : 'bg-primary');
+        $('#myBookingDetailBody').html(`
+            <table class="table table-bordered table-sm align-middle mb-0" style="font-size:13px;">
+                <tbody>
+                    <tr>
+                        <th class="table-light" style="width:18%;">Date</th>
+                        <td style="width:32%;">${b.booking_date ? b.booking_date.substring(0, 10) : '-'}</td>
+                        <th class="table-light" style="width:18%;">Time Slot</th>
+                        <td style="width:32%;" class="fw-semibold text-primary">${b.slot ? b.slot.label : '-'}</td>
+                    </tr>
+                    <tr>
+                        <th class="table-light">Title / Agenda</th>
+                        <td class="fw-semibold">${b.title}</td>
+                        <th class="table-light">Status</th>
+                        <td><span class="badge ${badgeCls} text-capitalize">${b.status}</span></td>
+                    </tr>
+                    <tr>
+                        <th class="table-light">Client Name</th>
+                        <td>${b.client_name || '-'}</td>
+                        <th class="table-light">Client Phone</th>
+                        <td>${b.client_phone || '-'}</td>
+                    </tr>
+                    <tr>
+                        <th class="table-light">Source</th>
+                        <td>${b.source_type ? `${b.source_type} #${b.source_id || ''}` : '-'}</td>
+                        <th class="table-light">Booked By</th>
+                        <td>${b.booked_by ? b.booked_by.name : '-'}</td>
+                    </tr>
+                    ${b.notes ? `<tr><th class="table-light">Notes</th><td colspan="3">${b.notes}</td></tr>` : ''}
+                    ${b.cancel_reason ? `<tr><th class="table-light text-danger">Cancel Reason</th><td colspan="3" class="text-danger fw-semibold">${b.cancel_reason}</td></tr>` : ''}
+                </tbody>
+            </table>
+        `);
+
+        $('#myBookingDetailModal').modal('show');
+    };
+
+    $('#myDemoDate').on('change', renderMyCalendar);
+
     function loadBookings(scope) {
         $.get("{{ route('demo-calendar.bookings') }}", { scope }, function(res) {
             const rows = res.data?.data || [];
+            if (scope === 'my') {
+                myBookingsCache = rows;
+                renderMyCalendar();
+                return;
+            }
             if (!rows.length) {
                 $('#bookingsTableBody').html('<tr><td colspan="9" class="text-center py-4 text-muted">No bookings found.</td></tr>');
                 return;
@@ -445,17 +657,50 @@ $(function() {
 
         if (activeTab === 'calendar') {
             $('#tab-calendar, #calendarControls').show();
-            $('#tab-bookings').hide();
+            $('#tab-bookings, #tab-my-calendar, #btnOpenBusyModal').hide();
             loadSlots();
+        } else if (activeTab === 'my') {
+            $('#tab-calendar, #calendarControls, #tab-bookings').hide();
+            $('#tab-my-calendar, #btnOpenBusyModal').show();
+            loadBookings('my');
         } else {
-            $('#tab-calendar, #calendarControls').hide();
+            $('#tab-calendar, #calendarControls, #tab-my-calendar, #btnOpenBusyModal').hide();
             $('#tab-bookings').show();
             loadBookings(activeTab);
         }
     });
 
+    $('#btnOpenBusyModal').on('click', function() {
+        $('#busy_block_date').val($('#demoDate').val());
+        let slotOpts = '<option value="">Full Day</option>';
+        if (lastSlotsData && lastSlotsData.length) {
+            lastSlotsData.forEach(s => {
+                slotOpts += `<option value="${s.id}">${s.label}</option>`;
+            });
+        }
+        $('#busy_slot_id').html(slotOpts);
+        $('#markBusyModal').modal('show');
+    });
+
+    $('#markBusyForm').on('submit', function(e) {
+        e.preventDefault();
+        $.post("{{ route('demo-calendar.toggle-busy') }}", {
+            _token: '{{ csrf_token() }}',
+            demo_employee_id: $('#busy_demo_employee_id').val(),
+            block_date: $('#busy_block_date').val(),
+            demo_slot_id: $('#busy_slot_id').val() || null,
+            reason: $('#busy_reason').val() || 'Busy'
+        }, function(res) {
+            $('#markBusyModal').modal('hide');
+            loadSlots();
+            alert(res.message);
+        }).fail(function(xhr) {
+            alert(xhr.responseJSON?.message || 'Action failed.');
+        });
+    });
+
     $('#demoDate, #demoEmployeeFilter').on('change', loadSlots);
-    loadSlots();
+    $('.demo-tab-btn').first().trigger('click');
 });
 </script>
 @endpush
