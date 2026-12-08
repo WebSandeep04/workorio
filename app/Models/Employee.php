@@ -75,6 +75,7 @@ class Employee extends Model
         'is_tracking',
         'is_field_attendance_enable',
         'is_attendance_anywhere',
+        'is_demo_resource',
         'working_type',
         'face_embeddings',
         'is_face_enrolled',
@@ -96,6 +97,7 @@ class Employee extends Model
         'is_tracking' => 'boolean',
         'is_field_attendance_enable' => 'integer',
         'is_attendance_anywhere' => 'integer',
+        'is_demo_resource' => 'integer',
     ];
 
     public function approver()
@@ -156,6 +158,16 @@ class Employee extends Model
     public function user()
     {
         return $this->hasOne(User::class, 'employee_id');
+    }
+
+    public function demoBookings()
+    {
+        return $this->hasMany(DemoBooking::class, 'demo_employee_id');
+    }
+
+    public function scopeDemoResources($query)
+    {
+        return $query->where('is_demo_resource', 1)->where('status', 'active');
     }
 
     public function salaries()

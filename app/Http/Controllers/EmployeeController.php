@@ -491,6 +491,7 @@ class EmployeeController extends Controller
             'is_tracking' => 'boolean',
             'is_field_attendance_enable' => 'boolean',
             'is_attendance_anywhere' => 'boolean',
+            'is_demo_resource' => 'boolean',
             'places' => 'array',
             'places.*' => 'exists:places,id',
             'working_type' => 'nullable|string|in:Office,Remote',

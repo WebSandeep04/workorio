@@ -1,0 +1,334 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\DemoBooking;
+use App\Models\DemoEmployeeBlock;
+use App\Models\DemoSlot;
+use App\Models\Employee;
+use App\Models\LeaveRequest;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class DemoCalendarController extends Controller
+{
+    private function currentUserId()
+    {
+        return auth()->check() ? auth()->id() : session('user_id');
+    }
+
+    private function isAdminUser(): bool
+    {
+        $userId = $this->currentUserId();
+        $user = $userId ? \App\Models\User::find($userId) : null;
+        return $user && in_array((int) ($user->role_id ?? 0), [1, 3], true);
+    }
+
+    public function index()
+    {
+        $demoEmployees = Employee::demoResources()
+            ->with('user:id,employee_id')
+            ->orderBy('name')
+            ->get(['id', 'employee_code', 'name', 'designation']);
+
+        $isAdmin = $this->isAdminUser();
+        $currentUserId = $this->currentUserId();
+        $myDemoEmployee = $demoEmployees->first(fn ($emp) => optional($emp->user)->id == $currentUserId);
+
+        return view('demo-calendar.index', compact(
+            'demoEmployees',
+            'isAdmin',
+            'currentUserId',
+            'myDemoEmployee'
+        ));
+    }
+
+    public function getDaySlots(Request $request)
+    {
+        $date = $request->input('date', Carbon::today()->toDateString());
+        $demoEmployeeId = $request->input('demo_employee_id');
+        $currentUserId = $this->currentUserId();
+        $isAdmin = $this->isAdminUser();
+
+        $empQuery = Employee::demoResources()->with('user:id,employee_id')->orderBy('name');
+        if ($demoEmployeeId) {
+            $empQuery->where('id', $demoEmployeeId);
+        }
+        $employees = $empQuery->get(['id', 'employee_code', 'name', 'designation']);
+
+        $slots = DemoSlot::active()->get();
+
+        // Approved leaves for this date
+        $userIds = $employees->map(fn ($e) => optional($e->user)->id)->filter()->values();
+        $onLeaveUserIds = [];
+        if ($userIds->isNotEmpty()) {
+            $onLeaveUserIds = LeaveRequest::whereIn('user_id', $userIds)
+                ->where('status', 'approved')
+                ->whereDate('start_date', '<=', $date)
+                ->whereDate('end_date', '>=', $date)
+                ->pluck('user_id')
+                ->toArray();
+        }
+
+        // Bookings for this date
+        $bookings = DemoBooking::with(['bookedBy:id,name', 'slot'])
+            ->whereDate('booking_date', $date)
+            ->where('status', '!=', 'cancelled')
+            ->whereIn('demo_employee_id', $employees->pluck('id'))
+            ->get()
+            ->groupBy('demo_employee_id');
+
+        // Busy blocks for this date
+        $blocks = DemoEmployeeBlock::whereDate('block_date', $date)
+            ->whereIn('demo_employee_id', $employees->pluck('id'))
+            ->get()
+            ->groupBy('demo_employee_id');
+
+        $resources = $employees->map(function ($emp) use ($slots, $onLeaveUserIds, $bookings, $blocks, $currentUserId, $isAdmin) {
+            $empUserId = optional($emp->user)->id;
+            $isOnLeave = $empUserId && in_array($empUserId, $onLeaveUserIds);
+            $empBlocks = $blocks->get($emp->id, collect());
+            $fullDayBlock = $empBlocks->firstWhere('demo_slot_id', null);
+            $empBookings = $bookings->get($emp->id, collect())->keyBy('demo_slot_id');
+
+            $slotItems = $slots->map(function ($slot) use ($isOnLeave, $fullDayBlock, $empBlocks, $empBookings, $currentUserId, $isAdmin) {
+                if ($isOnLeave) {
+                    return [
+                        'slot_id' => $slot->id,
+                        'label' => $slot->label,
+                        'state' => 'on_leave',
+                        'booking' => null,
+                        'block_reason' => 'Employee on approved leave',
+                    ];
+                }
+
+                $slotBlock = $fullDayBlock ?: $empBlocks->firstWhere('demo_slot_id', $slot->id);
+                if ($slotBlock) {
+                    return [
+                        'slot_id' => $slot->id,
+                        'label' => $slot->label,
+                        'state' => 'busy',
+                        'booking' => null,
+                        'block_reason' => $slotBlock->reason ?: 'Marked busy',
+                    ];
+                }
+
+                $booking = $empBookings->get($slot->id);
+                if ($booking) {
+                    $isMine = (int) $booking->booked_by_user_id === (int) $currentUserId;
+                    return [
+                        'slot_id' => $slot->id,
+                        'label' => $slot->label,
+                        'state' => $isMine ? 'booked_by_me' : 'booked',
+                        'booking' => [
+                            'id' => $booking->id,
+                            'title' => ($isMine || $isAdmin) ? $booking->title : 'Booked',
+                            'client_name' => ($isMine || $isAdmin) ? $booking->client_name : null,
+                            'client_phone' => ($isMine || $isAdmin) ? $booking->client_phone : null,
+                            'source_type' => ($isMine || $isAdmin) ? $booking->source_type : null,
+                            'source_id' => ($isMine || $isAdmin) ? $booking->source_id : null,
+                            'booked_by' => optional($booking->bookedBy)->name ?? 'User',
+                            'status' => $booking->status,
+                            'can_manage' => $isMine || $isAdmin,
+                        ],
+                    ];
+                }
+
+                return [
+                    'slot_id' => $slot->id,
+                    'label' => $slot->label,
+                    'state' => 'available',
+                    'booking' => null,
+                ];
+            });
+
+            return [
+                'id' => $emp->id,
+                'employee_code' => $emp->employee_code,
+                'name' => $emp->name,
+                'user_id' => $empUserId,
+                'is_on_leave' => $isOnLeave,
+                'is_full_day_busy' => (bool) $fullDayBlock,
+                'slots' => $slotItems,
+            ];
+        });
+
+        return response()->json([
+            'success' => true,
+            'date' => $date,
+            'resources' => $resources,
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'demo_employee_id' => 'required|integer|exists:employees,id',
+            'booking_date' => 'required|date',
+            'demo_slot_id' => 'required|integer|exists:demo_slots,id',
+            'title' => 'required|string|max:255',
+            'source_type' => 'nullable|string|max:100',
+            'source_id' => 'nullable|integer',
+            'client_name' => 'nullable|string|max:255',
+            'client_phone' => 'nullable|string|max:50',
+            'notes' => 'nullable|string',
+        ]);
+
+        $demoEmployee = Employee::demoResources()->find($validated['demo_employee_id']);
+        if (!$demoEmployee) {
+            return response()->json(['success' => false, 'message' => 'Selected employee is not an active demo resource.'], 422);
+        }
+
+        // Check approved leave
+        $empUserId = optional($demoEmployee->user)->id;
+        if ($empUserId) {
+            $onLeave = LeaveRequest::where('user_id', $empUserId)
+                ->where('status', 'approved')
+                ->whereDate('start_date', '<=', $validated['booking_date'])
+                ->whereDate('end_date', '>=', $validated['booking_date'])
+                ->exists();
+            if ($onLeave) {
+                return response()->json(['success' => false, 'message' => 'Employee is on approved leave on this date.'], 422);
+            }
+        }
+
+        // Check busy block
+        $isBlocked = DemoEmployeeBlock::where('demo_employee_id', $demoEmployee->id)
+            ->whereDate('block_date', $validated['booking_date'])
+            ->where(function ($q) use ($validated) {
+                $q->whereNull('demo_slot_id')
+                  ->orWhere('demo_slot_id', $validated['demo_slot_id']);
+            })
+            ->exists();
+        if ($isBlocked) {
+            return response()->json(['success' => false, 'message' => 'This slot is marked busy by the demo resource.'], 422);
+        }
+
+        $userId = $this->currentUserId();
+
+        $booking = DB::transaction(function () use ($validated, $userId) {
+            $conflict = DemoBooking::where('demo_employee_id', $validated['demo_employee_id'])
+                ->whereDate('booking_date', $validated['booking_date'])
+                ->where('demo_slot_id', $validated['demo_slot_id'])
+                ->where('status', '!=', 'cancelled')
+                ->lockForUpdate()
+                ->exists();
+
+            if ($conflict) {
+                return null;
+            }
+
+            return DemoBooking::create([
+                'demo_employee_id' => $validated['demo_employee_id'],
+                'booked_by_user_id' => $userId,
+                'demo_slot_id' => $validated['demo_slot_id'],
+                'source_type' => $validated['source_type'] ?? null,
+                'source_id' => $validated['source_id'] ?? null,
+                'booking_date' => $validated['booking_date'],
+                'client_name' => $validated['client_name'] ?? null,
+                'client_phone' => $validated['client_phone'] ?? null,
+                'title' => $validated['title'],
+                'notes' => $validated['notes'] ?? null,
+                'status' => 'scheduled',
+            ]);
+        });
+
+        if (!$booking) {
+            return response()->json(['success' => false, 'message' => 'This slot has already been booked.'], 422);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Demo slot booked successfully.',
+            'data' => $booking,
+        ], 201);
+    }
+
+    public function listBookings(Request $request)
+    {
+        $scope = $request->input('scope', 'my');
+        $currentUserId = $this->currentUserId();
+        $isAdmin = $this->isAdminUser();
+
+        $query = DemoBooking::with(['demoEmployee:id,name,employee_code', 'bookedBy:id,name', 'slot:id,label,start_time,end_time'])
+            ->orderByDesc('booking_date')
+            ->orderByDesc('id');
+
+        if ($scope !== 'all' || !$isAdmin) {
+            $query->where(function ($q) use ($currentUserId) {
+                $q->where('booked_by_user_id', $currentUserId)
+                  ->orWhereHas('demoEmployee.user', function ($eq) use ($currentUserId) {
+                      $eq->where('id', $currentUserId);
+                  });
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $query->paginate(20),
+        ]);
+    }
+
+    public function updateStatus(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'status' => 'required|in:scheduled,completed,cancelled',
+        ]);
+
+        $booking = DemoBooking::findOrFail($id);
+        $currentUserId = $this->currentUserId();
+
+        if (!$this->isAdminUser() && (int) $booking->booked_by_user_id !== (int) $currentUserId) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized.'], 403);
+        }
+
+        $booking->update(['status' => $validated['status']]);
+
+        return response()->json(['success' => true, 'message' => 'Booking status updated.']);
+    }
+
+    public function toggleBusy(Request $request)
+    {
+        $validated = $request->validate([
+            'demo_employee_id' => 'required|integer|exists:employees,id',
+            'block_date' => 'required|date',
+            'demo_slot_id' => 'nullable|integer|exists:demo_slots,id',
+            'reason' => 'nullable|string|max:255',
+        ]);
+
+        $emp = Employee::demoResources()->findOrFail($validated['demo_employee_id']);
+        $currentUserId = $this->currentUserId();
+
+        if (!$this->isAdminUser() && (int) optional($emp->user)->id !== (int) $currentUserId) {
+            return response()->json(['success' => false, 'message' => 'Only the demo resource or an admin can toggle busy status.'], 403);
+        }
+
+        $existing = DemoEmployeeBlock::where('demo_employee_id', $emp->id)
+            ->whereDate('block_date', $validated['block_date'])
+            ->when(
+                !empty($validated['demo_slot_id']),
+                fn ($q) => $q->where('demo_slot_id', $validated['demo_slot_id']),
+                fn ($q) => $q->whereNull('demo_slot_id')
+            )
+            ->first();
+
+        if ($existing) {
+            $existing->delete();
+            return response()->json(['success' => true, 'blocked' => false, 'message' => 'Busy block removed.']);
+        }
+
+        DemoEmployeeBlock::create([
+            'demo_employee_id' => $emp->id,
+            'block_date' => $validated['block_date'],
+            'demo_slot_id' => $validated['demo_slot_id'] ?? null,
+            'reason' => $validated['reason'] ?? 'Busy',
+        ]);
+
+        return response()->json(['success' => true, 'blocked' => true, 'message' => 'Marked as busy.']);
+    }
+}

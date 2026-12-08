@@ -345,6 +345,14 @@ Route::middleware(['auth.or.session'])->group(function () {
     Route::get('/calendar/event/{id}/details', [CalendarController::class, 'eventDetails'])->name('calendar.event.details');
     Route::get('/calendar/grid', [CalendarController::class, 'grid'])->name('calendar.grid');
     Route::get('/calendar/date/{date}/handles', [CalendarController::class, 'dateHandles'])->name('calendar.date.handles');
+
+    // Demo Calendar & Slot Booking
+    Route::get('/demo-calendar', [\App\Http\Controllers\DemoCalendarController::class, 'index'])->name('demo-calendar.index');
+    Route::get('/demo-calendar/slots', [\App\Http\Controllers\DemoCalendarController::class, 'getDaySlots'])->name('demo-calendar.slots');
+    Route::get('/demo-calendar/bookings', [\App\Http\Controllers\DemoCalendarController::class, 'listBookings'])->name('demo-calendar.bookings');
+    Route::post('/demo-calendar/book', [\App\Http\Controllers\DemoCalendarController::class, 'store'])->name('demo-calendar.store');
+    Route::patch('/demo-calendar/{id}/status', [\App\Http\Controllers\DemoCalendarController::class, 'updateStatus'])->name('demo-calendar.status');
+    Route::post('/demo-calendar/toggle-busy', [\App\Http\Controllers\DemoCalendarController::class, 'toggleBusy'])->name('demo-calendar.toggle-busy');
     Route::post('/calendar/date/handle/toggle', [CalendarController::class, 'toggleDateHandle'])->name('calendar.date.handle.toggle');
     Route::post('/calendar/date/client/status', [CalendarController::class, 'saveDateClientStatus'])->name('calendar.date.client.status');
     Route::get('/calendar/status/{id}/checklists', [CalendarController::class, 'statusChecklists'])->name('calendar.status.checklists');

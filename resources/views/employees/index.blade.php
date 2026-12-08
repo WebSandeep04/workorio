@@ -1140,6 +1140,7 @@
             is_tracking: $('#employee_is_tracking').is(':checked') ? 1 : 0,
             is_field_attendance_enable: $('#employee_field_attendance_enable').is(':checked') ? 1 : 0,
             is_attendance_anywhere: $('#employee_attendance_anywhere').is(':checked') ? 1 : 0,
+            is_demo_resource: $('#employee_is_demo_resource').is(':checked') ? 1 : 0,
             is_login: $('#employee_is_login').is(':checked') ? 1 : 0,
             username: $('#employee_username').val(),
             password: $('#employee_password').val(),
@@ -1388,6 +1389,7 @@
             $('#employee_is_tracking').prop('checked', !!data.is_tracking);
             $('#employee_field_attendance_enable').prop('checked', !!data.is_field_attendance_enable);
             $('#employee_attendance_anywhere').prop('checked', !!data.is_attendance_anywhere);
+            $('#employee_is_demo_resource').prop('checked', !!data.is_demo_resource);
             $('#login_toggle_container').hide();
             $('#login_credentials_section').hide();
             selectedPlaceIds = [];
@@ -1423,6 +1425,7 @@
             $('#employee_is_tracking').prop('checked', false);
             $('#employee_field_attendance_enable').prop('checked', false);
             $('#employee_attendance_anywhere').prop('checked', false);
+            $('#employee_is_demo_resource').prop('checked', false);
             $('#btnSelectPlaces').addClass('d-none');
             $('#selected_places_count').addClass('d-none');
             selectedPlaceIds = [];
@@ -2517,6 +2520,13 @@
                             <div class="form-check form-switch mt-1">
                                 <input class="form-check-input" type="checkbox" id="employee_attendance_anywhere">
                                 <label class="form-check-label" for="employee_attendance_anywhere">Allow Punch-in Anywhere</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Demo Resource</label>
+                            <div class="form-check form-switch mt-1">
+                                <input class="form-check-input" type="checkbox" id="employee_is_demo_resource">
+                                <label class="form-check-label" for="employee_is_demo_resource">Is Demo Resource</label>
                             </div>
                         </div>
                         <div class="col-md-4">
