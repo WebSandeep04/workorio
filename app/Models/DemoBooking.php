@@ -18,6 +18,7 @@ class DemoBooking extends Model
         'title',
         'notes',
         'status',
+        'cancel_reason',
     ];
 
     protected $casts = [

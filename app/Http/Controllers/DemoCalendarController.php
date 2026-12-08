@@ -157,6 +157,7 @@ class DemoCalendarController extends Controller
         return response()->json([
             'success' => true,
             'date' => $date,
+            'slots' => $slots,
             'resources' => $resources,
         ]);
     }
@@ -278,6 +279,7 @@ class DemoCalendarController extends Controller
     {
         $validated = $request->validate([
             'status' => 'required|in:scheduled,completed,cancelled',
+            'cancel_reason' => 'required_if:status,cancelled|nullable|string|max:500',
         ]);
 
         $booking = DemoBooking::findOrFail($id);
@@ -287,7 +289,12 @@ class DemoCalendarController extends Controller
             return response()->json(['success' => false, 'message' => 'Unauthorized.'], 403);
         }
 
-        $booking->update(['status' => $validated['status']]);
+        $updateData = ['status' => $validated['status']];
+        if ($validated['status'] === 'cancelled') {
+            $updateData['cancel_reason'] = $validated['cancel_reason'];
+        }
+
+        $booking->update($updateData);
 
         return response()->json(['success' => true, 'message' => 'Booking status updated.']);
     }

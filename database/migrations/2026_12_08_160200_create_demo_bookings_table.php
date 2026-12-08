@@ -27,6 +27,7 @@ return new class extends Migration
                 $table->string('title');
                 $table->text('notes')->nullable();
                 $table->enum('status', ['scheduled', 'completed', 'cancelled'])->default('scheduled');
+                $table->text('cancel_reason')->nullable();
                 $table->timestamps();
 
                 $table->index(['demo_employee_id', 'booking_date', 'demo_slot_id'], 'idx_demo_booking_slot');
