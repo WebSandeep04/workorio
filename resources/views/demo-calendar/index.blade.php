@@ -29,8 +29,7 @@
                 <i class="bi bi-slash-circle me-1"></i> Mark Busy
             </button>
             @endif
-            <div class="d-flex align-items-center gap-2" id="calendarControls">
-                <input type="date" id="demoDate" class="form-control form-control-sm" value="{{ date('Y-m-d') }}" style="width:155px;">
+            <div class="d-flex align-items-center gap-2 d-none" id="calendarControls">
             <select id="demoEmployeeFilter" class="form-select form-select-sm" style="width:200px;">
                 <option value="">All Demo Resources</option>
                 @foreach($demoEmployees as $emp)
@@ -48,7 +47,7 @@
                 <div class="card border-0 shadow-sm w-100 h-100" style="border-radius:12px;">
                     <div class="card-header bg-white d-flex justify-content-between align-items-center py-2" style="border-bottom:1px solid #f1f5f9;">
                         <strong style="font-size:14px;">Time Slots</strong>
-                        <span class="badge bg-light text-dark border" id="demoResourceCountBadge" style="font-size:11px;"></span>
+                        <input type="date" id="demoDate" class="form-control form-control-sm" value="{{ date('Y-m-d') }}" style="width:140px;">
                     </div>
                     <div class="card-body p-2" style="overflow-y:auto;">
                         <div class="d-flex flex-column gap-2" id="demoResourcesContainer">
@@ -177,6 +176,10 @@
                         </div>
                     </div>
                     <div class="mb-2">
+                        <label class="form-label fw-semibold" style="font-size:12.5px;">Meeting Link</label>
+                        <input type="url" class="form-control form-control-sm" name="meeting_link" id="book_meeting_link" placeholder="https://meet.google.com/...">
+                    </div>
+                    <div class="mb-2">
                         <label class="form-label fw-semibold" style="font-size:12.5px;">Notes</label>
                         <textarea class="form-control form-control-sm" name="notes" rows="2"></textarea>
                     </div>
@@ -254,6 +257,41 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body" id="myBookingDetailBody" style="font-size:13px;"></div>
+        </div>
+    </div>
+</div>
+<!-- Reschedule Booking Modal -->
+<div class="modal fade" id="rescheduleBookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background:#434AFA;color:#fff;">
+                <h5 class="modal-title" style="font-size:15px;font-weight:700;">Request Reschedule</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="rescheduleBookingForm">
+                <input type="hidden" id="resched_booking_id">
+                <input type="hidden" id="resched_demo_employee_id">
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold" style="font-size:12.5px;">New Date <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control form-control-sm" id="resched_new_date" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold" style="font-size:12.5px;">New Time Slot <span class="text-danger">*</span></label>
+                        <select class="form-select form-select-sm" id="resched_new_slot_id" required>
+                            <option value="">Select available slot...</option>
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold" style="font-size:12.5px;">Reschedule Reason <span class="text-danger">*</span></label>
+                        <textarea class="form-control form-control-sm" id="resched_reason" rows="2" required placeholder="Enter reason for rescheduling..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-sm btn-primary" style="background:#434AFA;border-color:#434AFA;">Submit Request</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
@@ -386,8 +424,12 @@ $(function() {
                 if (slotBookings.length) {
                     slotBookings.forEach(b => {
                         const bg = b.status === 'completed' ? '#16a34a' : (b.status === 'cancelled' ? '#dc2626' : '#434AFA');
+                        const joinBtn = (b.status === 'scheduled' && b.meeting_link)
+                            ? `<a href="${b.meeting_link}" target="_blank" class="btn btn-sm btn-light text-primary rounded-pill px-3 py-1 fw-semibold me-1 shadow-sm" style="font-size:11.5px;" onclick="event.stopPropagation();"><i class="bi bi-camera-video me-1"></i>Join Meeting</a>`
+                            : '';
                         const quickBtns = b.status === 'scheduled'
-                            ? `<button type="button" class="btn btn-sm btn-success rounded-pill px-3 py-1 fw-semibold me-1 shadow-sm" style="font-size:11.5px;" onclick="event.stopPropagation();updateBookingStatus(${b.id}, 'completed')"><i class="bi bi-check-circle me-1"></i>Complete</button>
+                            ? `${joinBtn}<button type="button" class="btn btn-sm btn-success rounded-pill px-3 py-1 fw-semibold me-1 shadow-sm" style="font-size:11.5px;" onclick="event.stopPropagation();updateBookingStatus(${b.id}, 'completed')"><i class="bi bi-check-circle me-1"></i>Complete</button>
+                               <button type="button" class="btn btn-sm btn-warning text-dark rounded-pill px-3 py-1 fw-semibold me-1 shadow-sm" style="font-size:11.5px;" onclick="event.stopPropagation();openRescheduleModal(${b.id}, ${b.demo_employee_id})"><i class="bi bi-arrow-repeat me-1"></i>Reschedule</button>
                                <button type="button" class="btn btn-sm btn-danger rounded-pill px-3 py-1 fw-semibold me-2 shadow-sm" style="font-size:11.5px;" onclick="event.stopPropagation();openCancelModal(${b.id})"><i class="bi bi-x-circle me-1"></i>Cancel</button>`
                             : '';
                         eventsHtml += `
@@ -398,7 +440,7 @@ $(function() {
                                 </div>
                                 <div class="d-flex align-items-center">
                                     ${quickBtns}
-                                    <span class="badge bg-white text-dark text-capitalize">${b.status}</span>
+                                    ${b.status !== 'scheduled' ? `<span class="badge bg-white text-dark text-capitalize">${b.status}</span>` : ''}
                                 </div>
                             </div>
                         `;
@@ -486,6 +528,7 @@ $(function() {
                         <th class="table-light">Booked By</th>
                         <td>${b.booked_by ? b.booked_by.name : '-'}</td>
                     </tr>
+                    ${b.meeting_link ? `<tr><th class="table-light">Meeting Link</th><td colspan="3"><a href="${b.meeting_link}" target="_blank" class="text-primary fw-semibold">${b.meeting_link}</a></td></tr>` : ''}
                     ${b.notes ? `<tr><th class="table-light">Notes</th><td colspan="3">${b.notes}</td></tr>` : ''}
                     ${b.cancel_reason ? `<tr><th class="table-light text-danger">Cancel Reason</th><td colspan="3" class="text-danger fw-semibold">${b.cancel_reason}</td></tr>` : ''}
                 </tbody>
@@ -514,6 +557,7 @@ $(function() {
                 const statusBadge = b.status === 'completed' ? 'bg-success' : (b.status === 'cancelled' ? 'bg-danger' : 'bg-primary');
                 const actionBtns = b.status === 'scheduled'
                     ? `<button class="btn btn-xs btn-outline-success me-1" onclick="updateBookingStatus(${b.id}, 'completed')">Complete</button>
+                       <button class="btn btn-xs btn-outline-primary me-1" onclick="openRescheduleModal(${b.id}, ${b.demo_employee_id})">Reschedule</button>
                        <button class="btn btn-xs btn-outline-danger" onclick="openCancelModal(${b.id})">Cancel</button>`
                     : '-';
                 const reasonText = b.status === 'cancelled' && b.cancel_reason ? b.cancel_reason : '-';
@@ -650,21 +694,122 @@ $(function() {
         });
     });
 
+    window.openRescheduleModal = function(bookingId, demoEmployeeId) {
+        $('#resched_booking_id').val(bookingId);
+        $('#resched_demo_employee_id').val(demoEmployeeId);
+        const defaultDate = $('#myDemoDate').val() || $('#demoDate').val();
+        $('#resched_new_date').val(defaultDate);
+        $('#resched_reason').val('');
+        loadRescheduleSlots(demoEmployeeId, defaultDate);
+        $('#rescheduleBookingModal').modal('show');
+    };
+
+    function loadRescheduleSlots(demoEmployeeId, date) {
+        $.get("{{ route('demo-calendar.slots') }}", { date, demo_employee_id: demoEmployeeId }, function(res) {
+            const emp = (res.resources || [])[0];
+            let opts = '<option value="">Select available slot...</option>';
+            if (emp && emp.slots) {
+                emp.slots.forEach(s => {
+                    const disabled = s.state !== 'available' ? 'disabled' : '';
+                    const suffix = s.state === 'available' ? '' : ` (${s.state.replace('_', ' ')})`;
+                    opts += `<option value="${s.slot_id}" ${disabled}>${s.label}${suffix}</option>`;
+                });
+            }
+            $('#resched_new_slot_id').html(opts);
+        });
+    }
+
+    $('#resched_new_date').on('change', function() {
+        loadRescheduleSlots($('#resched_demo_employee_id').val(), $(this).val());
+    });
+
+    $('#rescheduleBookingForm').on('submit', function(e) {
+        e.preventDefault();
+        const id = $('#resched_booking_id').val();
+        $.post(`/demo-calendar/${id}/reschedule`, {
+            _token: '{{ csrf_token() }}',
+            new_booking_date: $('#resched_new_date').val(),
+            new_demo_slot_id: $('#resched_new_slot_id').val(),
+            reason: $('#resched_reason').val()
+        }, function(res) {
+            $('#rescheduleBookingModal').modal('hide');
+            alert(res.message);
+        }).fail(function(xhr) {
+            alert(xhr.responseJSON?.message || 'Failed to submit reschedule request.');
+        });
+    });
+
+    function loadRescheduleRequests() {
+        $.get("{{ route('demo-calendar.reschedule-requests') }}", function(res) {
+            const rows = res.data?.data || [];
+            if (!rows.length) {
+                $('#reschedulesTableBody').html('<tr><td colspan="8" class="text-center py-4 text-muted">No reschedule requests found.</td></tr>');
+                return;
+            }
+            let html = '';
+            rows.forEach(r => {
+                const badge = r.status === 'approved' ? 'bg-success' : (r.status === 'rejected' ? 'bg-danger' : 'bg-warning text-dark');
+                const actions = r.status === 'pending'
+                    ? `<button class="btn btn-xs btn-success me-1" onclick="approveReschedule(${r.id})">Approve</button>
+                       <button class="btn btn-xs btn-danger" onclick="rejectReschedule(${r.id})">Reject</button>`
+                    : '-';
+                html += `
+                    <tr>
+                        <td>${r.booking?.demo_employee?.name || '-'}</td>
+                        <td class="fw-semibold">${r.booking?.title || '-'}</td>
+                        <td>${r.old_booking_date ? r.old_booking_date.substring(0, 10) : '-'}<br><small class="text-muted">${r.old_slot?.label || '-'}</small></td>
+                        <td>${r.new_booking_date ? r.new_booking_date.substring(0, 10) : '-'}<br><small class="text-primary fw-semibold">${r.new_slot?.label || '-'}</small></td>
+                        <td>${r.reason || '-'}</td>
+                        <td>${r.requested_by?.name || '-'}</td>
+                        <td><span class="badge ${badge} text-capitalize">${r.status}</span></td>
+                        <td>${actions}</td>
+                    </tr>
+                `;
+            });
+            $('#reschedulesTableBody').html(html);
+        });
+    }
+
+    window.approveReschedule = function(id) {
+        $.post(`/demo-calendar/reschedule-requests/${id}/approve`, { _token: '{{ csrf_token() }}' }, function(res) {
+            alert(res.message);
+            loadRescheduleRequests();
+        }).fail(function(xhr) {
+            alert(xhr.responseJSON?.message || 'Failed to approve.');
+        });
+    };
+
+    window.rejectReschedule = function(id) {
+        const reason = prompt('Optional rejection reason:') || '';
+        $.post(`/demo-calendar/reschedule-requests/${id}/reject`, { _token: '{{ csrf_token() }}', rejection_reason: reason }, function(res) {
+            alert(res.message);
+            loadRescheduleRequests();
+        });
+    };
+
     $('.demo-tab-btn').on('click', function() {
         activeTab = $(this).data('tab');
         $('.demo-tab-btn').removeClass('btn-primary').addClass('btn-outline-secondary bg-white text-dark border').css({background:'', borderColor:''});
         $(this).removeClass('btn-outline-secondary bg-white text-dark border').addClass('btn-primary').css({background:'#434AFA', borderColor:'#434AFA'});
 
         if (activeTab === 'calendar') {
-            $('#tab-calendar, #calendarControls').show();
-            $('#tab-bookings, #tab-my-calendar, #btnOpenBusyModal').hide();
+            $('#tab-calendar').show();
+            $('#calendarControls').removeClass('d-none');
+            $('#tab-bookings, #tab-my-calendar, #tab-reschedules, #btnOpenBusyModal').hide();
             loadSlots();
         } else if (activeTab === 'my') {
-            $('#tab-calendar, #calendarControls, #tab-bookings').hide();
+            $('#tab-calendar, #tab-bookings, #tab-reschedules').hide();
+            $('#calendarControls').addClass('d-none');
             $('#tab-my-calendar, #btnOpenBusyModal').show();
             loadBookings('my');
+        } else if (activeTab === 'reschedules') {
+            $('#tab-calendar, #tab-bookings, #tab-my-calendar, #btnOpenBusyModal').hide();
+            $('#calendarControls').addClass('d-none');
+            $('#tab-reschedules').show();
+            loadRescheduleRequests();
         } else {
-            $('#tab-calendar, #calendarControls, #tab-my-calendar, #btnOpenBusyModal').hide();
+            $('#tab-calendar, #tab-my-calendar, #tab-reschedules, #btnOpenBusyModal').hide();
+            $('#calendarControls').addClass('d-none');
             $('#tab-bookings').show();
             loadBookings(activeTab);
         }

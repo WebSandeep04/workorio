@@ -26,6 +26,7 @@ return new class extends Migration
                 $table->string('client_phone', 50)->nullable();
                 $table->string('title');
                 $table->text('notes')->nullable();
+                $table->string('meeting_link', 500)->nullable();
                 $table->enum('status', ['scheduled', 'completed', 'cancelled'])->default('scheduled');
                 $table->text('cancel_reason')->nullable();
                 $table->timestamps();
