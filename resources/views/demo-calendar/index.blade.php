@@ -295,6 +295,28 @@
         </div>
     </div>
 </div>
+<!-- Meeting Link Modal -->
+<div class="modal fade" id="meetingLinkModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background:#434AFA;color:#fff;">
+                <h5 class="modal-title" style="font-size:15px;font-weight:700;">Update Meeting Link</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="meetingLinkForm">
+                <input type="hidden" id="mlink_booking_id">
+                <div class="modal-body">
+                    <label class="form-label fw-semibold" style="font-size:13px;">Meeting Link <span class="text-danger">*</span></label>
+                    <input type="url" class="form-control form-control-sm" id="mlink_input" required placeholder="https://meet.google.com/...">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-sm btn-primary" style="background:#434AFA;border-color:#434AFA;">Save Link</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('scripts')
@@ -379,25 +401,32 @@ $(function() {
             $('#demoResourcesContainer').html(html);
 
             // Render Booked Slots Table (only booked ones)
-            $('#dayScheduleHead').html('<tr><th>Time Slot</th><th>Demo Employee</th><th>Title / Agenda</th><th>Booked By</th></tr>');
+            $('#dayScheduleHead').html('<tr><th>Time Slot</th><th>Demo Employee</th><th>Title / Agenda</th><th>Booked By</th><th>Meeting Link</th></tr>');
 
             let bodyHtml = '';
             slots.forEach(slot => {
                 lastResourcesData.forEach(emp => {
                     const s = emp.slots.find(x => Number(x.slot_id) === Number(slot.id));
                     if (s && (s.state === 'booked' || s.state === 'booked_by_me') && s.booking) {
+                        const mLink = s.booking.meeting_link
+                            ? `<a href="${s.booking.meeting_link}" target="_blank" class="btn btn-xs btn-outline-primary me-1" style="font-size:11px;">Join</a>`
+                            : '';
+                        const addLinkBtn = s.booking.can_manage
+                            ? `<button type="button" class="btn btn-xs btn-outline-secondary" style="font-size:11px;" onclick="openMeetingLinkModal(${s.booking.id}, '${(s.booking.meeting_link || '').replace(/'/g, "\\'")}')">${s.booking.meeting_link ? 'Edit' : '+ Add Link'}</button>`
+                            : (mLink ? '' : '-');
                         bodyHtml += `
                             <tr>
                                 <td class="fw-semibold text-nowrap">${slot.label}</td>
                                 <td>${emp.name}</td>
                                 <td><span class="badge bg-danger">${s.booking.title}</span></td>
                                 <td>${s.booking.booked_by || '-'}</td>
+                                <td>${mLink}${addLinkBtn}</td>
                             </tr>
                         `;
                     }
                 });
             });
-            $('#dayScheduleBody').html(bodyHtml || '<tr><td colspan="4" class="text-center text-muted py-3">No booked slots for this date.</td></tr>');
+            $('#dayScheduleBody').html(bodyHtml || '<tr><td colspan="5" class="text-center text-muted py-3">No booked slots for this date.</td></tr>');
         });
     }
 
@@ -786,6 +815,29 @@ $(function() {
             loadRescheduleRequests();
         });
     };
+
+    window.openMeetingLinkModal = function(id, currentLink) {
+        $('#mlink_booking_id').val(id);
+        $('#mlink_input').val(currentLink || '');
+        $('#meetingLinkModal').modal('show');
+    };
+
+    $('#meetingLinkForm').on('submit', function(e) {
+        e.preventDefault();
+        const id = $('#mlink_booking_id').val();
+        $.ajax({
+            url: `/demo-calendar/${id}/meeting-link`,
+            method: 'PATCH',
+            data: { _token: '{{ csrf_token() }}', meeting_link: $('#mlink_input').val() },
+            success: function() {
+                $('#meetingLinkModal').modal('hide');
+                loadSlots();
+            },
+            error: function(xhr) {
+                alert(xhr.responseJSON?.message || 'Failed to save meeting link.');
+            }
+        });
+    });
 
     $('.demo-tab-btn').on('click', function() {
         activeTab = $(this).data('tab');

@@ -352,6 +352,7 @@ Route::middleware(['auth.or.session'])->group(function () {
     Route::get('/demo-calendar/bookings', [\App\Http\Controllers\DemoCalendarController::class, 'listBookings'])->name('demo-calendar.bookings');
     Route::post('/demo-calendar/book', [\App\Http\Controllers\DemoCalendarController::class, 'store'])->name('demo-calendar.store');
     Route::patch('/demo-calendar/{id}/status', [\App\Http\Controllers\DemoCalendarController::class, 'updateStatus'])->name('demo-calendar.status');
+    Route::patch('/demo-calendar/{id}/meeting-link', [\App\Http\Controllers\DemoCalendarController::class, 'updateMeetingLink'])->name('demo-calendar.meeting-link');
     Route::post('/demo-calendar/toggle-busy', [\App\Http\Controllers\DemoCalendarController::class, 'toggleBusy'])->name('demo-calendar.toggle-busy');
     Route::post('/demo-calendar/{id}/reschedule', [\App\Http\Controllers\DemoCalendarController::class, 'requestReschedule'])->name('demo-calendar.reschedule');
     Route::get('/demo-calendar/reschedule-requests', [\App\Http\Controllers\DemoCalendarController::class, 'listRescheduleRequests'])->name('demo-calendar.reschedule-requests');

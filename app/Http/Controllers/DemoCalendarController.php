@@ -93,7 +93,7 @@ class DemoCalendarController extends Controller
             $fullDayBlock = $empBlocks->firstWhere('demo_slot_id', null);
             $empBookings = $bookings->get($emp->id, collect())->keyBy('demo_slot_id');
 
-            $slotItems = $slots->map(function ($slot) use ($isOnLeave, $fullDayBlock, $empBlocks, $empBookings, $currentUserId, $isAdmin) {
+            $slotItems = $slots->map(function ($slot) use ($isOnLeave, $fullDayBlock, $empBlocks, $empBookings, $currentUserId, $isAdmin, $empUserId) {
                 if ($isOnLeave) {
                     return [
                         'slot_id' => $slot->id,
@@ -118,20 +118,23 @@ class DemoCalendarController extends Controller
                 $booking = $empBookings->get($slot->id);
                 if ($booking) {
                     $isMine = (int) $booking->booked_by_user_id === (int) $currentUserId;
+                    $isAssigned = $empUserId && (int) $empUserId === (int) $currentUserId;
+                    $canSee = $isMine || $isAdmin || $isAssigned;
                     return [
                         'slot_id' => $slot->id,
                         'label' => $slot->label,
                         'state' => $isMine ? 'booked_by_me' : 'booked',
                         'booking' => [
                             'id' => $booking->id,
-                            'title' => ($isMine || $isAdmin) ? $booking->title : 'Booked',
-                            'client_name' => ($isMine || $isAdmin) ? $booking->client_name : null,
-                            'client_phone' => ($isMine || $isAdmin) ? $booking->client_phone : null,
-                            'source_type' => ($isMine || $isAdmin) ? $booking->source_type : null,
-                            'source_id' => ($isMine || $isAdmin) ? $booking->source_id : null,
+                            'title' => $canSee ? $booking->title : 'Booked',
+                            'client_name' => $canSee ? $booking->client_name : null,
+                            'client_phone' => $canSee ? $booking->client_phone : null,
+                            'source_type' => $canSee ? $booking->source_type : null,
+                            'source_id' => $canSee ? $booking->source_id : null,
+                            'meeting_link' => $canSee ? $booking->meeting_link : null,
                             'booked_by' => optional($booking->bookedBy)->name ?? 'User',
                             'status' => $booking->status,
-                            'can_manage' => $isMine || $isAdmin,
+                            'can_manage' => $canSee,
                         ],
                     ];
                 }
@@ -298,6 +301,25 @@ class DemoCalendarController extends Controller
         $booking->update($updateData);
 
         return response()->json(['success' => true, 'message' => 'Booking status updated.']);
+    }
+
+    public function updateMeetingLink(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'meeting_link' => 'required|url|max:500',
+        ]);
+
+        $booking = DemoBooking::with('demoEmployee.user:id,employee_id')->findOrFail($id);
+        $currentUserId = $this->currentUserId();
+        $assignedUserId = optional(optional($booking->demoEmployee)->user)->id;
+
+        if (!$this->isAdminUser() && (int) $booking->booked_by_user_id !== (int) $currentUserId && (int) $assignedUserId !== (int) $currentUserId) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized.'], 403);
+        }
+
+        $booking->update(['meeting_link' => $validated['meeting_link']]);
+
+        return response()->json(['success' => true, 'message' => 'Meeting link updated.']);
     }
 
     public function toggleBusy(Request $request)
