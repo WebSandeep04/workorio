@@ -5,116 +5,148 @@
 
 @push('styles')
 <style>
-    .config-card { 
-        border-radius: 3px; 
+    .config-card {
+        border-radius: 16px;
+        border: 1px solid #E6E8F0;
+        background: #FFFFFF;
+        box-shadow: 0 1px 3px rgba(29, 30, 32, 0.04);
+        overflow: hidden;
+    }
+
+    .config-header {
+        background: #F8FAFD;
+        border-bottom: 1px solid #E6E8F0;
+        padding: 14px 20px;
+        color: #1D1E20;
+    }
+
+    .config-well {
+        background: #F8FAFD;
+        border: 1px solid #E6E8F0;
+        border-radius: 12px;
+        padding: 16px;
+    }
+
+    .config-card .form-label {
+        font-weight: 700;
+        font-size: 12.5px;
+        color: #1D1E20;
+        margin-bottom: 5px;
+    }
+
+    .config-card .form-control {
+        border-radius: 10px;
+        border: 1px solid #DADCE5;
+        background: #FFFFFF;
+        color: #111827;
+        padding: 8px 12px;
+        font-size: 13px;
+        min-height: 38px;
+    }
+
+    .config-card .form-control:focus {
+        border-color: #1D74F9;
+        box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
+    }
+
+    .btn-config-save {
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+        color: #FFFFFF;
         border: none;
-        box-shadow: 0 0 15px rgba(0,0,0,0.05);
+        border-radius: 10px;
+        height: 38px;
+        padding: 0 18px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 3px 10px rgba(29, 116, 249, 0.25);
     }
-    .config-header { 
-        background: #434afa; 
-        color: #fff; 
-        border-top-left-radius: 3px;
-        border-top-right-radius: 3px;
-        padding: 1rem 1.5rem;
-    }
-    .config-section { 
-        background: #f8fafc; 
-        border-radius: 3px; 
-        padding: 1rem; 
-        margin-bottom: 1.5rem; 
-        border: 1px solid #e2e8f0;
-    }
-    .config-label { 
-        font-weight: 600; 
-        color: #1e293b; 
-        margin-bottom: 0.5rem; 
-    }
-    .form-control {
-        border-radius: 3px;
-        border: 1px solid #cbd5e1;
-        padding: 0.5rem 0.75rem;
-    }
-    .form-control:focus {
-        border-color: #434afa;
-        box-shadow: 0 0 0 2px rgba(67, 74, 250, 0.1);
-    }
-    .btn {
-        border-radius: 3px;
-    }
-    .btn-primary {
-        background: #434afa;
-        border: none;
-    }
-    .btn-primary:hover {
-        background: #3538d4;
+
+    .btn-config-save:hover {
+        opacity: 0.94;
+        color: #FFFFFF;
     }
 </style>
 @endpush
 
 @section('content')
-<div class="container mt-4">
-    <div class="card config-card shadow-sm">
-        <div class="card-header d-flex justify-content-between align-items-center config-header">
-            <h5 class="mb-0 text-white"><i class="bi bi-gear me-2"></i>Database Configuration</h5>
-            <!-- <a href="{{ route('formbuilder.index') }}" class="btn btn-sm btn-outline-light">
-                <i class="bi bi-arrow-left me-1"></i>Back
-            </a> -->
+<div class="container-fluid px-2" style="max-width: 1040px;">
+    <div class="lms-toolbar-row mb-3">
+        <div class="d-flex align-items-center gap-2">
+            <a href="{{ route('formbuilder.index') }}" class="lms-btn-outline text-decoration-none" style="height: 34px; padding: 0 12px; border-radius: 10px; font-size: 12.5px;">
+                <i class="bi bi-arrow-left"></i> Back to Forms
+            </a>
+            <span class="fw-bold" style="font-size: 15px; color: #1D1E20;">{{ $form->name }}</span>
         </div>
-        <div class="card-body">
+        <div class="lms-toolbar-actions">
+            <a href="{{ route('formbuilder.view', $form->id) }}" class="lms-btn-outline text-decoration-none" style="height: 34px; font-size: 12.5px;">
+                <i class="bi bi-code-slash"></i> View &amp; Embed
+            </a>
+            <a href="{{ route('formbuilder.edit', $form->id) }}" class="lms-btn-outline text-decoration-none" style="height: 34px; font-size: 12.5px;">
+                <i class="bi bi-pencil"></i> Edit Form
+            </a>
+        </div>
+    </div>
+
+    <div class="card config-card">
+        <div class="config-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold" style="font-size: 14.5px;">
+                <i class="bi bi-database-gear text-primary me-2"></i>Database Configuration
+            </h5>
+        </div>
+        <div class="card-body p-3">
             @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <div class="alert alert-success alert-dismissible fade show" style="border-radius: 10px;" role="alert">
                     {{ session('success') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             @endif
             @if (session('error'))
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <div class="alert alert-danger alert-dismissible fade show" style="border-radius: 10px;" role="alert">
                     {{ session('error') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             @endif
 
-            <!-- <div class="config-section">
-                <div class="config-label">Form: <strong>{{ $form->name }}</strong></div>
-                <p class="text-muted mb-3">Configure the database where form submissions will be saved. This form will insert data into the specified database.</p>
-            </div> -->
-
             <form method="POST" action="{{ route('formbuilder.config.save', $form->id) }}">
                 @csrf
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label">Database Host <span class="text-danger">*</span></label>
-                        <input type="text" name="db_host" class="form-control" value="{{ old('db_host', $form->db_host ?? '127.0.0.1') }}" required>
-                        @error('db_host') <div class="text-danger small">{{ $message }}</div> @enderror
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Port</label>
-                        <input type="text" name="db_port" class="form-control" value="{{ old('db_port', $form->db_port ?? '3306') }}" placeholder="3306">
-                        @error('db_port') <div class="text-danger small">{{ $message }}</div> @enderror
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Database Username <span class="text-danger">*</span></label>
-                        <input type="text" name="db_username" class="form-control" value="{{ old('db_username', $form->db_username ?? '') }}" required>
-                        @error('db_username') <div class="text-danger small">{{ $message }}</div> @enderror
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Database Password</label>
-                        <input type="password" name="db_password" class="form-control" value="{{ old('db_password', $form->db_password ?? '') }}" placeholder="Leave blank if no password">
-                        @error('db_password') <div class="text-danger small">{{ $message }}</div> @enderror
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label">Database Name <span class="text-danger">*</span></label>
-                        <input type="text" name="db_database" class="form-control" value="{{ old('db_database', $form->db_database ?? '') }}" required placeholder="e.g., workorio, tenant_1">
-                        @error('db_database') <div class="text-danger small">{{ $message }}</div> @enderror
-                        <!-- <small class="text-muted">The database must contain an <code>indiamartleads</code> table.</small> -->
+                <div class="config-well">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Database Host <span class="text-danger">*</span></label>
+                            <input type="text" name="db_host" class="form-control" value="{{ old('db_host', $form->db_host ?? '127.0.0.1') }}" required>
+                            @error('db_host') <div class="text-danger small">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Port</label>
+                            <input type="text" name="db_port" class="form-control" value="{{ old('db_port', $form->db_port ?? '3306') }}" placeholder="3306">
+                            @error('db_port') <div class="text-danger small">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Database Username <span class="text-danger">*</span></label>
+                            <input type="text" name="db_username" class="form-control" value="{{ old('db_username', $form->db_username ?? '') }}" required>
+                            @error('db_username') <div class="text-danger small">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Database Password</label>
+                            <input type="password" name="db_password" class="form-control" value="{{ old('db_password', $form->db_password ?? '') }}" placeholder="Leave blank if no password">
+                            @error('db_password') <div class="text-danger small">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Database Name <span class="text-danger">*</span></label>
+                            <input type="text" name="db_database" class="form-control" value="{{ old('db_database', $form->db_database ?? '') }}" required placeholder="e.g., workorio, tenant_1">
+                            @error('db_database') <div class="text-danger small">{{ $message }}</div> @enderror
+                        </div>
                     </div>
                 </div>
-                <div class="mt-4">
-                    <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-save me-1"></i>Save Configuration
+                <div class="mt-3 d-flex align-items-center gap-2 flex-wrap">
+                    <button type="submit" class="btn-config-save">
+                        <i class="bi bi-check2-circle"></i> Save Configuration
                     </button>
-                    <button type="button" class="btn btn-primary ms-2" onclick="testConnection()" title="Test Connection" data-bs-toggle="tooltip" style="background-color: #434afa; border-color: #434afa; color: white;">
-                        <i class="bi bi-lightning-charge"></i>
+                    <button type="button" class="lms-btn-outline" style="height: 38px;" onclick="testConnection()" title="Test Connection" data-bs-toggle="tooltip">
+                        <i class="bi bi-lightning-charge text-primary"></i> Test Connection
                     </button>
                 </div>
             </form>

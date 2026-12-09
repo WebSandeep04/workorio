@@ -23,39 +23,44 @@
         [
             'label' => 'All Data',
             'route' => 'alldata',
+            'icon'  => 'bi-collection',
             'show'  => $hasPerm(['sales.all_data', 'sales.alldata', 'alldata.view']),
         ],
         [
             'label' => 'My Leads',
             'route' => 'myleads',
+            'icon'  => 'bi-person',
             'show'  => $hasPerm(['sales.my_leads', 'sales.myleads', 'myleads.view']),
         ],
         [
             'label' => 'Team Leads',
             'route' => 'teamleads',
+            'icon'  => 'bi-people',
             'show'  => $hasPerm(['sales.team_leads', 'sales.teamleads', 'teamleads.view']),
         ],
         [
             'label' => 'Assigned Leads',
             'route' => 'assignedleads',
+            'icon'  => 'bi-person-check',
             'show'  => $hasPerm(['sales.assigned_leads', 'sales.assignedleads', 'assignedleads.view']),
         ],
         [
             'label' => 'Follow Up',
             'route' => 'followup',
+            'icon'  => 'bi-bell',
             'show'  => $hasPerm(['sales.followup', 'followup.view']),
         ],
     ];
 @endphp
 
-<div class="d-flex flex-wrap gap-2 mb-3 pb-2 border-bottom" style="border-color: #e2e8f0 !important;">
+<div class="lms-ws-tabs">
     @foreach($lmsTabs as $tab)
         @if($tab['show'] && Route::has($tab['route']))
             @php $isActive = request()->routeIs($tab['route']); @endphp
             <a href="{{ route($tab['route']) }}"
-               class="btn btn-sm {{ $isActive ? 'btn-primary' : 'btn-outline-secondary bg-white text-dark border' }}"
-               style="border-radius: 6px; font-weight: 600; font-size: 12px; {{ $isActive ? 'background:#434AFA;border-color:#434AFA;' : '' }}">
-                {{ $tab['label'] }}
+               class="lms-ws-tab text-decoration-none {{ $isActive ? 'active' : '' }}">
+                <i class="bi {{ $tab['icon'] }}"></i>
+                <span>{{ $tab['label'] }}</span>
             </a>
         @endif
     @endforeach

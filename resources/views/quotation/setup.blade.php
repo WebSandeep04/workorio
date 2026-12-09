@@ -13,53 +13,55 @@
 
   /* Page Header */
   .page-header {
-    background: #fff;
-    padding: 1.5rem 2rem;
-    border-radius: 5px;
-    color: black;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
-    animation: fadeInDown 0.6s ease-out;
+    background: #FFFFFF;
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: 1px solid #E6E8F0;
+    color: #1D1E20;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 2px rgba(29, 30, 32, 0.03);
   }
   
   .page-header h2 {
     margin: 0;
     font-weight: 700;
-    font-size: 1.5rem;
+    font-size: 18px;
+    color: #1D1E20;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
   /* Modern Card */
   .modern-card {
-    background: #fff;
-    border-radius: 5px;
-    box-shadow: 0px 10px 30px rgba(15, 23, 42, 0.05);
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(29, 30, 32, 0.03);
     overflow: hidden;
-    margin-bottom: 2rem;
-    border: 1px solid #f2f4f7;
+    margin-bottom: 20px;
+    border: 1px solid #E6E8F0;
   }
 
   /* Tabs */
   .tabs-container {
     display: flex;
-    background: #f8f9fa;
-    border-bottom: 1px solid #e5e7eb;
+    background: #F8FAFD;
+    border-bottom: 1px solid #E6E8F0;
     overflow-x: auto;
-    padding: 0 1rem;
+    padding: 0 16px;
+    gap: 4px;
   }
 
   .tab-btn {
-    padding: 1rem 1.5rem;
+    padding: 13px 18px;
     background: transparent;
     border: none;
     border-bottom: 2px solid transparent;
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 13.5px;
     font-weight: 600;
-    color: #6b7280;
-    transition: all 0.3s ease;
+    color: #525563;
+    transition: all 0.2s ease;
     white-space: nowrap;
     display: flex;
     align-items: center;
@@ -67,14 +69,14 @@
   }
 
   .tab-btn:hover {
-    color: #434AFA;
-    background: rgba(67, 74, 250, 0.05);
+    color: #1D74F9;
+    background: rgba(29, 116, 249, 0.04);
   }
 
   .tab-btn.active {
-    color: #434AFA;
-    border-bottom-color: #434AFA;
-    background: #fff;
+    color: #1D74F9;
+    border-bottom-color: #1D74F9;
+    background: #FFFFFF;
   }
 
   .tab-content {
@@ -98,28 +100,30 @@
   }
 
   .form-label-modern {
-    color: #434AFA;
+    color: #1D1E20;
     font-weight: 600;
-    margin-bottom: 0.5rem;
+    margin-bottom: 6px;
     display: flex;
     align-items: center;
-    gap: 0.25rem;
-    font-size: 0.9rem;
+    gap: 0.35rem;
+    font-size: 13px;
   }
 
   .form-control-modern {
-    border: 1px solid #e0e0e0;
-    border-radius: 4px;
-    padding: 0.75rem 1rem;
-    transition: all 0.3s ease;
-    font-size: 0.95rem;
+    border: 1px solid #DADCE5;
+    border-radius: 10px;
+    padding: 9px 12px;
+    transition: all 0.2s ease;
+    font-size: 13.5px;
+    font-weight: 500;
     width: 100%;
-    background-color: #fff;
+    background-color: #FFFFFF;
+    color: #1D1E20;
   }
 
   .form-control-modern:focus {
-    border-color: #434AFA;
-    box-shadow: 0 0 0 4px rgba(67, 74, 250, 0.1);
+    border-color: #1D74F9;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
     outline: none;
   }
   
@@ -130,37 +134,38 @@
 
   /* Buttons */
   .btn-modern {
-    padding: 0.6rem 1.5rem;
-    border-radius: 4px;
+    padding: 8px 18px;
+    border-radius: 10px;
     font-weight: 600;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     border: none;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.9rem;
+    font-size: 13.5px;
     cursor: pointer;
   }
   
   .btn-modern-primary {
-    background: #434AFA;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
     color: white;
-    padding: 0.75rem 2rem;
-    font-size: 1rem;
-    box-shadow: 0 4px 6px rgba(67, 74, 250, 0.2);
+    padding: 10px 22px;
+    font-size: 13.5px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(29, 116, 249, 0.28);
   }
   
   .btn-modern-primary:hover {
-    background: #3538d4;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 12px rgba(67, 74, 250, 0.3);
+    background: linear-gradient(135deg, #1664db 0%, #950ede 100%);
+    transform: translateY(-0.5px);
+    box-shadow: 0 5px 14px rgba(168, 17, 247, 0.34);
     color: white;
   }
 
   .save-container {
-    padding: 1.5rem 2rem;
-    background: #f8f9fa;
-    border-top: 1px solid #e5e7eb;
+    padding: 14px 22px;
+    background: #F8FAFD;
+    border-top: 1px solid #E6E8F0;
     display: flex;
     justify-content: flex-end;
   }

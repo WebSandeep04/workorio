@@ -5,79 +5,100 @@
 
   /* Modal Styles */
   .modal-content {
-      border-radius: 0px !important;
-      border: none;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      border-radius: 16px !important;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
       overflow: hidden;
   }
-  
+
   .modal-header {
-      border-radius: 0px !important;
-      background: #434AFA !important;
+      border-radius: 16px 16px 0 0 !important;
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
       color: white;
       border-bottom: none;
-      padding: 0.6rem 1rem;
+      padding: 0.75rem 1.15rem;
   }
-  
+
   .modal-footer {
-      border-top: 1px solid #f0f0f0;
-      padding: 0.6rem 1rem;
-      background: #fff;
+      border-top: 1px solid #EEF0F6;
+      padding: 0.75rem 1.15rem;
+      background: #F8FAFC;
   }
 
   .form-label-modern {
-      color: #434AFA;
-      font-weight: 600;
-      margin-bottom: 0.2rem;
+      color: #1D1E20 !important;
+      font-weight: 700 !important;
+      margin-bottom: 0.25rem;
       display: flex;
       align-items: center;
       gap: 0.25rem;
-      font-size: 0.75rem;
-      font-family: Montserrat, sans-serif;
+      font-size: 0.78rem;
   }
-  
+
   .form-control-modern, .form-select-modern {
-      border: 1px solid #e0e0e0;
-      border-radius: 4px;
-      padding: 0.4rem 0.6rem;
-      transition: all 0.3s ease;
-      font-size: 0.8rem;
-      font-family: Montserrat, sans-serif;
+      border: 1px solid #D5E1F2;
+      border-radius: 10px;
+      padding: 0.48rem 0.75rem;
+      background: rgba(244, 248, 253, 0.88);
+      color: #111827 !important;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      font-size: 0.82rem;
   }
-  
+
+  .form-control-modern::placeholder,
+  .form-select-modern::placeholder,
+  #addLeadModal input::placeholder,
+  #addLeadModal textarea::placeholder {
+      color: #525563 !important;
+      font-weight: 500;
+      opacity: 1;
+  }
+
+  #addLeadModal .nx-auto-val {
+      color: #111827;
+      font-weight: 500;
+  }
+
+  #addLeadModal .nx-auto-val.is-placeholder {
+      color: #525563 !important;
+      font-weight: 500;
+  }
+
   .form-control-modern:focus, .form-select-modern:focus {
-      border-color: #434AFA;
-      box-shadow: 0 0 0 2px rgba(67, 74, 250, 0.1);
+      border-color: #1D74F9;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.14);
       outline: none;
   }
-  
+
   .btn-modern {
-      padding: 0.4rem 1.2rem;
-      border-radius: 4px;
+      padding: 0.5rem 1.25rem;
+      border-radius: 10px;
       font-weight: 600;
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
       border: none;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.8rem;
-      font-family: Montserrat, sans-serif;
+      font-size: 0.84rem;
   }
-  
+
   .btn-modern-primary {
-      background: #434AFA;
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
       color: white;
+      box-shadow: 0 3px 10px rgba(29, 116, 249, 0.25);
   }
-  
+
   .btn-modern-primary:hover {
-      background: #3538d4;
+      background: linear-gradient(135deg, #1664db 0%, #950ede 100%);
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(67, 74, 250, 0.2);
+      box-shadow: 0 5px 14px rgba(168, 17, 247, 0.32);
       color: white;
   }
 
   .blur-active {
-    filter: blur(2px);
+    filter: blur(6px) brightness(0.92);
     transition: filter 0.3s ease;
     pointer-events: none;
   }
@@ -146,134 +167,130 @@
 </style>
 @endpush
 <!-- Add Lead Modal -->
-<div class="modal fade" id="addLeadModal" tabindex="-1" aria-labelledby="addLeadModalLabel" aria-hidden="true" data-bs-backdrop="static">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal fade lms-glass-modal" id="addLeadModal" tabindex="-1" aria-labelledby="addLeadModalLabel" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 1040px;">
     <div class="modal-content blur-target">
       <div class="modal-header">
-        <h5 class="modal-title" id="addLeadModalLabel" style="font-size: 1rem;">
-            <i class="bi bi-person-plus-fill text-white me-2"></i>Add New Lead
+        <h5 class="modal-title" id="addLeadModalLabel">
+            <span class="lms-modal-badge"><i class="bi bi-person-plus-fill"></i></span>
+            <span>Add New Lead</span>
         </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body py-2">
+      <div class="modal-body py-3">
+        <input type="hidden" id="search_prospect_input" value="">
         <form method="POST" action="" id="addLeadForm">
-          <div class="row g-2">
-            <!-- Column 1 -->
-            <div class="col-md-6">
-              <div class="mb-2">
-                <div class="d-flex justify-content-between align-items-center mb-1" style="min-height: 28px;">
-                  <label for="add_lead_prospectus" class="form-label-modern mb-0">Prospect <span class="text-danger">*</span></label>
-                  <div class="prospect-search-wrapper">
-                    <div class="prospect-search-box">
-                      <i class="bi bi-search search-icon"></i>
-                      <input type="text" id="search_prospect_input" placeholder="Search prospect..." autocomplete="off">
-                      <button type="button" id="clear_prospect_search" class="clear-btn" title="Clear">
-                        <i class="bi bi-x-circle-fill"></i>
-                      </button>
-                    </div>
-                  </div>
+          <div class="row g-3">
+            <!-- Row 1 -->
+            <div class="col-md-4">
+              <label for="add_lead_prospectus" class="form-label-modern">Prospect <span class="text-danger">*</span></label>
+              <div class="d-flex align-items-center gap-2">
+                <div class="flex-grow-1" style="min-width: 0;">
+                  <select class="form-select form-select-modern" id="add_lead_prospectus" name="prospectus" required>
+                    <option value="">Select Prospect</option>
+                  </select>
                 </div>
-                <div class="input-group input-group-sm">
-                    <select class="form-select form-select-modern" id="add_lead_prospectus" name="prospectus" required>
-                      <option value="">Select Prospect</option>
-                    </select>
-                    <button class="btn btn-outline-secondary btn-sm" type="button" onclick="openProspectusModal()" title="Add New Prospect">
-                        <i class="bi bi-plus-lg"></i>
-                    </button>
-                </div>
-              </div>
-
-              <div class="mb-2">
-                <label for="add_lead_leadsName" class="form-label-modern">Lead Name</label>
-                <input type="text" class="form-control form-control-modern" id="add_lead_leadsName" name="leads_name" placeholder="Enter Lead Name">
-              </div>
-
-              <div class="mb-2">
-                <label for="add_lead_contactPerson" class="form-label-modern">Contact Person</label>
-                <input type="text" class="form-control form-control-modern" id="add_lead_contactPerson" name="contact_person" placeholder="Enter Contact Person Name">
-              </div>
-
-              <div class="mb-2">
-                <label for="add_lead_contactNumber" class="form-label-modern">Contact Number</label>
-                <input type="tel" class="form-control form-control-modern" id="add_lead_contactNumber" name="contact_number" placeholder="Enter Contact Number">
-              </div>
-
-              <div class="mb-2">
-                <label for="add_lead_sales_status" class="form-label-modern">Status <span class="text-danger">*</span></label>
-                <select class="form-select form-select-modern" id="add_lead_sales_status" name="sales_status" required>
-                  <option value="">Loading...</option>
-                </select>
-              </div>
-
-              <div class="mb-2">
-                <label for="add_lead_address" class="form-label-modern">Address</label>
-                <input type="text" class="form-control form-control-modern" id="add_lead_address" name="address" placeholder="Enter Address">
-              </div>
-
-              <div class="mb-2">
-                <label for="add_lead_state" class="form-label-modern">State</label>
-                <select class="form-select form-select-modern" id="add_lead_state" name="state">
-                  <option value="">Select State</option>
-                </select>
-              </div>
-
-              <div class="mb-2">
-                <label for="add_lead_city" class="form-label-modern">City</label>
-                <select class="form-select form-select-modern" id="add_lead_city" name="city">
-                  <option value="">Select City</option>
-                </select>
+                <button class="lms-add-prospect-btn" type="button" onclick="openProspectusModal()" title="Add New Prospect">
+                  <i class="bi bi-plus-lg"></i>
+                </button>
               </div>
             </div>
-            
-            <!-- Column 2 -->
-            <div class="col-md-6">
-              <div class="mb-2">
-                <label for="add_lead_email" class="form-label-modern">Email ID</label>
-                <input type="email" class="form-control form-control-modern" id="add_lead_email" name="email" placeholder="Enter Email ID">
-              </div>
 
-              <div class="mb-2">
-                <label for="add_lead_website_link" class="form-label-modern">Website</label>
-                <input type="url" class="form-control form-control-modern" id="add_lead_website_link" name="website_link" placeholder="Enter Website URL">
-              </div>
-              
-              <div class="mb-2">
-                <label for="add_lead_next_follow_up" class="form-label-modern">Next Follow-up Date <span class="text-danger">*</span></label>
-                <input type="date" class="form-control form-control-modern" id="add_lead_next_follow_up" name="next_follow_up_date" required>
-              </div>
+            <div class="col-md-4">
+              <label for="add_lead_leadsName" class="form-label-modern">Lead Name</label>
+              <input type="text" class="form-control form-control-modern" id="add_lead_leadsName" name="leads_name" placeholder="Enter Lead Name">
+            </div>
 
-              <div class="mb-2">
-                <label for="add_lead_business_type" class="form-label-modern">Business Type</label>
-                <select class="form-select form-select-modern" id="add_lead_business_type" name="business_type">
-                  <option value="">Loading...</option>
-                </select>
-              </div>
+            <div class="col-md-4">
+              <label for="add_lead_contactPerson" class="form-label-modern">Contact Person</label>
+              <input type="text" class="form-control form-control-modern" id="add_lead_contactPerson" name="contact_person" placeholder="Enter Contact Person Name">
+            </div>
 
-              <div class="mb-2">
-                <label for="add_lead_lead_source" class="form-label-modern">Lead Sources</label>
-                <select class="form-select form-select-modern" id="add_lead_lead_source" name="lead_source">
-                  <option value="">Loading...</option>
-                </select>
-              </div>
+            <!-- Row 2 -->
+            <div class="col-md-4">
+              <label for="add_lead_contactNumber" class="form-label-modern">Contact Number</label>
+              <input type="tel" class="form-control form-control-modern" id="add_lead_contactNumber" name="contact_number" placeholder="Enter Contact Number">
+            </div>
 
-              <div class="mb-2">
-                <label for="add_lead_product_type" class="form-label-modern">Product Type</label>
-                <select class="form-select form-select-modern" id="add_lead_product_type" name="product_type">
-                  <option value="">Loading...</option>
-                </select>
-              </div>
+            <div class="col-md-4">
+              <label for="add_lead_email" class="form-label-modern">Email ID</label>
+              <input type="email" class="form-control form-control-modern" id="add_lead_email" name="email" placeholder="Enter Email ID">
+            </div>
 
-              <div class="mb-2">
-                <label for="add_lead_remark" class="form-label-modern">Remark <span class="text-danger">*</span></label>
-                <textarea class="form-control form-control-modern" id="add_lead_remark" name="remark" placeholder="Enter Remark" rows="2" required></textarea>
-              </div>
+            <div class="col-md-4">
+              <label for="add_lead_website_link" class="form-label-modern">Website</label>
+              <input type="url" class="form-control form-control-modern" id="add_lead_website_link" name="website_link" placeholder="Enter Website URL">
+            </div>
+
+            <!-- Row 3 -->
+            <div class="col-md-4">
+              <label for="add_lead_address" class="form-label-modern">Address</label>
+              <input type="text" class="form-control form-control-modern" id="add_lead_address" name="address" placeholder="Enter Address">
+            </div>
+
+            <div class="col-md-4">
+              <label for="add_lead_state" class="form-label-modern">State</label>
+              <select class="form-select form-select-modern" id="add_lead_state" name="state">
+                <option value="">Select State</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label for="add_lead_city" class="form-label-modern">City</label>
+              <select class="form-select form-select-modern" id="add_lead_city" name="city">
+                <option value="">Select City</option>
+              </select>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="col-md-4">
+              <label for="add_lead_business_type" class="form-label-modern">Business Type</label>
+              <select class="form-select form-select-modern" id="add_lead_business_type" name="business_type">
+                <option value="">Loading...</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label for="add_lead_lead_source" class="form-label-modern">Lead Sources</label>
+              <select class="form-select form-select-modern" id="add_lead_lead_source" name="lead_source">
+                <option value="">Loading...</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label for="add_lead_product_type" class="form-label-modern">Product Type</label>
+              <select class="form-select form-select-modern" id="add_lead_product_type" name="product_type">
+                <option value="">Loading...</option>
+              </select>
+            </div>
+
+            <!-- Row 5 -->
+            <div class="col-md-4">
+              <label for="add_lead_sales_status" class="form-label-modern">Status <span class="text-danger">*</span></label>
+              <select class="form-select form-select-modern" id="add_lead_sales_status" name="sales_status" required>
+                <option value="">Loading...</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label for="add_lead_next_follow_up" class="form-label-modern">Next Follow-up Date <span class="text-danger">*</span></label>
+              <input type="date" class="form-control form-control-modern" id="add_lead_next_follow_up" name="next_follow_up_date" required>
+            </div>
+
+            <div class="col-md-4">
+              <label for="add_lead_remark" class="form-label-modern">Remark <span class="text-danger">*</span></label>
+              <textarea class="form-control form-control-modern" id="add_lead_remark" name="remark" placeholder="Enter Remark" rows="1" required style="min-height: 38px;"></textarea>
             </div>
           </div>
         </form>
       </div>
-      <div class="modal-footer">
-         <button type="submit" onclick="submitLead(event)" class="btn-modern btn-modern-primary w-100 justify-content-center" form="addLeadForm">
-            <i class="bi bi-check-circle"></i> Submit Lead
+      <div class="modal-footer d-flex justify-content-end gap-2">
+         <button type="button" class="btn btn-sm px-3" data-bs-dismiss="modal"
+           style="height: 36px; border-radius: 9px; border: 1px solid #D4D8E1; background: #FFFFFF; color: #3F3F46; font-weight: 600; font-size: 13px;">
+           Cancel
+         </button>
+         <button type="submit" onclick="submitLead(event)" class="btn-modern btn-modern-primary" form="addLeadForm" style="height: 36px; padding: 0 20px;">
+            <i class="bi bi-check-lg"></i> Save Lead
          </button>
       </div>
     </div>
@@ -281,34 +298,49 @@
 </div>
 
 <!-- Add Prospectus Modal -->
-<div class="modal fade" id="addProspectusModal" tabindex="-1" aria-labelledby="addProspectusModalLabel" aria-hidden="true" data-bs-backdrop="static">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal fade lms-glass-modal lms-nested-modal" id="addProspectusModal" tabindex="-1" aria-labelledby="addProspectusModalLabel" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg modal-dialog-centered" style="max-width: 720px;">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="addProspectusModalLabel" style="font-size: 1rem;">
-            <i class="bi bi-building-add text-white me-2"></i>Add New Prospect
+        <h5 class="modal-title" id="addProspectusModalLabel">
+            <span class="lms-modal-badge"><i class="bi bi-building-add"></i></span>
+            <span>Add New Prospect</span>
         </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
 
-      <div class="modal-body py-2">
+      <div class="modal-body py-3">
         <form id="addProspectusForm">
-          <div class="row g-2">
-            <div class="col-md-6">
-              <label for="modalnewProspectusName" class="form-label-modern">Prospect Name <span class="text-danger">*</span></label>
-              <input type="text" class="form-control form-control-modern" id="modalnewProspectusName" name="modal_new_prospectus_name" placeholder="Enter Prospect Name" required>
+          <div class="row g-3">
+            <div class="col-md-12">
+              <label for="modalnewProspectusName" class="form-label-modern">Prospect / Company Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-modern" id="modalnewProspectusName" name="modal_new_prospectus_name" placeholder="Company or Business Name" required>
             </div>
             <div class="col-md-6">
               <label for="modal_contact_person" class="form-label-modern">Contact Person</label>
-              <input type="text" class="form-control form-control-modern" id="modal_contact_person" name="modal_contact_person" placeholder="Enter Contact Person">
+              <input type="text" class="form-control form-control-modern" id="modal_contact_person" name="modal_contact_person" placeholder="Person name">
             </div>
             <div class="col-md-6">
               <label for="modal_contact_number" class="form-label-modern">Contact Number</label>
-              <input type="text" class="form-control form-control-modern" id="modal_contact_number" name="modal_contact_number" placeholder="Enter Contact Number">
+              <input type="text" class="form-control form-control-modern" id="modal_contact_number" name="modal_contact_number" placeholder="Phone number">
+            </div>
+            <div class="col-md-6">
+              <label for="modal_email" class="form-label-modern">Email Address</label>
+              <input type="email" class="form-control form-control-modern" id="modal_email" name="modal_email" placeholder="name@company.com">
+            </div>
+            <div class="col-md-6">
+              <label for="modal_website_link" class="form-label-modern">Website</label>
+              <input type="url" class="form-control form-control-modern" id="modal_website_link" name="modal_website_link" placeholder="https://example.com">
             </div>
             <div class="col-md-6">
               <label for="modal_address" class="form-label-modern">Address</label>
               <input type="text" class="form-control form-control-modern" id="modal_address" name="modal_address" placeholder="Enter Address">
+            </div>
+            <div class="col-md-6">
+              <label for="modal_business_type" class="form-label-modern">Business Type</label>
+              <select class="form-select form-select-modern" id="modal_business_type" name="modal_business_type">
+                <option value="">Loading...</option>
+              </select>
             </div>
             <div class="col-md-6">
               <label for="modal_state" class="form-label-modern">State</label>
@@ -322,31 +354,22 @@
                 <option value="">Select City</option>
               </select>
             </div>
-            <div class="col-md-6">
-              <label for="modal_email" class="form-label-modern">Email</label>
-              <input type="email" class="form-control form-control-modern" id="modal_email" name="modal_email" placeholder="Enter Email">
-            </div>
-            <div class="col-md-6">
-              <label for="modal_website_link" class="form-label-modern">Website</label>
-              <input type="url" class="form-control form-control-modern" id="modal_website_link" name="modal_website_link" placeholder="Enter Website URL">
-            </div>
-            <div class="col-md-6">
-              <label for="modal_business_type" class="form-label-modern">Business Type</label>
-              <select class="form-select form-select-modern" id="modal_business_type" name="modal_business_type">
-                <option value="">Loading...</option>
-              </select>
-            </div>
           </div>
         </form>
       </div>
 
-      <div class="modal-footer">
-        <button type="submit" onclick="submitProspect(event)" class="btn-modern btn-modern-primary w-100 justify-content-center" form="addProspectusForm">
-            <i class="bi bi-check-circle"></i> Save Prospect
+      <div class="modal-footer d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-sm px-3" data-bs-dismiss="modal"
+          style="height: 36px; border-radius: 9px; border: 1px solid #D4D8E1; background: #FFFFFF; color: #3F3F46; font-weight: 600; font-size: 13px;">
+          Cancel
+        </button>
+        <button type="submit" onclick="submitProspect(event)" class="btn-modern btn-modern-primary" form="addProspectusForm" style="height: 36px; padding: 0 20px;">
+            <i class="bi bi-check-lg"></i> Save Prospect
         </button>
       </div>
     </div>
   </div>
+</div>
 
 @push('scripts')
 <script>

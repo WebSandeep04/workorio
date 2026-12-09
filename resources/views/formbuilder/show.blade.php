@@ -106,132 +106,146 @@
 
 @push('styles')
 <style>
-    body {
-        background: #f8fafc;
-        min-height: 100vh;
-    }
     .fb-view-wrapper {
-        padding-top: 2rem;
-        padding-bottom: 3rem;
+        padding: 4px 4px 28px;
     }
-    .container-narrow { max-width: 1040px; }
-    
+    .container-narrow { max-width: 1120px; }
+
     /* Left Card: Embed Option */
-    .embed-card {
-        border: 1px solid #e2e8f0;
-        border-radius: 6px;
-        background: #ffffff;
-        color: #334155;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-    .embed-header {
-        background: #f1f5f9;
-        border-bottom: 1px solid #e2e8f0;
-        border-top-left-radius: 6px;
-        border-top-right-radius: 6px;
-        padding: .85rem 1.25rem;
-        font-weight: 600;
-        color: #1e293b;
-    }
-    .embed-header .badge {
-        background: #e2e8f0;
-        color: #475569;
-    }
-    .embed-card .card-body {
-        padding: 1.5rem;
-    }
-    .snippet-block + .snippet-block { margin-top: 1.25rem; }
-    .snippet-block label { 
-        color: #475569; 
-        font-weight: 600; 
-        text-transform: uppercase; 
-        font-size: .75rem; 
-        letter-spacing: .05em; 
-    }
-    .snippet { position: relative; }
-    .code-area {
-        font-family: 'SFMono-Regular', Consolas, Menlo, Monaco, ui-monospace;
-        font-size: .9rem;
-        background: #f8fafc;
-        color: #334155;
-        border: 1px solid #cbd5e1;
-        border-radius: 4px;
-        min-height: 100px;
-        padding: .75rem;
-        resize: vertical;
-    }
-    .copy-snippet {
-        position: absolute;
-        bottom: 0.5rem;
-        right: 0.5rem;
-        border-radius: 4px;
-        border: 1px solid #cbd5e1;
-        background: #ffffff;
-        color: #434afa;
-        font-weight: 500;
-        font-size: .75rem;
-        padding: .25rem .6rem;
-        line-height: 1.2;
-        transition: all .2s ease;
-        top: auto; /* override previous style */
-    }
-    .copy-snippet:hover { 
-        background: #434afa; 
-        color: #fff; 
-        border-color: #434afa;
+    .embed-card,
+    .card-form {
+        border: 1px solid #E6E8F0;
+        border-radius: 16px;
+        background: #FFFFFF;
+        color: #1D1E20;
+        box-shadow: 0 1px 3px rgba(29, 30, 32, 0.04);
+        overflow: hidden;
     }
 
-    /* Right Card: Preview Form (Matches iframe ui now) */
-    .card-form {
-        border: 1px solid #e2e8f0;
-        border-radius: 3px;
-        background: #fff;
-        box-shadow: none;
+    .embed-header {
+        background: #F8FAFD;
+        border-bottom: 1px solid #E6E8F0;
+        padding: 13px 18px;
+        font-weight: 700;
+        font-size: 14px;
+        color: #1D1E20;
     }
+
+    .embed-header .badge {
+        background: #EEF4FF;
+        color: #1D74F9;
+        border: 1px solid #D5E3FF;
+        font-weight: 700;
+    }
+
+    .embed-card .card-body {
+        padding: 18px;
+    }
+
+    .snippet-block + .snippet-block { margin-top: 16px; }
+
+    .snippet-block label {
+        color: #1D1E20;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+    }
+
+    .snippet { position: relative; }
+
+    .code-area {
+        font-family: 'SFMono-Regular', Consolas, Menlo, Monaco, ui-monospace;
+        font-size: 12.5px;
+        background: #F8FAFD;
+        color: #1D1E20;
+        border: 1px solid #DADCE5;
+        border-radius: 10px;
+        min-height: 100px;
+        padding: 10px 12px;
+        resize: vertical;
+    }
+
+    .copy-snippet {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        border-radius: 8px;
+        border: 1px solid #D5E3FF;
+        background: #EEF4FF;
+        color: #1D74F9;
+        font-weight: 600;
+        font-size: 12px;
+        padding: 4px 10px;
+        line-height: 1.2;
+        transition: all 0.16s ease;
+        top: auto;
+    }
+
+    .copy-snippet:hover {
+        background: #1D74F9;
+        color: #FFFFFF;
+        border-color: #1D74F9;
+    }
+
+    /* Right Card: Preview Form */
     .form-header {
-        background: #434afa;
-        color: #fff;
-        border-top-left-radius: 3px;
-        border-top-right-radius: 3px;
-        padding: 0.75rem 1rem;
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+        color: #FFFFFF;
+        padding: 14px 18px;
     }
+
     .form-header .badge {
-        background: rgba(255,255,255,0.2);
-        font-size: .75rem;
+        background: rgba(255, 255, 255, 0.22);
+        color: #FFFFFF;
+        font-size: 11.5px;
+        font-weight: 600;
     }
+
     .form-card-body {
-        padding: 1.5rem;
-        background: #fff;
+        padding: 20px;
+        background: #FFFFFF;
     }
-    .form-label {
-        font-weight: 500;
-        color: #334155;
-        font-size: 0.9rem;
+
+    .card-form .form-label {
+        font-weight: 700;
+        color: #1D1E20;
+        font-size: 12.5px;
+        margin-bottom: 5px;
     }
-    .form-label span { font-weight: 700; color:#dc2626; }
-    .form-control {
-        border-radius: 3px;
-        border: 1px solid #cbd5e1;
-        padding: .5rem .7rem;
-        font-size: 0.9rem;
-        transition: border-color .2s ease;
+
+    .card-form .form-control {
+        border-radius: 10px;
+        border: 1px solid #DADCE5;
+        background: #F8FAFD;
+        color: #111827;
+        padding: 8px 12px;
+        font-size: 13px;
+        transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .form-control:focus {
-        border-color: #434afa;
-        box-shadow: 0 0 0 2px rgba(67, 74, 250, 0.1);
+
+    .card-form .form-control:focus {
+        border-color: #1D74F9;
+        background: #FFFFFF;
+        box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
     }
+
     .submit-btn {
-        background: #434afa;
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
         border: none;
-        padding: .5rem 1.5rem;
-        border-radius: 3px;
-        font-weight: 500;
-        box-shadow: none;
+        padding: 8px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 13.5px;
+        color: #FFFFFF;
+        box-shadow: 0 3px 10px rgba(29, 116, 249, 0.25);
     }
-    .submit-btn:hover { background: #3238c9; }
-    .footer-note { color:#94a3b8; font-size:.85rem; }
+
+    .submit-btn:hover { opacity: 0.94; color: #FFFFFF; }
+    .footer-note { color: #6B7280; font-size: 12px; font-weight: 500; }
+
     @media (max-width: 991.98px) {
-        .form-card-body { padding: 1.25rem; }
+        .form-card-body { padding: 15px; }
     }
 </style>
 @endpush
@@ -239,15 +253,32 @@
 @section('content')
 <div class="fb-view-wrapper">
     <div class="container container-narrow">
-        <div class="row g-4 align-items-stretch">
+        <div class="lms-toolbar-row mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <a href="{{ route('formbuilder.index') }}" class="lms-btn-outline text-decoration-none" style="height: 34px; padding: 0 12px; border-radius: 10px; font-size: 12.5px;">
+                    <i class="bi bi-arrow-left"></i> Back to Forms
+                </a>
+                <span class="fw-bold" style="font-size: 15px; color: #1D1E20;">{{ $form->name }}</span>
+            </div>
+            <div class="lms-toolbar-actions">
+                <a href="{{ route('formbuilder.config', $form->id) }}" class="lms-btn-outline text-decoration-none" style="height: 34px; font-size: 12.5px;">
+                    <i class="bi bi-database-gear"></i> DB Config
+                </a>
+                <a href="{{ route('formbuilder.edit', $form->id) }}" class="lms-btn-outline text-decoration-none" style="height: 34px; font-size: 12.5px;">
+                    <i class="bi bi-pencil"></i> Edit Form
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-3 align-items-stretch">
                 <div class="col-12 col-lg-5">
                     <div class="card embed-card h-100">
                         <div class="embed-header d-flex justify-content-between align-items-center">
-                            <div><i class="bi bi-box-arrow-up-right me-2"></i>Embed Options</div>
+                            <div><i class="bi bi-box-arrow-up-right text-primary me-2"></i>Embed Options</div>
                             <span class="badge rounded-pill">{{ count($fields) }} fields</span>
                         </div>
                         <div class="card-body">
-                            <p class="mb-4 opacity-90">Copy the code below to embed this form on any website.</p>
+                            <p class="mb-3 text-muted" style="font-size: 13px;">Copy the code below to embed this form on any website.</p>
 
                             <div class="snippet-block">
                                 <label class="mb-2">Iframe Embed Code</label>
@@ -255,16 +286,16 @@
                                     <textarea class="form-control code-area" id="snippet-public-{{ $form->id }}" rows="3" readonly>{{ $publicIframeSnippet }}</textarea>
                                     <button type="button" class="btn copy-snippet" data-target="snippet-public-{{ $form->id }}">Copy</button>
                                 </div>
-                                <div class="form-text text-light">Place this code on your website to display the form.</div>
+                                <div class="form-text text-muted" style="font-size: 11.5px;">Place this code on your website to display the form.</div>
                             </div>
 
-                            <div class="snippet-block mt-4">
+                            <div class="snippet-block mt-3">
                                 <label class="mb-2">HTML Source Code</label>
                                 <div class="snippet">
                                     <textarea class="form-control code-area" id="snippet-html-{{ $form->id }}" rows="6" readonly>{{ $htmlSnippet }}</textarea>
                                     <button type="button" class="btn copy-snippet" data-target="snippet-html-{{ $form->id }}">Copy</button>
                                 </div>
-                                <div class="form-text text-light">Use this raw HTML if you want to merge it with your website theme.</div>
+                                <div class="form-text text-muted" style="font-size: 11.5px;">Use this raw HTML if you want to merge it with your website theme.</div>
                             </div>
                         </div>
                     </div>

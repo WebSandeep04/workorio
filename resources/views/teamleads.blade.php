@@ -4,163 +4,178 @@
 @section('page_title', 'Team Leads')
 
 @push('styles')
-<style>
-.data-table-card .custom-table thead th {  
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
-   
-  }
-</style>
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
 @endpush
 
 @section('content')
-<div class="container-fluid px-2">
-  @include('partials.lms-tabs')
+<div class="container-fluid px-2 lms-canvas-container">
   <div class="summary-cards">
-    <div class="summary-card card-1">
-      <div class="summary-card-icon icon-sky">
-        <img src="{{ asset('img/icons/call.png') }}" alt="Total Leads">
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Total Leads</span>
+        <span class="sc-icon c-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Total Leads</div>
-        <div class="summary-card-value" id="teamLeadsTotal">0</div>
+      <div class="sc-val"><span id="teamLeadsTotal">0</span></div>
+      <div class="sc-foot">
+        <span class="sc-pill p-blue">Team Pipeline</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
     </div>
-    <div class="summary-card card-2">
-      <div class="summary-card-icon icon-emerald">
-        <img src="{{ asset('img/icons/tick.png') }}" alt="Active Members">
+
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Active Members</span>
+        <span class="sc-icon c-emerald">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Active Members</div>
-        <div class="summary-card-value" id="teamMembersActive">0</div>
+      <div class="sc-val"><span id="teamMembersActive">0</span></div>
+      <div class="sc-foot">
+        <span class="sc-pill p-emerald">Contributors</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
     </div>
   </div>
 
-    <div class="filterBox mb-2">
-        <div>
+  <!-- Workspace Tabs + Filter Toggle -->
+  <div class="lms-toolbar-row">
+    @include('partials.lms-tabs')
+    <div class="lms-toolbar-actions">
+      <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#teamLeadsFilterCollapse">
+        <i class="bi bi-sliders"></i>
+        <span>Filters</span>
+        <span class="lms-filter-badge d-none">0</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="lms-filter-collapse" id="teamLeadsFilterCollapse">
+    <div class="filterBox">
+        <div class="filter-group">
             <label for="sales_status" class="form-label-modern">
                 <i class="bi bi-tag"></i> Status
             </label>
             <select class="form-control form-control-modern" id="sales_status" name="sales_status">
-                <option value="">Loading...</option>
+                <option value="">Select</option>
             </select>
         </div>
 
-        <div class="mb-2">
+        <div class="filter-group">
             <label for="state" class="form-label-modern">
                 <i class="bi bi-geo-alt"></i> State
             </label>
             <select class="form-control form-control-modern" id="state" name="state">
-                <option value="">Loading...</option>
+                <option value="">Select</option>
             </select>
         </div>
 
-        <div class="mb-2">
+        <div class="filter-group">
             <label for="city" class="form-label-modern">
                 <i class="bi bi-building"></i> City
             </label>
             <select class="form-control form-control-modern" id="city" name="city">
-                <option value="">Loading...</option>
+                <option value="">Select</option>
             </select>
         </div>
 
-        <div class="mb-2">
+        <div class="filter-group">
             <label for="business_type" class="form-label-modern">
                 <i class="bi bi-briefcase"></i> Business Type
             </label>
             <select class="form-control form-control-modern" id="business_type" name="business_type">
-                <option value="">Loading...</option>
+                <option value="">Select</option>
             </select>
         </div>
 
-        <div class="mb-2">
+        <div class="filter-group">
             <label for="lead_source" class="form-label-modern">
                 <i class="bi bi-funnel"></i> Lead Source
             </label>
             <select class="form-control form-control-modern" id="lead_source" name="lead_source">
-                <option value="">Loading...</option>
+                <option value="">Select</option>
             </select>
         </div>
 
-        <div class="mb-2">
+        <div class="filter-group">
             <label for="product_type" class="form-label-modern">
                 <i class="bi bi-box-seam"></i> Product
             </label>
             <select class="form-control form-control-modern" id="product_type" name="product_type">
-                <option value="">Loading...</option>
+                <option value="">Select</option>
             </select>
         </div>
 
-        <div class="mb-2">
+        <div class="filter-group">
             <label for="from_date" class="form-label-modern">
                 <i class="bi bi-calendar-event"></i> From Date
             </label>
             <input type="date" class="form-control form-control-modern" id="from_date" name="from_date" />
         </div>
 
-        <div class="mb-2">
+        <div class="filter-group">
             <label for="to_date" class="form-label-modern">
                 <i class="bi bi-calendar-check"></i> To Date
             </label>
             <input type="date" class="form-control form-control-modern" id="to_date" name="to_date" />
         </div>
     </div>
+    </div>
 
-    <div class="table-search mb-2">
+    <div class="table-search">
         <div class="table-search-field">
             <i class="bi bi-search"></i>
-            <input type="text" id="search" placeholder="Search leads, contacts, emails..." />
+            <input type="text" id="search" placeholder="Search leads, prospect, contact person, phone, email..." />
         </div>
     </div>
 
     <div class="modern-card data-table-card">
         <div class="modern-card-body">
-            <div class="table-scroll">
-                <div class="table-responsive">
-                    <table class="table custom-table" id="sales_table">
-                        <thead>
-                            <tr>
-                                <th style="min-width: 80px;">Status</th>
-                                <th style="min-width: 120px;">Prospect</th>
-                                <th style="min-width: 150px;">Lead</th>
-                                <th style="min-width: 130px;">Contact Person</th>
-                                <th style="min-width: 110px;">Contact No.</th>
-                                <th style="min-width: 110px;">Next Follow</th>
-                                <th style="min-width: 160px;">Remark</th>
-                                <th style="min-width: 110px;">State</th>
-                                <th style="min-width: 110px;">City</th>
-                                <th style="min-width: 160px;">Email</th>
-                                <th style="min-width: 110px;">Business</th>
-                                <th style="min-width: 110px;">Source</th>
-                                <th style="min-width: 110px;">Product</th>
-                                <th style="min-width: 90px;">Ticket</th>
-                                <th style="min-width: 150px;">Assign To</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td colspan="15" class="loading-state">
-                                    <i class="bi bi-arrow-repeat"></i>
-                                    <p class="mt-2 mb-0">Loading team leads...</p>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+            <div class="table-responsive">
+                <table class="table custom-table" id="sales_table">
+                    <thead>
+                        <tr>
+                            <th style="min-width: 80px;">Status</th>
+                            <th style="min-width: 120px;">Prospect</th>
+                            <th style="min-width: 150px;">Lead</th>
+                            <th style="min-width: 130px;">Contact Person</th>
+                            <th style="min-width: 110px;">Contact No.</th>
+                            <th style="min-width: 110px;">Next Follow</th>
+                            <th style="min-width: 160px;">Remark</th>
+                            <th style="min-width: 110px;">State</th>
+                            <th style="min-width: 110px;">City</th>
+                            <th style="min-width: 160px;">Email</th>
+                            <th style="min-width: 110px;">Business</th>
+                            <th style="min-width: 110px;">Source</th>
+                            <th style="min-width: 110px;">Product</th>
+                            <th style="min-width: 90px;">Ticket</th>
+                            <th style="min-width: 150px;">Assign To</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="15" class="loading-state">
+                                <i class="bi bi-arrow-repeat"></i>
+                                <p class="mt-2 mb-0">Loading team leads...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
-    </div>
-
-    <div class="table-range-meta" id="teamleadsRangeInfo">
-        Showing 0-0 from 0 data
+        <div class="lms-table-foot">
+            <div class="table-range-meta" id="teamleadsRangeInfo">
+                Showing 0-0 from 0 data
+            </div>
+            <div class="lms-foot-pagination">
+                <ul class="pagination" id="paginationLinks"></ul>
+            </div>
+        </div>
     </div>
 </div>
 
 @include('partials.remarks-modal')
-
-<div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="paginationLinks"></ul>
-</div>
 @endsection
 
 @push('styles')
@@ -355,40 +370,43 @@
     }
 
     .data-table-card .modern-card-body {
-        padding: 0.5rem;
+        padding: 0;
     }
 
     .table-scroll {
         width: 100%;
         overflow-x: auto;
         margin-bottom: 0;
-        padding-bottom: 8px;
+        padding-bottom: 0;
     }
 
-    .table-scroll::-webkit-scrollbar {
-        height: 6px;
+    .table-scroll::-webkit-scrollbar,
+    .data-table-card .table-responsive::-webkit-scrollbar {
+        height: 7px;
+        width: 7px;
     }
 
-    .table-scroll::-webkit-scrollbar-track {
-        background: #f1f1f1;
+    .table-scroll::-webkit-scrollbar-track,
+    .data-table-card .table-responsive::-webkit-scrollbar-track {
+        background: #F1F5F9;
         border-radius: 999px;
     }
 
-    .table-scroll::-webkit-scrollbar-thumb {
-        background: #434AFA;
-        border-radius: 999px;
-    }
-
-    .table-scroll::-webkit-scrollbar-thumb:hover {
-        background: #3538d4;
-    }
-
+    .table-scroll::-webkit-scrollbar-thumb,
     .data-table-card .table-responsive::-webkit-scrollbar-thumb {
-        background: #434AFA;
+        background: #7E8796;
+        border-radius: 999px;
     }
 
+    .table-scroll::-webkit-scrollbar-thumb:hover,
+    .data-table-card .table-responsive::-webkit-scrollbar-thumb:hover {
+        background: #5C6574;
+    }
+
+    .table-scroll,
     .data-table-card .table-responsive {
-        scrollbar-color: #434AFA #e4e7ec;
+        scrollbar-width: thin;
+        scrollbar-color: #7E8796 #F1F5F9;
     }
 
     .data-table-card .table-responsive {
@@ -637,7 +655,7 @@ function loadTeamLeads(page = 1) {
                         }
 
                         const statusName = record.status?.status_name ?? 'N/A';
-                        const statusBadge = `<span class="status-badge">${statusName}</span>`;
+                        const statusBadge = window.renderLmsStatusPill(statusName);
 
                         html += `
                             <tr>
@@ -646,7 +664,7 @@ function loadTeamLeads(page = 1) {
                                 <td>${record.leads_name ?? ''}</td>
                                 <td>${record.contact_person ?? ''}</td>
                                 <td>${record.contact_number ?? ''}</td>
-                                <td>${formatDateOnly(record.next_follow_up_date)}</td>
+                                <td>${window.renderLmsDatePill(formatDateOnly(record.next_follow_up_date))}</td>
                                 <td>${remark}</td>
                                 <td>${record.state?.state_name ?? 'N/A'}</td>
                                 <td>${record.city?.city_name ?? 'N/A'}</td>
@@ -868,11 +886,7 @@ function formatDateOnly(dateString) {
 function updatePagination(currentPage, lastPage, total) {
     const $pagination = $('#paginationLinks');
     buildSimplePagination($pagination, currentPage, lastPage);
-    if (lastPage > 1) {
-        $pagination.show();
-    } else {
-        $pagination.hide();
-    }
+    $pagination.show();
 }
 
 function updateRangeInfo(from, to, total) {

@@ -36,21 +36,26 @@
     }
 @endphp
 <div class="app-header d-none d-md-flex align-items-center justify-content-between">
-    <div class="app-header-text">
-        <h4 class="header-title">@yield('page_title', 'Dashboard')</h4>
+    <div class="d-flex align-items-center gap-3">
+        <button id="toggleSidebar" class="header-toggle-btn" title="Toggle Sidebar" type="button">
+            <i class="bi bi-layout-sidebar"></i>
+        </button>
+        <div class="header-page-title">
+            @yield('page_title', 'Dashboard')
+        </div>
     </div>
     <div class="app-header-actions">
         @if($headerRole === 'admin')
-        <a href="{{ route('role-master') }}" class="header-icon" title="Software Setup" style="text-decoration: none;">
+        <a href="{{ route('role-master') }}" class="header-action-icon" title="Software Setup">
             <i class="bi bi-gear"></i>
         </a>
         @endif
-        <div class="header-icon" id="notification-bell" style="position: relative;">
-            <button id="bell-btn" class="border-0 bg-transparent p-0 w-100 h-100 d-flex align-items-center justify-content-center" style="cursor: pointer;">
+        <div class="header-action-icon position-relative" id="notification-bell">
+            <button id="bell-btn" type="button" class="border-0 bg-transparent p-0 w-100 h-100 d-flex align-items-center justify-content-center text-reset" style="cursor: pointer;" title="Notifications">
                 <i class="bi bi-bell"></i>
             </button>
-            <span id="notification-count" style="position: absolute; top: -2px; right: -2px; background: #ff4444; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 10px; display: none; align-items: center; justify-content: center; font-weight: 600;">0</span>
-            <div id="notification-dropdown" style="position: absolute; top: 50px; right: 0; background: white; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); width: 350px; max-height: 400px; display: none; z-index: 1000; overflow: hidden;">
+            <span id="notification-count" style="position: absolute; top: 2px; right: 2px; background: #EF4444; color: white; border-radius: 50%; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; display: none; align-items: center; justify-content: center; font-weight: 600; border: 1.5px solid #FFFFFF;">0</span>
+            <div id="notification-dropdown" style="position: absolute; top: 44px; right: 0; background: white; border: 1px solid #E2E8F0; border-radius: 12px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12); width: 350px; max-height: 400px; display: none; z-index: 1000; overflow: hidden;">
                 <div style="padding: 12px 16px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background: #f8f9fa;">
                     <span style="font-weight: 600; font-size: 15px; color: #333;">Notifications</span>
                     <div>
@@ -63,34 +68,36 @@
         </div>
         <form method="POST" action="{{ route($logoutRoute) }}" class="m-0">
             @csrf
-            <button type="submit" class="header-icon header-logout-btn" title="Logout">
+            <button type="submit" class="header-action-icon header-logout-btn" title="Logout">
                 <i class="bi bi-power"></i>
             </button>
         </form>
         <div class="header-profile minimal dropdown">
-            <button class="btn dropdown-toggle d-flex align-items-center gap-2 p-0 border-0 bg-transparent" type="button" id="headerProfileDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="gap: 12px;">
+            <button class="btn dropdown-toggle d-flex align-items-center gap-2 p-0 border-0 bg-transparent" type="button" id="headerProfileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                 <div class="profile-avatar">
                     @if($headerEmployee && $headerEmployee->profile_picture)
-                        <img src="{{ route('profile.picture', $headerEmployee->id) }}?t={{ time() }}" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                        <img src="{{ route('profile.picture', $headerEmployee->id) }}?t={{ time() }}" alt="Avatar" onerror="this.onerror=null;this.src='{{ asset('img/avatar.png') }}';" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                     @else
                         <img src="{{ asset('img/avatar.png') }}" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                     @endif
                 </div>
-                <div class="profile-meta">
+                <div class="profile-meta text-start">
                     <span class="profile-name">{{ $headerName }}</span>
                     <small class="profile-role">{{ $displayDesignation }}</small>
                 </div>
-                <!-- <i class="bi bi-chevron-down"></i> -->
+                <i class="bi bi-chevron-down text-muted ms-1" style="font-size: 11px;"></i>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" aria-labelledby="headerProfileDropdown" style="border-radius: 8px;">
+            <ul class="dropdown-menu dropdown-menu-end modern-action-dropdown" aria-labelledby="headerProfileDropdown">
                 <li>
-                    <a class="dropdown-item py-2" href="{{ route('profile.index') }}">
-                        <i class="bi bi-person me-2 text-primary"></i> My Profile
+                    <a class="dropdown-item" href="{{ route('profile.index') }}">
+                        <i class="bi bi-person nav-dropdown-icon"></i>
+                        <span>My Profile</span>
                     </a>
                 </li>
                 <li>
-                    <a class="dropdown-item py-2" href="{{ route('profile.change-password') }}">
-                        <i class="bi bi-shield-lock me-2 text-primary"></i> Change Password
+                    <a class="dropdown-item" href="{{ route('profile.change-password') }}">
+                        <i class="bi bi-shield-lock nav-dropdown-icon"></i>
+                        <span>Change Password</span>
                     </a>
                 </li>
             </ul>

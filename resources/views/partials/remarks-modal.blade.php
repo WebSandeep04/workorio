@@ -1,266 +1,327 @@
-<!-- Remarks Modal -->
-<div class="modal fade" id="remarksModal" tabindex="-1" aria-labelledby="remarksModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-xl">
+<!-- Modern Remarks Modal (Nexora / Hostinger UI) -->
+<div class="modal fade remarks-glass-modal" id="remarksModal" tabindex="-1" aria-labelledby="remarksModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
-            <div class="modal-header lead-header">
-                <h5 class="modal-title text-white fw-bold" id="remarksModalLabel">
-                    Lead Details and Remarks
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-            </div>
-              <!-- Body -->
-            <div class="modal-body">
 
-                <!-- Lead Summary -->
-                <div class="card lead-summary mb-4">
-                    <div class="card-header bg-white fw-bold">
-                        Lead Summary
-                        <span class="float-end small">
-                            Next Follow-up: <span id="modalNextFollowUp" class ="fw-bold">-</span>
+            <!-- Header -->
+            <div class="modal-header remarks-modal-header">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="remarks-header-icon">
+                        <i class="bi bi-chat-left-text"></i>
+                    </div>
+                    <div>
+                        <h5 class="modal-title fw-bold m-0" id="remarksModalLabel">Lead Details &amp; Follow-up History</h5>
+                        <p class="remarks-header-subtitle m-0">View detailed lead overview and chronology of interactions</p>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body remarks-modal-body">
+                <!-- Lead Summary Card -->
+                <div class="card remarks-card mb-3">
+                    <div class="card-header remarks-card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <span class="remarks-card-title">
+                            <i class="bi bi-info-circle text-primary"></i> Lead Overview
+                        </span>
+                        <div class="d-flex align-items-center gap-2 remarks-followup-meta">
+                            <span>Next Follow-up:</span>
+                            <span id="modalNextFollowUp" class="remarks-followup-pill">-</span>
+                        </div>
+                    </div>
+                    <div class="card-body remarks-card-body">
+                        <div class="row g-3 align-items-start">
+                            <!-- Left Info -->
+                            <div class="col-md-7">
+                                <h5 class="fw-bold mb-1 text-dark" id="modalLeadName" style="font-size: 16px;">-</h5>
+                                <div class="text-muted small mb-2" id="modalBusiness">-</div>
+
+                                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                    <span class="badge remarks-pill-product" id="modalProduct">-</span>
+                                    <span class="badge remarks-pill-status" id="modalStatus">-</span>
+                                </div>
+
+                                <div class="remarks-contact-strip">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-telephone text-primary"></i>
+                                        <span id="modalContactNumber" class="text-dark fw-semibold">-</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-envelope text-primary"></i>
+                                        <span id="modalEmail" class="text-dark fw-medium text-break">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Info -->
+                            <div class="col-md-5 remarks-divider-col">
+                                <div class="remarks-meta-list">
+                                    <div class="remarks-meta-row">
+                                        <span><i class="bi bi-person me-1"></i> Contact:</span>
+                                        <span id="modalContactPerson" class="text-dark fw-semibold">-</span>
+                                    </div>
+                                    <div class="remarks-meta-row">
+                                        <span><i class="bi bi-person-badge text-primary me-1"></i> Owner:</span>
+                                        <span id="modalOwner" class="text-dark fw-semibold">-</span>
+                                    </div>
+                                    <div class="remarks-meta-row">
+                                        <span><i class="bi bi-person-check text-success me-1"></i> Assigned By:</span>
+                                        <span id="modalCreatedBy" class="text-dark fw-semibold">-</span>
+                                    </div>
+                                    <div class="remarks-meta-row">
+                                        <span><i class="bi bi-geo-alt text-danger me-1"></i> Location:</span>
+                                        <span class="text-dark fw-semibold"><span id="modalCity">-</span>, <span id="modalState">-</span></span>
+                                    </div>
+                                    <div class="remarks-meta-row remarks-meta-ticket">
+                                        <span><i class="bi bi-currency-rupee text-success me-1"></i> Ticket Value:</span>
+                                        <span id="modalTicketValue" class="text-dark fw-bold">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Remarks History Card -->
+                <div class="card remarks-card">
+                    <div class="card-header remarks-card-header d-flex align-items-center justify-content-between">
+                        <span class="remarks-card-title">
+                            <i class="bi bi-clock-history text-primary"></i> Follow-up Remarks Timeline
                         </span>
                     </div>
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start">
-
-                            <!-- Left -->
-                            <div>
-                                <h5 class="fw-bold mb-1" id="modalLeadName">-</h5>
-                                <div class="text" id="modalBusiness">-</div>
-                                <div class="mt-2">
-                                    <span id="modalProduct">-</span>  <span class="badge status-pill" id="modalStatus">-</span>
-                                </div>
-                                <div class="mt-2 small">
-                                    <i class="bi bi-telephone-fill"></i>
-                                    <span id="modalContactNumber">-</span>
-                                    &nbsp;&nbsp;
-                                    <i class="bi bi-envelope-fill"></i>
-                                    <span id="modalEmail">-</span>
-                                </div>
-                            </div>
-                    
-                    
-                            <!-- Right -->
-                            <div class=" text-left">
-                                <div>
-                                    <i class="bi bi-person-fill"></i>
-                                    <span id="modalContactPerson">-</span>
-                                </div>
-
-                                <div>
-                                    <i class="bi bi-person-badge-fill text-primary"></i>
-                                    Owner: <span id="modalOwner">-</span>
-                                </div>
-
-                                <div>
-                                    <i class="bi bi-person-plus-fill text-success"></i>
-                                    Assigned By: <span id="modalCreatedBy">-</span>
-                                </div>
-
-                                <div>
-                                    <i class="bi bi-geo-alt-fill"></i>
-                                    <span id="modalCity">-</span>,
-                                    <span id="modalState">-</span>
-                                </div>
-
-                                <div>
-                                    <i class="bi bi-cash-stack text-primary"></i>
-                                    Ticket Value: <span id="modalTicketValue">-</span>
-                                </div>
-                            </div>
-
+                    <div class="card-body remarks-card-body">
+                        <div id="remarksList" class="remarks-timeline-modern">
+                            <!-- Injected remarks -->
                         </div>
                     </div>
                 </div>
-
-                <!-- Remarks -->
-                 <span class="texted fw-bold card2" >Follow-up Remarks:</span>
-                <div class="card mt-1">
-                    <div class="card-body">
-                        <div id="remarksList" class="remarks-timeline">
-                            <!-- Remarks injected here -->
-                        </div>
-                    </div>
-                </div>
-
             </div>
 
+            <!-- Footer -->
+            <div class="modal-footer remarks-modal-footer">
+                <button type="button" class="btn btn-sm remarks-close-btn" data-bs-dismiss="modal">Close</button>
+            </div>
         </div>
     </div>
 </div>
 
 <style>
-.modal-xl {
-    max-width: 70%;
+#remarksModal .modal-content {
+    border-radius: 18px !important;
+    border: 1px solid #DCE3F2 !important;
+    box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.28) !important;
+    background: #FFFFFF !important;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
 }
-
-.card{
-    padding: 15px;
+#remarksModal .remarks-modal-header {
+    padding: 14px 20px !important;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    border-bottom: none !important;
 }
-
-.card2 {
-    margin-top: 10px;
-}
-
-.modal-body{
-    padding: 40px;
-    background: #f0f0f0; 
-}
-
-.lead-header {
-    background: #434AFA;
-    padding: 12px 20px;
-}
-
-.lead-summary {
+#remarksModal .remarks-header-icon {
+    width: 34px;
+    height: 34px;
     border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
 }
-
-.status-pill {
-    background: #d1f5ea;
-    color: #0f766e;
-    font-weight: 600;
-    padding: 5px 12px;
-    border-radius: 20px;
+#remarksModal .modal-title {
+    font-size: 15.5px;
+    color: #FFFFFF !important;
+    line-height: 1.25;
+}
+#remarksModal .remarks-header-subtitle {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+#remarksModal .remarks-modal-header .btn-close {
+    filter: brightness(0) invert(1) !important;
+    opacity: 0.9;
     font-size: 12px;
 }
-
-.remarks-timeline {
-    max-height: 420px;
-    overflow-y: auto;
-    padding-left: 10px;
+#remarksModal .remarks-modal-body {
+    background: #F8FAFD !important;
+    padding: 18px 20px !important;
+}
+#remarksModal .remarks-card {
+    padding: 0 !important;
+    border-radius: 14px !important;
+    border: 1px solid #DCE3F2 !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(29, 30, 32, 0.04) !important;
+    overflow: hidden;
+}
+#remarksModal .remarks-card-header {
+    padding: 11px 16px !important;
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #EBF1FA !important;
+}
+#remarksModal .remarks-card-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1D1E20;
+}
+#remarksModal .remarks-followup-meta {
+    font-size: 11.5px;
+    color: #6D7081;
+}
+#remarksModal .remarks-followup-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #FEF3C7;
+    color: #B45309 !important;
+    font-weight: 700;
+    font-size: 11.5px;
+}
+#remarksModal .remarks-card-body {
+    padding: 15px 16px !important;
+}
+#remarksModal .remarks-pill-product {
+    background: #EEF2FF;
+    color: #4338CA;
+    font-weight: 600;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 999px;
+}
+#remarksModal .remarks-pill-status {
+    background: #ECFDF5;
+    color: #065F46;
+    font-weight: 600;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 999px;
+}
+#remarksModal .remarks-contact-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 12.5px;
+    color: #525563;
+    margin-top: 10px;
     padding-top: 10px;
+    border-top: 1px solid #EBF1FA;
 }
-
-.remark-item {
+@media (min-width: 768px) {
+    #remarksModal .remarks-divider-col {
+        border-left: 1px solid #EBF1FA;
+        padding-left: 16px;
+    }
+}
+#remarksModal .remarks-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12.5px;
+    color: #6D7081;
+}
+#remarksModal .remarks-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+#remarksModal .remarks-meta-ticket {
+    padding-top: 7px;
+    margin-top: 2px;
+    border-top: 1px solid #EBF1FA;
+}
+#remarksModal .remarks-modal-footer {
+    padding: 12px 20px !important;
+    background: #FFFFFF !important;
+    border-top: 1px solid #EBF1FA !important;
+}
+#remarksModal .remarks-close-btn {
+    border: 1px solid #DCE3F2 !important;
+    background: #FFFFFF !important;
+    color: #1D1E20 !important;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 16px;
+}
+#remarksModal .remarks-close-btn:hover {
+    background: #F1F5FC !important;
+    border-color: #CAD7F2 !important;
+}
+.remarks-timeline-modern {
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 4px 6px 4px 14px;
+}
+.remarks-timeline-modern::-webkit-scrollbar {
+    width: 6px;
+}
+.remarks-timeline-modern::-webkit-scrollbar-track {
+    background: #F1F5F9;
+    border-radius: 4px;
+}
+.remarks-timeline-modern::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+}
+.remarks-timeline-modern .timeline-item {
     position: relative;
-    padding-left: 30px;
-    padding-bottom: 25px;
-    border-left: 2px solid #e9ecef;
+    padding-left: 22px;
+    padding-bottom: 16px;
+    border-left: 2px solid #E2E8F0;
 }
-
-.remark-item:last-child {
+.remarks-timeline-modern .timeline-item:last-child {
     border-left-color: transparent;
     padding-bottom: 0;
 }
-
-.remark-item::before {
+.remarks-timeline-modern .timeline-item::before {
     content: '';
     position: absolute;
     left: -6px;
-    top: 5px;
+    top: 4px;
     width: 10px;
     height: 10px;
-    background: #434AFA;
     border-radius: 50%;
-    border: 2px solid #fff;
-    box-shadow: 0 0 0 1px #434AFA;
-    z-index: 1;
+    background: #1D74F9;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 0 0 2px rgba(29, 116, 249, 0.22);
 }
-
-.remark-date {
-    position: relative;
-    background: #434AFA;
-    color: white;
-    font-size: 12px;
-    padding: 4px 12px;
-    border-radius: 4px;
-    display: inline-block;
-    margin-bottom: 8px;
-}
-
-/* Arrow for the date bubble */
-.remark-date::after {
-    content: '';
-    position: absolute;
-    left: -6px;
-    top: 50%;
-    transform: translateY(-50%);
-    border-top: 6px solid transparent;
-    border-bottom: 6px solid transparent;
-    border-right: 6px solid #434AFA;
-}
-
-.remark-text {
-    font-size: 14px;
-    background: #fff;
-    padding: 10px;
-    border-radius: 8px;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-    border: 1px solid #f1f5f9;
-}
-
-.remarks-timeline::-webkit-scrollbar {
-    width: 6px;
-}
-
-.remarks-timeline::-webkit-scrollbar-thumb {
-    background: #c7c9ff;
+.remarks-timeline-modern .timeline-date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1D74F9;
+    background: #EFF6FF;
+    padding: 2px 8px;
     border-radius: 6px;
+    margin-bottom: 5px;
 }
-
-/* Responsive adjustments */
-@media (max-width: 992px) {
-    .modal-xl {
-        max-width: 95%;
-    }
-    
-    .modal-body {
-        padding: 20px;
-    }
-
-    .lead-summary .card-body .d-flex {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    /* Right side info becomes full width and normal text align */
-    .lead-summary .card-body .text-left {
-        width: 100%;
-        text-align: left !important;
-        margin-top: 10px;
-        border-top: 1px solid #eee;
-        padding-top: 10px;
-    }
-    
-    /* Ensure icons align nicely in stacked mode */
-    .lead-summary .card-body .text-left > div {
-        margin-bottom: 5px;
-    }
-}
-
-@media (max-width: 576px) {
-    .modal-dialog {
-        margin: 0.5rem;
-    }
-    
-    .modal-body {
-        padding: 15px;
-    }
-
-    .card {
-        padding: 10px;
-    }
-    
-    .remark-item {
-        margin-bottom: 15px;
-        padding-left: 20px;
-    }
-    
-    .remark-date {
-        font-size: 11px;
-        padding: 2px 8px;
-    }
-    
-    .lead-header h5 {
-        font-size: 1.1rem;
-    }
+.remarks-timeline-modern .timeline-content-bubble {
+    background: #F8FAFD;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    color: #1E293B;
+    line-height: 1.5;
 }
 </style>
 
 <script>
 window.showRemarksModal = function (salesRecordId) {
 
-    $('#remarksList').html('<div class="text-center">Loading...</div>');
+    $('#remarksList').html('<div class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm text-primary me-2"></div> Loading details...</div>');
+    $('#remarksModal').modal('show');
 
     $.ajax({
         url: '{{ route("team-analytics.remarks") }}',
@@ -288,23 +349,23 @@ window.showRemarksModal = function (salesRecordId) {
             if (response.remarks && response.remarks.length > 0) {
                 response.remarks.forEach(function (remark) {
                     remarksHtml += `
-                        <div class="remark-item">
-                            <div class="remark-date">${remark.date}</div>
-                            <div class="remark-text">${remark.remark}</div>
+                        <div class="timeline-item">
+                            <div class="timeline-date-badge">
+                                <i class="bi bi-calendar3"></i> ${remark.date || '-'}
+                            </div>
+                            <div class="timeline-content-bubble">${remark.remark || '-'}</div>
                         </div>
                     `;
                 });
             } else {
-                remarksHtml = '<div class="text-center text-muted">No remarks found</div>';
+                remarksHtml = '<div class="text-center py-4 text-muted small"><i class="bi bi-chat-square-dots me-1"></i> No follow-up remarks recorded yet.</div>';
             }
 
             $('#remarksList').html(remarksHtml);
-            $('#remarksModal').modal('show');
         },
 
         error: function () {
-            $('#remarksList').html('<div class="text-danger text-center">Failed to load remarks</div>');
-            $('#remarksModal').modal('show');
+            $('#remarksList').html('<div class="text-danger text-center py-3 small">Failed to load remarks details.</div>');
         }
     });
 };
