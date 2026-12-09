@@ -352,7 +352,12 @@ Route::middleware(['auth.or.session'])->group(function () {
     Route::get('/demo-calendar/bookings', [\App\Http\Controllers\DemoCalendarController::class, 'listBookings'])->name('demo-calendar.bookings');
     Route::post('/demo-calendar/book', [\App\Http\Controllers\DemoCalendarController::class, 'store'])->name('demo-calendar.store');
     Route::patch('/demo-calendar/{id}/status', [\App\Http\Controllers\DemoCalendarController::class, 'updateStatus'])->name('demo-calendar.status');
+    Route::patch('/demo-calendar/{id}/meeting-link', [\App\Http\Controllers\DemoCalendarController::class, 'updateMeetingLink'])->name('demo-calendar.meeting-link');
     Route::post('/demo-calendar/toggle-busy', [\App\Http\Controllers\DemoCalendarController::class, 'toggleBusy'])->name('demo-calendar.toggle-busy');
+    Route::post('/demo-calendar/{id}/reschedule', [\App\Http\Controllers\DemoCalendarController::class, 'requestReschedule'])->name('demo-calendar.reschedule');
+    Route::get('/demo-calendar/reschedule-requests', [\App\Http\Controllers\DemoCalendarController::class, 'listRescheduleRequests'])->name('demo-calendar.reschedule-requests');
+    Route::post('/demo-calendar/reschedule-requests/{id}/approve', [\App\Http\Controllers\DemoCalendarController::class, 'approveReschedule'])->name('demo-calendar.reschedule.approve');
+    Route::post('/demo-calendar/reschedule-requests/{id}/reject', [\App\Http\Controllers\DemoCalendarController::class, 'rejectReschedule'])->name('demo-calendar.reschedule.reject');
     Route::post('/calendar/date/handle/toggle', [CalendarController::class, 'toggleDateHandle'])->name('calendar.date.handle.toggle');
     Route::post('/calendar/date/client/status', [CalendarController::class, 'saveDateClientStatus'])->name('calendar.date.client.status');
     Route::get('/calendar/status/{id}/checklists', [CalendarController::class, 'statusChecklists'])->name('calendar.status.checklists');
@@ -1191,6 +1196,7 @@ Route::middleware(['auth.or.session'])->group(function () {
     Route::put('/petty-cash/{id}', [PettyCashController::class, 'update'])->name('petty-cash.update');
     Route::delete('/petty-cash/{id}', [PettyCashController::class, 'destroy'])->name('petty-cash.destroy');
     Route::get('/approvals/petty', [PettyCashController::class, 'approvals'])->name('approvals.petty');
+    Route::get('/approvals/demo-reschedule', [\App\Http\Controllers\DemoCalendarController::class, 'approvals'])->name('approvals.demo-reschedule');
     Route::post('/petty-cash/approve-bulk', [PettyCashController::class, 'approveBulk'])->name('petty-cash.approve-bulk');
     Route::post('/petty-cash/{id}/toggle-approval', [PettyCashController::class, 'toggleApproval'])->name('petty-cash.toggle-approval');
     Route::get('/petty-cash/department-summary', [PettyCashController::class, 'departmentSummary'])->name('petty-cash.department-summary');

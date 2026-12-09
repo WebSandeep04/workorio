@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\DemoBooking;
 use App\Models\DemoEmployeeBlock;
+use App\Models\DemoRescheduleRequest;
 use App\Models\DemoSlot;
 use App\Models\Employee;
 use App\Models\LeaveRequest;
@@ -92,7 +93,7 @@ class DemoCalendarController extends Controller
             $fullDayBlock = $empBlocks->firstWhere('demo_slot_id', null);
             $empBookings = $bookings->get($emp->id, collect())->keyBy('demo_slot_id');
 
-            $slotItems = $slots->map(function ($slot) use ($isOnLeave, $fullDayBlock, $empBlocks, $empBookings, $currentUserId, $isAdmin) {
+            $slotItems = $slots->map(function ($slot) use ($isOnLeave, $fullDayBlock, $empBlocks, $empBookings, $currentUserId, $isAdmin, $empUserId) {
                 if ($isOnLeave) {
                     return [
                         'slot_id' => $slot->id,
@@ -117,20 +118,23 @@ class DemoCalendarController extends Controller
                 $booking = $empBookings->get($slot->id);
                 if ($booking) {
                     $isMine = (int) $booking->booked_by_user_id === (int) $currentUserId;
+                    $isAssigned = $empUserId && (int) $empUserId === (int) $currentUserId;
+                    $canSee = $isMine || $isAdmin || $isAssigned;
                     return [
                         'slot_id' => $slot->id,
                         'label' => $slot->label,
                         'state' => $isMine ? 'booked_by_me' : 'booked',
                         'booking' => [
                             'id' => $booking->id,
-                            'title' => ($isMine || $isAdmin) ? $booking->title : 'Booked',
-                            'client_name' => ($isMine || $isAdmin) ? $booking->client_name : null,
-                            'client_phone' => ($isMine || $isAdmin) ? $booking->client_phone : null,
-                            'source_type' => ($isMine || $isAdmin) ? $booking->source_type : null,
-                            'source_id' => ($isMine || $isAdmin) ? $booking->source_id : null,
+                            'title' => $canSee ? $booking->title : 'Booked',
+                            'client_name' => $canSee ? $booking->client_name : null,
+                            'client_phone' => $canSee ? $booking->client_phone : null,
+                            'source_type' => $canSee ? $booking->source_type : null,
+                            'source_id' => $canSee ? $booking->source_id : null,
+                            'meeting_link' => $canSee ? $booking->meeting_link : null,
                             'booked_by' => optional($booking->bookedBy)->name ?? 'User',
                             'status' => $booking->status,
-                            'can_manage' => $isMine || $isAdmin,
+                            'can_manage' => $canSee,
                         ],
                     ];
                 }
@@ -173,6 +177,7 @@ class DemoCalendarController extends Controller
             'source_id' => 'nullable|integer',
             'client_name' => 'nullable|string|max:255',
             'client_phone' => 'nullable|string|max:50',
+            'meeting_link' => 'nullable|url|max:500',
             'notes' => 'nullable|string',
         ]);
 
@@ -230,6 +235,7 @@ class DemoCalendarController extends Controller
                 'client_name' => $validated['client_name'] ?? null,
                 'client_phone' => $validated['client_phone'] ?? null,
                 'title' => $validated['title'],
+                'meeting_link' => $validated['meeting_link'] ?? null,
                 'notes' => $validated['notes'] ?? null,
                 'status' => 'scheduled',
             ]);
@@ -257,16 +263,30 @@ class DemoCalendarController extends Controller
             ->orderByDesc('id');
 
         if ($scope !== 'all' || !$isAdmin) {
-            $query->where(function ($q) use ($currentUserId) {
-                $q->where('booked_by_user_id', $currentUserId)
-                  ->orWhereHas('demoEmployee.user', function ($eq) use ($currentUserId) {
-                      $eq->where('id', $currentUserId);
-                  });
+            $query->whereHas('demoEmployee.user', function ($eq) use ($currentUserId) {
+                $eq->where('id', $currentUserId);
             });
+        }
+
+        if ($request->filled('date')) {
+            $query->whereDate('booking_date', $request->date);
+        }
+
+        if ($request->filled('demo_employee_id')) {
+            $query->where('demo_employee_id', $request->demo_employee_id);
         }
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
+        }
+
+        if ($request->filled('search')) {
+            $term = trim($request->search);
+            $query->where(function ($q) use ($term) {
+                $q->where('title', 'like', "%{$term}%")
+                  ->orWhere('client_name', 'like', "%{$term}%")
+                  ->orWhere('client_phone', 'like', "%{$term}%");
+            });
         }
 
         return response()->json([
@@ -282,10 +302,11 @@ class DemoCalendarController extends Controller
             'cancel_reason' => 'required_if:status,cancelled|nullable|string|max:500',
         ]);
 
-        $booking = DemoBooking::findOrFail($id);
+        $booking = DemoBooking::with('demoEmployee.user:id,employee_id')->findOrFail($id);
         $currentUserId = $this->currentUserId();
+        $assignedUserId = optional(optional($booking->demoEmployee)->user)->id;
 
-        if (!$this->isAdminUser() && (int) $booking->booked_by_user_id !== (int) $currentUserId) {
+        if (!$this->isAdminUser() && (int) $booking->booked_by_user_id !== (int) $currentUserId && (int) $assignedUserId !== (int) $currentUserId) {
             return response()->json(['success' => false, 'message' => 'Unauthorized.'], 403);
         }
 
@@ -297,6 +318,25 @@ class DemoCalendarController extends Controller
         $booking->update($updateData);
 
         return response()->json(['success' => true, 'message' => 'Booking status updated.']);
+    }
+
+    public function updateMeetingLink(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'meeting_link' => 'required|url|max:500',
+        ]);
+
+        $booking = DemoBooking::with('demoEmployee.user:id,employee_id')->findOrFail($id);
+        $currentUserId = $this->currentUserId();
+        $assignedUserId = optional(optional($booking->demoEmployee)->user)->id;
+
+        if (!$this->isAdminUser() && (int) $booking->booked_by_user_id !== (int) $currentUserId && (int) $assignedUserId !== (int) $currentUserId) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized.'], 403);
+        }
+
+        $booking->update(['meeting_link' => $validated['meeting_link']]);
+
+        return response()->json(['success' => true, 'message' => 'Meeting link updated.']);
     }
 
     public function toggleBusy(Request $request)
@@ -337,5 +377,170 @@ class DemoCalendarController extends Controller
         ]);
 
         return response()->json(['success' => true, 'blocked' => true, 'message' => 'Marked as busy.']);
+    }
+
+    public function requestReschedule(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'new_booking_date' => 'required|date',
+            'new_demo_slot_id' => 'required|integer|exists:demo_slots,id',
+            'reason' => 'required|string|max:500',
+        ]);
+
+        $booking = DemoBooking::with('demoEmployee.user:id,employee_id')->findOrFail($id);
+        $currentUserId = $this->currentUserId();
+        $assignedUserId = optional(optional($booking->demoEmployee)->user)->id;
+
+        if (!$this->isAdminUser() && (int) $booking->booked_by_user_id !== (int) $currentUserId && (int) $assignedUserId !== (int) $currentUserId) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized.'], 403);
+        }
+
+        if ($booking->status !== 'scheduled') {
+            return response()->json(['success' => false, 'message' => 'Only scheduled bookings can be rescheduled.'], 422);
+        }
+
+        $hasPending = DemoRescheduleRequest::where('demo_booking_id', $booking->id)
+            ->where('status', 'pending')
+            ->exists();
+        if ($hasPending) {
+            return response()->json(['success' => false, 'message' => 'A reschedule request is already pending for this booking.'], 422);
+        }
+
+        // Validate target slot availability
+        $empUserId = optional(optional($booking->demoEmployee)->user)->id;
+        if ($empUserId) {
+            $onLeave = LeaveRequest::where('user_id', $empUserId)
+                ->where('status', 'approved')
+                ->whereDate('start_date', '<=', $validated['new_booking_date'])
+                ->whereDate('end_date', '>=', $validated['new_booking_date'])
+                ->exists();
+            if ($onLeave) {
+                return response()->json(['success' => false, 'message' => 'Employee is on approved leave on the selected date.'], 422);
+            }
+        }
+
+        $isBlocked = DemoEmployeeBlock::where('demo_employee_id', $booking->demo_employee_id)
+            ->whereDate('block_date', $validated['new_booking_date'])
+            ->where(function ($q) use ($validated) {
+                $q->whereNull('demo_slot_id')->orWhere('demo_slot_id', $validated['new_demo_slot_id']);
+            })
+            ->exists();
+        if ($isBlocked) {
+            return response()->json(['success' => false, 'message' => 'Selected slot is marked busy.'], 422);
+        }
+
+        $conflict = DemoBooking::where('demo_employee_id', $booking->demo_employee_id)
+            ->whereDate('booking_date', $validated['new_booking_date'])
+            ->where('demo_slot_id', $validated['new_demo_slot_id'])
+            ->where('status', '!=', 'cancelled')
+            ->where('id', '!=', $booking->id)
+            ->exists();
+        if ($conflict) {
+            return response()->json(['success' => false, 'message' => 'Selected slot is already booked.'], 422);
+        }
+
+        $req = DemoRescheduleRequest::create([
+            'demo_booking_id' => $booking->id,
+            'requested_by_user_id' => $currentUserId,
+            'old_booking_date' => $booking->booking_date,
+            'old_demo_slot_id' => $booking->demo_slot_id,
+            'new_booking_date' => $validated['new_booking_date'],
+            'new_demo_slot_id' => $validated['new_demo_slot_id'],
+            'reason' => $validated['reason'],
+            'status' => 'pending',
+        ]);
+
+        return response()->json(['success' => true, 'message' => 'Reschedule request submitted for approval.', 'data' => $req], 201);
+    }
+
+    public function approvals()
+    {
+        return view('demo-calendar.approvals');
+    }
+
+    public function listRescheduleRequests()
+    {
+        if (!$this->isAdminUser()) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized.'], 403);
+        }
+
+        $requests = DemoRescheduleRequest::with([
+            'booking.demoEmployee:id,name,employee_code',
+            'requestedBy:id,name',
+            'oldSlot:id,label',
+            'newSlot:id,label',
+        ])->orderByRaw("FIELD(status, 'pending', 'approved', 'rejected')")->orderByDesc('id')->paginate(20);
+
+        return response()->json(['success' => true, 'data' => $requests]);
+    }
+
+    public function approveReschedule($id)
+    {
+        if (!$this->isAdminUser()) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized.'], 403);
+        }
+
+        $res = DB::transaction(function () use ($id) {
+            $req = DemoRescheduleRequest::with('booking.demoEmployee.user:id,employee_id')->lockForUpdate()->findOrFail($id);
+            if ($req->status !== 'pending') {
+                return ['error' => 'Request already processed.'];
+            }
+
+            $booking = $req->booking;
+            if (!$booking || $booking->status !== 'scheduled') {
+                return ['error' => 'Booking is no longer scheduled.'];
+            }
+
+            $conflict = DemoBooking::where('demo_employee_id', $booking->demo_employee_id)
+                ->whereDate('booking_date', $req->new_booking_date)
+                ->where('demo_slot_id', $req->new_demo_slot_id)
+                ->where('status', '!=', 'cancelled')
+                ->where('id', '!=', $booking->id)
+                ->lockForUpdate()
+                ->exists();
+            if ($conflict) {
+                return ['error' => 'Target slot is now already booked.'];
+            }
+
+            $booking->update([
+                'booking_date' => $req->new_booking_date,
+                'demo_slot_id' => $req->new_demo_slot_id,
+            ]);
+
+            $req->update([
+                'status' => 'approved',
+                'approved_by' => $this->currentUserId(),
+                'approved_at' => now(),
+            ]);
+
+            return ['ok' => true];
+        });
+
+        if (!empty($res['error'])) {
+            return response()->json(['success' => false, 'message' => $res['error']], 422);
+        }
+
+        return response()->json(['success' => true, 'message' => 'Reschedule approved and booking updated.']);
+    }
+
+    public function rejectReschedule(Request $request, $id)
+    {
+        if (!$this->isAdminUser()) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized.'], 403);
+        }
+
+        $req = DemoRescheduleRequest::findOrFail($id);
+        if ($req->status !== 'pending') {
+            return response()->json(['success' => false, 'message' => 'Request already processed.'], 422);
+        }
+
+        $req->update([
+            'status' => 'rejected',
+            'approved_by' => $this->currentUserId(),
+            'approved_at' => now(),
+            'rejection_reason' => $request->input('rejection_reason'),
+        ]);
+
+        return response()->json(['success' => true, 'message' => 'Reschedule request rejected.']);
     }
 }
