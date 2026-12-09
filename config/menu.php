@@ -84,6 +84,7 @@ return [
                     'items' => [
                         ['route' => 'calendar.index', 'title' => 'Calendar', 'icon' => 'bi bi-calendar3', 'permission' => 'calendar.view'],
                         ['route' => 'calendar-client-event.links', 'title' => 'Manage Calendar', 'icon' => 'bi bi-diagram-2', 'permission' => 'calendar.client_event_links'],
+                        ['route' => 'demo-calendar.index', 'title' => 'Demo Calendar', 'icon' => 'bi bi-calendar-event', 'permission' => 'demo_calendar.view'],
                     ],
                 ],
                 [
