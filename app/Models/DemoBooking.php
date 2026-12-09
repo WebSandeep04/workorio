@@ -17,7 +17,9 @@ class DemoBooking extends Model
         'client_phone',
         'title',
         'notes',
+        'meeting_link',
         'status',
+        'cancel_reason',
     ];
 
     protected $casts = [
@@ -37,5 +39,10 @@ class DemoBooking extends Model
     public function slot()
     {
         return $this->belongsTo(DemoSlot::class, 'demo_slot_id');
+    }
+
+    public function rescheduleRequests()
+    {
+        return $this->hasMany(DemoRescheduleRequest::class, 'demo_booking_id');
     }
 }
