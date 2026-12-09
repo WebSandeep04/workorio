@@ -94,8 +94,33 @@
         </div>
     </div>
 
-    <!-- Tab 3: All Bookings (Table View) -->
+    <!-- Tab 3: All Bookings (Calendar-style Filter + Table View) -->
     <div id="tab-bookings" style="display:none;">
+        <div class="card border-0 shadow-sm mb-3" style="border-radius:12px;">
+            <div class="card-body py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="allPrevDay" title="Previous Day">&laquo;</button>
+                    <input type="date" id="allFilterDate" class="form-control form-control-sm" value="{{ date('Y-m-d') }}" style="width:145px;">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="allNextDay" title="Next Day">&raquo;</button>
+                    <button type="button" class="btn btn-sm btn-light border" id="allShowAllDates" style="font-size:12px;">All Dates</button>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <select id="allFilterEmp" class="form-select form-select-sm" style="width:170px;">
+                        <option value="">All Demo Resources</option>
+                        @foreach($demoEmployees as $emp)
+                            <option value="{{ $emp->id }}">{{ $emp->name }}</option>
+                        @endforeach
+                    </select>
+                    <select id="allFilterStatus" class="form-select form-select-sm" style="width:130px;">
+                        <option value="">All Status</option>
+                        <option value="scheduled">Scheduled</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <input type="text" id="allFilterSearch" class="form-control form-control-sm" placeholder="Search title, client..." style="width:180px;">
+                </div>
+            </div>
+        </div>
         <div class="card border-0 shadow-sm" style="border-radius:12px;">
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -570,7 +595,14 @@ $(function() {
     $('#myDemoDate').on('change', renderMyCalendar);
 
     function loadBookings(scope) {
-        $.get("{{ route('demo-calendar.bookings') }}", { scope }, function(res) {
+        const params = { scope };
+        if (scope === 'all') {
+            params.date = $('#allFilterDate').val();
+            params.demo_employee_id = $('#allFilterEmp').val();
+            params.status = $('#allFilterStatus').val();
+            params.search = $('#allFilterSearch').val();
+        }
+        $.get("{{ route('demo-calendar.bookings') }}", params, function(res) {
             const rows = res.data?.data || [];
             if (scope === 'my') {
                 myBookingsCache = rows;
@@ -894,6 +926,31 @@ $(function() {
         }).fail(function(xhr) {
             alert(xhr.responseJSON?.message || 'Action failed.');
         });
+    });
+
+    $('#allPrevDay').on('click', function() {
+        const cur = $('#allFilterDate').val() || '{{ date("Y-m-d") }}';
+        const d = new Date(cur + 'T00:00:00');
+        d.setDate(d.getDate() - 1);
+        $('#allFilterDate').val(d.toISOString().substring(0, 10));
+        loadBookings('all');
+    });
+    $('#allNextDay').on('click', function() {
+        const cur = $('#allFilterDate').val() || '{{ date("Y-m-d") }}';
+        const d = new Date(cur + 'T00:00:00');
+        d.setDate(d.getDate() + 1);
+        $('#allFilterDate').val(d.toISOString().substring(0, 10));
+        loadBookings('all');
+    });
+    $('#allShowAllDates').on('click', function() {
+        $('#allFilterDate').val('');
+        loadBookings('all');
+    });
+    $('#allFilterDate, #allFilterEmp, #allFilterStatus').on('change', function() { loadBookings('all'); });
+    let allSearchTimer;
+    $('#allFilterSearch').on('input', function() {
+        clearTimeout(allSearchTimer);
+        allSearchTimer = setTimeout(() => loadBookings('all'), 350);
     });
 
     $('#demoDate, #demoEmployeeFilter').on('change', loadSlots);

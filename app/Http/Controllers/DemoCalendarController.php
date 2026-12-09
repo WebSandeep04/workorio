@@ -268,8 +268,25 @@ class DemoCalendarController extends Controller
             });
         }
 
+        if ($request->filled('date')) {
+            $query->whereDate('booking_date', $request->date);
+        }
+
+        if ($request->filled('demo_employee_id')) {
+            $query->where('demo_employee_id', $request->demo_employee_id);
+        }
+
         if ($request->filled('status')) {
             $query->where('status', $request->status);
+        }
+
+        if ($request->filled('search')) {
+            $term = trim($request->search);
+            $query->where(function ($q) use ($term) {
+                $q->where('title', 'like', "%{$term}%")
+                  ->orWhere('client_name', 'like', "%{$term}%")
+                  ->orWhere('client_phone', 'like', "%{$term}%");
+            });
         }
 
         return response()->json([
