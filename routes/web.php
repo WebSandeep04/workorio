@@ -358,6 +358,12 @@ Route::middleware(['auth.or.session'])->group(function () {
     Route::get('/demo-calendar/reschedule-requests', [\App\Http\Controllers\DemoCalendarController::class, 'listRescheduleRequests'])->name('demo-calendar.reschedule-requests');
     Route::post('/demo-calendar/reschedule-requests/{id}/approve', [\App\Http\Controllers\DemoCalendarController::class, 'approveReschedule'])->name('demo-calendar.reschedule.approve');
     Route::post('/demo-calendar/reschedule-requests/{id}/reject', [\App\Http\Controllers\DemoCalendarController::class, 'rejectReschedule'])->name('demo-calendar.reschedule.reject');
+
+Route::get('/demo-agendas', [\App\Http\Controllers\DemoAgendaController::class, 'index'])->name('demo-agendas.index');
+Route::get('/demo-agendas/list', [\App\Http\Controllers\DemoAgendaController::class, 'list'])->name('demo-agendas.list');
+Route::post('/demo-agendas', [\App\Http\Controllers\DemoAgendaController::class, 'store'])->name('demo-agendas.store');
+Route::put('/demo-agendas/{id}', [\App\Http\Controllers\DemoAgendaController::class, 'update'])->name('demo-agendas.update');
+Route::delete('/demo-agendas/{id}', [\App\Http\Controllers\DemoAgendaController::class, 'destroy'])->name('demo-agendas.destroy');
     Route::post('/calendar/date/handle/toggle', [CalendarController::class, 'toggleDateHandle'])->name('calendar.date.handle.toggle');
     Route::post('/calendar/date/client/status', [CalendarController::class, 'saveDateClientStatus'])->name('calendar.date.client.status');
     Route::get('/calendar/status/{id}/checklists', [CalendarController::class, 'statusChecklists'])->name('calendar.status.checklists');

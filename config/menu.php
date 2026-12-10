@@ -366,6 +366,15 @@ return [
                     ]
                 ],
                 [
+                    'key' => 'appointment_booking_setup',
+                    'title' => 'Appointment Booking Setup',
+                    'icon' => 'bi bi-calendar-event',
+                    'roles' => ['admin'],
+                    'items' => [
+                        ['route' => 'demo-agendas.index', 'title' => 'Title / Agenda', 'icon' => 'bi bi-card-checklist', 'permission' => 'setup.demo_agendas'],
+                    ]
+                ],
+                [
                     'key' => 'sales_setup',
                     'title' => 'Sales Setup',
                     'icon' => 'bi bi-cart',

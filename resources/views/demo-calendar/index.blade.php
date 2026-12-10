@@ -133,7 +133,12 @@
                     </div>
                     <div class="mb-2">
                         <label class="form-label fw-semibold" style="font-size:12.5px;">Title / Agenda <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control form-control-sm" name="title" id="book_title" required placeholder="e.g. Product Demo for Acme Corp">
+                        <select class="form-select form-select-sm" name="title" id="book_title" required>
+                            <option value="">Select Title / Agenda...</option>
+                            @foreach($agendas as $agenda)
+                                <option value="{{ $agenda->title }}">{{ $agenda->title }}</option>
+                            @endforeach
+                        </select>
                     </div>
                     <div class="row g-2 mb-2">
                         <div class="col-md-6">

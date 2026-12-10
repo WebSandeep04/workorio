@@ -36,12 +36,14 @@ class DemoCalendarController extends Controller
         $isAdmin = $this->isAdminUser();
         $currentUserId = $this->currentUserId();
         $myDemoEmployee = $demoEmployees->first(fn ($emp) => optional($emp->user)->id == $currentUserId);
+        $agendas = \App\Models\DemoAgenda::active()->orderBy('title')->get();
 
         return view('demo-calendar.index', compact(
             'demoEmployees',
             'isAdmin',
             'currentUserId',
-            'myDemoEmployee'
+            'myDemoEmployee',
+            'agendas'
         ));
     }
 
