@@ -4,6 +4,7 @@
 @section('page_title', 'Follow Ups')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
 <style>
 
     .data-table-card .custom-table thead th {
@@ -344,30 +345,33 @@
     padding: 0;
   }
 
-  .data-table-card .table-scroll {
+  .data-table-card .table-scroll,
+  .data-table-card .table-responsive {
     width: 100%;
     overflow-x: auto;
-    padding: 0.5rem 0.75rem 1rem;
+    padding: 0;
     margin-bottom: 0;
     background: transparent;
+    scrollbar-width: thin;
+    scrollbar-color: #7E8796 #F1F5F9;
   }
 
-  .data-table-card .table-scroll::-webkit-scrollbar {
-    height: 8px;
+  .data-table-card .table-scroll::-webkit-scrollbar,
+  .data-table-card .table-responsive::-webkit-scrollbar {
+    height: 7px;
+    width: 7px;
   }
 
-  .data-table-card .table-scroll::-webkit-scrollbar-track {
-    background: #e4e7ec;
+  .data-table-card .table-scroll::-webkit-scrollbar-track,
+  .data-table-card .table-responsive::-webkit-scrollbar-track {
+    background: #F1F5F9;
     border-radius: 999px;
   }
 
-  .data-table-card .table-scroll::-webkit-scrollbar-thumb {
-    background: #434AFA;
+  .data-table-card .table-scroll::-webkit-scrollbar-thumb,
+  .data-table-card .table-responsive::-webkit-scrollbar-thumb {
+    background: #7E8796;
     border-radius: 999px;
-  }
-
-  .data-table-card .table-scroll {
-    scrollbar-color: #434AFA #e4e7ec;
   }
 
   .data-table-card .custom-table {
@@ -549,70 +553,103 @@
 @endpush
 
 @section('content')
-<div class="container-fluid px-2">
-  @include('partials.lms-tabs')
+<div class="container-fluid px-2 lms-canvas-container">
   <div class="summary-cards">
-    <div class="summary-card card-1">
-      <div class="summary-card-icon icon-sunrise">
-        <img src="{{ asset('img/icons/call.png') }}" alt="Calls">
+    <a href="{{ route('todayfollowupstable') }}" class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Today's Followups</span>
+        <span class="sc-icon c-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Today's Follow Ups</div>
-        <div class="summary-card-value" id="todayFollowups">0</div>
+      <div class="sc-val"><span id="todayFollowups">0</span></div>
+      <div class="sc-foot">
+        <span class="sc-pill p-amber">Scheduled</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
-      <a href="{{ route('todayfollowupstable') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
-    </div>
-    <div class="summary-card card-2">
-      <div class="summary-card-icon icon-amber">
-        <img src="{{ asset('img/icons/underprocess.png') }}" alt="Under Process">
+    </a>
+
+    <a href="{{ route('underprocesstable') }}" class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Under Process</span>
+        <span class="sc-icon c-emerald">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Under Process</div>
-        <div class="summary-card-value" id="underProcess">0</div>
+      <div class="sc-val"><span id="underProcess">0</span></div>
+      <div class="sc-foot">
+        <span class="sc-pill p-emerald">In Pipeline</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
-      <a href="{{ route('underprocesstable') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
-    </div>
-    <div class="summary-card card-3">
-      <div class="summary-card-icon icon-emerald">
-        <img src="{{ asset('img/icons/tick.png') }}" alt="Completed">
+    </a>
+
+    <a href="{{ route('todaycompletedtable') }}" class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Today Completed</span>
+        <span class="sc-icon c-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Today Completed</div>
-        <div class="summary-card-value" id="todayCompleted">0</div>
+      <div class="sc-val"><span id="todayCompleted">0</span></div>
+      <div class="sc-foot">
+        <span class="sc-pill p-blue">Done Today</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
-      <a href="{{ route('todaycompletedtable') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
-    </div>
-    <div class="summary-card card-4">
-      <div class="summary-card-icon icon-rose">
-        <img src="{{ asset('img/icons/pending.png') }}" alt="Pending">
+    </a>
+
+    <a href="{{ route('todaypendingtable') }}" class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Today Pending</span>
+        <span class="sc-icon c-violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Today Pending</div>
-        <div class="summary-card-value" id="todayPending">0</div>
+      <div class="sc-val"><span id="todayPending">0</span></div>
+      <div class="sc-foot">
+        <span class="sc-pill p-violet">Action Due</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
-      <a href="{{ route('todaypendingtable') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
-    </div>
-    <div class="summary-card card-5">
-      <div class="summary-card-icon icon-sky">
-        <img src="{{ asset('img/icons/new.png') }}" alt="New">
+    </a>
+
+    <a href="{{ route('todaynewtable') }}" class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Today New</span>
+        <span class="sc-icon c-rose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        </span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Today New</div>
-        <div class="summary-card-value" id="todayNew">0</div>
+      <div class="sc-val"><span id="todayNew">0</span></div>
+      <div class="sc-foot">
+        <span class="sc-pill p-rose">Fresh</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
-      <a href="{{ route('todaynewtable') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
+    </a>
+  </div>
+
+  <div class="status-cards" id="statusCardsContainer" aria-busy="true">
+    <span class="status-card-skeleton" style="width: 108px;"></span>
+    <span class="status-card-skeleton" style="width: 112px;"></span>
+    <span class="status-card-skeleton" style="width: 84px;"></span>
+    <span class="status-card-skeleton" style="width: 128px;"></span>
+    <span class="status-card-skeleton" style="width: 106px;"></span>
+    <span class="status-card-skeleton" style="width: 124px;"></span>
+  </div>
+
+  <!-- Workspace Tabs + Filter Toggle -->
+  <div class="lms-toolbar-row">
+    @include('partials.lms-tabs')
+    <div class="lms-toolbar-actions">
+      <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#followupFilterCollapse">
+        <i class="bi bi-sliders"></i>
+        <span>Filters</span>
+        <span class="lms-filter-badge d-none">0</span>
+      </button>
     </div>
   </div>
 
-  <div class="status-cards" id="statusCardsContainer">
-    <div class="status-card">
-      <div class="status-card-label">Loading...</div>
-      <div class="status-card-value">0</div>
-    </div>
-  </div>
-
-  <div class="filterBox mb-2">
-    <div class="mb-2">
+  <div class="lms-filter-collapse" id="followupFilterCollapse">
+  <div class="filterBox">
+    <div class="filter-group">
         <label for="sales_status" class="form-label-modern">
             <i class="bi bi-tag"></i> Status
         </label>
@@ -621,7 +658,7 @@
         </select>
     </div>
 
-    <div class="mb-2">
+    <div class="filter-group">
         <label for="state" class="form-label-modern">
             <i class="bi bi-geo-alt"></i> State
         </label>
@@ -630,7 +667,7 @@
         </select>
     </div>
 
-    <div class="mb-2">
+    <div class="filter-group">
         <label for="city" class="form-label-modern">
             <i class="bi bi-building"></i> City
         </label>
@@ -639,7 +676,7 @@
         </select>
     </div>
 
-    <div class="mb-2">
+    <div class="filter-group">
         <label for="business_type" class="form-label-modern">
             <i class="bi bi-briefcase"></i> Business Type
         </label>
@@ -648,7 +685,7 @@
         </select>
     </div>
 
-    <div class="mb-2">
+    <div class="filter-group">
         <label for="lead_source" class="form-label-modern">
             <i class="bi bi-funnel"></i> Lead Source
         </label>
@@ -657,7 +694,7 @@
         </select>
     </div>
 
-    <div class="mb-2">
+    <div class="filter-group">
         <label for="product_type" class="form-label-modern">
             <i class="bi bi-box-seam"></i> Product Type
         </label>
@@ -666,25 +703,26 @@
         </select>
     </div>
 
-    <div class="mb-2">
+    <div class="filter-group">
         <label for="from_date" class="form-label-modern">
             <i class="bi bi-calendar-event"></i> From Date
         </label>
         <input type="date" class="form-control form-control-modern" id="from_date" name="from_date">
     </div>
 
-    <div class="mb-2">
+    <div class="filter-group">
         <label for="to_date" class="form-label-modern">
             <i class="bi bi-calendar-check"></i> To Date
         </label>
         <input type="date" class="form-control form-control-modern" id="to_date" name="to_date">
     </div>
   </div>
+  </div>
 
-  <div class="table-search mb-2">
+  <div class="table-search">
     <div class="table-search-field">
       <i class="bi bi-search"></i>
-      <input type="text" id="search" placeholder="Search leads, contacts, emails..." />
+      <input type="text" id="search" placeholder="Search leads, prospect, contact person, phone, email..." />
     </div>
     <!-- <a href="{{ route('lead') }}" class="table-search-btn" id="addBtn">
       <i class="bi bi-plus me-1"></i>Add
@@ -693,7 +731,7 @@
 
   <div class="modern-card data-table-card">
     <div class="modern-card-body">
-      <div class="table-scroll">
+      <div class="table-responsive">
         <table class="table custom-table" id="followup_table">
           <thead>
             <tr>
@@ -725,24 +763,18 @@
         </table>
       </div>
     </div>
+    <div class="lms-table-foot">
+      <div class="table-range-meta" id="followupRangeInfo">
+        Showing 0-0 from 0 data
+      </div>
+      <div class="lms-foot-pagination">
+        <ul class="pagination" id="paginationLinks"></ul>
+        <ul class="pagination" id="paginationfilterLinks"></ul>
+        <ul class="pagination" id="paginationsearchLinks"></ul>
+        <ul class="pagination" id="paginationdateLinks"></ul>
+      </div>
+    </div>
   </div>
-
-  <div class="table-range-meta" id="followupRangeInfo">
-    Showing 0-0 from 0 data
-  </div>
-</div>
-
-<div class="mt-2 d-flex justify-content-center">
-  <ul class="pagination" id="paginationLinks"></ul>
-</div>
-<div class="mt-2 d-flex justify-content-center">
-  <ul class="pagination" id="paginationfilterLinks"></ul>
-</div>
-<div class="mt-2 d-flex justify-content-center">
-  <ul class="pagination" id="paginationsearchLinks"></ul>
-</div>
-<div class="mt-2 d-flex justify-content-center">
-  <ul class="pagination" id="paginationdateLinks"></ul>
 </div>
 @endsection
 
@@ -791,9 +823,8 @@ function buildRemark(record) {
     if (!remarkSource) {
         return '-';
     }
-    const shortRemark = remarkSource.length > 15 ? `${remarkSource.substring(0, 15)}...` : remarkSource;
     const safeRemark = remarkSource.replace(/"/g, '&quot;');
-    return `<a href="/remark?sales_record_id=${record.id}" class="remark-link" title="${safeRemark}">${shortRemark}</a>`;
+    return `<a href="/remark?sales_record_id=${record.id}" class="remark-link" title="${safeRemark}">${remarkSource}</a>`;
 }
 
 function buildTableRow(record) {
@@ -808,12 +839,12 @@ function buildTableRow(record) {
 
     return `
         <tr>
-            <td><span class="status-badge">${statusName}</span></td>
+            <td>${window.renderLmsStatusPill(statusName)}</td>
             <td>${prospect}</td>
             <td>${record.leads_name ?? 'N/A'}</td>
             <td>${record.contact_person ?? 'N/A'}</td>
             <td>${record.contact_number ?? 'N/A'}</td>
-            <td>${formatDateOnly(record.next_follow_up_date)}</td>
+            <td>${window.renderLmsDatePill(formatDateOnly(record.next_follow_up_date))}</td>
             <td>${buildRemark(record)}</td>
             <td>${record.address ?? 'N/A'}</td>
             <td>${state}</td>

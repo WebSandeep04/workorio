@@ -3,7 +3,6 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <title>Triserv360 | Quotation</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         /* PDF specific resets */
         @page {
@@ -11,7 +10,7 @@
             size: a4;
         }
         body {
-            font-family: 'Inter', sans-serif !important;
+            font-family: Helvetica, Arial, sans-serif !important;
             margin: 0;
             padding: 0;
             color: #231F20;
@@ -107,7 +106,7 @@
         }
         .quotation-card {
             background: #FFFFFF;
-            padding: 30px;
+            padding: 42px 35px 35px;
             border-top: 8px solid #0088CC;
         }
         .quote-doc-header {
@@ -193,7 +192,7 @@
       gap: 10px;
       margin: 0 0 16px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.15em;
       color: #0d558a;
@@ -374,7 +373,7 @@
     .payment-page-title {
       font-size: 20px;
       color: #0d558a;
-      font-weight: 800;
+      font-weight: 700;
       margin: 0 0 8px;
     }
 
@@ -387,7 +386,7 @@
     .payment-card-title {
       font-size: 12px;
       color: #0d558a;
-      font-weight: 800; 
+      font-weight: 700; 
       text-transform: uppercase;
       margin-bottom: 12px;
     }
@@ -431,7 +430,7 @@
       padding: 10px 12px;
       text-align: center;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.02em;
     }
 
@@ -468,7 +467,7 @@
       background: #ff7b17;
       color: #ffffff;
       font-size: 8px;
-      font-weight: 800;
+      font-weight: 700;
       text-align: center;
       line-height: 22px;
     }
@@ -570,7 +569,7 @@
     <!-- PAGE 1: COVER PAGE (Hero) -->
     <!-- <div class="banner-container">
     
-        <img src="https://app.workorio.com/clients/hero.jpeg" class="banner-img">
+        <img src="{{ public_path('clients/hero.opt.jpg') }}" class="banner-img">
 
         <div class="top-bar">
             <table class="w-100">
@@ -579,7 +578,7 @@
                         @if(isset($logo_base64) && $logo_base64)
                             <img src="{{ $logo_base64 }}" class="main-logo">
                         @else
-                            <img src="https://triserv360.com/wp-content/uploads/2023/04/logo.png" class="main-logo">
+                            <img src="{{ public_path('clients/triserv-logo.opt.png') }}" class="main-logo">
                         @endif
                     </td>
                     <td style="width: 50%; text-align: left;" class="contact-info">
@@ -617,11 +616,11 @@
         $bgSvgBase64 = base64_encode($bgSvg);
     @endphp
 
-    <div class="banner-container" style="position:relative; padding:30px 40px 0px; background:#ffffff; text-align:center; overflow:hidden;">
+    <div class="banner-container" style="position:relative; padding:30px 40px 6px; height:284mm; background:#ffffff; text-align:center; overflow:hidden;">
 
         <!-- SVG Diagonal Background (DomPDF compatible) -->
         <img src="data:image/svg+xml;base64,{{ $bgSvgBase64 }}"
-             style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:0;"
+             style="position:absolute; top:0; left:0; width:100%; height:297mm; z-index:0;"
              alt="">
 
         <!-- Content -->
@@ -631,7 +630,7 @@
     <table style="width:100%; margin-bottom:40px;">
     <tr>
         <td style="width:40%; vertical-align:middle;">
-            <img src="https://app.workorio.com/clients/logo/logo.png"
+            <img src="{{ public_path('clients/logo/logo.opt.png') }}"
                  style="height:40px;">
         </td>
 
@@ -645,38 +644,37 @@
 </table>
 
     <!-- Proposal Text -->
-    <div style="font-size:20px; font-weight:400; color:#333; margin-top:-15px; magrin-bottom:-20px;">
+    <div style="font-size:20px; font-weight:400; color:#333; margin-top:-10px; margin-bottom:4px; font-family: Helvetica, Arial, sans-serif;">
         Proposal for
     </div>
 
-    <div style="font-size:22px; font-weight:600; margin-top:-10px; margin-bottom:40px:">
+    <div style="font-size:22px; font-weight:700; margin-top:2px; margin-bottom:10px; font-family: Helvetica, Arial, sans-serif; color:#111827;">
         {{ ucwords(strtolower($quote->data['subject'] ?? 'Project Estimate & Scope')) }}
     </div>
 
     <!-- Client Name -->
-    <div style="text-align:center; margin-top:0;">
+    <div style="text-align:center; margin-top:6px; margin-bottom:6px;">
     <div style="
         display:inline-block;
         background:#ff8c1a;
         color:#fff;
         border-radius:30px;
-        font-size:32px;
+        font-size:28px;
         font-weight:700;
-        padding:15px 80px;
+        font-family: Helvetica, Arial, sans-serif;
+        padding:12px 60px;
+        line-height:1.25;
         text-align:center;
-        margin-top:10px;
     ">
-       <div style="margin-top:-30px; margin-bottom:-13px; padding:0px;">
-                    @if($quote->customer_type == 'customer')
-                        {{ optional($quote->customer)->name ?? 'N/A' }}
-                    @else
-                        @php 
-                            $prospect = $quote->prospect ?? \App\Models\Prospectus::find($quote->prospect_id); 
-                        @endphp
-                        {{ optional($prospect)->prospectus_name ?? 'N/A' }}
-                    @endif
+        @if($quote->customer_type == 'customer')
+            {{ optional($quote->customer)->name ?? 'N/A' }}
+        @else
+            @php 
+                $prospect = $quote->prospect ?? \App\Models\Prospectus::find($quote->prospect_id); 
+            @endphp
+            {{ optional($prospect)->prospectus_name ?? 'N/A' }}
+        @endif
     </div>
-     </div>
 </div>
 
     <!-- Main Heading -->
@@ -699,7 +697,7 @@
         color:#1f2937;
         margin-bottom:0px;
         margin-top:0px;
-        font-family: 'Inter', sans-serif !important;">
+        font-family: Helvetica, Arial, sans-serif !important;">
         About Us
     </h2>
     <div style="text-align:center; margin-bottom:-10px;">
@@ -742,12 +740,12 @@
     <table style="width:100%; border-collapse:collapse; margin-top:30px; ">
     <tr>
         <td style="width:50%; text-align:left; padding:5px; vertical-align:middle;">
-            <img src="https://app.workorio.com/clients/workorio-logo.png"
+            <img src="{{ public_path('clients/workorio-logo.opt.png') }}"
                  style="max-width:200px;" alt="Workorio Logo">
         </td>
         <td style="width:50%; text-align:right; padding:5px 10px; vertical-align:middle;">
             <span style="font-size:13px; color:#374151; vertical-align:middle;">powered by -</span>
-            <img src="https://app.workorio.com/clients/triserv-logo.png"
+            <img src="{{ public_path('clients/triserv-logo.opt.png') }}"
                  style="max-width:120px; vertical-align:middle;" alt="Triserv Logo">
         </td>
     </tr>
@@ -756,9 +754,9 @@
     <p style="
         text-align:left;
         font-size:17px;
-        line-height:1.;
-        color:#000; margin-bottom:-10px; margin-top:10px">
-        <strong>Everything App for Your Business
+        line-height:1.2;
+        color:#000; margin-bottom:4px; margin-top:22px">
+        <strong>Everything App for Your Business</strong>
     </p>
 
 <table style="width:100%; border-collapse:separate; border-spacing:8px; margin-top:15px; margin-bottom:20px;">
@@ -768,7 +766,7 @@
             <table style="width:100%; border-collapse:collapse; background:#f3f4f6; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="https://app.workorio.com/clients/lead.png" style="width:30px; height:30px;" alt="Lead">
+                        <img src="{{ public_path('clients/lead.opt.png') }}" style="width:30px; height:30px;" alt="Lead">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Lead Management
@@ -780,7 +778,7 @@
             <table style="width:100%; border-collapse:collapse; background:#f3f4f6; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="https://app.workorio.com/clients/quotation.png" style="width:30px; height:30px;" alt="Quotation">
+                        <img src="{{ public_path('clients/quotation.opt.png') }}" style="width:30px; height:30px;" alt="Quotation">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Quotation Management
@@ -793,7 +791,7 @@
             <table style="width:100%; border-collapse:collapse; background:#f3f4f6; border-radius:8px;">
                 <tr>
                     <td style="width:40px; padding:12px 0px 12px 12px; vertical-align:middle;">
-                        <img src="https://app.workorio.com/clients/subscription.png" style="width:30px; height:30px;" alt="Subscription">
+                        <img src="{{ public_path('clients/subscription.opt.png') }}" style="width:30px; height:30px;" alt="Subscription">
                     </td>
                     <td style="padding:12px 0px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Subscription Management
@@ -810,7 +808,7 @@
             <table style="width:100%; border-collapse:collapse; background:#eaf4fb; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="https://app.workorio.com/clients/task.png" style="width:30px; height:30px;" alt="Task">
+                        <img src="{{ public_path('clients/task.opt.png') }}" style="width:30px; height:30px;" alt="Task">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Task Management
@@ -822,7 +820,7 @@
             <table style="width:100%; border-collapse:collapse; background:#f3f4f6; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="https://app.workorio.com/clients/followup.png" style="width:30px; height:30px;" alt="Follow-up">
+                        <img src="{{ public_path('clients/followup.opt.png') }}" style="width:30px; height:30px;" alt="Follow-up">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Employee Tracking
@@ -834,7 +832,7 @@
             <table style="width:100%; border-collapse:collapse; background:#eaf4fb; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="https://app.workorio.com/clients/telecalling.png" style="width:30px; height:30px;" alt="Telecalling">
+                        <img src="{{ public_path('clients/telecalling.opt.png') }}" style="width:30px; height:30px;" alt="Telecalling">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Employee Attendance
@@ -851,7 +849,7 @@
             <table style="width:100%; border-collapse:collapse; background:#f3f4f6; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="https://app.workorio.com/clients/testing.png" style="width:30px; height:30px;" alt="Follow-up">
+                        <img src="{{ public_path('clients/testing.opt.png') }}" style="width:30px; height:30px;" alt="Follow-up">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Time Sheet
@@ -863,7 +861,7 @@
             <table style="width:100%; border-collapse:collapse; background:#eaf4fb; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="https://app.workorio.com/clients/asset.png" style="width:30px; height:30px;" alt="Telecalling">
+                        <img src="{{ public_path('clients/asset.opt.png') }}" style="width:30px; height:30px;" alt="Telecalling">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Asset Management
@@ -875,7 +873,7 @@
             <table style="width:100%; border-collapse:collapse; background:#f3f4f6; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="https://app.workorio.com/clients/petty.png" style="width:30px; height:30px;" alt="Contact">
+                        <img src="{{ public_path('clients/petty.opt.png') }}" style="width:30px; height:30px;" alt="Contact">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Petty Cash
@@ -888,17 +886,17 @@
 <p style="
         text-align:left;
         font-size:17px;
-        line-height:1.;
-        color:#000; margin-bottom:-10px; margin-top:00px">
-        <strong>Seamless Lead Integration Across  </p>
+        line-height:1.2;
+        color:#000; margin-bottom:2px; margin-top:8px">
+        <strong>Seamless Lead Integration Across</strong>  </p>
     
 <table style="width:100%; border-collapse:collapse; margin-top:20px; ">
     <tr>
         <td style="width:75%; text-align:left; padding:5px; vertical-align:middle;">
-            <img src="https://app.workorio.com/clients/indiamart.png"
-                 style="max-width:80px;"   > <img src="https://app.workorio.com/clients/tradeIndia.png"
-                 style="max-width:80px; "> <img src="https://app.workorio.com/clients/meta.png"
-                 style="max-width:80px; " > <img src="https://app.workorio.com/clients/form.png"
+            <img src="{{ public_path('clients/indiamart.opt.png') }}"
+                 style="max-width:80px;"   > <img src="{{ public_path('clients/tradeIndia.opt.png') }}"
+                 style="max-width:80px; "> <img src="{{ public_path('clients/meta.opt.png') }}"
+                 style="max-width:80px; " > <img src="{{ public_path('clients/form.opt.png') }}"
                  style="max-width:80px; ">
         </td>
         <td style="width:25%; text-align:right; padding:5px 10px; vertical-align:middle;">
@@ -918,7 +916,7 @@
     <div class="page-break"></div>
 
     <!-- <div>
-        <img src="https://app.workorio.com/clients/service_page2.png" class="banner-img">
+        <img src="{{ public_path('clients/service_page2.opt.jpg') }}" class="banner-img">
     </div> -->
 
     @php
@@ -928,7 +926,7 @@
             : '';
     @endphp
 
-    <div style=" background-color:#E6EBEE; position:relative; overflow:hidden;">
+    <div style="background-color:#E6EBEE; position:relative; height:295mm; overflow:hidden;">
 
     <h1 style="text-align:left; font-size:34px; padding: 40px 0 10px 40px; margin:0 0 10px; color:#1e293b; font-weight:700;">
         Solutions for growth
@@ -944,7 +942,7 @@
                     <tr>
                         <td style="width:48px; margin-right: 10px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="https://app.workorio.com/clients/software.png" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ public_path('clients/software.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -965,7 +963,7 @@
                     <tr>
                         <td style="width:48px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="https://app.workorio.com/clients/ecommerce.png" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ public_path('clients/ecommerce.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -988,7 +986,7 @@
                     <tr>
                         <td style="width:48px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="https://app.workorio.com/clients/app.png" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ public_path('clients/app.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -1008,7 +1006,7 @@
                     <tr>
                         <td style="width:48px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="https://app.workorio.com/clients/box-megaphone.png" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ public_path('clients/box-megaphone.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -1031,7 +1029,7 @@
                     <tr>
                         <td style="width:48px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="https://app.workorio.com/clients/creative.png" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ public_path('clients/creative.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -1052,7 +1050,7 @@
                     <tr>
                         <td style="width:48px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="https://app.workorio.com/clients/users.png" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ public_path('clients/users.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -1075,7 +1073,7 @@
                     <tr>
                         <td style="width:48px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="https://app.workorio.com/clients/stack.png" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ public_path('clients/stack.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -1096,8 +1094,8 @@
 
     </table>
 
-      <div style="width:100%; height:auto;  ">
-        <img src="https://app.workorio.com/clients/solution-hand-demo.png" style="width:100%;   margin-top:-20px  ;">
+      <div style="position:absolute; bottom:0; left:0; width:100%;">
+        <img src="{{ public_path('clients/solution-hand-demo.opt.jpg') }}" style="width:100%; display:block;" alt="Solutions">
     </div>
 </div>
    
@@ -1158,7 +1156,7 @@
                         <tr>
                             <td>{{ $index + 1 }}</td>
                             <td>
-                                <strong>{{ optional(\App\Models\SalesProduct::find($item['product_id'] ?? null))->product_name ?? ($item['product_name'] ?? ($item['product_id'] ?? '--')) }}</strong><br>
+                                <strong>{{ $item['product_name'] ?? optional(\App\Models\SalesProduct::find($item['product_id'] ?? null))->product_name ?? ($item['product_id'] ?? '--') }}</strong><br>
                                 <div style="font-size: 8.5px; color: #777; word-wrap: break-word; word-break: break-all; line-height: 1.2; max-width: 350px;">{{ $item['remark'] ?? '' }}</div>
                             </td>
                             <td class="text-right">{{ $qty }} {{ $item['unit'] ?? 'Nos' }}</td>
@@ -1238,11 +1236,11 @@
 
     <div class="page-break"></div>
 
-    <div class="payment-page" style="margin-top:-35px; margin-bottom:10px;">
-        <h2  >Payment, Proposal Validity & Contact Details</h2>
+    <div class="payment-page" style="margin-top: 0; padding-top: 14mm; margin-bottom:10px;">
+        <h2>Payment, Proposal Validity &amp; Contact Details</h2>
         
 
-        <div class="payment-card" style="width:90%; margin-bottom:10px; margin-top:-10px;"> 
+        <div class="payment-card" style="width:90%; margin-bottom:10px; margin-top: 4px;"> 
                         <div class="payment-card-title" style="margin-bottom:-10px;"><span></span>Proposal Validity</div>
                          
 
@@ -1327,7 +1325,7 @@
                 </div>
                         
                          
-                         <img src="https://app.workorio.com/clients/payment-qr.jpg" style="width:100%;   margin-top:-1px  ;">
+                         <img src="{{ public_path('clients/payment-qr.opt.jpg') }}" style="width:100%;   margin-top:-1px  ;">
 
                        
 
@@ -1442,13 +1440,13 @@
                                 font-size:10px;
                                 font-weight:bold;
                             ">
-                                <a href="https://www.linkedin.com/company/triserv360/" target="_blank"><img src="https://app.workorio.com/clients/linkedin.png" style="width:50%; margin-top:6px"></a>
+                                <a href="https://www.linkedin.com/company/triserv360/" target="_blank"><img src="{{ public_path('clients/linkedin.png') }}" style="width:50%; margin-top:6px"></a>
                             </div>
                         </td>
                         <td style="
                             padding-left:8px;
                             font-size:11px;
-                            font-weight:600; font-family: 'Inter', sans-serif !important;
+                            font-weight: 700; font-family: Helvetica, Arial, sans-serif !important;
                         ">
                             <a href="https://www.linkedin.com/company/triserv360/" target="_blank" style="color:#0d558a; text-decoration:none;">triserv360</a>
                         </td>
@@ -1472,13 +1470,13 @@
                                 font-size:10px;
                                 font-weight:bold;
                             ">
-                                <a href="https://www.instagram.com/triserv360/" target="_blank"><img src="https://app.workorio.com/clients/instagram.png" style="width:50%; margin-top:6px"></a>
+                                <a href="https://www.instagram.com/triserv360/" target="_blank"><img src="{{ public_path('clients/instagram.png') }}" style="width:50%; margin-top:6px"></a>
                             </div>
                         </td>
                         <td style="
                             padding-left:8px;
                             font-size:11px;
-                            font-weight:600; font-family: 'Inter', sans-serif !important;
+                            font-weight: 700; font-family: Helvetica, Arial, sans-serif !important;
                         ">
                             <a href="https://www.instagram.com/triserv360/" target="_blank" style="color:#0d558a; text-decoration:none;">triserv360</a>
                         </td>
@@ -1502,13 +1500,13 @@
                                 font-size:10px;
                                 font-weight:bold;
                             ">
-                                <a href="https://www.facebook.com/Triserv360" target="_blank"><img src="https://app.workorio.com/clients/facebook.png" style="width:50%; margin-top:6px"></a>
+                                <a href="https://www.facebook.com/Triserv360" target="_blank"><img src="{{ public_path('clients/facebook.png') }}" style="width:50%; margin-top:6px"></a>
                             </div>
                         </td>
                         <td style="
                             padding-left:8px;
                             font-size:11px;
-                            font-weight:600; font-family: 'Inter', sans-serif !important;
+                            font-weight: 700; font-family: Helvetica, Arial, sans-serif !important;
                         ">
                             <a href="https://www.facebook.com/Triserv360" target="_blank" style="color:#0d558a; text-decoration:none;">triserv360</a>
                         </td>
@@ -1540,113 +1538,25 @@
 
 
     <!-- PAGE 4: CLIENTS LIST -->
-         <div class="clients-page" style="padding: 30px; margin-bottom: 4px !important; ">
-            <table style="width: 100%; margin-bottom: 25px;">
+         <div class="clients-page" style="padding: 42px 35px 20px; margin-bottom: 4px !important; ">
+            <table style="width: 100%; margin-bottom: 18px;">
                 <tr>
-                    <td style="width: 140px; vertical-align: middle;">
-                        <div class="blue-box" style="margin-bottom: 4px !important;">Trusted By Businesses & Partners</div>
+                    <td style="vertical-align: middle;">
+                        <div class="blue-box" style="float: none; display: inline-block; margin-bottom: 0 !important;">Trusted By Businesses &amp; Partners</div>
                     </td>
                 </tr>
             </table>
 
-            <table style="width: 100%; border-collapse: separate; border-spacing: 5px; margin-top: 8px;">
-                @php 
-                    $logos = [
-                        ['url' => 'https://app.workorio.com/clients/aa.png', 'name' => 'AA'],
-                        ['url' => 'https://app.workorio.com/clients/acxiom.png', 'name' => 'Acxiom'],
-                        ['url' => 'https://app.workorio.com/clients/ather.png', 'name' => 'Ather'],
-                        ['url' => 'https://app.workorio.com/clients/forward-eye-consulting.png', 'name' => 'Forward Eye'],
-                        ['url' => 'https://app.workorio.com/clients/rainbow.png', 'name' => 'Rainbow'],
-                        ['url' => 'https://app.workorio.com/clients/go-green.png', 'name' => 'Go Green'],
-                        ['url' => 'https://app.workorio.com/clients/newkanpurcityhospital.png', 'name' => 'Kanpur Hospital'],
-                        ['url' => 'https://app.workorio.com/clients/mega.png', 'name' => 'Mega'],
-                        ['url' => 'https://app.workorio.com/clients/dw.png', 'name' => 'DW'],
-                        ['url' => 'https://app.workorio.com/clients/ltl.png', 'name' => 'LTL'],
-                        ['url' => 'https://app.workorio.com/clients/scpl.png', 'name' => 'SCPL'],
-                        ['url' => 'https://app.workorio.com/clients/the-concept-key.png', 'name' => 'Concept Key'],
-                        ['url' => 'https://app.workorio.com/clients/zycloud.png', 'name' => 'Zycloud'],
-                        ['url' => 'https://app.workorio.com/clients/nd.png', 'name' => 'ND'],
-                        ['url' => 'https://app.workorio.com/clients/arna.png', 'name' => 'Arna'],
-                        ['url' => 'https://app.workorio.com/clients/sanjay.png', 'name' => 'Sanjay'],
-                        ['url' => 'https://app.workorio.com/clients/tb-group.png', 'name' => 'TB Group'],
-                        ['url' => 'https://app.workorio.com/clients/omi-international.png', 'name' => 'Omi'],
-                        ['url' => 'https://app.workorio.com/clients/reliable-home.png', 'name' => 'Reliable'],
-                        ['url' => 'https://app.workorio.com/clients/sms.png', 'name' => 'SMS'],
-                        ['url' => 'https://app.workorio.com/clients/softech.png', 'name' => 'Softech'],
-                        ['url' => 'https://app.workorio.com/clients/voice.png', 'name' => 'Voice'],
-                        ['url' => 'https://app.workorio.com/clients/decarbonization.png', 'name' => 'Decarbonization'],
-                        ['url' => 'https://app.workorio.com/clients/bandejjia.png', 'name' => 'Bandejjia'],
-                        ['url' => 'https://app.workorio.com/clients/penza.png', 'name' => 'Penza'],
-                        ['url' => 'https://app.workorio.com/clients/eil-global.png', 'name' => 'EIL Global'],
-                        ['url' => 'https://app.workorio.com/clients/super-house.png', 'name' => 'Super House'],
-                        ['url' => 'https://app.workorio.com/clients/mtt.png', 'name' => 'MTT'],
-                        ['url' => 'https://app.workorio.com/clients/altawazon.png', 'name' => 'Altawazon'],
-                        ['url' => 'https://app.workorio.com/clients/ahlan.png', 'name' => 'Ahlan'],
-                        ['url' => 'https://app.workorio.com/clients/maxblocks.png', 'name' => 'Max Block'],
-                        ['url' => 'https://app.workorio.com/clients/mcpl.png', 'name' => 'MCPL'],
-                        ['url' => 'https://app.workorio.com/clients/mocha.png', 'name' => 'Mocha'],
-                        ['url' => 'https://app.workorio.com/clients/mywi.png', 'name' => 'MyWi'],
-                        ['url' => 'https://app.workorio.com/clients/noonschool.png', 'name' => 'NoonSchool'],
-                        ['url' => 'https://app.workorio.com/clients/omi-international.png', 'name' => 'OMI'],
-                        ['url' => 'https://app.workorio.com/clients/one.png', 'name' => 'One'],
-                        ['url' => 'https://app.workorio.com/clients/paloma.png', 'name' => 'Paloma'],
-                        ['url' => 'https://app.workorio.com/clients/frr.png', 'name' => 'F'],
-                        ['url' => 'https://app.workorio.com/clients/futurisk.png', 'name' => 'Futurisk'],
-                        ['url' => 'https://app.workorio.com/clients/good-step.png', 'name' => 'Good-step'],
-                        ['url' => 'https://app.workorio.com/clients/gopi.png', 'name' => 'Gopi'],
-                        ['url' => 'https://app.workorio.com/clients/gpb.png', 'name' => 'GPB'],
-                        ['url' => 'https://app.workorio.com/clients/huntman.png', 'name' => 'Huntman'],
-                        ['url' => 'https://app.workorio.com/clients/info.png', 'name' => 'Info'],
-                        ['url' => 'https://app.workorio.com/clients/injectoplast.png', 'name' => 'IP'],
-                        ['url' => 'https://app.workorio.com/clients/katria.png', 'name' => 'Katria'],
-                        ['url' => 'https://app.workorio.com/clients/logistics-park.png', 'name' => 'Logistic Park'],
-                        ['url' => 'https://app.workorio.com/clients/crown.png', 'name' => 'Crown'],
-                        ['url' => 'https://app.workorio.com/clients/dheata.png', 'name' => 'Dheata'],
-                        ['url' => 'https://app.workorio.com/clients/e-mentors.png', 'name' => 'E-Mentors'],
-                        ['url' => 'https://app.workorio.com/clients/exting.png', 'name' => 'Exting'],
-                        ['url' => 'https://app.workorio.com/clients/final-logo.png', 'name' => 'Wonder Wizz'],
-                        ['url' => 'https://app.workorio.com/clients/final-logo-1.png', 'name' => 'MP'],
-                        ['url' => 'https://app.workorio.com/clients/fiscal-feed.png', 'name' => 'FF'],
-                        ['url' => 'https://app.workorio.com/clients/forward-eye.png', 'name' => 'FE'],
-                        ['url' => 'https://app.workorio.com/clients/pentacle.png', 'name' => 'Pentacle'],
-                        ['url' => 'https://app.workorio.com/clients/prajadhikar.png', 'name' => 'Prajadhikar'],
-                        ['url' => 'https://app.workorio.com/clients/prakharpanday.png', 'name' => 'Prakharpanday'],
-                        ['url' => 'https://app.workorio.com/clients/protector.png', 'name' => 'Protector'],
-                        ['url' => 'https://app.workorio.com/clients/rll.png', 'name' => 'Rll'],
-                        ['url' => 'https://app.workorio.com/clients/saavri.png', 'name' => 'Saavri'],
-                        ['url' => 'https://app.workorio.com/clients/savvy.png', 'name' => 'Savvy'],
-                        ['url' => 'https://app.workorio.com/clients/shree.png', 'name' => 'Shree'],
-                        ['url' => 'https://app.workorio.com/clients/snmills.png', 'name' => 'SNM'],
-                        ['url' => 'https://app.workorio.com/clients/starkan.png', 'name' => 'Star'],
-                        ['url' => 'https://app.workorio.com/clients/sunways(1).png', 'name' => 'Sun'],
-                        ['url' => 'https://app.workorio.com/clients/super-wheel.png', 'name' => 'Super'],
-                        ['url' => 'https://app.workorio.com/clients/tandh.png', 'name' => 'T&H'],
-                        ['url' => 'https://app.workorio.com/clients/tes.png', 'name' => 'T'],
-                        ['url' => 'https://app.workorio.com/clients/tpi.png', 'name' => 'TPI'],
-                        ['url' => 'https://app.workorio.com/clients/twa.png', 'name' => 'TWA'],
-                        ['url' => 'https://app.workorio.com/clients/unic.png', 'name' => 'UNIC'],
-                        ['url' => 'https://app.workorio.com/clients/veneta.png', 'name' => 'Veneta'],
-                        ['url' => 'https://app.workorio.com/clients/vertikal.png', 'name' => 'Vertikal'],
-                        ['url' => 'https://app.workorio.com/clients/wildnet.png', 'name' => 'WildNet'],
-                    ];
-                @endphp
-                @foreach(array_chunk($logos, 6) as $row)
-                <tr>
-                    @foreach($row as $l)
-                        <td style="background: #f9f9f9; border: 1px solid #E6E7E8; padding: 6px; text-align: center;">
-                            <img src="{{ $l['url'] }}" style="max-width: 100%; max-height: 40px;" alt="{{ $l['name'] }}">
-                        </td>
-                    @endforeach
-                </tr>
-                @endforeach
-            </table>
+            <div style="clear: both; margin-top: 8px; width: 100%;">
+                <img src="{{ public_path('clients/clients-grid.jpg') }}" style="width: 100%; height: auto; display: block;" alt="Trusted Clients">
+            </div>
         </div> 
 
 
       <div class="page-break"></div>
 
     <!-- PAGE 3: TERMS & CONDITIONS -->
-    <div class="terms-page" style="  margin-top:-20px;">
+    <div class="terms-page" style="margin-top: 0; padding-top: 14mm;">
         <div>
             <div class="blue-box">Other Terms & Conditions</div>
         </div>

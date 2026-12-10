@@ -5,6 +5,7 @@
 @section('page_title', 'Sales Product')
 
 @push('styles')
+  <link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
   <style>
     .container-fluid {
       padding: 0.5rem;
@@ -780,7 +781,7 @@
     }
 
     .blur-active {
-      filter: blur(2px);
+      filter: blur(6px) brightness(0.92);
       transition: filter 0.3s ease;
       pointer-events: none;
     }
@@ -817,11 +818,12 @@
       outline: none !important;
       background: transparent !important;
       box-shadow: none !important;
-      font-size: 0.76rem !important;
-      font-family: Montserrat, sans-serif !important;
+      font-size: 0.8rem !important;
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      font-weight: 500;
       width: 100%;
       padding: 0 6px !important;
-      color: #334155;
+      color: #1D1E20;
       height: 100%;
     }
     .prospect-search-box input::placeholder {
@@ -850,82 +852,115 @@
 @endpush
 
 @section('content')
-  <div class="container-fluid px-2">
-    @include('partials.lms-tabs')
-
+  <div class="container-fluid px-2 lms-canvas-container">
     <!-- Summary Cards -->
     <div class="summary-cards">
-      <div class="summary-card card-1">
-        <div class="summary-card-icon icon-sunrise">
-          <img src="{{ asset('img/icons/call.png') }}" alt="Calls">
+      <a href="{{ route('alldata.today-followups') }}" class="sc">
+        <div class="sc-top">
+          <span class="sc-label">Today's Followups</span>
+          <span class="sc-icon c-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
         </div>
-        <div class="summary-card-content">
-          <div class="summary-card-label">Today's Follow Ups</div>
-          <div class="summary-card-value" id="todayFollowups">0</div>
+        <div class="sc-val"><span id="todayFollowups">0</span></div>
+        <div class="sc-foot">
+          <span class="sc-pill p-amber">Scheduled</span>
+          <span class="sc-arrow">&rarr;</span>
         </div>
-        <a href="{{ route('alldata.today-followups') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
-      </div>
-      <div class="summary-card card-2">
-        <div class="summary-card-icon icon-amber">
-          <img src="{{ asset('img/icons/underprocess.png') }}" alt="Under Process">
+      </a>
+
+      <a href="{{ route('alldata.under-process') }}" class="sc">
+        <div class="sc-top">
+          <span class="sc-label">Under Process</span>
+          <span class="sc-icon c-emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
         </div>
-        <div class="summary-card-content">
-          <div class="summary-card-label">Under Process</div>
-          <div class="summary-card-value" id="underProcess">0</div>
+        <div class="sc-val"><span id="underProcess">0</span></div>
+        <div class="sc-foot">
+          <span class="sc-pill p-emerald">In Pipeline</span>
+          <span class="sc-arrow">&rarr;</span>
         </div>
-        <a href="{{ route('alldata.under-process') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
-      </div>
-      <div class="summary-card card-3">
-        <div class="summary-card-icon icon-emerald">
-          <img src="{{ asset('img/icons/tick.png') }}" alt="Completed">
+      </a>
+
+      <a href="{{ route('alldata.today-completed') }}" class="sc">
+        <div class="sc-top">
+          <span class="sc-label">Today Completed</span>
+          <span class="sc-icon c-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </span>
         </div>
-        <div class="summary-card-content">
-          <div class="summary-card-label">Today Completed</div>
-          <div class="summary-card-value" id="todayCompleted">0</div>
+        <div class="sc-val"><span id="todayCompleted">0</span></div>
+        <div class="sc-foot">
+          <span class="sc-pill p-blue">Done Today</span>
+          <span class="sc-arrow">&rarr;</span>
         </div>
-        <a href="{{ route('alldata.today-completed') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
-      </div>
-      <div class="summary-card card-4">
-        <div class="summary-card-icon icon-rose">
-          <img src="{{ asset('img/icons/pending.png') }}" alt="Pending">
+      </a>
+
+      <a href="{{ route('alldata.today-pending') }}" class="sc">
+        <div class="sc-top">
+          <span class="sc-label">Today Pending</span>
+          <span class="sc-icon c-violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
         </div>
-        <div class="summary-card-content">
-          <div class="summary-card-label">Today Pending</div>
-          <div class="summary-card-value" id="todayPending">0</div>
+        <div class="sc-val"><span id="todayPending">0</span></div>
+        <div class="sc-foot">
+          <span class="sc-pill p-violet">Action Due</span>
+          <span class="sc-arrow">&rarr;</span>
         </div>
-        <a href="{{ route('alldata.today-pending') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
-      </div>
-      <div class="summary-card card-5">
-        <div class="summary-card-icon icon-cyan">
-          <img src="{{ asset('img/icons/new.png') }}" alt="New">
+      </a>
+
+      <a href="{{ route('alldata.today-new') }}" class="sc">
+        <div class="sc-top">
+          <span class="sc-label">Today's New</span>
+          <span class="sc-icon c-rose">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          </span>
         </div>
-        <div class="summary-card-content">
-          <div class="summary-card-label">Today's New</div>
-          <div class="summary-card-value" id="todayNew">0</div>
+        <div class="sc-val"><span id="todayNew">0</span></div>
+        <div class="sc-foot">
+          <span class="sc-pill p-rose">Fresh</span>
+          <span class="sc-arrow">&rarr;</span>
         </div>
-        <a href="{{ route('alldata.today-new') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
+      </a>
+    </div>
+
+    <!-- Status Cards (Horizontal Pill Strip) -->
+    <div class="status-cards" id="statusCardsContainer" aria-busy="true">
+      <span class="status-card-skeleton" style="width: 108px;"></span>
+      <span class="status-card-skeleton" style="width: 112px;"></span>
+      <span class="status-card-skeleton" style="width: 84px;"></span>
+      <span class="status-card-skeleton" style="width: 128px;"></span>
+      <span class="status-card-skeleton" style="width: 106px;"></span>
+      <span class="status-card-skeleton" style="width: 124px;"></span>
+    </div>
+
+    <!-- Workspace Tabs + Filter Toggle + Add Lead -->
+    <div class="lms-toolbar-row">
+      @include('partials.lms-tabs')
+      <div class="lms-toolbar-actions">
+        <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#allDataFilterCollapse">
+          <i class="bi bi-sliders"></i>
+          <span>Filters</span>
+          <span class="lms-filter-badge d-none">0</span>
+        </button>
+        <button type="button" class="table-search-btn" id="addBtn" data-bs-toggle="modal" data-bs-target="#addLeadModal">
+          <i class="bi bi-plus-lg me-1"></i>Add Lead
+        </button>
       </div>
     </div>
 
-    <!-- Status Cards -->
-    <div class="status-cards" id="statusCardsContainer">
-      <div class="status-card">
-        <div class="status-card-label">Loading...</div>
-        <div class="status-card-value">0</div>
-      </div>
+    <!-- Collapsible Filters (Same inputs & JS IDs) -->
+    <div class="lms-filter-collapse" id="allDataFilterCollapse">
+      <x-filter-panel :show-search="false" />
     </div>
-
-    <!-- Filters - Always Visible -->
-    <x-filter-panel :show-search="false" />
 
     <div class="table-search mb-2">
       <div class="table-search-field">
         <i class="bi bi-search"></i>
-        <input type="text" id="search" placeholder="Search leads, contacts, emails..." />
+        <input type="text" id="search" placeholder="Search leads, prospect, contact person, phone, email..." />
       </div>
-      <button type="button" class="table-search-btn" id="addBtn" data-bs-toggle="modal" data-bs-target="#addLeadModal">
-        <i class="bi bi-plus me-1"></i>Add
-      </button>
     </div>
 
     <div class="modern-card data-table-card">
@@ -968,10 +1003,17 @@
           </table>
         </div>
       </div>
-    </div>
-
-    <div class="table-range-meta" id="alldataRangeInfo">
-      Showing 0-0 from 0 data
+      <div class="lms-table-foot">
+        <div class="table-range-meta" id="alldataRangeInfo">
+          Showing 0-0 from 0 data
+        </div>
+        <div class="lms-foot-pagination">
+          <ul class="pagination" id="paginationLinks"></ul>
+          <ul class="pagination" id="paginationfilterLinks"></ul>
+          <ul class="pagination" id="paginationsearchLinks"></ul>
+          <ul class="pagination" id="paginationdateLinks"></ul>
+        </div>
+      </div>
     </div>
 
     <!-- Bulk Assignment Controls -->
@@ -1009,160 +1051,143 @@
     @endif
   </div>
 
-  <div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="paginationLinks"></ul>
-  </div>
-  <div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="paginationfilterLinks"></ul>
-  </div>
-  <div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="paginationsearchLinks"></ul>
-  </div>
-  <div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="paginationdateLinks"></ul>
-  </div>
-
   @include('partials.remarks-modal')
 
   <!-- Add Lead Modal -->
-  <div class="modal fade" id="addLeadModal" tabindex="-1" aria-labelledby="addLeadModalLabel" aria-hidden="true"
+  <div class="modal fade lms-glass-modal" id="addLeadModal" tabindex="-1" aria-labelledby="addLeadModalLabel" aria-hidden="true"
     data-bs-backdrop="static">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 1040px;">
       <div class="modal-content blur-target">
         <div class="modal-header">
-          <h5 class="modal-title" id="addLeadModalLabel" style="font-size: 1rem;">
-            <i class="bi bi-person-plus-fill text-white me-2"></i>Add New Lead
+          <h5 class="modal-title" id="addLeadModalLabel">
+            <span class="lms-modal-badge"><i class="bi bi-person-plus-fill"></i></span>
+            <span>Add New Lead</span>
           </h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body py-2">
+        <div class="modal-body py-3">
+          <input type="hidden" id="alldata_search_prospect_input" value="">
           <form method="POST" action="" id="addLeadForm">
-            <div class="row g-2">
-              <!-- Column 1 -->
-              <div class="col-md-6">
-                <div class="mb-2">
-                  <div class="d-flex justify-content-between align-items-center mb-1" style="min-height: 28px;">
-                    <label for="add_lead_prospectus" class="form-label-modern mb-0">Prospect <span class="text-danger">*</span></label>
-                    <div class="prospect-search-wrapper">
-                      <div class="prospect-search-box">
-                        <i class="bi bi-search search-icon"></i>
-                        <input type="text" id="alldata_search_prospect_input" placeholder="Search prospect..." autocomplete="off">
-                        <button type="button" id="alldata_clear_prospect_search" class="clear-btn" title="Clear">
-                          <i class="bi bi-x-circle-fill"></i>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="input-group input-group-sm">
+            <div class="row g-3">
+              <!-- Row 1 -->
+              <div class="col-md-4">
+                <label for="add_lead_prospectus" class="form-label-modern">Prospect <span class="text-danger">*</span></label>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="flex-grow-1" style="min-width: 0;">
                     <select class="form-select form-select-modern" id="add_lead_prospectus" name="prospectus" required>
                       <option value="">Select Prospect</option>
                     </select>
-                    <button class="btn btn-outline-secondary btn-sm" type="button" onclick="openProspectusModal()" title="Add New Prospect">
-                      <i class="bi bi-plus-lg"></i>
-                    </button>
                   </div>
-                </div>
-
-                <div class="mb-2">
-                  <label for="add_lead_leadsName" class="form-label-modern">Lead Name</label>
-                  <input type="text" class="form-control form-control-modern" id="add_lead_leadsName" name="leads_name"
-                    placeholder="Enter Lead Name">
-                </div>
-
-                <div class="mb-2">
-                  <label for="add_lead_contactPerson" class="form-label-modern">Contact Person</label>
-                  <input type="text" class="form-control form-control-modern" id="add_lead_contactPerson"
-                    name="contact_person" placeholder="Enter Contact Person Name">
-                </div>
-
-                <div class="mb-2">
-                  <label for="add_lead_contactNumber" class="form-label-modern">Contact Number</label>
-                  <input type="tel" class="form-control form-control-modern" id="add_lead_contactNumber"
-                    name="contact_number" placeholder="Enter Contact Number">
-                </div>
-
-                <div class="mb-2">
-                  <label for="add_lead_sales_status" class="form-label-modern">Status <span class="text-danger">*</span></label>
-                  <select class="form-select form-select-modern" id="add_lead_sales_status" name="sales_status" required>
-                    <option value="">Loading...</option>
-                  </select>
-                </div>
-
-                <div class="mb-2">
-                  <label for="add_lead_address" class="form-label-modern">Address</label>
-                  <input type="text" class="form-control form-control-modern" id="add_lead_address" name="address"
-                    placeholder="Enter Address">
-                </div>
-
-                <div class="mb-2">
-                  <label for="add_lead_state" class="form-label-modern">State</label>
-                  <select class="form-select form-select-modern" id="add_lead_state" name="state">
-                    <option value="">Select State</option>
-                  </select>
-                </div>
-
-                <div class="mb-2">
-                  <label for="add_lead_city" class="form-label-modern">City</label>
-                  <select class="form-select form-select-modern" id="add_lead_city" name="city">
-                    <option value="">Select City</option>
-                  </select>
+                  <button class="lms-add-prospect-btn" type="button" onclick="openProspectusModal()" title="Add New Prospect">
+                    <i class="bi bi-plus-lg"></i>
+                  </button>
                 </div>
               </div>
 
-              <!-- Column 2 -->
-              <div class="col-md-6">
-                <div class="mb-2">
-                  <label for="add_lead_email" class="form-label-modern">Email ID</label>
-                  <input type="email" class="form-control form-control-modern" id="add_lead_email" name="email"
-                    placeholder="Enter Email ID">
-                </div>
+              <div class="col-md-4">
+                <label for="add_lead_leadsName" class="form-label-modern">Lead Name</label>
+                <input type="text" class="form-control form-control-modern" id="add_lead_leadsName" name="leads_name"
+                  placeholder="Enter Lead Name">
+              </div>
 
-                <div class="mb-2">
-                  <label for="add_lead_website_link" class="form-label-modern">Website</label>
-                  <input type="url" class="form-control form-control-modern" id="add_lead_website_link"
-                    name="website_link" placeholder="Enter Website URL">
-                </div>
+              <div class="col-md-4">
+                <label for="add_lead_contactPerson" class="form-label-modern">Contact Person</label>
+                <input type="text" class="form-control form-control-modern" id="add_lead_contactPerson"
+                  name="contact_person" placeholder="Enter Contact Person Name">
+              </div>
 
-                <div class="mb-2">
-                  <label for="add_lead_next_follow_up" class="form-label-modern">Next Follow-up Date <span class="text-danger">*</span></label>
-                  <input type="date" class="form-control form-control-modern" id="add_lead_next_follow_up"
-                    name="next_follow_up_date" required>
-                </div>
+              <!-- Row 2 -->
+              <div class="col-md-4">
+                <label for="add_lead_contactNumber" class="form-label-modern">Contact Number</label>
+                <input type="tel" class="form-control form-control-modern" id="add_lead_contactNumber"
+                  name="contact_number" placeholder="Enter Contact Number">
+              </div>
 
-                <div class="mb-2">
-                  <label for="add_lead_business_type" class="form-label-modern">Business Type</label>
-                  <select class="form-select form-select-modern" id="add_lead_business_type" name="business_type">
-                    <option value="">Loading...</option>
-                  </select>
-                </div>
+              <div class="col-md-4">
+                <label for="add_lead_email" class="form-label-modern">Email ID</label>
+                <input type="email" class="form-control form-control-modern" id="add_lead_email" name="email"
+                  placeholder="Enter Email ID">
+              </div>
 
-                <div class="mb-2">
-                  <label for="add_lead_lead_source" class="form-label-modern">Lead Sources</label>
-                  <select class="form-select form-select-modern" id="add_lead_lead_source" name="lead_source">
-                    <option value="">Loading...</option>
-                  </select>
-                </div>
+              <div class="col-md-4">
+                <label for="add_lead_website_link" class="form-label-modern">Website</label>
+                <input type="url" class="form-control form-control-modern" id="add_lead_website_link"
+                  name="website_link" placeholder="Enter Website URL">
+              </div>
 
-                <div class="mb-2">
-                  <label for="add_lead_product_type" class="form-label-modern">Product Type</label>
-                  <select class="form-select form-select-modern" id="add_lead_product_type" name="product_type">
-                    <option value="">Loading...</option>
-                  </select>
-                </div>
+              <!-- Row 3 -->
+              <div class="col-md-4">
+                <label for="add_lead_address" class="form-label-modern">Address</label>
+                <input type="text" class="form-control form-control-modern" id="add_lead_address" name="address"
+                  placeholder="Enter Address">
+              </div>
 
-                <div class="mb-2">
-                  <label for="add_lead_remark" class="form-label-modern">Remark <span class="text-danger">*</span></label>
-                  <textarea class="form-control form-control-modern" id="add_lead_remark" name="remark"
-                    placeholder="Enter Remark" rows="2" required></textarea>
-                </div>
+              <div class="col-md-4">
+                <label for="add_lead_state" class="form-label-modern">State</label>
+                <select class="form-select form-select-modern" id="add_lead_state" name="state">
+                  <option value="">Select State</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label for="add_lead_city" class="form-label-modern">City</label>
+                <select class="form-select form-select-modern" id="add_lead_city" name="city">
+                  <option value="">Select City</option>
+                </select>
+              </div>
+
+              <!-- Row 4 -->
+              <div class="col-md-4">
+                <label for="add_lead_business_type" class="form-label-modern">Business Type</label>
+                <select class="form-select form-select-modern" id="add_lead_business_type" name="business_type">
+                  <option value="">Loading...</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label for="add_lead_lead_source" class="form-label-modern">Lead Sources</label>
+                <select class="form-select form-select-modern" id="add_lead_lead_source" name="lead_source">
+                  <option value="">Loading...</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label for="add_lead_product_type" class="form-label-modern">Product Type</label>
+                <select class="form-select form-select-modern" id="add_lead_product_type" name="product_type">
+                  <option value="">Loading...</option>
+                </select>
+              </div>
+
+              <!-- Row 5 -->
+              <div class="col-md-4">
+                <label for="add_lead_sales_status" class="form-label-modern">Status <span class="text-danger">*</span></label>
+                <select class="form-select form-select-modern" id="add_lead_sales_status" name="sales_status" required>
+                  <option value="">Loading...</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label for="add_lead_next_follow_up" class="form-label-modern">Next Follow-up Date <span class="text-danger">*</span></label>
+                <input type="date" class="form-control form-control-modern" id="add_lead_next_follow_up"
+                  name="next_follow_up_date" required>
+              </div>
+
+              <div class="col-md-4">
+                <label for="add_lead_remark" class="form-label-modern">Remark <span class="text-danger">*</span></label>
+                <textarea class="form-control form-control-modern" id="add_lead_remark" name="remark"
+                  placeholder="Enter Remark" rows="1" required style="min-height: 38px;"></textarea>
               </div>
             </div>
           </form>
         </div>
-        <div class="modal-footer">
+        <div class="modal-footer d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-sm px-3" data-bs-dismiss="modal"
+            style="height: 36px; border-radius: 9px; border: 1px solid #D4D8E1; background: #FFFFFF; color: #3F3F46; font-weight: 600; font-size: 13px;">
+            Cancel
+          </button>
           <button type="submit" onclick="submitLead(event)"
-            class="btn-modern btn-modern-primary w-100 justify-content-center" form="addLeadForm">
-            <i class="bi bi-check-circle"></i> Submit Lead
+            class="btn-modern btn-modern-primary" form="addLeadForm" style="height: 36px; padding: 0 20px;">
+            <i class="bi bi-check-lg"></i> Save Lead
           </button>
         </div>
       </div>
@@ -1170,39 +1195,56 @@
   </div>
 
   <!-- Add Prospectus Modal -->
-  <div class="modal fade" id="addProspectusModal" tabindex="-1" aria-labelledby="addProspectusModalLabel"
+  <div class="modal fade lms-glass-modal lms-nested-modal" id="addProspectusModal" tabindex="-1" aria-labelledby="addProspectusModalLabel"
     aria-hidden="true" data-bs-backdrop="static">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-lg modal-dialog-centered" style="max-width: 720px;">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="addProspectusModalLabel" style="font-size: 1rem;">
-            <i class="bi bi-building-add text-white me-2"></i>Add New Prospect
+          <h5 class="modal-title" id="addProspectusModalLabel">
+            <span class="lms-modal-badge"><i class="bi bi-building-add"></i></span>
+            <span>Add New Prospect</span>
           </h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
 
-        <div class="modal-body py-2">
+        <div class="modal-body py-3">
           <form id="addProspectusForm">
-            <div class="row g-2">
-              <div class="col-md-6">
-                <label for="modalnewProspectusName" class="form-label-modern">Prospect Name <span class="text-danger">*</span></label>
+            <div class="row g-3">
+              <div class="col-md-12">
+                <label for="modalnewProspectusName" class="form-label-modern">Prospect / Company Name <span class="text-danger">*</span></label>
                 <input type="text" class="form-control form-control-modern" id="modalnewProspectusName"
-                  name="modal_new_prospectus_name" placeholder="Enter Prospect Name" required>
+                  name="modal_new_prospectus_name" placeholder="Company or Business Name" required>
               </div>
               <div class="col-md-6">
                 <label for="modal_contact_person" class="form-label-modern">Contact Person</label>
                 <input type="text" class="form-control form-control-modern" id="modal_contact_person"
-                  name="modal_contact_person" placeholder="Enter Contact Person">
+                  name="modal_contact_person" placeholder="Person name">
               </div>
               <div class="col-md-6">
                 <label for="modal_contact_number" class="form-label-modern">Contact Number</label>
                 <input type="text" class="form-control form-control-modern" id="modal_contact_number"
-                  name="modal_contact_number" placeholder="Enter Contact Number">
+                  name="modal_contact_number" placeholder="Phone number">
+              </div>
+              <div class="col-md-6">
+                <label for="modal_email" class="form-label-modern">Email Address</label>
+                <input type="email" class="form-control form-control-modern" id="modal_email" name="modal_email"
+                  placeholder="name@company.com">
+              </div>
+              <div class="col-md-6">
+                <label for="modal_website_link" class="form-label-modern">Website</label>
+                <input type="url" class="form-control form-control-modern" id="modal_website_link"
+                  name="modal_website_link" placeholder="https://example.com">
               </div>
               <div class="col-md-6">
                 <label for="modal_address" class="form-label-modern">Address</label>
                 <input type="text" class="form-control form-control-modern" id="modal_address" name="modal_address"
                   placeholder="Enter Address">
+              </div>
+              <div class="col-md-6">
+                <label for="modal_business_type" class="form-label-modern">Business Type</label>
+                <select class="form-select form-select-modern" id="modal_business_type" name="modal_business_type">
+                  <option value="">Loading...</option>
+                </select>
               </div>
               <div class="col-md-6">
                 <label for="modal_state" class="form-label-modern">State</label>
@@ -1216,30 +1258,18 @@
                   <option value="">Select City</option>
                 </select>
               </div>
-              <div class="col-md-6">
-                <label for="modal_email" class="form-label-modern">Email</label>
-                <input type="email" class="form-control form-control-modern" id="modal_email" name="modal_email"
-                  placeholder="Enter Email">
-              </div>
-              <div class="col-md-6">
-                <label for="modal_website_link" class="form-label-modern">Website</label>
-                <input type="url" class="form-control form-control-modern" id="modal_website_link"
-                  name="modal_website_link" placeholder="Enter Website URL">
-              </div>
-              <div class="col-md-6">
-                <label for="modal_business_type" class="form-label-modern">Business Type</label>
-                <select class="form-select form-select-modern" id="modal_business_type" name="modal_business_type">
-                  <option value="">Loading...</option>
-                </select>
-              </div>
             </div>
           </form>
         </div>
 
-        <div class="modal-footer">
+        <div class="modal-footer d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-sm px-3" data-bs-dismiss="modal"
+            style="height: 36px; border-radius: 9px; border: 1px solid #D4D8E1; background: #FFFFFF; color: #3F3F46; font-weight: 600; font-size: 13px;">
+            Cancel
+          </button>
           <button type="submit" onclick="submitProspect(event)"
-            class="btn-modern btn-modern-primary w-100 justify-content-center" form="addProspectusForm">
-            <i class="bi bi-check-circle"></i> Save Prospect
+            class="btn-modern btn-modern-primary" form="addProspectusForm" style="height: 36px; padding: 0 20px;">
+            <i class="bi bi-check-lg"></i> Save Prospect
           </button>
         </div>
       </div>
@@ -1251,6 +1281,10 @@
 @push('scripts')
   <script>
     let currentPage = 1;
+
+    function renderStatusPill(name) {
+      return window.renderLmsStatusPill ? window.renderLmsStatusPill(name) : `<span class="status-badge">${name || 'N/A'}</span>`;
+    }
 
     // Load summary stats
     function loadSummaryStats() {
@@ -1322,8 +1356,7 @@
               let remark = '-';
               if (record.latest_remark) {
                 const fullRemark = record.latest_remark || '';
-                const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
+                remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${fullRemark}</a>`;
               }
 
               let assignToColumn = '';
@@ -1345,10 +1378,10 @@
 
               html += `
                             <tr>
-                                <td><span class="status-badge">${record.status_name ?? 'N/A'}</span></td>
+                                <td>${renderStatusPill(record.status_name)}</td>
                                 <td>${record.prospectus_name ?? 'N/A'}</td>
                                 <td>${remark}</td>
-                                <td>${record.next_follow_up_date ?? 'N/A'}</td>
+                                <td>${window.renderLmsDatePill(record.next_follow_up_date ?? 'N/A')}</td>
                                 <td>${record.leads_name ?? ''}</td>
                                 <td>${record.contact_person ?? ''}</td>
                                 <td>${record.contact_number ?? ''}</td>
@@ -1359,7 +1392,7 @@
                                 <td>${record.source_name ?? 'N/A'}</td>
                                 <td>${record.product_name ?? 'N/A'}</td>
                                 <td>${record.ticket_value ?? '0'}</td>
-                                <td>${record.owner_name ?? 'N/A'}</td>
+                                <td>${window.renderLmsOwnerPill(record.owner_name)}</td>
                                 <td>${record.creator_name ?? 'N/A'}</td>
                                 ${assignToColumn}
                             </tr>
@@ -1388,6 +1421,8 @@
     function renderPagination(data) {
       let pagination = $('#paginationLinks');
       pagination.empty();
+      $('#paginationfilterLinks, #paginationsearchLinks, #paginationdateLinks').hide();
+      pagination.show();
 
       const current = data.current_page;
       const last = data.last_page;
@@ -1485,7 +1520,6 @@
           } else {
             data.forEach(function (record, index) {
               const fullRemark = record.last_remark || '';
-              const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
 
               let assignToColumn = '';
               @if(auth()->check() && (auth()->user()->subordinates()->exists() || auth()->user()->role_id == 1))
@@ -1506,10 +1540,10 @@
 
               html += `
                             <tr>
-                                <td><span class="status-badge">${record.status_name ?? 'N/A'}</span></td>
+                                <td>${renderStatusPill(record.status_name)}</td>
                                 <td>${record.prospectus_name ?? 'N/A'}</td>
-                                <td>${fullRemark ? `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>` : '-'}</td>
-                                <td>${record.next_follow_up_date ?? 'N/A'}</td>
+                                <td>${fullRemark ? `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${fullRemark}</a>` : '-'}</td>
+                                <td>${window.renderLmsDatePill(record.next_follow_up_date ?? 'N/A')}</td>
                                 <td>${record.leads_name ?? 'N/A'}</td>
                                 <td>${record.contact_person ?? 'N/A'}</td>
                                 <td>${record.contact_number ?? 'N/A'}</td>
@@ -1520,7 +1554,7 @@
                                 <td>${record.source_name ?? 'N/A'}</td>
                                 <td>${record.product_name ?? 'N/A'}</td>
                                 <td>${record.ticket_value ?? '0'}</td>
-                                <td>${record.owner_name ?? 'N/A'}</td>
+                                <td>${window.renderLmsOwnerPill(record.owner_name)}</td>
                                 <td>${record.creator_name ?? 'N/A'}</td>
                                 ${assignToColumn}
                             </tr>
@@ -1541,7 +1575,8 @@
             }
           });
 
-          $('#paginationsearchLinks').html(links);
+          $('#paginationLinks, #paginationfilterLinks, #paginationdateLinks').hide();
+          $('#paginationsearchLinks').html(links).show();
           updateRangeInfo(response.from, response.to, response.total);
         },
         error: function (xhr) {
@@ -1746,8 +1781,7 @@
               let remark = '-';
               if (record.last_remark) {
                 const fullRemark = record.last_remark || '';
-                const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
+                remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${fullRemark}</a>`;
               }
 
               let assignToColumn = '';
@@ -1769,10 +1803,10 @@
 
               html += `
                             <tr>
-                                <td><span class="status-badge">${record.status_name ?? 'N/A'}</span></td>
+                                <td>${renderStatusPill(record.status_name)}</td>
                                 <td>${record.prospectus_name ?? 'N/A'}</td>
                                 <td>${remark}</td>
-                                <td>${record.next_follow_up_date ?? 'N/A'}</td>
+                                <td>${window.renderLmsDatePill(record.next_follow_up_date ?? 'N/A')}</td>
                                 <td>${record.leads_name ?? ''}</td>
                                 <td>${record.contact_person ?? ''}</td>
                                 <td>${record.contact_number ?? ''}</td>
@@ -1783,7 +1817,7 @@
                                 <td>${record.source_name ?? 'N/A'}</td>
                                 <td>${record.product_name ?? 'N/A'}</td>
                                 <td>${record.ticket_value ?? '0'}</td>
-                                <td>${record.owner_name ?? 'N/A'}</td>
+                                <td>${window.renderLmsOwnerPill(record.owner_name)}</td>
                                 <td>${record.creator_name ?? 'N/A'}</td>
                                 ${assignToColumn}
                             </tr>
@@ -1804,7 +1838,8 @@
             }
           });
 
-          $('#paginationfilterLinks').html(links);
+          $('#paginationLinks, #paginationsearchLinks, #paginationdateLinks').hide();
+          $('#paginationfilterLinks').html(links).show();
           updateRangeInfo(response.from, response.to, response.total);
         },
         error: function (xhr) {
@@ -1863,8 +1898,7 @@
               let remark = '-';
               if (record.last_remark) {
                 const fullRemark = record.last_remark || '';
-                const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
+                remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${fullRemark}</a>`;
               }
 
               let assignToColumn = '';
@@ -1886,10 +1920,10 @@
 
               html += `
                             <tr>
-                                <td><span class="status-badge">${record.status_name ?? 'N/A'}</span></td>
+                                <td>${renderStatusPill(record.status_name)}</td>
                                 <td>${record.prospectus_name ?? 'N/A'}</td>
                                 <td>${remark}</td>
-                                <td>${record.next_follow_up_date ?? 'N/A'}</td>
+                                <td>${window.renderLmsDatePill(record.next_follow_up_date ?? 'N/A')}</td>
                                 <td>${record.leads_name ?? ''}</td>
                                 <td>${record.contact_person ?? ''}</td>
                                 <td>${record.contact_number ?? ''}</td>
@@ -1900,7 +1934,7 @@
                                 <td>${record.source_name ?? 'N/A'}</td>
                                 <td>${record.product_name ?? 'N/A'}</td>
                                 <td>${record.ticket_value ?? '0'}</td>
-                                <td>${record.owner_name ?? 'N/A'}</td>
+                                <td>${window.renderLmsOwnerPill(record.owner_name)}</td>
                                 <td>${record.creator_name ?? 'N/A'}</td>
                                 ${assignToColumn}
                             </tr>
@@ -1920,7 +1954,8 @@
               links += `<li class="page-item disabled"><span class="page-link">${link.label}</span></li>`;
             }
           });
-          $('#paginationdateLinks').html(links);
+          $('#paginationLinks, #paginationfilterLinks, #paginationsearchLinks').hide();
+          $('#paginationdateLinks').html(links).show();
           updateRangeInfo(response.from, response.to, response.total);
         },
         error: function (xhr) {

@@ -5,245 +5,195 @@
 
 @push('styles')
 <style>
-    /* Import fonts */
-    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
-
-    body {
-        font-family: 'Montserrat', sans-serif !important;
-        background-color: #f4f5f7;
-    }
-
-    .fb-card { 
-        border-radius: 8px; 
-        border: none;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        background: #fff;
+    .fb-card {
+        border-radius: 16px;
+        border: 1px solid #E6E8F0;
+        box-shadow: 0 1px 3px rgba(29, 30, 32, 0.04);
+        background: #FFFFFF;
         overflow: hidden;
     }
-    
-    .fb-header { 
-        background: #434afa; 
-        color: #fff; 
-        padding: 1rem 1.5rem;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    
-    .fb-header h5 {
-        font-weight: 600;
-        font-size: 1.1rem;
-        letter-spacing: 0.5px;
-    }
 
-    /* Header Buttons */
-    .fb-header .btn {
-        border-radius: 6px;
-        font-weight: 600;
-        font-size: 0.85rem;
-        padding: 0.4rem 1rem;
-        font-family: 'Montserrat', sans-serif;
-        display: inline-flex;
-        align-items: center;
-        transition: all 0.2s;
-    }
-    
-    .fb-header .btn-primary { 
-        background: #ffffff; 
-        color: #000000;
-        border: 1px solid #fff; 
-    }
-    .fb-header .btn-primary:hover {
-        background: #f1f5f9;
-        color: #000000;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    }
-    
-    .fb-header .btn-outline-light {
-        border-color: rgba(255,255,255,0.6);
-        color: #fff;
-    }
-    .fb-header .btn-outline-light:hover {
-        background: rgba(255,255,255,0.1);
-        border-color: #fff;
-    }
-    
     /* Panels */
-    .panel { 
-        border: 1px solid #e2e8f0; 
-        border-radius: 8px; 
-        background: #fff;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    .panel {
+        border: 1px solid #E6E8F0;
+        border-radius: 14px;
+        background: #FFFFFF;
+        overflow: hidden;
     }
-    .panel-header { 
-        background: #f8fafc; 
-        border-bottom: 1px solid #e2e8f0; 
-        padding: 0.85rem 1.25rem; 
-        font-weight: 600; 
-        color: #1e293b; 
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-        font-size: 0.9rem;
+    .panel-header {
+        background: #F8FAFD;
+        border-bottom: 1px solid #E6E8F0;
+        padding: 12px 16px;
+        font-weight: 700;
+        color: #1D1E20;
+        font-size: 13.5px;
     }
-    .panel-body { padding: 1.25rem; }
+    .panel-body { padding: 16px; }
 
     /* Forms */
-    .form-control {
-        border-radius: 6px;
-        border: 1px solid #cbd5e1;
-        padding: 0.5rem 0.75rem;
-        font-size: 0.9rem;
-        transition: all 0.2s;
+    .fb-card .form-control {
+        border-radius: 10px;
+        border: 1px solid #DADCE5;
+        background: #FFFFFF;
+        color: #111827;
+        padding: 7px 12px;
+        font-size: 13px;
+        transition: all 0.16s ease;
     }
-    .form-control:focus {
-        border-color: #434afa;
-        box-shadow: 0 0 0 3px rgba(67, 74, 250, 0.1);
+    .fb-card .form-control:focus {
+        border-color: #1D74F9;
+        box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
     }
-    .form-label {
-        font-weight: 500;
-        color: #475569;
-        font-size: 0.85rem;
+    .fb-card .form-label {
+        font-weight: 700;
+        color: #1D1E20;
+        font-size: 12.5px;
     }
-    
+
     /* Field List */
-    .fb-field-list { 
-        max-height: 450px; 
-        overflow-y: auto; 
-        border: 1px solid #e2e8f0 !important;
-        border-radius: 6px !important;
-        padding: 1rem !important;
-        background: #fcfcfc;
+    .fb-field-list {
+        max-height: 430px;
+        overflow-y: auto;
+        border: 1px solid #E6E8F0 !important;
+        border-radius: 12px !important;
+        padding: 12px !important;
+        background: #F8FAFD;
     }
-    
+
     .fb-field-list .form-check {
-        margin-bottom: 0.5rem;
+        margin-bottom: 7px;
         padding-left: 1.75rem;
     }
     .fb-field-list .form-check-input {
         width: 1.1em;
         height: 1.1em;
         margin-left: -1.75rem;
-        border-color: #cbd5e1;
+        border-color: #CBD5E1;
         cursor: pointer;
     }
     .fb-field-list .form-check-input:checked {
-        background-color: #434afa;
-        border-color: #434afa;
+        background-color: #1D74F9;
+        border-color: #1D74F9;
     }
     .fb-field-list .form-check-label {
         cursor: pointer;
-        font-size: 0.9rem;
-        color: #334155;
+        font-size: 13px;
+        font-weight: 500;
+        color: #1D1E20;
     }
 
     /* Chips */
-    .chip { 
-        display: inline-flex; 
-        align-items: center; 
-        background: #f0fdf4; /* Greenish tint for selection? Or Blue */
-        background: #eff6ff;
-        color: #434afa; 
-        border: 1px solid #bfdbfe; 
-        border-radius: 6px; 
-        padding: .25rem .75rem; 
-        font-size: .75rem; 
-        margin: .25rem .25rem .25rem 0; 
+    .chip {
+        display: inline-flex;
+        align-items: center;
+        background: #EEF4FF;
+        color: #1D74F9;
+        border: 1px solid #D5E3FF;
+        border-radius: 8px;
+        padding: 4px 10px;
+        font-size: 12px;
+        margin: 4px 4px 0 0;
         font-weight: 600;
-        transition: all 0.2s;
+        transition: all 0.16s ease;
     }
-    .chip .x { 
-        cursor: pointer; 
-        opacity: .6; 
-        margin-left: .5rem; 
-        font-size: 1.1rem;
-        line-height: .5;
+    .chip .x {
+        cursor: pointer;
+        opacity: 0.7;
+        margin-left: 6px;
+        font-size: 15px;
+        line-height: 0.6;
     }
-    .chip .x:hover { opacity: 1; color: #ef4444; }
-    
-    .badge-soft { 
-        background: #e0e7ff; 
-        color: #434afa; 
-        border: 1px solid #c7d2fe; 
-        font-weight: 600;
-        border-radius: 4px;
-        padding: 0.35em 0.65em;
+    .chip .x:hover { opacity: 1; color: #DC2626; }
+
+    .badge-soft {
+        background: #EEF4FF;
+        color: #1D74F9;
+        border: 1px solid #D5E3FF;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 11.5px;
     }
 
-    .sticky-preview { position: sticky; top: 1.5rem; }
-    
+    .sticky-preview { position: sticky; top: 14px; }
+
     /* Preview */
     #fb-preview {
-        background: #fff !important;
-        border: 1px solid #e2e8f0 !important;
-        border-radius: 6px !important;
-        box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        background: #F8FAFD !important;
+        border: 1px solid #E6E8F0 !important;
+        border-radius: 12px !important;
     }
     #fb-preview .form-label {
-        font-weight: 600;
-        font-size: 0.85rem;
-        color: #1e293b;
+        font-weight: 700;
+        font-size: 12.5px;
+        color: #1D1E20;
     }
     #fb-preview .btn-primary {
-        background: #434afa;
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
         border: none;
-        padding: .5rem 1.5rem;
-        border-radius: 6px;
+        padding: 8px 20px;
+        border-radius: 10px;
         font-weight: 600;
-        box-shadow: 0 2px 4px rgba(67, 74, 250, 0.2);
+        box-shadow: 0 3px 10px rgba(29, 116, 249, 0.25);
     }
-    #fb-preview .btn-primary:hover {
-        background: #3538d4;
-        transform: translateY(-1px);
-    }
-    
-    /* Scrollbar */
-    .fb-field-list::-webkit-scrollbar {
-        width: 6px;
-    }
-    .fb-field-list::-webkit-scrollbar-track {
-        background: #f1f5f9; 
-    }
-    .fb-field-list::-webkit-scrollbar-thumb {
-        background: #cbd5e1; 
-        border-radius: 3px;
-    }
-    .fb-field-list::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8; 
-    }
-    
+
     .btn-theme-sm {
-        background-color: #434afa;
-        color: white;
-        border: 1px solid transparent;
-        font-weight: 500;
-        padding: 0.25rem 0.75rem;
-        font-size: 0.8rem;
-        border-radius: 4px;
+        background: #EEF4FF;
+        color: #1D74F9;
+        border: 1px solid #D5E3FF;
+        font-weight: 600;
+        padding: 4px 10px;
+        font-size: 12px;
+        border-radius: 8px;
+        transition: all 0.15s ease;
     }
     .btn-theme-sm:hover {
-        background-color: #3538d4;
-        color: white;
-        box-shadow: 0 2px 4px rgba(67, 74, 250, 0.2);
+        background: #1D74F9;
+        color: #FFFFFF;
+        border-color: #1D74F9;
     }
+
+    .btn-fb-save {
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+        color: #FFFFFF;
+        border: none;
+        height: 36px;
+        padding: 0 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 3px 10px rgba(29, 116, 249, 0.25);
+    }
+    .btn-fb-save:hover { opacity: 0.94; color: #FFFFFF; }
 </style>
 @endpush
 
 @section('content')
-<div class="container mt-4">
-    <div class="card fb-card shadow-sm">
-        <div class="card-header d-flex justify-content-between align-items-center fb-header">
-            <h5 class="mb-0 text-white">
-                <i class="bi bi-ui-checks me-2"></i>
-                {{ isset($form) ? 'Edit Form' : 'Create New Form' }}
-            </h5>
-            <div>
-                <button class="btn btn-primary btn-sm" id="fb-save-form">
-                    <i class="bi bi-save me-1"></i>{{ isset($form) ? 'Update Form' : 'Save Form' }}
-                </button>
-            </div>
+<div class="container-fluid px-2" style="max-width: 1360px;">
+    <div class="lms-toolbar-row mb-3">
+        <div class="d-flex align-items-center gap-2">
+            <a href="{{ route('formbuilder.index') }}" class="lms-btn-outline text-decoration-none" style="height: 34px; padding: 0 12px; border-radius: 10px; font-size: 12.5px;">
+                <i class="bi bi-arrow-left"></i> Back to Forms
+            </a>
+            <span class="fw-bold" style="font-size: 15px; color: #1D1E20;">
+                {{ isset($form) ? 'Edit Form: ' . $form->name : 'Create New Form' }}
+            </span>
         </div>
-        <div class="card-body">
-            <div class="row g-4">
+        <div class="lms-toolbar-actions">
+            <button class="btn-fb-save" id="fb-save-form">
+                <i class="bi bi-check2-circle"></i>{{ isset($form) ? 'Update Form' : 'Save Form' }}
+            </button>
+        </div>
+    </div>
+
+    <div class="card fb-card">
+        <div class="card-body p-3">
+            <div class="row g-3">
                 <div class="col-12 col-lg-5">
-                    <div class="panel mb-3">
+                    <div class="panel mb-0">
                         <div class="panel-header d-flex justify-content-between align-items-center">
                             <span>Form Settings</span>
                             <span class="badge badge-soft" id="fb-selected-count">0 selected</span>
@@ -251,17 +201,17 @@
                         <div class="panel-body">
                             <div class="mb-3">
                                 <label class="form-label mb-1">Form Name</label>
-                                <input type="text" id="fb-form-name" class="form-control form-control-sm"
+                                <input type="text" id="fb-form-name" class="form-control"
                                        placeholder="Enter form name" value="{{ isset($form) ? $form->name : '' }}">
                             </div>
                             <div class="mb-2 d-flex justify-content-between align-items-center">
-                                <div class="fb-section-title m-0 fw-semibold text-secondary" style="font-size:0.9rem">Select Fields</div>
-                                <div>
-                                    <button class="btn btn-sm btn-theme-sm me-1" id="fb-select-all" title="Select All" data-bs-toggle="tooltip">
-                                        <i class="bi bi-check-all" style="font-size: 1rem;"></i>
+                                <div class="fb-section-title m-0 fw-bold" style="font-size: 12.5px; color: #1D1E20;">Select Fields</div>
+                                <div class="d-flex gap-1">
+                                    <button class="btn-theme-sm" id="fb-select-all" title="Select All" data-bs-toggle="tooltip">
+                                        <i class="bi bi-check-all"></i> All
                                     </button>
-                                    <button class="btn btn-sm btn-theme-sm" id="fb-clear-all" title="Clear All" data-bs-toggle="tooltip">
-                                        <i class="bi bi-eraser" style="font-size: 1rem;"></i>
+                                    <button class="btn-theme-sm" id="fb-clear-all" title="Clear All" data-bs-toggle="tooltip">
+                                        <i class="bi bi-eraser"></i> Clear
                                     </button>
                                 </div>
                             </div>
@@ -276,7 +226,7 @@
                     <div class="panel sticky-preview">
                         <div class="panel-header">Live Preview</div>
                         <div class="panel-body">
-                            <div id="fb-preview" class="p-3 border rounded bg-light" style="min-height:420px"></div>
+                            <div id="fb-preview" class="p-3 border rounded" style="min-height:420px"></div>
                         </div>
                     </div>
                 </div>

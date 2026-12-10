@@ -553,6 +553,51 @@ class QuotationController extends Controller
         }
     }
 
+    public function previewDraft(Request $request)
+    {
+        $userId = $this->getCurrentUserId();
+        if (!$userId) {
+            return response()->json(['message' => 'Unauthorized'], 401);
+        }
+
+        $data = $request->validate([
+            'quotation_number'     => 'nullable|string|max:190',
+            'customer_type'        => 'required|in:customer,prospect',
+            'customer_id'          => 'nullable|integer',
+            'subject'              => 'nullable|string|max:255',
+            'products'             => 'required|array|min:1',
+            'products.*.product_id'=> 'required',
+            'products.*.price'     => 'required|numeric',
+            'products.*.quantity'  => 'nullable|numeric|min:0',
+            'products.*.unit'      => 'nullable|string|max:50',
+            'products.*.remark'    => 'nullable|string',
+            'products.*.discount'  => 'nullable|numeric|min:0',
+            'products.*.discount_type' => 'nullable|string|in:fixed,percentage',
+            'discount'             => 'nullable|numeric|min:0',
+            'total_amount'         => 'nullable|numeric',
+            'global_discount_type' => 'nullable|string|in:fixed,percentage',
+            'payment_terms'        => 'nullable|string',
+            'show_payment_terms'   => 'nullable|boolean',
+        ]);
+
+        $quoteNo = $data['quotation_number'] ?? null;
+        if (!$quoteNo) {
+            $quoteNo = ($data['customer_id'])
+                ? $this->calculateNextQuotationNumber($data['customer_type'], $data['customer_id'])
+                : 'PREVIEW-' . date('Ymd');
+        }
+
+        $pdfBinary = $this->generatePdfBinary($data, $quoteNo);
+        if (is_array($pdfBinary) && isset($pdfBinary['error'])) {
+            return response()->json(['message' => 'Preview error: ' . $pdfBinary['error']], 500);
+        }
+
+        return response($pdfBinary, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="quotation-preview.pdf"',
+        ]);
+    }
+
     public function download($id)
     {
         $quotation = Quotation::findOrFail($id);
@@ -706,6 +751,7 @@ class QuotationController extends Controller
         $quote->data = [
             'products' => $products,
             'discount' => $data['discount'] ?? 0,
+            'global_discount_type' => $data['global_discount_type'] ?? 'percentage',
             'subject'  => $data['subject'] ?? '',
             'payment_terms' => $data['payment_terms'] ?? null,
             'show_payment_terms' => $data['show_payment_terms'] ?? false,

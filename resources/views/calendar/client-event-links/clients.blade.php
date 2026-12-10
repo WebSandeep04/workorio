@@ -168,33 +168,31 @@
 
 @section('content')
 <div class="container-fluid px-2 mt-2">
-    
-    <!-- Summary Cards -->
     <div class="summary-cards">
-        <div class="summary-card">
-            <div class="summary-card-icon icon-blue">
-                <i class="bi bi-people"></i>
+        <div class="sc" style="max-width: 260px;">
+            <div class="sc-top">
+                <span class="sc-label">Total Clients</span>
+                <span class="sc-icon c-blue"><i class="bi bi-people-fill"></i></span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Total Clients</div>
-                <div class="summary-card-value" id="totalClientsCard">0</div>
+            <div class="sc-val" id="totalClientsCard">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-blue">Linked</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
     </div>
 
-    <!-- Controls -->
-    <div class="table-search mb-2">
-        <div class="table-search-field">
+    <div class="lms-toolbar-row">
+        <span class="fw-bold" style="font-size: 13px; color: #1D1E20; white-space: nowrap;">Client-Event Links</span>
+        <div class="table-search-field" style="flex: 1; min-width: 220px;">
           <i class="bi bi-search"></i>
           <input type="text" id="clientSearch" placeholder="Search clients..." />
         </div>
-
     </div>
 
-    <!-- Table Card -->
     <div class="modern-card data-table-card">
         <div class="modern-card-body">
-            <div class="table-scroll">
+            <div class="table-responsive">
                 <table class="table custom-table" id="clientsTable">
                     <thead>
                         <tr>
@@ -210,14 +208,12 @@
             </div>
         </div>
     </div>
-    
-    <div class="table-range-meta" id="rangeInfo">
-        Showing 0-0 of 0 entries
-    </div>
 
-    <!-- Pagination -->
-    <div class="d-flex justify-content-center mt-2">
-        <ul class="pagination" id="pagination"></ul>
+    <div class="lms-table-foot">
+        <div class="table-range-meta" id="rangeInfo">
+            Showing 0-0 of 0 entries
+        </div>
+        <ul class="pagination mb-0" id="pagination"></ul>
     </div>
 </div>
 @endsection

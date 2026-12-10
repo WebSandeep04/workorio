@@ -5,484 +5,94 @@
 
 @push('styles')
 <style>
-  .container-fluid {
-    padding: 0.5rem;
-    padding-right: 0.5rem;
-    margin-right: 0;
-  }
-
-  .status-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .status-card {
-    border-radius: 8px;
-    padding: 0.5rem;
-    color: white;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 70px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: linear-gradient(135deg, #16a085 0%, #27ae60 100%);
-  }
-
-  .status-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    opacity: 0.1;
-    background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.2), transparent);
-  }
-
-  .status-card:hover {
-    transform: translateY(-2px) scale(1.01);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-  }
-
-  .status-card-label {
-    font-size: 9px;
-    font-weight: 600;
-    text-transform: uppercase;
-    margin-bottom: 0.25rem;
-    opacity: 0.95;
-    flex-shrink: 0;
-    line-height: 1.2;
-  }
-
-  .status-card-value {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin: 0;
-    flex-grow: 1;
-    display: flex;
-    align-items: center;
-    line-height: 1;
-  }
-
-  .filterBox {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    background: #434AFA;
-    padding: 0.75rem;
-    color: white;
-    border-radius: 5px;
-    flex-wrap: wrap;
-    box-shadow: 0 2px 10px rgba(67, 74, 250, 0.3);
-    margin-bottom: 0.5rem;
-    border: 1px solid #434AFA;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .filterBox .form-label-modern {
-    color: white;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 10px;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .filterBox .form-control-modern {
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    border-radius: 6px;
-    padding: 0.35rem 0.5rem;
-    background: rgba(255, 255, 255, 0.98);
-    color: #000;
-    transition: all 0.3s ease;
-    font-size: 10px;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .filterBox .form-control-modern option {
-    color: #000;
-    background: #fff;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .filterBox .form-control-modern:focus {
-    outline: none;
-    border-color: #fff;
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
-    transform: translateY(-1px);
-    color: #000;
-  }
-
-  .filterBox .form-control-modern:hover {
-    border-color: rgba(255, 255, 255, 0.6);
-    background: #fff;
-  }
-
-  .table-range-meta {
-    font-size: 0.75rem;
-    color: #6b7280;
-    margin: 0.35rem 0 0.75rem;
-  }
-
-  .table-search {
-    width: 100%;
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .table-search-field {
-    flex: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-
-  .table-search-field i {
-    color: #9ca3af;
-    font-size: 0.85rem;
-  }
-
-  .table-search-field input {
-    border: none;
-    background: transparent;
-    font-size: 0.85rem;
-    width: 100%;
-    outline: none;
-    color: #111827;
-  }
-
-  .data-table-card {
-    border-radius: 5px;
-    border: 1px solid #f2f4f7;
-    background: #fff;
-    box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
-    overflow: hidden;
-  }
-
-  .data-table-card .modern-card-body {
-    padding: 0;
-  }
-
-  .data-table-card .table-responsive {
-    border-radius: 5px;
-    border: none;
-    box-shadow: none;
-    padding: 0.5rem 0.75rem 1rem;
-    overflow-x: auto;
-    background: transparent;
-  }
-
-  .data-table-card .table-responsive::-webkit-scrollbar {
-    height: 8px;
-  }
-
-  .data-table-card .table-responsive::-webkit-scrollbar-track {
-    background: #e4e7ec;
-    border-radius: 999px;
-  }
-
-  .data-table-card .table-responsive::-webkit-scrollbar-thumb {
-    background: #434AFA;
-    border-radius: 999px;
-  }
-
-  .data-table-card .table-responsive {
-    scrollbar-color: #434AFA #e4e7ec;
-  }
-
-  .data-table-card .custom-table {
-    border-collapse: separate;
-    border-spacing: 0;
-    width: 100%;
-    font-size: 0.85rem;
-    background: transparent;
-    table-layout: auto;
-    min-width: 100%;
-  }
-
-  .data-table-card .custom-table thead th {
-    background: #fff;
-    color: #000;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-    border-bottom: 1px solid #f1f3f5;
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    white-space: nowrap;
-    font-family: Montserrat;
-  }
-
-  .data-table-card .custom-table tbody td {
-    font-size: 0.85rem;
-    padding: 0.65rem 0.75rem;
-    color: #000;
-    border-bottom: 1px solid #f4f4f6;
-    text-align: left;
-    background: transparent;
-    white-space: nowrap;
-    font-family: Montserrat;
-  }
-
-  .data-table-card .custom-table tbody tr {
-    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  }
-
-  .data-table-card .custom-table tbody tr:hover {
-    background: #f8f9ff;
-    box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08);
-    transform: translateY(-1px);
-  }
-
-  .data-table-card .custom-table tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  .custom-table th {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    font-weight: 600;
-    font-size: 10px;
-    padding: 0.25rem 0.35rem;
-    text-align: center;
-    border: none;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-  }
-
-  .custom-table td {
-    font-size: 10px;
-    padding: 0.25rem 0.35rem;
-    vertical-align: middle;
-    text-align: center;
-    border-bottom: 1px solid #e9ecef;
-    transition: all 0.3s ease;
-  }
-
-  .custom-table tbody tr {
-    transition: all 0.3s ease;
-  }
-
-  .custom-table tbody tr:hover {
-    background: rgba(102, 126, 234, 0.08);
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
-  }
-
-  .custom-table tbody tr:nth-child(even) {
-    background-color: #f8f9fa;
-  }
-
-  .status-badge {
-    display: inline-block;
-    color: #000;
-    font-size: 0.85rem;
-    font-weight: normal;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .pagination .page-link {
-    color: #434afa;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
-    padding: 0.25rem 0.5rem;
-    margin: 0 2px;
-    font-size: 10px;
-    transition: all 0.3s ease;
-    font-weight: 500;
-  }
-
-  .pagination .page-item.active .page-link {
-    background: #434afa;
-    border-color: #434afa;
-    color: white;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-  }
-
-  .pagination .page-link:hover {
-    background: rgba(67, 74, 250, 0.15);
-    border-color: #434afa;
-    transform: translateY(-1px);
-  }
-
-  .remark-link {
-    color: #667eea;
-    text-decoration: none;
-    font-weight: 500;
-    transition: all 0.3s ease;
-  }
-
-  .remark-link:hover {
-    color: #764ba2;
-    text-decoration: underline;
-  }
-
-  .loading-state {
-    text-align: center;
-    padding: 1rem;
-    color: #667eea;
-    font-size: 10px;
-  }
-
-  .loading-state i {
-    font-size: 1rem;
-    animation: spin 1s linear infinite;
-  }
-
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  .empty-state {
-    text-align: center;
-    padding: 1rem;
-    color: #6c757d;
-    font-size: 10px;
-  }
-
-  .empty-state i {
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
-    opacity: 0.5;
-  }
-
-  /* Summary Cards CSS from alldata blade */
   .summary-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   }
 
-  .summary-card {
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.4rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 55px;
-    height: 55px;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .metric-arrow {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    color: #000;
+  .btn-raise-invoice {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #EEF4FF;
+    border: 1px solid #D5E3FF;
+    color: #1D74F9;
     text-decoration: none;
-    transition: all 0.2s ease;
-    position: absolute;
-    right: 6px;
-    bottom: 6px;
-    font-size: 0.8rem;
+    transition: all 0.16s ease;
+    white-space: nowrap;
   }
 
-  .metric-arrow:hover {
-    background: #5b59f7;
-    color: #fff;
+  .btn-raise-invoice:hover {
+    background: #1D74F9;
+    border-color: #1D74F9;
+    color: #FFFFFF;
   }
 
-  .summary-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0px 8px 8px 0px #0000000A;
+  #addInvoiceModal .modal-content {
+    border-radius: 16px !important;
+    border: 1px solid #E2E8F0;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
   }
 
-  .summary-card-icon {
-    width: 32px;
-    height: 32px;
+  #addInvoiceModal .modal-header {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF;
+    border-bottom: none;
+    padding: 0.75rem 1.25rem;
+  }
+
+  #addInvoiceModal .form-label-modern {
+    color: #1D1E20 !important;
+    font-weight: 700 !important;
+    font-size: 0.78rem;
+    margin-bottom: 0.25rem;
+  }
+
+  #addInvoiceModal .form-control-modern,
+  #addInvoiceModal .form-select,
+  #addInvoiceModal .nx-auto-trigger {
+    border: 1px solid #D5E1F2;
     border-radius: 10px;
+    padding: 0.45rem 0.75rem;
+    background: rgba(244, 248, 253, 0.88);
+    color: #111827 !important;
+    font-weight: 500;
+    font-size: 0.82rem;
+    min-height: 36px;
+  }
+
+  #addInvoiceModal .form-control-modern:focus,
+  #addInvoiceModal .form-select:focus {
+    border-color: #1D74F9;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.14);
+    outline: none;
+  }
+
+  #addInvoiceModal .form-control-modern::placeholder,
+  #addInvoiceModal .nx-auto-val.is-placeholder {
+    color: #525563 !important;
+    font-weight: 500;
+    opacity: 1;
+  }
+
+  #addInvoiceModal #invoiceSubmitBtn {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    border: none;
+    color: #FFFFFF;
+    border-radius: 10px;
+    height: 36px;
+    padding: 0 20px;
+    font-weight: 600;
+    font-size: 0.84rem;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .summary-card-icon i {
-    font-size: 1.2rem;
-    color: white;
-  }
-  
-  /* Icon Gradients */
-  .icon-blue { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-  .icon-green { background: linear-gradient(135deg, #34d399, #10b981); }
-  .icon-purple { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
-  .icon-orange { background: linear-gradient(135deg, #f97316, #fb923c); }
-  .icon-red { background: linear-gradient(135deg, #fb7185, #f43f5e); }
-  .icon-teal { background: linear-gradient(135deg, #2dd4bf, #14b8a6); }
-
-  .summary-card-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
-    min-width: 0;
-  }
-
-  .summary-card-label {
-    font-size: 8px;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 0.15rem;
-    color: #000;
-    line-height: 1.1;
-    font-family: Montserrat;
-  }
-
-  .summary-card-value {
-    font-size: 0.9rem;
-    font-weight: 700;
-    margin: 0;
-    color: #1e293b;
-    font-family: Montserrat;
-  }
-
-  /* Status cards (legacy override or coexistence) */
-  /* Keeping existing status-cards styles as requested to Add summary cards, not replace everything */
-
-  @media (max-width: 767px){
-    .container-fluid{
-      margin-right: 0;
-    }
-    .summary-cards {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .table-search {
-      flex-direction: row;
-
-    }
+    gap: 6px;
+    box-shadow: 0 3px 10px rgba(29, 116, 249, 0.25);
   }
 </style>
 @endpush
@@ -491,139 +101,162 @@
 <div class="container-fluid px-2">
   <!-- Summary Cards -->
   <div class="summary-cards">
-    <div class="summary-card">
-      <div class="summary-card-icon icon-blue">
-        <i class="bi bi-receipt"></i>
+    <div class="sc" onclick="openDetails('total-invoices')" style="cursor: pointer;">
+      <div class="sc-top">
+        <span class="sc-label">Total Invoices</span>
+        <span class="sc-icon c-blue"><i class="bi bi-receipt"></i></span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Total Invoices</div>
-        <div class="summary-card-value" id="statsTotalInvoices">0</div>
+      <div class="sc-val" id="statsTotalInvoices">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-blue">All</span>
+        <a href="javascript:void(0)" onclick="event.stopPropagation(); openDetails('total-invoices')" class="sc-arrow" aria-label="View Total Invoices">&rarr;</a>
       </div>
-      <a href="javascript:void(0)" onclick="openDetails('total-invoices')" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
     </div>
-    <div class="summary-card">
-      <div class="summary-card-icon icon-orange">
-        <i class="bi bi-hourglass-split"></i>
+
+    <div class="sc" onclick="openDetails('pending-invoices')" style="cursor: pointer;">
+      <div class="sc-top">
+        <span class="sc-label">Pending Invoices</span>
+        <span class="sc-icon c-amber"><i class="bi bi-hourglass-split"></i></span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Pending Invoices</div>
-        <div class="summary-card-value" id="statsPendingInvoices">0</div>
+      <div class="sc-val" id="statsPendingInvoices">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-amber">Pending</span>
+        <a href="javascript:void(0)" onclick="event.stopPropagation(); openDetails('pending-invoices')" class="sc-arrow" aria-label="View Pending Invoices">&rarr;</a>
       </div>
-      <a href="javascript:void(0)" onclick="openDetails('pending-invoices')" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
     </div>
-    <div class="summary-card">
-      <div class="summary-card-icon icon-green">
-        <i class="bi bi-check-lg"></i>
+
+    <div class="sc" onclick="openDetails('paid-invoices')" style="cursor: pointer;">
+      <div class="sc-top">
+        <span class="sc-label">Paid Invoices</span>
+        <span class="sc-icon c-emerald"><i class="bi bi-check-lg"></i></span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Paid Invoices</div>
-        <div class="summary-card-value" id="statsPaidInvoices">0</div>
+      <div class="sc-val" id="statsPaidInvoices">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-emerald">Paid</span>
+        <a href="javascript:void(0)" onclick="event.stopPropagation(); openDetails('paid-invoices')" class="sc-arrow" aria-label="View Paid Invoices">&rarr;</a>
       </div>
-      <a href="javascript:void(0)" onclick="openDetails('paid-invoices')" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
     </div>
-    <div class="summary-card">
-      <div class="summary-card-icon icon-red">
-        <i class="bi bi-cash-stack"></i>
+
+    <div class="sc" onclick="openDetails('remaining-amount')" style="cursor: pointer;">
+      <div class="sc-top">
+        <span class="sc-label">Remaining Amount</span>
+        <span class="sc-icon c-rose"><i class="bi bi-cash-stack"></i></span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Remaining Amount</div>
-        <div class="summary-card-value" id="statsRemainingAmount">₹0.00</div>
+      <div class="sc-val" id="statsRemainingAmount">₹0.00</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-rose">Due</span>
+        <a href="javascript:void(0)" onclick="event.stopPropagation(); openDetails('remaining-amount')" class="sc-arrow" aria-label="View Remaining Amount">&rarr;</a>
       </div>
-      <a href="javascript:void(0)" onclick="openDetails('remaining-amount')" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
     </div>
-    <div class="summary-card">
-      <div class="summary-card-icon icon-teal">
-        <i class="bi bi-wallet2"></i>
+
+    <div class="sc" onclick="openDetails('received-amount')" style="cursor: pointer;">
+      <div class="sc-top">
+        <span class="sc-label">Received Amount</span>
+        <span class="sc-icon c-sky"><i class="bi bi-wallet2"></i></span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Received Amount</div>
-        <div class="summary-card-value" id="statsReceivedAmount">₹0.00</div>
+      <div class="sc-val" id="statsReceivedAmount">₹0.00</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-sky">Collected</span>
+        <a href="javascript:void(0)" onclick="event.stopPropagation(); openDetails('received-amount')" class="sc-arrow" aria-label="View Received Amount">&rarr;</a>
       </div>
-      <a href="javascript:void(0)" onclick="openDetails('received-amount')" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
     </div>
-    <div class="summary-card">
-      <div class="summary-card-icon icon-purple">
-        <i class="bi bi-graph-up-arrow"></i>
+
+    <div class="sc" onclick="openDetails('total-amount')" style="cursor: pointer;">
+      <div class="sc-top">
+        <span class="sc-label">Total Amount</span>
+        <span class="sc-icon c-violet"><i class="bi bi-graph-up-arrow"></i></span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Total Amount</div>
-        <div class="summary-card-value" id="statsTotalAmount">₹0.00</div>
+      <div class="sc-val" id="statsTotalAmount">₹0.00</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-violet">Total</span>
+        <a href="javascript:void(0)" onclick="event.stopPropagation(); openDetails('total-amount')" class="sc-arrow" aria-label="View Total Amount">&rarr;</a>
       </div>
-      <a href="javascript:void(0)" onclick="openDetails('total-amount')" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
     </div>
   </div>
 
-  <!-- Filters -->
-  <div class="filterBox mb-2">
-
-    <div class="mb-2">
-        <label for="state" class="form-label-modern">
-            <i class="bi bi-geo-alt"></i> State
-        </label>
-        <select class="form-control form-control-modern" id="state" name="state">
-            <option value="">Select</option>
-        </select>
+  <!-- Inline Toolbar: Title + Search + Filter Toggle + Add Invoice -->
+  <div class="lms-toolbar-row">
+    <div class="d-flex align-items-center gap-2" style="white-space: nowrap;">
+      <span class="fw-bold" style="font-size: 14px; color: #1D1E20;">Payment Followups</span>
     </div>
-
-    <div class="mb-2">
-        <label for="city" class="form-label-modern">
-            <i class="bi bi-building"></i> City
-        </label>
-        <select class="form-control form-control-modern" id="city" name="city">
-            <option value="">Select</option>
-        </select>
-    </div>
-
-    <div class="mb-2">
-        <label for="business_type" class="form-label-modern">
-            <i class="bi bi-briefcase"></i> Business Type
-        </label>
-        <select class="form-control form-control-modern" id="business_type" name="business_type">
-            <option value="">Select</option>
-        </select>
-    </div>
-
-    <div class="mb-2">
-        <label for="lead_source" class="form-label-modern">
-            <i class="bi bi-funnel"></i> Lead Sources
-        </label>
-        <select class="form-control form-control-modern" id="lead_source" name="lead_source">
-            <option value="">Select</option>
-        </select>
-    </div>
-
-    <div class="mb-2">
-        <label for="product_type" class="form-label-modern">
-            <i class="bi bi-box-seam"></i> Product Type
-        </label>
-        <select class="form-control form-control-modern" id="product_type" name="product_type">
-            <option value="">Select</option>
-        </select>
-    </div>
-
-    <div class="mb-2">
-        <label for="from_date" class="form-label-modern">
-            <i class="bi bi-calendar-event"></i> From Date
-        </label>
-        <input type="date" class="form-control form-control-modern" id="from_date" name="from_date">
-    </div>
-
-    <div class="mb-2">
-        <label for="to_date" class="form-label-modern">
-            <i class="bi bi-calendar-check"></i> To Date
-        </label>
-        <input type="date" class="form-control form-control-modern" id="to_date" name="to_date">
-    </div>
-  </div>
-
-  <div class="table-search mb-2">
-    <div class="table-search-field">
+    <div class="table-search-field" style="min-width: 220px;">
       <i class="bi bi-search"></i>
       <input type="text" id="search" placeholder="Search leads, contacts, emails..." />
     </div>
-    <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addInvoiceModal" style="background:#434AFA; border-color:#434AFA; display:flex; align-items:center; gap:5px; white-space:nowrap;">
+    <div class="lms-toolbar-actions">
+      <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#paymentFilterCollapse">
+        <i class="bi bi-sliders"></i>
+        <span>Filters</span>
+        <span class="lms-filter-badge d-none">0</span>
+      </button>
+      <button type="button" class="table-search-btn" data-bs-toggle="modal" data-bs-target="#addInvoiceModal">
         <i class="bi bi-plus-lg"></i> Add Invoice
-    </button>
+      </button>
+    </div>
+  </div>
+
+  <!-- Collapsible Filter Drawer -->
+  <div class="lms-filter-collapse" id="paymentFilterCollapse">
+    <div class="filterBox">
+      <div class="filter-group">
+        <label for="state" class="form-label-modern">
+          <i class="bi bi-geo-alt"></i> State
+        </label>
+        <select class="form-control form-control-modern" id="state" name="state">
+          <option value="">Select</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="city" class="form-label-modern">
+          <i class="bi bi-building"></i> City
+        </label>
+        <select class="form-control form-control-modern" id="city" name="city">
+          <option value="">Select</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="business_type" class="form-label-modern">
+          <i class="bi bi-briefcase"></i> Business Type
+        </label>
+        <select class="form-control form-control-modern" id="business_type" name="business_type">
+          <option value="">Select</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="lead_source" class="form-label-modern">
+          <i class="bi bi-funnel"></i> Lead Sources
+        </label>
+        <select class="form-control form-control-modern" id="lead_source" name="lead_source">
+          <option value="">Select</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="product_type" class="form-label-modern">
+          <i class="bi bi-box-seam"></i> Product Type
+        </label>
+        <select class="form-control form-control-modern" id="product_type" name="product_type">
+          <option value="">Select</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="from_date" class="form-label-modern">
+          <i class="bi bi-calendar-event"></i> From Date
+        </label>
+        <input type="date" class="form-control form-control-modern" id="from_date" name="from_date">
+      </div>
+
+      <div class="filter-group">
+        <label for="to_date" class="form-label-modern">
+          <i class="bi bi-calendar-check"></i> To Date
+        </label>
+        <input type="date" class="form-control form-control-modern" id="to_date" name="to_date">
+      </div>
+    </div>
   </div>
 
   <div class="modern-card data-table-card">
@@ -649,109 +282,94 @@
         </table>
       </div>
     </div>
+
+    <div class="lms-table-foot">
+      <div class="table-range-meta" id="paymentFollowupRangeInfo">
+        Showing 0-0 from 0 data
+      </div>
+      <div class="d-flex align-items-center flex-wrap gap-2">
+        <ul class="pagination mb-0" id="paginationLinks"></ul>
+        <ul class="pagination mb-0" id="paginationfilterLinks"></ul>
+        <ul class="pagination mb-0" id="paginationsearchLinks"></ul>
+        <ul class="pagination mb-0" id="paginationdateLinks"></ul>
+      </div>
+    </div>
   </div>
-
-  <div class="table-range-meta" id="paymentFollowupRangeInfo">
-    Showing 0-0 from 0 data
-  </div>
 </div>
-
-<div class="mt-2 d-flex justify-content-center">
-  <ul class="pagination" id="paginationLinks"></ul>
-</div>
-<div class="mt-2 d-flex justify-content-center">
-  <ul class="pagination" id="paginationfilterLinks"></ul>
-</div>
-<div class="mt-2 d-flex justify-content-center">
-  <ul class="pagination" id="paginationsearchLinks"></ul>
-</div>
-<div class="mt-2 d-flex justify-content-center">
-  <ul class="pagination" id="paginationdateLinks"></ul>
-</div>
-
-
 
 <!-- Add Invoice Modal -->
 <div class="modal fade modal-modern" id="addInvoiceModal" tabindex="-1" aria-labelledby="addInvoiceModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content" style="border-radius: 0px;">
-      <div class="modal-header" style="background: #434AFA; color: white; border-radius: 0px;">
-        <h5 class="modal-title" id="addInvoiceModalLabel">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold d-flex align-items-center gap-2" id="addInvoiceModalLabel" style="font-size: 15px;">
           <i class="bi bi-receipt"></i> Add Invoice
         </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form id="addInvoiceForm">
-        <div class="modal-body" style="padding: 1.5rem;">
-          <!-- Customer Selection (Crucial for Payment Followup Page) -->
-          <div class="mb-4">
-               <label for="invoice_customer_id" class="form-label-modern" style="color: #434AFA;">Select Customer <span class="text-danger">*</span></label>
-               <select class="form-select" id="invoice_customer_id" name="customer_id" required>
-                   <option value="">Select Customer</option>
-               </select>
-          </div>
-
-          <!-- Lead/Customer Details Section (Readonly) -->
-          <div class="mb-4">
-            <h6 class="mb-3" style="color: #434AFA; font-weight: 600; border-bottom: 2px solid #434AFA; padding-bottom: 0.5rem;">Customer Details</h6>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="form-label-modern">Name</label>
-                <input type="text" class="form-control form-control-modern" id="invoice_lead_name" readonly>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label-modern">Company Name</label>
-                <input type="text" class="form-control form-control-modern" id="invoice_company_name" readonly>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label-modern">Email</label>
-                <input type="email" class="form-control form-control-modern" id="invoice_email" readonly>
-              </div>
-               <div class="col-md-6">
-                <label class="form-label-modern">Phone</label>
-                <input type="text" class="form-control form-control-modern" id="invoice_phone" readonly>
-              </div>
-              <div class="col-md-12">
-                <label class="form-label-modern">Address</label>
-                <textarea class="form-control form-control-modern" id="invoice_address" rows="2" readonly></textarea>
-              </div>
-              
-              <div class="col-md-12">
-                <label class="form-label-modern">Product (Optional)</label>
-                <select class="form-control form-control-modern" id="invoice_product_id" name="product_id">
-                    <option value="">Select Product</option>
-                </select>
-              </div>
+        <div class="modal-body p-3">
+          <div class="row g-2">
+            <!-- Row 1: Customer & Basic Readonly Info -->
+            <div class="col-md-4">
+              <label for="invoice_customer_id" class="form-label-modern">Select Customer <span class="text-danger">*</span></label>
+              <select class="form-select" id="invoice_customer_id" name="customer_id" required>
+                <option value="">Select Customer</option>
+              </select>
             </div>
-          </div>
+            <div class="col-md-4">
+              <label class="form-label-modern">Name</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_lead_name" placeholder="Customer Name" readonly>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern">Company Name</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_company_name" placeholder="Company Name" readonly>
+            </div>
 
-          <!-- Invoice Details Section -->
-          <div class="mb-3">
-            <h6 class="mb-3" style="color: #434AFA; font-weight: 600; border-bottom: 2px solid #434AFA; padding-bottom: 0.5rem;">Invoice Details</h6>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label for="invoice_number" class="form-label-modern">Invoice Number <span class="text-danger">*</span></label>
-                <input type="text" class="form-control form-control-modern" id="invoice_number" name="invoice_number" required placeholder="Enter Invoice Number">
-              </div>
-              <div class="col-md-6">
-                <label for="invoice_amount" class="form-label-modern">Amount <span class="text-danger">*</span></label>
-                <input type="number" class="form-control form-control-modern" id="invoice_amount" name="amount" step="0.01" min="0" required value="0">
-              </div>
-              <div class="col-md-6">
-                <label for="invoice_due_date" class="form-label-modern">Due Date <span class="text-danger">*</span></label>
-                <input type="date" class="form-control form-control-modern" id="invoice_due_date" name="due_date" required> 
-                <!-- Intentionally left blank value -->
-              </div>
-              <div class="col-md-12">
-                <label for="invoice_notes" class="form-label-modern">Notes</label>
-                <textarea class="form-control form-control-modern" id="invoice_notes" name="notes" rows="3"></textarea>
-              </div>
+            <!-- Row 2: Contact & Product -->
+            <div class="col-md-4">
+              <label class="form-label-modern">Email</label>
+              <input type="email" class="form-control form-control-modern" id="invoice_email" placeholder="Email Address" readonly>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern">Phone</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_phone" placeholder="Phone Number" readonly>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern">Product (Optional)</label>
+              <select class="form-control form-control-modern" id="invoice_product_id" name="product_id">
+                <option value="">Select Product</option>
+              </select>
+            </div>
+
+            <!-- Row 3: Address + Invoice Core -->
+            <div class="col-md-4">
+              <label class="form-label-modern">Address</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_address" placeholder="Customer Address" readonly>
+            </div>
+            <div class="col-md-4">
+              <label for="invoice_number" class="form-label-modern">Invoice Number <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-modern" id="invoice_number" name="invoice_number" required placeholder="Enter Invoice Number">
+            </div>
+            <div class="col-md-4">
+              <label for="invoice_amount" class="form-label-modern">Amount <span class="text-danger">*</span></label>
+              <input type="number" class="form-control form-control-modern" id="invoice_amount" name="amount" step="0.01" min="0" required value="0">
+            </div>
+
+            <!-- Row 4: Due Date & Notes -->
+            <div class="col-md-4">
+              <label for="invoice_due_date" class="form-label-modern">Due Date <span class="text-danger">*</span></label>
+              <input type="date" class="form-control form-control-modern" id="invoice_due_date" name="due_date" required>
+            </div>
+            <div class="col-md-8">
+              <label for="invoice_notes" class="form-label-modern">Notes</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_notes" name="notes" placeholder="Enter Invoice Notes (optional)...">
             </div>
           </div>
         </div>
-        <div class="modal-footer" style="padding: 1rem 1.5rem; border-top: 1px solid #e9ecef;">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="invoiceSubmitBtn" style="background: #434AFA; border: none; color: white;">Add Invoice</button>
+        <div class="modal-footer px-3 py-2" style="background: #F8FAFC; border-top: 1px solid #EEF0F6;">
+          <button type="button" class="btn btn-light border" style="border-radius: 10px; font-weight: 600; font-size: 13px; height: 36px; padding: 0 16px;" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn" id="invoiceSubmitBtn"><i class="bi bi-check-lg"></i> Add Invoice</button>
         </div>
       </form>
     </div>
@@ -878,7 +496,7 @@ function loadPaymentFollowupLeads(page = 1) {
                             <td>${record.name ?? 'N/A'}</td>
                             <td>${record.total_invoices_count ?? 0}</td>
                             <td>
-                                <a href="/invoices/${record.id}" class="btn btn-sm btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background: #434AFA; border: none; text-decoration: none; color: white; margin-right: 0.25rem;">
+                                <a href="/invoices/${record.id}" class="btn-raise-invoice">
                                     <i class="bi bi-receipt"></i> Raise Invoice
                                 </a>
                             </td>
@@ -1073,7 +691,7 @@ function searchPaymentFollowupLeads(page = 1) {
                             <td>${record.created_at_formatted ?? 'N/A'}</td>
                             <td>${record.updated_at_formatted ?? 'N/A'}</td>
                             <td>
-                                <a href="/invoices/${record.id}" class="btn btn-sm btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background: #434AFA; border: none; text-decoration: none; color: white; margin-right: 0.25rem;">
+                                <a href="/invoices/${record.id}" class="btn-raise-invoice">
                                     <i class="bi bi-receipt"></i> Raise Invoice
                                 </a>
                             </td>
@@ -1146,7 +764,7 @@ function loadFilteredPaymentFollowupLeads(page = 1) {
                             <td>${record.created_at_formatted ? formatDateOnly(record.created_at_formatted) : 'N/A'}</td>
                             <td>${record.updated_at_formatted ? formatDateOnly(record.updated_at_formatted) : 'N/A'}</td>
                             <td>
-                                <a href="/invoices/${record.id}" class="btn btn-sm btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background: #434AFA; border: none; text-decoration: none; color: white; margin-right: 0.25rem;">
+                                <a href="/invoices/${record.id}" class="btn-raise-invoice">
                                     <i class="bi bi-receipt"></i> Raise Invoice
                                 </a>
                             </td>
@@ -1211,7 +829,7 @@ function loadDateFilteredPaymentFollowupLeads(from_date = '', to_date = '', page
                             <td>${record.created_at_formatted ? formatDateOnly(record.created_at_formatted) : 'N/A'}</td>
                             <td>${record.updated_at_formatted ? formatDateOnly(record.updated_at_formatted) : 'N/A'}</td>
                             <td>
-                                <a href="/invoices/${record.id}" class="btn btn-sm btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background: #434AFA; border: none; text-decoration: none; color: white; margin-right: 0.25rem;">
+                                <a href="/invoices/${record.id}" class="btn-raise-invoice">
                                     <i class="bi bi-receipt"></i> Raise Invoice
                                 </a>
                             </td>

@@ -5,11 +5,34 @@
 
 @push('styles')
 <style>
-  .container-fluid {
-    padding: 0.5rem;
-    padding-right: 0.5rem;
-    margin-right: 0;
+  .btn-action {
+    border: none !important;
+    padding: 0.3rem 0.55rem;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
+  .btn-action-edit {
+    color: #1D74F9 !important;
+    background: #EEF4FF !important;
+  }
+  .btn-action-edit:hover { background: #DBEAFE !important; }
+  .btn-action-delete {
+    color: #DC2626 !important;
+    background: #FEF2F2 !important;
+  }
+  .btn-action-delete:hover { background: #FEE2E2 !important; }
+  .loading-state, .empty-state {
+    text-align: center;
+    padding: 1.5rem;
+    color: #6B7280;
+    font-size: 13px;
+  }
+</style>
+@endpush
   
   /* Table Search & Buttons */
   .table-search {
@@ -354,14 +377,17 @@
 
 @section('content')
 <div class="container-fluid px-2">
-  <div class="table-search mb-2">
-    <div class="table-search-field">
+  <div class="lms-toolbar-row">
+    <span class="fw-bold" style="font-size: 13px; color: #1D1E20; white-space: nowrap;">Social Handles</span>
+    <div class="table-search-field" style="flex: 1; min-width: 220px;">
       <i class="bi bi-search"></i>
       <input type="text" id="search" placeholder="Search social handles..." />
     </div>
-    <button class="table-search-btn" data-bs-toggle="modal" data-bs-target="#createSocialModal">
-      <i class="bi bi-plus me-1"></i>Create Handle
-    </button>
+    <div class="lms-toolbar-actions">
+      <button class="table-search-btn" data-bs-toggle="modal" data-bs-target="#createSocialModal">
+        <i class="bi bi-plus-lg me-1"></i> Create Handle
+      </button>
+    </div>
   </div>
 
   <div class="modern-card data-table-card">
@@ -386,13 +412,12 @@
       </div>
     </div>
   </div>
-  
-  <div class="table-range-meta" id="socialRangeInfo">
-    Showing 0-0 from 0 data
-  </div>
-  
-  <div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="paginationLinks"></ul>
+
+  <div class="lms-table-foot">
+    <div class="table-range-meta" id="socialRangeInfo">
+      Showing 0-0 from 0 data
+    </div>
+    <ul class="pagination mb-0" id="paginationLinks"></ul>
   </div>
 </div>
 
@@ -415,10 +440,10 @@
             <input type="text" class="form-control form-control-modern" id="social_name" required>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="submit" class="btn-modern btn-modern-danger w-100 justify-content-center" id="createSubmitBtn">
-            <i class="bi bi-check-circle"></i>
-            Submit
+        <div class="modal-footer gap-2">
+          <button type="button" class="lms-btn-outline" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="table-search-btn" id="createSubmitBtn">
+            <i class="bi bi-check-circle me-1"></i> Submit
           </button>
         </div>
       </form>
@@ -446,10 +471,10 @@
             <input type="text" class="form-control form-control-modern" id="edit_social_name" required>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="submit" class="btn-modern btn-modern-danger w-100 justify-content-center" id="editSubmitBtn">
-            <i class="bi bi-check-circle"></i>
-            Update
+        <div class="modal-footer gap-2">
+          <button type="button" class="lms-btn-outline" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="table-search-btn" id="editSubmitBtn">
+            <i class="bi bi-check-circle me-1"></i> Update
           </button>
         </div>
       </form>
@@ -471,11 +496,10 @@
       <div class="modal-body pt-4 pb-4">
         <p class="mb-0 text-center fs-6">Are you sure you want to delete this social handle?</p>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button type="button" class="btn-modern btn-modern-danger" id="confirmDeleteBtn" style="background: #dc3545; color: white;">
-          <i class="bi bi-trash"></i>
-          Delete
+      <div class="modal-footer gap-2">
+        <button type="button" class="lms-btn-outline" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn" style="border-radius: 10px; font-weight: 600;">
+          <i class="bi bi-trash me-1"></i> Delete
         </button>
       </div>
     </div>

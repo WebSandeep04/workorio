@@ -3,19 +3,22 @@
    ========================================================================== */
 
 .dashboard-wrapper {
-    --d-ink: #09090B;
-    --d-ink-2: #3F3F46;
-    --d-muted: #71717A;
-    --d-faint: #A1A1AA;
+    --d-ink: #1D1E20;
+    --d-ink-2: #2B2D35;
+    --d-muted: #454856;
+    --d-faint: #6D7081;
     --d-border: #E4E7EC;
     --d-hairline: #F1F5F9;
     --d-surface-soft: #FAFAFA;
     --d-brand: #434AFA;
     --d-brand-hover: #3138D8;
 
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 14px;
+    font-weight: 500;
     color: var(--d-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 /* ────────────── Top Dashboard Bar ────────────── */
@@ -84,9 +87,9 @@
     padding: 6px 16px;
     border-radius: 7px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    color: #525563;
+    color: #1D1E20;
     border: none;
     background: transparent;
     transition: all 0.2s ease;
@@ -115,8 +118,9 @@
     border-radius: 10px;
     background: #F8FAFD;
     border: 1px solid #DCE3F2;
-    font-size: 12px;
-    color: #52525B;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #2B2D35;
     line-height: 1.3;
     white-space: nowrap;
 }
@@ -5398,7 +5402,8 @@ body,
 
 .dash-sec-sub {
     font-size: 13px;
-    color: #6D7081;
+    font-weight: 500;
+    color: #454856;
 }
 
 /* ── Calm Hostinger-Grade KPI Metric Cards (Clean Pure White, Soft Tinted Icons & Pills) ── */
@@ -5426,8 +5431,8 @@ body,
 
 .sc-label {
     font-size: 13px;
-    font-weight: 500;
-    color: #6D7081;
+    font-weight: 600;
+    color: #2B2D35;
 }
 
 .sc-icon {
@@ -5492,7 +5497,7 @@ body,
 
 .sc-pill {
     background: #F4F5FA;
-    color: #525563;
+    color: #2B2D35;
     border: 1px solid #E8EAF2;
     font-size: 11.5px;
     font-weight: 600;
@@ -5583,7 +5588,7 @@ body,
 
 .ctitle {
     font-size: 15.5px;
-    font-weight: 600;
+    font-weight: 700;
     color: #1D1E20;
     letter-spacing: -0.015em;
 }
@@ -5622,7 +5627,7 @@ body,
 .subtab {
     font-size: 12.5px;
     font-weight: 600;
-    color: #6D7081;
+    color: #2B2D35;
     border-radius: 7px;
     padding: 6px 12px;
 }
@@ -5641,7 +5646,8 @@ body,
 /* ── Attendance, Tele-Calling & Lists Crisp Hierarchy ── */
 .tc-head-sub {
     font-size: 12.5px;
-    color: #6D7081;
+    font-weight: 500;
+    color: #454856;
 }
 
 .tc-metric-chip {
@@ -5661,14 +5667,14 @@ body,
 }
 
 .tc-chip-lbl {
-    color: #6D7081;
-    font-weight: 500;
+    color: #363840;
+    font-weight: 600;
 }
 
 .att-bd-left {
-    color: #363840;
+    color: #1D1E20;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .att-bd-val {
@@ -5698,7 +5704,7 @@ body,
 .ap-row-label {
     color: #1D1E20;
     font-size: 13.5px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .ap-count-pill {
@@ -5706,7 +5712,8 @@ body,
 }
 
 .dash-empty {
-    color: #6D7081;
+    color: #454856;
+    font-weight: 500;
     font-size: 13px;
 }
 
@@ -5722,5 +5729,6 @@ body,
 .task-row-meta,
 .tk-meta,
 .dash-event-sub {
-    color: #6D7081 !important;
+    color: #454856 !important;
+    font-weight: 500 !important;
 }

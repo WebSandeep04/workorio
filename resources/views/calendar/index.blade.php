@@ -4,14 +4,14 @@
 @section('page_title', 'Calendar')
 
 @section('content')
-<div class="container mt-2">
-    <div class="card shadow-sm">
-        <div class="card-header d-flex align-items-center position-relative" style="background: #434AFA; color: white; min-height: 50px;">
-            <h6 class="mb-0 position-absolute start-0 ms-3 d-none d-md-block"><i class="bi bi-calendar3 me-2"></i>Calendar</h6>
+<div class="container-fluid px-2">
+    <div class="card shadow-sm" style="border-radius: 16px; border: 1px solid #EAECEF; overflow: hidden;">
+        <div class="card-header d-flex align-items-center position-relative" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); color: white; min-height: 54px; border: none;">
+            <h6 class="mb-0 position-absolute start-0 ms-3 d-none d-md-block fw-semibold"><i class="bi bi-calendar3 me-2"></i>Calendar</h6>
             <div class="d-flex gap-2 align-items-center mx-auto">
-                <button id="prevMonth" class="btn btn-sm btn-light">◀</button>
-                <span id="monthLabel" class="fw-semibold small bg-white text-dark px-2 py-1 rounded"></span>
-                <button id="nextMonth" class="btn btn-sm btn-light">▶</button>
+                <button id="prevMonth" class="btn btn-sm btn-light" style="border-radius: 8px;">◀</button>
+                <span id="monthLabel" class="fw-semibold small bg-white text-dark px-3 py-1" style="border-radius: 8px;"></span>
+                <button id="nextMonth" class="btn btn-sm btn-light" style="border-radius: 8px;">▶</button>
             </div>
         </div>
         <div class="card-body">
@@ -126,12 +126,30 @@
                             }
                         });
 
+                        const clientPalettes = [
+                            { bg: '#EEF4FF', text: '#1D74F9', border: '#1D74F9' },
+                            { bg: '#F5F3FF', text: '#7C3AED', border: '#7C3AED' },
+                            { bg: '#ECFDF5', text: '#059669', border: '#059669' },
+                            { bg: '#FFFBEB', text: '#D97706', border: '#D97706' },
+                            { bg: '#FEF2F2', text: '#DC2626', border: '#DC2626' },
+                            { bg: '#ECFEFF', text: '#0891B2', border: '#0891B2' },
+                            { bg: '#FDF2F8', text: '#DB2777', border: '#DB2777' },
+                            { bg: '#F0FDF4', text: '#15803D', border: '#15803D' }
+                        ];
+                        const getClientColor = (name) => {
+                            let h = 0;
+                            const s = String(name || '');
+                            for (let i = 0; i < s.length; i++) h = ((h << 5) - h) + s.charCodeAt(i);
+                            return clientPalettes[Math.abs(h) % clientPalettes.length];
+                        };
+
                         const list = clientList.slice(0,3).map((c) => {
                             const eventsStr = c.events.length > 0 ? c.events.join(', ') : '';
                             const fullTitle = eventsStr ? `${c.name} - ${eventsStr}` : c.name;
                             const safe = escapeHtml(fullTitle);
-                            return `<div class="d-flex align-items-center" style="font-size:10px; margin-top:2px; text-align:left; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;">
-                                        <span title="${safe}">${safe.length>30? safe.slice(0,30)+'…': safe}</span>
+                            const pal = getClientColor(c.name);
+                            return `<div class="d-flex align-items-center" style="font-size:10.5px; font-weight:600; margin-top:3px; padding:2px 6px; border-radius:6px; background:${pal.bg}; color:${pal.text}; border-left:3px solid ${pal.border}; text-align:left; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;">
+                                        <span title="${safe}" style="overflow:hidden; text-overflow:ellipsis;">${safe.length>26? safe.slice(0,26)+'…': safe}</span>
                                     </div>`;
                         }).join('');
                         const remaining = clientList.slice(3).map(c => {
@@ -220,27 +238,40 @@
                     const list = (clientHandles[c.id] || []).map(function(h){
                         const id = `dh_${c.id}_${h.id}`;
                         const isChecked = checkedIds.indexOf(h.id) !== -1;
-                        return `<div class=\"form-check form-check-inline me-2 mb-1\">\
+                        return `<label class=\"dh-handle-pill\" for=\"${id}\">\
                                   <input class=\"form-check-input date-handle-checkbox\" type=\"checkbox\" id=\"${id}\" data-client-id=\"${c.id}\" data-handle-id=\"${h.id}\" ${isChecked ? 'checked' : ''}>\
-                                  <label class=\"form-check-label\" for=\"${id}\">${escapeHtml(h.name)}</label>\
-                                </div>`;
+                                  <span>${escapeHtml(h.name)}</span>\
+                                </label>`;
                     }).join('');
-                    blocks += `<div class=\"mb-3 client-status-block\" data-client-id=\"${c.id}\">\
-                        <div class=\"d-flex justify-content-between align-items-center mb-2\">\
-                            <div class=\"fw-semibold\">${escapeHtml(c.name)}</div>\
-                            <select class=\"form-select form-select-sm date-client-status\" style=\"min-width: 180px;\" data-client-id=\"${c.id}\">\
-                                ${statusOptions}\
-                            </select>\
+                    const pal = (function(name){
+                        const pals = [
+                            { bg: '#F4F8FF', border: '#1D74F9' },
+                            { bg: '#F9F5FF', border: '#7C3AED' },
+                            { bg: '#F2FBF7', border: '#059669' },
+                            { bg: '#FFFBF2', border: '#D97706' },
+                            { bg: '#FFF5F5', border: '#DC2626' },
+                            { bg: '#F2FCFE', border: '#0891B2' }
+                        ];
+                        let h = 0, s = String(name || '');
+                        for (let i = 0; i < s.length; i++) h = ((h << 5) - h) + s.charCodeAt(i);
+                        return pals[Math.abs(h) % pals.length];
+                    })(c.name);
+                    blocks += `<div class=\"dh-client-card client-status-block\" data-client-id=\"${c.id}\" style=\"background: ${pal.bg}; border-left: 3px solid ${pal.border};\">\
+                        <div class=\"d-flex justify-content-between align-items-center gap-2 mb-1\">\
+                            <div class=\"fw-bold\" style=\"font-size: 13px; color: #1D1E20; white-space: nowrap;\">${escapeHtml(c.name)}</div>\
+                            <div style=\"width: 190px; flex-shrink: 0;\">\
+                                <select class=\"form-select form-select-sm date-client-status\" data-client-id=\"${c.id}\">\
+                                    ${statusOptions}\
+                                </select>\
+                            </div>\
                         </div>\
                         <div class=\"checklist-container-${c.id}\" style=\"display: none;\"></div>\
                         <div class=\"missed-reason-container-${c.id}\" style=\"display: none;\"></div>\
-                        <div class=\"mt-2\">${list || '<span class="text-muted">No social handles</span>'}</div>\
-                        <div class=\"mt-2\">\
-                            <label class=\"form-label small fw-semibold\">Description:</label>\
-                            <textarea class=\"form-control form-control-sm date-client-description\" rows=\"2\" data-client-id=\"${c.id}\" placeholder=\"Enter description...\">${escapeHtml(currentDescription || '')}</textarea>\
+                        <div class=\"d-flex flex-wrap gap-1 mt-1\">${list || '<span class="text-muted small">No social handles</span>'}</div>\
+                        <div class=\"mt-1\">\
+                            <textarea class=\"form-control form-control-sm date-client-description\" rows=\"1\" style=\"padding: 4px 10px; font-size: 12px; min-height: 28px;\" data-client-id=\"${c.id}\" placeholder=\"Add description / note...\">${escapeHtml(currentDescription || '')}</textarea>\
                         </div>\
                     </div>`;
-                    if (idx !== clients.length-1) blocks += '<hr class="my-2">';
                 });
             }
             $('#dayModalBody').html(blocks);
@@ -589,20 +620,57 @@
 @endpush
 
 <!-- Day Handles Modal -->
+<style>
+  .dh-client-card {
+    background: #F8FAFD;
+    border: 1px solid #EAECEF;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 7px;
+  }
+  .dh-handle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid #D5DCE8;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #1D1E20;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .dh-handle-pill:hover {
+    border-color: #1D74F9;
+  }
+  .dh-handle-pill:has(.date-handle-checkbox:checked) {
+    background: #EEF4FF;
+    border-color: #1D74F9;
+    color: #1D74F9;
+    font-weight: 600;
+  }
+  .dh-handle-pill .date-handle-checkbox {
+    margin: 0;
+    cursor: pointer;
+  }
+</style>
 <div class="modal fade" id="dayHandlesModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" style="max-width: 820px;">
     <div class="modal-content">
-      <div class="modal-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #0d6efd, #1e90ff); color: white;">
+      <div class="modal-header d-flex justify-content-between align-items-center">
         <div class="d-flex align-items-center gap-2">
-            <div class="fw-semibold">Social Handles</div>
-            <span class="small" id="dayModalDate"></span>
+            <div class="modal-title fw-semibold"><i class="bi bi-share me-2"></i>Social Handles</div>
+            <span class="badge rounded-pill" style="background: rgba(255,255,255,0.2); font-size: 12px;" id="dayModalDate"></span>
         </div>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body" id="dayModalBody"></div>
+      <div class="modal-body p-3" id="dayModalBody"></div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="lms-btn-outline" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
   </div>
-  </div>
+</div>

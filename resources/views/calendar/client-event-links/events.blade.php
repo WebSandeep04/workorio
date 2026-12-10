@@ -4,42 +4,46 @@
 @section('page_title', 'Client-Event Links')
 
 @section('content')
-<div class="container mt-2">
-    <div class="card shadow-sm">
-        <div class="card-header" style="background: #434AFA; color: white;">
+<div class="container-fluid px-2">
+    <div class="card shadow-sm" style="border-radius: 16px; border: 1px solid #EAECEF; overflow: hidden;">
+        <div class="card-header" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); color: white; border: none; padding: 14px 18px;">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
-                <h6 class="mb-0 d-flex align-items-center gap-2"><i class="bi bi-link-45deg"></i> Link Events for <span id="clientName" class="fw-semibold"></span></h6>
+                <h6 class="mb-0 d-flex align-items-center gap-2 fw-semibold"><i class="bi bi-link-45deg"></i> Link Events for <span id="clientName" class="fw-bold"></span></h6>
             </div>
         </div>
-        <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="card-body p-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                 <div class="d-flex align-items-center gap-2">
-                    <input type="month" id="monthFilter" class="form-control form-control-sm" value="{{ date('Y-m') }}">
-                    <button class="btn btn-sm btn-primary" id="saveLinks"><i class="bi bi-save"></i> Save Links</button>
-                    <a class="btn btn-sm btn-outline-secondary" href="{{ route('calendar-client-event.links') }}"><i class="bi bi-arrow-left"></i> Back</a>
+                    <input type="month" id="monthFilter" class="form-control form-control-sm" style="width: 170px; border-radius: 10px; border-color: #DADCE5;" value="{{ date('Y-m') }}">
+                    <button class="table-search-btn" id="saveLinks"><i class="bi bi-save me-1"></i> Save Links</button>
+                    <a class="lms-btn-outline text-decoration-none" href="{{ route('calendar-client-event.links') }}"><i class="bi bi-arrow-left"></i> Back</a>
                 </div>
-                <span class="badge bg-primary" id="selectedCount">0 selected</span>
+                <span class="badge rounded-pill" style="background: #EEF4FF; color: #1D74F9; border: 1px solid #BFDBFE; padding: 6px 12px; font-size: 12px;" id="selectedCount">0 selected</span>
             </div>
-            <div class="table-responsive">
-                <table class="table table-sm table-hover table-bordered align-middle mb-0">
-                    <thead class="table-secondary" style="position: sticky; top: 0; z-index: 1;">
-                        <tr>
-                            <th style="width: 60px;"><input type="checkbox" id="checkAll"></th>
-                            <th style="width: 140px;">Date</th>
-                            <th>Event</th>
-                        </tr>
-                    </thead>
-                    <tbody id="eventsTbody"><tr><td colspan="3">Loading...</td></tr></tbody>
-                </table>
+            <div class="modern-card data-table-card">
+                <div class="modern-card-body">
+                    <div class="table-responsive">
+                        <table class="table custom-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 60px;"><input type="checkbox" id="checkAll"></th>
+                                    <th style="width: 140px;">Date</th>
+                                    <th>Event</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eventsTbody"><tr><td colspan="3" class="text-center py-4 text-muted">Loading...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-            <div class="row g-3 mt-3">
+            <div class="row g-3 mt-2">
                 <div class="col-12">
-                    <div class="card border-0" style="background:#f8fafc;">
+                    <div class="card" style="background:#F8FAFD; border: 1px solid #EAECEF; border-radius: 14px;">
                         <div class="card-body">
-                            <h6 class="mb-2"><i class="bi bi-collection me-2"></i>Common Events</h6>
+                            <h6 class="mb-2 fw-bold" style="color: #1D1E20;"><i class="bi bi-collection me-2 text-primary"></i>Common Events</h6>
                             <div id="commonEventsContainer" class="row g-2"></div>
-                            <div class="mt-2 d-flex gap-2">
-                                <button class="btn btn-sm btn-outline-primary" id="saveCommon"><i class="bi bi-save"></i> Save Common Events</button>
+                            <div class="mt-3 d-flex align-items-center gap-2">
+                                <button class="lms-btn-outline" id="saveCommon"><i class="bi bi-save"></i> Save Common Events</button>
                                 <small class="text-muted">Tip: check an item to add one or more dates.</small>
                             </div>
                         </div>

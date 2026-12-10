@@ -4,26 +4,26 @@
 @section('page_title', $title)
 
 @section('content')
-<div class="container-fluid calling-status-page px-2">
-    <div class="dashboard-header mb-3">
-        <h4 class="fw-bold" style="font-family: Montserrat; color: #101828;">{{ $title }}</h4>
-        <p class="text-muted small">Viewing records for your calling activities</p>
-    </div>
-
-    <!-- Stats Card -->
-    <div class="summary-cards mb-3">
-        <div class="summary-card card-1" style="max-width: 250px;">
-            <div class="summary-card-icon" style="background: linear-gradient(135deg, #434AFA, #667eea);">
-                <i class="bi bi-person-lines-fill text-white"></i>
+<div class="container-fluid px-2">
+    <div class="summary-cards">
+        <div class="sc" style="max-width: 260px;">
+            <div class="sc-top">
+                <span class="sc-label">Total Records</span>
+                <span class="sc-icon c-blue"><i class="bi bi-person-lines-fill"></i></span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Total Records</div>
-                <div class="summary-card-value" id="totalCountCard">0</div>
+            <div class="sc-val" id="totalCountCard">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-blue">{{ $title }}</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
     </div>
 
-    <!-- Table Section -->
+    <div class="lms-toolbar-row">
+        <span class="fw-bold" style="font-size: 13px; color: #1D1E20; white-space: nowrap;">{{ $title }}</span>
+        <span class="text-muted" style="font-size: 12.5px;">Viewing records for your calling activities</span>
+    </div>
+
     <div class="modern-card data-table-card">
         <div class="modern-card-body">
             <div class="table-responsive">
@@ -58,8 +58,7 @@
         </div>
     </div>
 
-    <!-- Pagination -->
-    <div class="d-flex justify-content-between align-items-center mt-3">
+    <div class="lms-table-foot">
         <div class="table-range-meta" id="pageSummary">
             Showing 0 to 0 of 0 entries
         </div>
@@ -70,54 +69,16 @@
 
 @push('styles')
 <style>
-    .calling-status-page { background: #f8f9fc; }
-    .data-table-card { border-radius: 12px; border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.05); overflow: hidden; }
-    .custom-table thead th { 
-        background: #fff; 
-        color: #64748b; 
-        font-weight: 700; 
-        /* text-transform: uppercase; removed */ 
-        font-size: 11px; 
-        padding: 15px 20px;
-        border-bottom: 1px solid #f1f5f9;
-        font-family: Montserrat;
-    }
-    .custom-table tbody td { 
-        padding: 15px 20px; 
-        font-size: 13px; 
-        color: #1e293b;
-        border-bottom: 1px solid #f8fafc;
-        font-family: Montserrat;
-        vertical-align: middle;
-    }
     .status-badge {
         padding: 4px 10px;
-        border-radius: 6px;
+        border-radius: 999px;
         font-weight: 600;
         font-size: 11px;
-        background: #e0e7ff;
-        color: #434AFA;
+        background: #EEF4FF;
+        color: #1D74F9;
+        border: 1px solid #BFDBFE;
+        display: inline-block;
     }
-    .summary-card {
-        background: #fff;
-        border-radius: 12px;
-        padding: 16px;
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-    }
-    .summary-card-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 20px;
-    }
-    .summary-card-label { font-size: 11px; color: #64748b; font-weight: 600; /* text-transform: uppercase; removed */ }
-    .summary-card-value { font-size: 24px; font-weight: 700; color: #1e293b; }
 </style>
 @endpush
 

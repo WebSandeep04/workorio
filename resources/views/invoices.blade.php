@@ -5,385 +5,155 @@
 
 @push('styles')
 <style>
-  .container-fluid {
-    padding: 0.5rem;
-    padding-right: 0.5rem;
-    margin-right: 0;
-  }
-
-  .filterBox {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    background: #434AFA;
-    padding: 0.75rem;
-    color: white;
-    border-radius: 5px;
-    flex-wrap: wrap;
-    box-shadow: 0 2px 10px rgba(67, 74, 250, 0.3);
-    margin-bottom: 0.5rem;
-    border: 1px solid #434AFA;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .filterBox .form-label-modern {
-    color: white;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 10px;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .filterBox .form-control-modern {
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    border-radius: 6px;
-    padding: 0.35rem 0.5rem;
-    background: rgba(255, 255, 255, 0.98);
-    color: #000;
-    transition: all 0.3s ease;
-    font-size: 10px;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .filterBox .form-control-modern option {
-    color: #000;
-    background: #fff;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .filterBox .form-control-modern:focus {
-    outline: none;
-    border-color: #fff;
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
-    transform: translateY(-1px);
-    color: #000;
-  }
-
-  .table-range-meta {
-    font-size: 0.75rem;
-    color: #6b7280;
-    margin: 0.35rem 0 0.75rem;
-  }
-
-  .table-search {
-    width: 100%;
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .table-search-field {
-    flex: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-
-  .table-search-btn {
-    padding: 0.35rem 1rem;
-    background: #434AFA;
-    color: white;
-    border: none;
-    border-radius: 2px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .table-search-btn:hover {
-    background: #3538d4;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(67, 74, 250, 0.4);
-    color: white;
-    text-decoration: none;
-  }
-
-  .table-search-field i {
-    color: #9ca3af;
-    font-size: 0.85rem;
-  }
-
-  .table-search-field input {
-    border: none;
-    background: transparent;
-    font-size: 0.85rem;
-    width: 100%;
-    outline: none;
-    color: #111827;
-  }
-
-  .data-table-card {
-    border-radius: 5px;
-    border: 1px solid #f2f4f7;
-    background: #fff;
-    box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
-    overflow: hidden;
-  }
-
-  .data-table-card .modern-card-body {
-    padding: 0;
-  }
-
-  .data-table-card .table-responsive {
-    border-radius: 5px;
-    border: none;
-    box-shadow: none;
-    padding: 0.5rem 0.75rem 1rem;
-    overflow-x: auto;
-    background: transparent;
-  }
-
-  .data-table-card .table-responsive::-webkit-scrollbar {
-    height: 8px;
-  }
-
-  .data-table-card .table-responsive::-webkit-scrollbar-track {
-    background: #e4e7ec;
-    border-radius: 999px;
-  }
-
-  .data-table-card .table-responsive::-webkit-scrollbar-thumb {
-    background: #434AFA;
-    border-radius: 999px;
-  }
-
-  .data-table-card .custom-table {
-    border-collapse: separate;
-    border-spacing: 0;
-    width: 100%;
-    font-size: 0.85rem;
-    background: transparent;
-    table-layout: auto;
-    min-width: 100%;
-  }
-
-  .data-table-card .custom-table thead th {
-    background: #fff;
-    color: #000;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-    border-bottom: 1px solid #f1f3f5;
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    white-space: nowrap;
-    font-family: Montserrat;
-  }
-
-  .data-table-card .custom-table tbody td {
-    font-size: 0.85rem;
-    padding: 0.65rem 0.75rem;
-    color: #000;
-    border-bottom: 1px solid #f4f4f6;
-    text-align: left;
-    background: transparent;
-    white-space: nowrap;
-    font-family: Montserrat;
-  }
-
-  .data-table-card .custom-table tbody tr {
-    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  }
-
-  .data-table-card .custom-table tbody tr:hover {
-    background: #f8f9ff;
-    box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08);
-    transform: translateY(-1px);
-  }
-
-  .custom-table th {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    font-weight: 600;
-    font-size: 10px;
-    padding: 0.25rem 0.35rem;
-    text-align: center;
-    border: none;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-  }
-
-  .custom-table td {
-    font-size: 10px;
-    padding: 0.25rem 0.35rem;
-    vertical-align: middle;
-    text-align: center;
-    border-bottom: 1px solid #e9ecef;
-    transition: all 0.3s ease;
-  }
-
-  .custom-table tbody tr {
-    transition: all 0.3s ease;
-  }
-
-  .custom-table tbody tr:hover {
-    background: rgba(102, 126, 234, 0.08);
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
-  }
-
-  .custom-table tbody tr:nth-child(even) {
-    background-color: #f8f9fa;
-  }
-
   .status-badge {
-    display: inline-block;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
     font-weight: 600;
+    border: 1px solid transparent;
+    white-space: nowrap;
   }
 
   .status-badge.pending {
-    background: #fef3c7;
-    color: #92400e;
+    background: #FFFBEB;
+    color: #D97706;
+    border-color: #FDE68A;
   }
 
   .status-badge.paid {
-    background: #d1fae5;
-    color: #065f46;
+    background: #ECFDF5;
+    color: #059669;
+    border-color: #A7F3D0;
   }
 
   .status-badge.overdue {
-    background: #fee2e2;
-    color: #991b1b;
+    background: #FEF2F2;
+    color: #DC2626;
+    border-color: #FECACA;
   }
 
   .status-badge.cancelled {
-    background: #f3f4f6;
-    color: #374151;
+    background: #F1F2F6;
+    color: #454856;
+    border-color: #E2E5EE;
   }
 
-  .pagination .page-link {
-    color: #434afa;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
-    padding: 0.25rem 0.5rem;
-    margin: 0 2px;
-    font-size: 10px;
-    transition: all 0.3s ease;
-    font-weight: 500;
+  .status-badge.partially_paid {
+    background: #EEF4FF;
+    color: #1D74F9;
+    border-color: #D5E3FF;
   }
 
-  .pagination .page-item.active .page-link {
-    background: #434afa;
-    border-color: #434afa;
-    color: white;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
+  .btn-inv-edit,
+  .btn-inv-pay {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+    cursor: pointer;
   }
 
-  .pagination .page-link:hover {
-    background: rgba(67, 74, 250, 0.15);
-    border-color: #434afa;
-    transform: translateY(-1px);
+  .btn-inv-edit {
+    background: #EEF4FF;
+    border: 1px solid #D5E3FF;
+    color: #1D74F9;
   }
 
-  .loading-state {
-    text-align: center;
-    padding: 1rem;
-    color: #667eea;
-    font-size: 10px;
+  .btn-inv-edit:hover {
+    background: #1D74F9;
+    border-color: #1D74F9;
+    color: #FFFFFF;
   }
 
-  .loading-state i {
-    font-size: 1rem;
-    animation: spin 1s linear infinite;
+  .btn-inv-pay {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #059669;
   }
 
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+  .btn-inv-pay:hover {
+    background: #059669;
+    border-color: #059669;
+    color: #FFFFFF;
   }
 
-  .empty-state {
-    text-align: center;
-    padding: 1rem;
-    color: #6c757d;
-    font-size: 10px;
+  #addInvoiceModal .modal-header,
+  #payLumpsumModal .modal-header {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF;
+    border-bottom: none;
+    padding: 0.75rem 1.25rem;
   }
-
-  .empty-state i {
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
-    opacity: 0.5;
-  }
-
-  #invoice_products_dropdown {
-    background: #fff;
-  }
-
-  #invoice_products_dropdown option {
-    padding: 0.5rem;
-  }
-
 </style>
 @endpush
 
 @section('content')
 <div class="container-fluid px-2">
-  <!-- Filters -->
-  <div class="filterBox mb-2">
-    <div class="mb-2">
-        <label for="invoice_status" class="form-label-modern">
-            <i class="bi bi-tag"></i> Status
-        </label>
-        <select class="form-control form-control-modern" id="invoice_status" name="status">
-            <option value="">All</option>
-            <option value="pending">Pending</option>
-            <option value="paid">Paid</option>
-            <option value="overdue">Overdue</option>
-            <option value="cancelled">Cancelled</option>
-        </select>
+  <!-- Inline Toolbar: Title + Search + Filter Toggle + Add Invoice + Pay Lumpsum -->
+  <div class="lms-toolbar-row">
+    <div class="d-flex align-items-center gap-2" style="white-space: nowrap;">
+      <a href="{{ route('payment-followup') }}" class="lms-btn-outline text-decoration-none" style="height: 34px; padding: 0 10px; border-radius: 10px; font-size: 12.5px;" title="Back to Payment Followup">
+        <i class="bi bi-arrow-left"></i>
+      </a>
+      <span class="fw-bold" style="font-size: 14px; color: #1D1E20;">Lead Invoices</span>
     </div>
-
-    <div class="mb-2">
-        <label for="from_date" class="form-label-modern">
-            <i class="bi bi-calendar-event"></i> From Date
-        </label>
-        <input type="date" class="form-control form-control-modern" id="from_date" name="from_date">
-    </div>
-
-    <div class="mb-2">
-        <label for="to_date" class="form-label-modern">
-            <i class="bi bi-calendar-check"></i> To Date
-        </label>
-        <input type="date" class="form-control form-control-modern" id="to_date" name="to_date">
-    </div>
-  </div>
-
-  <div class="table-search mb-2">
-    <div class="table-search-field">
+    <div class="table-search-field" style="min-width: 220px;">
       <i class="bi bi-search"></i>
       <input type="text" id="search" placeholder="Search invoice number, amount..." />
     </div>
-    <button type="button" class="btn btn-primary" id="addInvoiceBtn" style="margin-right: 0.5rem; background: #434AFA; border: none; white-space: nowrap;">
-      <i class="bi bi-plus me-1"></i>Add Invoice
-    </button>
-    <button type="button" class="table-search-btn" id="payLumpsumBtn" style="background: #434AFA; border: none; color: white;">
-      <i class="bi bi-cash-coin me-1"></i>Pay Lumpsum
-    </button>
+    <div class="lms-toolbar-actions">
+      <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#invoicesFilterCollapse">
+        <i class="bi bi-sliders"></i>
+        <span>Filters</span>
+        <span class="lms-filter-badge d-none">0</span>
+      </button>
+      <button type="button" class="lms-btn-outline" id="addInvoiceBtn">
+        <i class="bi bi-plus-lg"></i> Add Invoice
+      </button>
+      <button type="button" class="table-search-btn" id="payLumpsumBtn">
+        <i class="bi bi-cash-coin me-1"></i> Pay Lumpsum
+      </button>
+    </div>
+  </div>
+
+  <!-- Collapsible Filter Drawer -->
+  <div class="lms-filter-collapse" id="invoicesFilterCollapse">
+    <div class="filterBox">
+      <div class="filter-group">
+        <label for="invoice_status" class="form-label-modern">
+          <i class="bi bi-tag"></i> Status
+        </label>
+        <select class="form-control form-control-modern" id="invoice_status" name="status">
+          <option value="">All</option>
+          <option value="pending">Pending</option>
+          <option value="paid">Paid</option>
+          <option value="overdue">Overdue</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="from_date" class="form-label-modern">
+          <i class="bi bi-calendar-event"></i> From Date
+        </label>
+        <input type="date" class="form-control form-control-modern" id="from_date" name="from_date">
+      </div>
+
+      <div class="filter-group">
+        <label for="to_date" class="form-label-modern">
+          <i class="bi bi-calendar-check"></i> To Date
+        </label>
+        <input type="date" class="form-control form-control-modern" id="to_date" name="to_date">
+      </div>
+    </div>
   </div>
 
   <div class="modern-card data-table-card">
@@ -415,117 +185,110 @@
         </table>
       </div>
     </div>
+
+    <div class="lms-table-foot">
+      <div class="table-range-meta" id="invoicesRangeInfo">
+        Showing 0-0 from 0 data
+      </div>
+      <div class="d-flex align-items-center flex-wrap gap-2">
+        <ul class="pagination mb-0" id="paginationLinks"></ul>
+        <ul class="pagination mb-0" id="paginationfilterLinks"></ul>
+        <ul class="pagination mb-0" id="paginationsearchLinks"></ul>
+        <ul class="pagination mb-0" id="paginationdateLinks"></ul>
+      </div>
+    </div>
   </div>
-
-  <div class="table-range-meta" id="invoicesRangeInfo">
-    Showing 0-0 from 0 data
-  </div>
 </div>
 
-<div class="mt-2 d-flex justify-content-center">
-  <ul class="pagination" id="paginationLinks"></ul>
-</div>
-<div class="mt-2 d-flex justify-content-center">
-  <ul class="pagination" id="paginationfilterLinks"></ul>
-</div>
-<div class="mt-2 d-flex justify-content-center">
-  <ul class="pagination" id="paginationsearchLinks"></ul>
-</div>
-<div class="mt-2 d-flex justify-content-center">
-  <ul class="pagination" id="paginationdateLinks"></ul>
-</div>
-
-<!-- Add Invoice Modal -->
+<!-- Add / Edit Invoice Modal (Compact 3-Column Layout) -->
 <div class="modal fade modal-modern" id="addInvoiceModal" tabindex="-1" aria-labelledby="addInvoiceModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content" style="border-radius: 0px;">
-      <div class="modal-header" style="background: #434AFA; color: white; border-radius: 0px;">
-        <h5 class="modal-title" id="addInvoiceModalLabel">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold d-flex align-items-center gap-2" id="addInvoiceModalLabel" style="font-size: 15px;">
           <i class="bi bi-receipt"></i> Add Invoice
         </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form id="addInvoiceForm">
-        <div class="modal-body" style="padding: 1.5rem;">
+        <div class="modal-body p-3">
           <input type="hidden" id="invoice_id" name="invoice_id">
           <input type="hidden" id="invoice_sales_record_id" name="sales_record_id">
           <input type="hidden" id="invoice_customer_id" name="customer_id">
-          
-          <!-- Lead Details Section -->
-          <div class="mb-4">
-            <h6 class="mb-3" style="color: #434AFA; font-weight: 600; border-bottom: 2px solid #434AFA; padding-bottom: 0.5rem;">Lead Details</h6>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="form-label-modern">Prospect Name</label>
-                <input type="text" class="form-control form-control-modern" id="invoice_prospect_name" readonly>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label-modern">Lead Name</label>
-                <input type="text" class="form-control form-control-modern" id="invoice_lead_name" readonly>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label-modern">Contact Person</label>
-                <input type="text" class="form-control form-control-modern" id="invoice_contact_person" readonly>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label-modern">Contact Number</label>
-                <input type="text" class="form-control form-control-modern" id="invoice_contact_number" readonly>
-              </div>
-              <div class="col-md-12">
-                <label class="form-label-modern">Address</label>
-                <textarea class="form-control form-control-modern" id="invoice_address" rows="2" readonly></textarea>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label-modern">State</label>
-                <input type="text" class="form-control form-control-modern" id="invoice_state" readonly>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label-modern">City</label>
-                <input type="text" class="form-control form-control-modern" id="invoice_city" readonly>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label-modern">Email</label>
-                <input type="email" class="form-control form-control-modern" id="invoice_email" readonly>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label-modern">Business Type</label>
-                <input type="text" class="form-control form-control-modern" id="invoice_business_type" readonly>
-              </div>
-              <div class="col-md-12">
-                <label class="form-label-modern">Products (All Close Won Leads)</label>
-                <select class="form-control form-control-modern" id="invoice_products_dropdown" name="product_id">
-                  <option value="">Loading products...</option>
-                </select>
-              </div>
-            </div>
-          </div>
 
-          <!-- Invoice Details Section -->
-          <div class="mb-3">
-            <h6 class="mb-3" style="color: #434AFA; font-weight: 600; border-bottom: 2px solid #434AFA; padding-bottom: 0.5rem;">Invoice Details</h6>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label for="invoice_number" class="form-label-modern">Invoice Number <span class="text-danger">*</span></label>
-                <input type="text" class="form-control form-control-modern" id="invoice_number" name="invoice_number" required placeholder="Enter Invoice Number">
-              </div>
-              <div class="col-md-6">
-                <label for="invoice_amount" class="form-label-modern">Amount <span class="text-danger">*</span></label>
-                <input type="number" class="form-control form-control-modern" id="invoice_amount" name="amount" step="0.01" min="0" required>
-              </div>
-              <div class="col-md-6">
-                <label for="invoice_due_date" class="form-label-modern">Due Date <span class="text-danger">*</span></label>
-                <input type="date" class="form-control form-control-modern" id="invoice_due_date" name="due_date" required>
-              </div>
-              <div class="col-md-12">
-                <label for="invoice_notes" class="form-label-modern">Notes</label>
-                <textarea class="form-control form-control-modern" id="invoice_notes" name="notes" rows="3"></textarea>
-              </div>
+          <div class="row g-2">
+            <!-- Row 1 -->
+            <div class="col-md-4">
+              <label class="form-label-modern">Prospect Name</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_prospect_name" placeholder="Prospect Name" readonly>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern">Lead Name</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_lead_name" placeholder="Lead Name" readonly>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern">Contact Person</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_contact_person" placeholder="Contact Person" readonly>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="col-md-4">
+              <label class="form-label-modern">Contact Number</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_contact_number" placeholder="Contact Number" readonly>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern">Email</label>
+              <input type="email" class="form-control form-control-modern" id="invoice_email" placeholder="Email Address" readonly>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern">Business Type</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_business_type" placeholder="Business Type" readonly>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="col-md-4">
+              <label class="form-label-modern">State</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_state" placeholder="State" readonly>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern">City</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_city" placeholder="City" readonly>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern">Address</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_address" placeholder="Address" readonly>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="col-md-4">
+              <label class="form-label-modern">Product (Close Won Leads)</label>
+              <select class="form-control form-control-modern" id="invoice_products_dropdown" name="product_id">
+                <option value="">Loading products...</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="invoice_number" class="form-label-modern">Invoice Number <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-modern" id="invoice_number" name="invoice_number" required placeholder="Enter Invoice Number">
+            </div>
+            <div class="col-md-4">
+              <label for="invoice_amount" class="form-label-modern">Amount <span class="text-danger">*</span></label>
+              <input type="number" class="form-control form-control-modern" id="invoice_amount" name="amount" step="0.01" min="0" required placeholder="0.00">
+            </div>
+
+            <!-- Row 5 -->
+            <div class="col-md-4">
+              <label for="invoice_due_date" class="form-label-modern">Due Date <span class="text-danger">*</span></label>
+              <input type="date" class="form-control form-control-modern" id="invoice_due_date" name="due_date" required>
+            </div>
+            <div class="col-md-8">
+              <label for="invoice_notes" class="form-label-modern">Notes</label>
+              <input type="text" class="form-control form-control-modern" id="invoice_notes" name="notes" placeholder="Enter notes (optional)...">
             </div>
           </div>
         </div>
-        <div class="modal-footer" style="padding: 1rem 1.5rem; border-top: 1px solid #e9ecef;">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="invoiceSubmitBtn" style="background: #434AFA; border: none; color: white;">Add Invoice</button>
+        <div class="modal-footer px-3 py-2">
+          <button type="button" class="btn btn-light border" style="border-radius: 10px; font-weight: 600; font-size: 13px; height: 36px; padding: 0 16px;" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="invoiceSubmitBtn" style="height: 36px; padding: 0 20px;">Add Invoice</button>
         </div>
       </form>
     </div>
@@ -535,49 +298,46 @@
 <!-- Pay Lumpsum Modal -->
 <div class="modal fade modal-modern" id="payLumpsumModal" tabindex="-1" aria-labelledby="payLumpsumModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content" style="border-radius: 0px;">
-      <div class="modal-header" style="background: #434AFA; color: white; border-radius: 0px;">
-        <h5 class="modal-title" id="payLumpsumModalLabel">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold d-flex align-items-center gap-2" id="payLumpsumModalLabel" style="font-size: 15px;">
           <i class="bi bi-cash-coin"></i> Pay Lumpsum
         </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form id="payLumpsumForm">
-        <div class="modal-body" style="padding: 1.5rem;">
+        <div class="modal-body p-3">
           <input type="hidden" id="lumpsum_customer_id" name="customer_id">
-          
-          <div class="mb-3">
-            <h6 class="mb-3" style="color: #434AFA; font-weight: 600; border-bottom: 2px solid #434AFA; padding-bottom: 0.5rem;">Payment Details</h6>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label for="lumpsum_amount" class="form-label-modern">Lumpsum Amount <span class="text-danger">*</span></label>
-                <input type="number" class="form-control form-control-modern" id="lumpsum_amount" name="amount" step="0.01" min="0.01" required>
-              </div>
-              <div class="col-md-6">
-                <label for="lumpsum_payment_date" class="form-label-modern">Payment Date <span class="text-danger">*</span></label>
-                <input type="date" class="form-control form-control-modern" id="lumpsum_payment_date" name="payment_date" value="{{ date('Y-m-d') }}" required>
-              </div>
-              <div class="col-md-6">
-                <label for="lumpsum_next_followup_date" class="form-label-modern">Next Followup Date</label>
-                <input type="date" class="form-control form-control-modern" id="lumpsum_next_followup_date" name="next_followup_date">
-              </div>
-              <div class="col-md-12">
-                <label for="lumpsum_notes" class="form-label-modern">Notes</label>
-                <textarea class="form-control form-control-modern" id="lumpsum_notes" name="notes" rows="3"></textarea>
-              </div>
+
+          <div class="row g-2">
+            <div class="col-md-4">
+              <label for="lumpsum_amount" class="form-label-modern">Lumpsum Amount <span class="text-danger">*</span></label>
+              <input type="number" class="form-control form-control-modern" id="lumpsum_amount" name="amount" step="0.01" min="0.01" required placeholder="0.00">
+            </div>
+            <div class="col-md-4">
+              <label for="lumpsum_payment_date" class="form-label-modern">Payment Date <span class="text-danger">*</span></label>
+              <input type="date" class="form-control form-control-modern" id="lumpsum_payment_date" name="payment_date" value="{{ date('Y-m-d') }}" required>
+            </div>
+            <div class="col-md-4">
+              <label for="lumpsum_next_followup_date" class="form-label-modern">Next Followup Date</label>
+              <input type="date" class="form-control form-control-modern" id="lumpsum_next_followup_date" name="next_followup_date">
+            </div>
+            <div class="col-md-12">
+              <label for="lumpsum_notes" class="form-label-modern">Notes</label>
+              <input type="text" class="form-control form-control-modern" id="lumpsum_notes" name="notes" placeholder="Enter payment notes (optional)...">
             </div>
           </div>
 
-          <div class="mb-3" id="lumpsum_invoice_preview" style="display: none;">
-            <h6 class="mb-3" style="color: #434AFA; font-weight: 600; border-bottom: 2px solid #434AFA; padding-bottom: 0.5rem;">Payment Distribution Preview</h6>
-            <div id="lumpsum_preview_content" class="table-responsive" style="max-height: 200px; overflow-y: auto;">
+          <div class="mt-3" id="lumpsum_invoice_preview" style="display: none;">
+            <label class="form-label-modern mb-1"><i class="bi bi-list-check text-primary"></i> Payment Distribution Preview</label>
+            <div id="lumpsum_preview_content" class="table-responsive border rounded-3" style="max-height: 200px; overflow-y: auto;">
               <!-- Preview will be populated here -->
             </div>
           </div>
         </div>
-        <div class="modal-footer" style="padding: 1rem 1.5rem; border-top: 1px solid #e9ecef;">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-success" style="background: #434AFA; border: none; color: white;">Pay Lumpsum</button>
+        <div class="modal-footer px-3 py-2">
+          <button type="button" class="btn btn-light border" style="border-radius: 10px; font-weight: 600; font-size: 13px; height: 36px; padding: 0 16px;" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="height: 36px; padding: 0 20px;">Pay Lumpsum</button>
         </div>
       </form>
     </div>
@@ -676,12 +436,14 @@ function loadInvoices(page = 1) {
                             <td>${invoice.notes || '-'}</td>
                             <td>${formatDate(invoice.created_at)}</td>
                             <td>
-                                <button class="btn btn-sm btn-warning edit-invoice-btn" data-invoice-id="${invoice.id}" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; margin-right: 0.25rem; background: #434AFA; border: none; color: white;">
-                                    <i class="bi bi-pencil"></i> Edit
-                                </button>
-                                <a href="/invoice-followup/${invoice.id}" class="btn btn-sm btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background: #434AFA; border: none; text-decoration: none; color: white;">
-                                    <i class="bi bi-arrow-repeat"></i> Add Payment
-                                </a>
+                                <div class="d-inline-flex align-items-center gap-1">
+                                    <button class="btn-inv-edit edit-invoice-btn" data-invoice-id="${invoice.id}">
+                                        <i class="bi bi-pencil"></i> Edit
+                                    </button>
+                                    <a href="/invoice-followup/${invoice.id}" class="btn-inv-pay">
+                                        <i class="bi bi-arrow-repeat"></i> Add Payment
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     `;
@@ -1000,12 +762,14 @@ function searchInvoices(page = 1) {
                             <td>${invoice.notes || '-'}</td>
                             <td>${formatDate(invoice.created_at)}</td>
                             <td>
-                                <button class="btn btn-sm btn-warning edit-invoice-btn" data-invoice-id="${invoice.id}" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; margin-right: 0.25rem; background: #434AFA; border: none; color: white;">
-                                    <i class="bi bi-pencil"></i> Edit
-                                </button>
-                                <a href="/invoice-followup/${invoice.id}" class="btn btn-sm btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background: #434AFA; border: none; text-decoration: none; color: white;">
-                                    <i class="bi bi-arrow-repeat"></i> Followup
-                                </a>
+                                <div class="d-inline-flex align-items-center gap-1">
+                                    <button class="btn-inv-edit edit-invoice-btn" data-invoice-id="${invoice.id}">
+                                        <i class="bi bi-pencil"></i> Edit
+                                    </button>
+                                    <a href="/invoice-followup/${invoice.id}" class="btn-inv-pay">
+                                        <i class="bi bi-arrow-repeat"></i> Followup
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     `;
@@ -1068,12 +832,14 @@ function loadFilteredInvoices(page = 1) {
                             <td>${invoice.notes || '-'}</td>
                             <td>${formatDate(invoice.created_at)}</td>
                             <td>
-                                <button class="btn btn-sm btn-warning edit-invoice-btn" data-invoice-id="${invoice.id}" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; margin-right: 0.25rem; background: #434AFA; border: none; color: white;">
-                                    <i class="bi bi-pencil"></i> Edit
-                                </button>
-                                <a href="/invoice-followup/${invoice.id}" class="btn btn-sm btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background: #434AFA; border: none; text-decoration: none; color: white;">
-                                    <i class="bi bi-arrow-repeat"></i> Followup
-                                </a>
+                                <div class="d-inline-flex align-items-center gap-1">
+                                    <button class="btn-inv-edit edit-invoice-btn" data-invoice-id="${invoice.id}">
+                                        <i class="bi bi-pencil"></i> Edit
+                                    </button>
+                                    <a href="/invoice-followup/${invoice.id}" class="btn-inv-pay">
+                                        <i class="bi bi-arrow-repeat"></i> Followup
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     `;
@@ -1136,12 +902,14 @@ function loadDateFilteredInvoices(from_date = '', to_date = '', page = 1) {
                             <td>${invoice.notes || '-'}</td>
                             <td>${formatDate(invoice.created_at)}</td>
                             <td>
-                                <button class="btn btn-sm btn-warning edit-invoice-btn" data-invoice-id="${invoice.id}" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; margin-right: 0.25rem; background: #434AFA; border: none; color: white;">
-                                    <i class="bi bi-pencil"></i> Edit
-                                </button>
-                                <a href="/invoice-followup/${invoice.id}" class="btn btn-sm btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background: #434AFA; border: none; text-decoration: none; color: white;">
-                                    <i class="bi bi-arrow-repeat"></i> Followup
-                                </a>
+                                <div class="d-inline-flex align-items-center gap-1">
+                                    <button class="btn-inv-edit edit-invoice-btn" data-invoice-id="${invoice.id}">
+                                        <i class="bi bi-pencil"></i> Edit
+                                    </button>
+                                    <a href="/invoice-followup/${invoice.id}" class="btn-inv-pay">
+                                        <i class="bi bi-arrow-repeat"></i> Followup
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     `;

@@ -4,16 +4,16 @@
 @section('page_title', 'Calling Analytics Dashboard')
 
 @section('content')
-<div class="container-fluid calling-analytics">
+<div class="container-fluid px-2">
     <!-- Hero Row -->
-    <div class="row mb-4">
+    <div class="row mb-3">
         <div class="col-12">
-            <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #434AFA 0%, #667eea 100%); color: white; border-radius: 12px;">
+            <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); color: white; border-radius: 16px;">
                 <div class="card-body p-4">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h4 class="fw-bold mb-1" style="font-family: Montserrat;">Performance Overview</h4>
-                            <p class="mb-0 opacity-75">Visualizing your calling activities and lead conversion trends</p>
+                            <h4 class="fw-bold mb-1">Performance Overview</h4>
+                            <p class="mb-0 opacity-75" style="font-size: 13.5px;">Visualizing your calling activities and lead conversion trends</p>
                         </div>
                         <div class="text-end">
                             <span class="d-block small opacity-75">Total Leads Managed</span>
@@ -26,12 +26,12 @@
     </div>
 
     <!-- Charts Row -->
-    <div class="row mb-4">
+    <div class="row g-3 mb-3">
         <!-- Activity Trend -->
         <div class="col-xl-8 col-lg-7">
-            <div class="card border-0 shadow-sm" style="border-radius: 12px;">
-                <div class="card-header bg-white border-0 pt-4 px-4">
-                    <h6 class="fw-bold text-dark mb-0" style="font-family: Montserrat;">Acquisition Trend</h6>
+            <div class="card shadow-sm h-100" style="border-radius: 16px; border: 1px solid #EAECEF;">
+                <div class="card-header bg-white border-0 pt-3 px-4">
+                    <h6 class="fw-bold mb-0" style="color: #1D1E20;">Acquisition Trend</h6>
                     <small class="text-muted">Count of leads processed over the last 30 days</small>
                 </div>
                 <div class="card-body p-4">
@@ -44,9 +44,9 @@
 
         <!-- Distribution -->
         <div class="col-xl-4 col-lg-5">
-            <div class="card border-0 shadow-sm" style="border-radius: 12px;">
-                <div class="card-header bg-white border-0 pt-4 px-4">
-                    <h6 class="fw-bold text-dark mb-0" style="font-family: Montserrat;">Status Distribution</h6>
+            <div class="card shadow-sm h-100" style="border-radius: 16px; border: 1px solid #EAECEF;">
+                <div class="card-header bg-white border-0 pt-3 px-4">
+                    <h6 class="fw-bold mb-0" style="color: #1D1E20;">Status Distribution</h6>
                     <small class="text-muted">Breakdown by current lead stage</small>
                 </div>
                 <div class="card-body p-4">
@@ -61,12 +61,12 @@
     <!-- Quick Actions -->
     <div class="row">
         <div class="col-12">
-            <div class="d-flex gap-3">
-                <a href="{{ route('calling.mycalling') }}" class="btn btn-primary px-4 py-2" style="border-radius: 8px; font-weight: 600; font-family: Montserrat;">
-                    <i class="bi bi-telephone me-2"></i> Start Calling Now
+            <div class="d-flex gap-2">
+                <a href="{{ route('calling.mycalling') }}" class="table-search-btn">
+                    <i class="bi bi-telephone me-1"></i> Start Calling Now
                 </a>
-                <a href="{{ route('calling.index') }}" class="btn btn-outline-secondary px-4 py-2" style="border-radius: 8px; font-weight: 600; font-family: Montserrat;">
-                    <i class="bi bi-layers me-2"></i> Master Lead Pool
+                <a href="{{ route('calling.index') }}" class="lms-btn-outline">
+                    <i class="bi bi-layers me-1"></i> Master Lead Pool
                 </a>
             </div>
         </div>
@@ -76,7 +76,6 @@
 
 @push('styles')
 <style>
-    .calling-analytics { padding: 1rem; background: #f8f9fc; }
 </style>
 @endpush
 
@@ -104,8 +103,8 @@ function renderCharts(data) {
             datasets: [{
                 label: 'Leads Processed',
                 data: data.trends.map(t => t.count),
-                borderColor: '#434AFA',
-                backgroundColor: 'rgba(67, 74, 250, 0.1)',
+                borderColor: '#1D74F9',
+                backgroundColor: 'rgba(29, 116, 249, 0.1)',
                 fill: true,
                 tension: 0.4
             }]
@@ -130,7 +129,7 @@ function renderCharts(data) {
             datasets: [{
                 data: distValues,
                 backgroundColor: [
-                    '#434AFA', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#0ea5e9'
+                    '#1D74F9', '#10B981', '#F59E0B', '#EF4444', '#A811F7', '#0EA5E9'
                 ]
             }]
         },
@@ -138,7 +137,7 @@ function renderCharts(data) {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Montserrat' } } }
+                legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Inter, Plus Jakarta Sans, sans-serif' } } }
             }
         }
     });

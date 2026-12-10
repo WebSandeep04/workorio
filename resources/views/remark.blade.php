@@ -4,53 +4,53 @@
 @section('page_title', 'Sales Product')
 
 @section('content')
-<div class="container mt-3">
+<div class="container-fluid px-2 py-2 remark-page">
   <div class="row g-3 align-items-stretch">
     <!-- Lead Details -->
-    <div class="col-md-3 d-flex">
-      <div class="card shadow-sm w-100 h-100">
-        <div class="card-header text-white py-2 px-3" style="background-color: #434afa;">
-          <strong>Lead Details</strong>
+    <div class="col-md-4 d-flex">
+      <div class="card ui-card w-100 h-100">
+        <div class="card-header ui-header">
+          <i class="bi bi-person-badge me-1"></i> Lead Details
         </div>
         @if($record)
         @php $first = $record; @endphp
-        <div class="card-body p-3 small text-light" style="background-color: #434afa;">
+        <div class="card-body p-3 small">
           <div class="d-flex flex-column gap-2">
-            <div class="row g-0">
-              <div class="col-5">Lead:</div>
-              <div class="col-7 fw-bold">{{ $first->leads_name ?? '--' }}</div>
+            <div class="row g-2">
+              <div class="col-4 text-muted fw-semibold text-nowrap">Lead:</div>
+              <div class="col-8 fw-bold" style="color: #1D1E20;">{{ $first->leads_name ?? '--' }}</div>
             </div>
-            <div class="row g-0">
-              <div class="col-5">Contact Person:</div>
-              <div class="col-7 fw-bold">{{ $first->contact_person ?? '--' }}</div>
+            <div class="row g-2">
+              <div class="col-4 text-muted fw-semibold text-nowrap">Contact Person:</div>
+              <div class="col-8 fw-bold" style="color: #1D1E20;">{{ $first->contact_person ?? '--' }}</div>
             </div>
-            <div class="row g-0">
-              <div class="col-5">Contact No:</div>
-              <div class="col-7 fw-bold">{{ $first->contact_number ?? '--' }}</div>
+            <div class="row g-2">
+              <div class="col-4 text-muted fw-semibold text-nowrap">Contact No:</div>
+              <div class="col-8 fw-bold" style="color: #1D1E20;">{{ $first->contact_number ?? '--' }}</div>
             </div>
-            <div class="row g-0">
-              <div class="col-5">Email:</div>
-              <div class="col-7 fw-bold text-break">{{ $first->email ?? '--' }}</div>
+            <div class="row g-2">
+              <div class="col-4 text-muted fw-semibold text-nowrap">Email:</div>
+              <div class="col-8 fw-bold" style="color: #1D1E20; overflow-wrap: anywhere;">{{ $first->email ?? '--' }}</div>
             </div>
-            <div class="row g-0">
-              <div class="col-5">State:</div>
-              <div class="col-7 fw-bold">{{ $first->state->state_name ?? '--' }}</div>
+            <div class="row g-2">
+              <div class="col-4 text-muted fw-semibold text-nowrap">State:</div>
+              <div class="col-8 fw-bold" style="color: #1D1E20;">{{ $first->state->state_name ?? '--' }}</div>
             </div>
-            <div class="row g-0">
-              <div class="col-5">City:</div>
-              <div class="col-7 fw-bold">{{ $first->city->city_name ?? '--' }}</div>
+            <div class="row g-2">
+              <div class="col-4 text-muted fw-semibold text-nowrap">City:</div>
+              <div class="col-8 fw-bold" style="color: #1D1E20;">{{ $first->city->city_name ?? '--' }}</div>
             </div>
-            <div class="row g-0">
-              <div class="col-5">Product:</div>
-              <div class="col-7 fw-bold">{{ $first->product->product_name ?? '--' }}</div>
+            <div class="row g-2">
+              <div class="col-4 text-muted fw-semibold text-nowrap">Product:</div>
+              <div class="col-8 fw-bold" style="color: #1D1E20;">{{ $first->product->product_name ?? '--' }}</div>
             </div>
-            <div class="row g-0">
-              <div class="col-5">Business Type:</div>
-              <div class="col-7 fw-bold">{{ $first->businessType->business_name ?? '--' }}</div>
+            <div class="row g-2">
+              <div class="col-4 text-muted fw-semibold text-nowrap">Business Type:</div>
+              <div class="col-8 fw-bold" style="color: #1D1E20;">{{ $first->businessType->business_name ?? '--' }}</div>
             </div>
           </div>
 
-          <div id="latestQuoteBox" class="lq-box lq-inline" style="display:none;">
+          <div id="latestQuoteBox" class="lq-box lq-inline mt-3" style="display:none;">
             <span class="lq-label me-1">Latest Quote</span>
             <span id="lq_version" class="badge rounded-pill bg-primary-subtle text-primary border border-primary me-1">v-</span>
             <a id="lq_link" href="#" target="_blank" class="btn btn-icon btn-primary" title="Open">
@@ -67,31 +67,33 @@
           <input type="hidden" id="lq_entity_id" value="{{ $first->customer_id ?? $first->prospectus_id }}">
         </div>
         @endif
-        <div class="text-center pb-3 mt-auto" style="background-color: #434afa;">
-          <button type="button" class="btn btn-sm btn-warning w-75" onclick="openEditProspectModal()">Edit</button>
+        <div class="p-3 pt-0 mt-auto">
+          <button type="button" class="lms-btn-outline w-100 justify-content-center" onclick="openEditProspectModal()">
+            <i class="bi bi-pencil-square"></i> Edit Prospect
+          </button>
         </div>
       </div>
     </div>
 
     <!-- Remark Form -->
     <div class="col-md-4 d-flex">
-      <div class="card shadow-sm w-100 h-100">
-        <div class="card-header text-white py-2 px-3" style="background-color: #434afa;">
-          <strong>Add/Edit Remark</strong>
+      <div class="card ui-card w-100 h-100">
+        <div class="card-header ui-header">
+          <i class="bi bi-chat-square-text me-1"></i> Add/Edit Remark
         </div>
-        <div class="card-body p-3 d-flex flex-column text-white" style="background-color: #434afa;">
+        <div class="card-body p-3 d-flex flex-column">
           <form id="remarkForm" class="flex-grow-1 d-flex flex-column">
             <input type="hidden" name="sales_record_id" id="sales_record_id" value="{{ $record->id }}">
             <input type="hidden" name="remark_id" id="remark_id" value="">
 
             <div class="mb-2">
-              <label class="form-label">Date (DD/MM/YYYY)</label>
-              <input type="text" name="remark_date" id="remark_date" class="form-control form-control-sm" placeholder="dd/mm/yyyy">
+              <label class="form-label">Date</label>
+              <input type="date" name="remark_date" id="remark_date" class="form-control form-control-sm" value="{{ date('Y-m-d') }}">
             </div>
 
             <div class="mb-2">
               <label class="form-label">Remark</label>
-              <textarea name="remark" id="remark" class="form-control form-control-sm" rows="3" required></textarea>
+              <textarea name="remark" id="remark" class="form-control form-control-sm" rows="3" required placeholder="Enter remark details..."></textarea>
             </div>
 
             <div class="mb-2">
@@ -100,9 +102,9 @@
             </div>
 
             <div class="mb-2">
-              <label class="form-label">Next Follow-Up Date (DD/MM/YYYY)</label>
-              <input type="text" name="next_follow_up_date" id="next_follow_up_date" class="form-control form-control-sm" placeholder="dd/mm/yyyy"
-                     value="{{ isset($first->next_follow_up_date) ? \Carbon\Carbon::parse($first->next_follow_up_date)->format('d/m/Y') : '' }}">
+              <label class="form-label">Next Follow-Up Date</label>
+              <input type="date" name="next_follow_up_date" id="next_follow_up_date" class="form-control form-control-sm"
+                     value="{{ isset($first->next_follow_up_date) ? \Carbon\Carbon::parse($first->next_follow_up_date)->format('Y-m-d') : '' }}">
             </div>
 
             <div class="mb-3">
@@ -113,36 +115,36 @@
               </select>
             </div>
 
-            <button type="submit" onclick="submitRemark(event)" class="btn btn-warning btn-sm w-100 mt-auto">Submit Remark</button>
+            <button type="submit" onclick="submitRemark(event)" class="table-search-btn w-100 justify-content-center mt-auto py-2">Submit Remark</button>
           </form>
         </div>
       </div>
     </div>
 
     <!-- Previous Remarks -->
-    <div class="col-md-5 d-flex">
-      <div class="card shadow-sm w-100 h-100">
-        <div class="card-header text-white py-2 px-3" style="background-color: #434afa;">
-          <strong>Previous Remarks</strong>
+    <div class="col-md-4 d-flex">
+      <div class="card ui-card w-100 h-100">
+        <div class="card-header ui-header">
+          <i class="bi bi-clock-history me-1"></i> Previous Remarks
         </div>
-       <div class="card-body p-3 overflow-auto" style="max-height: 500px; background-color: #434afa;" id="remarkList">
+       <div class="card-body p-3 overflow-auto" style="max-height: 520px;" id="remarkList">
 
-          <ul class="list-group small" id="remarkList">
+          <ul class="list-group list-group-flush small" id="remarkList">
             @php $allRemarks = $record->remarks()->orderBy('remark_date','desc')->get(); @endphp
 
             @forelse ($allRemarks as $remark)
-              <li class="list-group-item d-flex justify-content-between align-items-start py-2 px-3">
+              <li class="list-group-item d-flex justify-content-between align-items-start py-2 px-3 mb-2 rounded-3 border" style="background: #F8FAFD; border-color: #EAECEF !important;">
                 <div>
-                  <strong>{{ \Carbon\Carbon::parse($remark->remark_date)->format('d/m/Y') }}:</strong>
-                  <div>{{ \Illuminate\Support\Str::limit($remark->remark, 100) }}</div>
+                  <span class="badge rounded-pill mb-1" style="background: #EEF4FF; color: #1D74F9; border: 1px solid #BFDBFE;">{{ \Carbon\Carbon::parse($remark->remark_date)->format('d/m/Y') }}</span>
+                  <div style="color: #1D1E20;">{{ \Illuminate\Support\Str::limit($remark->remark, 100) }}</div>
                 </div>
-                <button class="btn btn-sm btn-warning ms-2"
+                <button class="btn btn-sm ms-2" style="background: #EEF4FF; color: #1D74F9; border: none; border-radius: 8px; font-weight: 600; font-size: 12px;"
                         onclick="editRemark('{{ $remark->id }}', '{{ $remark->remark_date }}', `{{ addslashes($remark->remark) }}`)">
                   Edit
                 </button>
               </li>
             @empty
-              <li class="list-group-item text-muted">No remarks found.</li>
+              <li class="list-group-item text-muted border-0 text-center py-4">No remarks found.</li>
             @endforelse
           </ul>
         </div>
@@ -153,13 +155,13 @@
 
 <!-- Edit Prospectus Modal -->
 <div class="modal fade" id="editProspectusModal" tabindex="-1" aria-labelledby="editProspectusModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
 
       <!-- Header -->
       <div class="modal-header">
-        <h5 class="modal-title" id="editProspectusModalLabel">Edit Prospect</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title" id="editProspectusModalLabel"><i class="bi bi-building me-2"></i>Edit Prospect</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
 
       <!-- Body -->
@@ -219,8 +221,9 @@
       </div>
 
       <!-- Footer -->
-      <div class="modal-footer justify-content-center" style="background-color: #434afa;">
-        <button type="submit" onclick="updateProspect(event)" class="btn btn-warning fw-bold" form="editProspectusForm">Update Prospect</button>
+      <div class="modal-footer justify-content-end gap-2">
+        <button type="button" class="lms-btn-outline" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" onclick="updateProspect(event)" class="table-search-btn" form="editProspectusForm">Update Prospect</button>
       </div>
 
     </div>
@@ -231,41 +234,75 @@
 
 @push('styles')
 <style>
+  .ui-card {
+    border-radius: 16px;
+    border: 1px solid #EAECEF;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+    background: #fff;
+  }
+  .ui-header {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 16px;
+    border: none;
+  }
+  .remark-page .form-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1D1E20;
+    margin-bottom: 4px;
+  }
+  .remark-page .form-control,
+  .remark-page .form-select {
+    border: 1px solid #DADCE5;
+    border-radius: 10px;
+    background: #F8FAFD;
+    color: #1D1E20;
+    font-size: 13.5px;
+    padding: 0.5rem 0.75rem;
+  }
+  .remark-page .form-control:focus,
+  .remark-page .form-select:focus {
+    border-color: #1D74F9;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
+  }
+
   /* Targeting the scroll container */
   #remarkList {
     max-height: 450px;
     overflow-y: auto;
   }
 
-  /* Scrollbar styling for Webkit browsers (Chrome, Edge, Safari) */
   #remarkList::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
   }
 
   #remarkList::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.1); 
-    border-radius: 4px;
+    background: #F1F5F9;
+    border-radius: 999px;
   }
 
   #remarkList::-webkit-scrollbar-thumb {
-    background-color: rgba(255, 255, 255, 0.4);
-    border-radius: 4px;
+    background-color: #CBD5E1;
+    border-radius: 999px;
   }
 
-  /* Firefox Scrollbar */
   #remarkList {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.4) rgba(255, 255, 255, 0.1);
+    scrollbar-color: #CBD5E1 #F1F5F9;
   }
 
   /* Latest quote compact UI */
   .lq-box {
-    background: rgba(255,255,255,.92);
-    color: #0f172a;
-    border-radius: 8px;
-    padding: 4px 6px;
-    box-shadow: 0 1px 3px rgba(0,0,0,.05);
-    border: 1px solid rgba(255,255,255,.4);
+    background: #F8FAFD;
+    color: #1D1E20;
+    border-radius: 10px;
+    padding: 6px 10px;
+    border: 1px solid #EAECEF;
     display: inline-flex;
     align-items: center;
   }
@@ -274,7 +311,7 @@
     letter-spacing: .2px;
     font-size: 11px;
     text-transform: uppercase;
-    opacity: .85;
+    color: #525563;
   }
   .btn-chip {
     padding: 4px 10px;
@@ -293,7 +330,6 @@
     border: none;
   }
   .btn-chip.btn-primary:hover { filter: brightness(1.05); }
-  .btn-chip.btn-outline-light:hover { background: rgba(255,255,255,.12); }
   .lq-meta {
     font-size: 11px;
     opacity: .85;
@@ -491,41 +527,42 @@
    }
 
    function editRemark(id, date, remark) {
-    console.log("Edit Remark Clicked:");
-    console.log("ID:", id);
-    console.log("Original Date:", date);
-    console.log("Remark Text:", remark);
-
-    var formattedDate = formatDateToJNY(date);
-    console.log("Formatted Date:", formattedDate);
+    var isoDate = formatDateToISO(date);
 
     document.getElementById('remark_id').value = id;
-    document.getElementById('remark_date').value = formattedDate;
+    var dateEl = document.getElementById('remark_date');
+    dateEl.value = isoDate;
+    if (window.NexoraDate && typeof window.NexoraDate.sync === 'function') {
+        window.NexoraDate.sync(dateEl);
+    }
     document.getElementById('remark').value = remark;
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-    function formatDateToJNY(date) {
+    function formatDateToISO(date) {
         if (!date) return '';
-        var str = String(date);
-        // Normalize to YYYY-MM-DD by stripping time if present
+        var str = String(date).trim();
         var dateOnly = str.split('T')[0].split(' ')[0];
-        var parts = dateOnly.split('-');
-        if (parts.length === 3) {
-            return parts[2] + '/' + parts[1] + '/' + parts[0];
+        if (/^\d{4}-\d{2}-\d{2}$/.test(dateOnly)) return dateOnly;
+        var slashParts = dateOnly.split('/');
+        if (slashParts.length === 3) {
+            return slashParts[2] + '-' + slashParts[1].padStart(2, '0') + '-' + slashParts[0].padStart(2, '0');
         }
-        // If already like dd/mm/yyyy, return as is
-        if (str.indexOf('/') > -1) return str;
-        // Fallback: try Date parsing
         var d = new Date(str);
         if (!isNaN(d.getTime())) {
-            var dd = String(d.getDate()).padStart(2, '0');
-            var mm = String(d.getMonth() + 1).padStart(2, '0');
-            var yyyy = d.getFullYear();
-            return dd + '/' + mm + '/' + yyyy;
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         }
-        return str;
+        return '';
+    }
+
+    function formatISOToDMY(val) {
+        if (!val) return '';
+        var parts = String(val).trim().split('-');
+        if (parts.length === 3 && parts[0].length === 4) {
+            return parts[2] + '/' + parts[1] + '/' + parts[0];
+        }
+        return val;
     }
 
 
@@ -559,9 +596,12 @@
     if (!dateInput.value) {
         const today = new Date();
         const dd = String(today.getDate()).padStart(2, '0');
-        const mm = String(today.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
         const yyyy = today.getFullYear();
-        dateInput.value = `${dd}/${mm}/${yyyy}`;
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+        if (window.NexoraDate && typeof window.NexoraDate.sync === 'function') {
+            window.NexoraDate.sync(dateInput);
+        }
     }
 });
 
@@ -572,10 +612,10 @@ function submitRemark(e) {
   e.preventDefault();
 
 let remark_id = $('#remark_id').val();
-let remark_date = $('#remark_date').val();
+let remark_date = formatISOToDMY($('#remark_date').val());
 let remark = $('#remark').val();
 let ticket_value = $('#ticket_value').val();
-let next_follow_up_date = $('#next_follow_up_date').val();
+let next_follow_up_date = formatISOToDMY($('#next_follow_up_date').val());
 let sales_status = $('#sales_status').val();
 let sales_record_id = $('#sales_record_id').val();
 

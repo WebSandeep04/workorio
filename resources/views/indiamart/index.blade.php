@@ -5,392 +5,56 @@
 
 @push('styles')
 <style>
-  .data-table-card .custom-table thead th {  
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
-   
-  }
-  .container-fluid {
-    padding: 0.5rem;
-  }
-
-  .summary-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .summary-card {
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.5rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 70px;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .summary-card-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .summary-card-icon img {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-  }
-
-  .icon-sunrise { background: linear-gradient(135deg, #f97316, #fb923c); }
-  .icon-amber { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
-  .icon-emerald { background: linear-gradient(135deg, #34d399, #10b981); }
-  .icon-rose { background: linear-gradient(135deg, #fb7185, #f43f5e); }
-  .icon-sky { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-  .icon-violet { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
-
-  .summary-card-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
-    min-width: 0;
-  }
-
-  .summary-card::before {
-    display: none;
-  }
-
-  .summary-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0px 8px 8px 0px #0000000A;
-  }
-
-  .summary-card.card-1,
-  .summary-card.card-2,
-  .summary-card.card-3,
-  .summary-card.card-4,
-  .summary-card.card-5 {
-    background: #fff;
-  }
-
-  .summary-card-label {
-    font-size: 9px;
-    font-weight: 600;
-    text-transform: uppercase;
-    margin-bottom: 0.25rem;
-    color: #000;
-    flex-shrink: 0;
-    line-height: 1.2;
-    font-family: Montserrat;
-  }
-
-  .summary-card-value {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin: 0;
-    flex-grow: 1;
-    display: flex;
-    align-items: center;
-    line-height: 1;
-    color: #000;
-    font-family: Montserrat;
-  }
-
-  .filterBox {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    background: #434AFA;
-    padding: 0.75rem;
-    color: #fff;
-    border: 1px solid #434AFA;
-    border-radius: 5px;
-    flex-wrap: wrap;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    margin-bottom: 0.5rem;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .form-label-modern {
-    color: #fff;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 10px;
-    text-shadow: none;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .form-control-modern {
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 2px;
-    padding: 0.35rem 0.5rem;
-    background: #fff;
-    color: #000;
-    transition: all 0.3s ease;
-    font-size: 10px;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .filterBox .form-control-modern option {
-    color: #000;
-    background: #fff;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .filterBox .form-control-modern:focus {
-    outline: none;
-    border-color: #fff;
-    background: #fff;
-    color: #000;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
-    transform: translateY(-1px);
-  }
-
-  .filterBox .form-control-modern:hover {
-    border-color: rgba(255, 255, 255, 0.6);
-    background: #fff;
-    color: #000;
-  }
-
-  .table-search {
-    width: 100%;
-    margin-bottom: 0.5rem;
-  }
-
-  .table-search-field {
-    width: 100%;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-
-  .table-search-field i {
-    color: #9ca3af;
-    font-size: 0.85rem;
-  }
-
-  .table-search-field input {
-    border: none;
-    background: transparent;
-    font-size: 0.85rem;
-    width: 100%;
-    outline: none;
-    color: #111827;
-  }
-
-  .table-range-meta {
-    font-size: 0.75rem;
-    color: #6b7280;
-    margin: 0.35rem 0 0.75rem;
-  }
-
-  .modern-card {
-    padding: 0;
-    margin-bottom: 0.5rem;
-  }
-
-  .modern-card-body {
-    padding: 0.5rem;
-  }
-
-  .table-responsive {
-    border-radius: 5px;
-    overflow: hidden;
-    background: white;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-  }
-
-  .data-table-card {
-    border-radius: 5px;
-    border: 1px solid #f2f4f7;
-    background: #fff;
-    box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
-    overflow: hidden;
-  }
-
-  .data-table-card .modern-card-body {
-    padding: 0;
-  }
-
-  .data-table-card .table-scroll {
-    width: 100%;
-    overflow-x: auto;
-    padding: 0.5rem 0.75rem 1rem;
-    margin-bottom: 0;
-    background: transparent;
-  }
-
-  .data-table-card .table-scroll::-webkit-scrollbar {
-    height: 8px;
-  }
-
-  .data-table-card .table-scroll::-webkit-scrollbar-track {
-    background: #e4e7ec;
-    border-radius: 999px;
-  }
-
-  .data-table-card .table-scroll::-webkit-scrollbar-thumb {
-    background: #434AFA;
-    border-radius: 999px;
-  }
-
-  .data-table-card .table-scroll {
-    scrollbar-color: #434AFA #e4e7ec;
-  }
-
-  .data-table-card .custom-table {
-    border-collapse: separate;
-    border-spacing: 0;
-    width: 100%;
-    min-width: 1000px;
-    background: transparent;
-    font-size: 0.85rem;
-    table-layout: auto;
-  }
-
-  .data-table-card .custom-table thead th {
-    background: #fff;
-    color: #000;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-    border-bottom: 1px solid #f1f3f5;
-    border-right: 1px solid #f1f3f5;
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    white-space: nowrap;
-    font-family: Montserrat;
-  }
-
-  .data-table-card .custom-table thead th:last-child {
-    border-right: none;
-  }
-
-  .data-table-card .custom-table tbody td {
-    font-size: 0.85rem;
-    padding: 0.65rem 0.75rem;
-    color: #000;
-    border-bottom: 1px solid #f4f4f6;
-    text-align: left;
-    background: transparent;
-    white-space: nowrap;
-    font-family: Montserrat;
-  }
-
-  .data-table-card .custom-table tbody td:first-child,
-  .data-table-card .custom-table tbody td:nth-child(2) {
-    font-weight: 600;
-    color: #111827;
-  }
-
-  .data-table-card .custom-table tbody tr {
-    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  }
-
-  .data-table-card .custom-table tbody tr:hover {
-    background: #f8f9ff;
-    box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08);
-    transform: translateY(-1px);
-  }
-
-  .data-table-card .custom-table tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  .data-table-card .custom-table tbody td:nth-child(1) { min-width: 60px; }
-  .data-table-card .custom-table tbody td:nth-child(2) { min-width: 130px; }
-  .data-table-card .custom-table tbody td:nth-child(3) { min-width: 130px; }
-  .data-table-card .custom-table tbody td:nth-child(4) { min-width: 180px; }
-  .data-table-card .custom-table tbody td:nth-child(5) { min-width: 180px; }
-  .data-table-card .custom-table tbody td:nth-child(6) { min-width: 200px; }
-  .data-table-card .custom-table tbody td:nth-child(7) { min-width: 160px; }
-  .data-table-card .custom-table tbody td:nth-child(8) { min-width: 120px; }
-  .data-table-card .custom-table tbody td:nth-child(9) { min-width: 160px; }
-  .data-table-card .custom-table tbody td:nth-child(10) { min-width: 150px; }
-  .data-table-card .custom-table tbody td:nth-child(11) { min-width: 150px; }
-  .data-table-card .custom-table tbody td:nth-child(12) { min-width: 120px; }
-  .data-table-card .custom-table tbody td:nth-child(13) { min-width: 120px; }
-
   .badge-status {
-    display: inline-block;
-    padding: 2px 8px;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
     border-radius: 999px;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 600;
-    text-transform: uppercase;
-    color: white;
+    text-transform: capitalize;
+    border: 1px solid transparent;
+    white-space: nowrap;
   }
 
-  .status-new { background: #434AFA; }
-  .status-processing { background: #ff9966; }
-  .status-converted { background: #11998e; }
-  .status-junk { background: #000; }
-
-  .pagination .page-link {
-    color: #434afa;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
-    padding: 0.25rem 0.5rem;
-    margin: 0 2px;
-    font-size: 10px;
-    transition: all 0.3s ease;
-    font-weight: 500;
+  .status-new {
+    background: #EEF4FF;
+    color: #1D74F9;
+    border-color: #D5E3FF;
   }
 
-  .pagination .page-item.active .page-link {
-    background: #434afa;
-    border-color: #434afa;
-    color: white;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
+  .status-processing {
+    background: #FFFBEB;
+    color: #D97706;
+    border-color: #FDE68A;
   }
 
-  .pagination .page-link:hover {
-    background: rgba(67, 74, 250, 0.15);
-    border-color: #434afa;
-    transform: translateY(-1px);
+  .status-converted {
+    background: #ECFDF5;
+    color: #059669;
+    border-color: #A7F3D0;
+  }
+
+  .status-junk {
+    background: #FEF2F2;
+    color: #DC2626;
+    border-color: #FECACA;
   }
 
   #bulk_actions {
     display: none;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    padding: 0.5rem;
-    margin-bottom: 0.5rem;
-  }
-
-  #bulk_actions .btn {
-    font-size: 10px;
+    background: #EEF4FF;
+    border: 1px solid #D5E3FF;
+    border-radius: 12px;
+    padding: 8px 14px;
+    margin-bottom: 12px;
   }
 
   .lead-checkbox {
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     cursor: pointer;
-    accent-color: #667eea;
+    accent-color: #1D74F9;
   }
 
   .lead-checkbox:disabled {
@@ -398,116 +62,68 @@
     cursor: not-allowed;
   }
 
-  .btn-group .btn {
-    font-size: 9px;
-    padding: 0.2rem 0.4rem;
+  .im-act-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    cursor: pointer;
   }
 
-  .modern-modal .modal-content {
-    border: none;
-    border-radius: 0;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.35);
+  .im-act-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
+
+  .im-act-assign {
+    background: #EEF4FF;
+    border-color: #D5E3FF;
+    color: #1D74F9;
+  }
+  .im-act-assign:hover:not(:disabled) { background: #1D74F9; color: #FFFFFF; }
+
+  .im-act-junk {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    color: #DC2626;
+  }
+  .im-act-junk:hover:not(:disabled) { background: #DC2626; color: #FFFFFF; }
+
+  .im-act-remark {
+    background: #F5F3FF;
+    border-color: #E4DDFF;
+    color: #7C3AED;
+  }
+  .im-act-remark:hover:not(:disabled) { background: #7C3AED; color: #FFFFFF; }
 
   .modern-modal .modal-header {
-    background: #434afa;
-    color: #fff;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF;
     border-bottom: none;
-    padding: 1.25rem 1.5rem;
-    border-radius: 0;
-  }
-
-  .modern-modal .modal-header .modal-title {
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-  }
-
-  .modern-modal .modal-body {
-    padding: 1.5rem;
-    background: #f8f9ff;
-  }
-
-  .modern-modal .form-label {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #4c4f6b;
-    font-weight: 600;
-  }
-
-  .modern-modal select {
-    border: 1px solid #cbd5e1;
-    border-radius: 0;
-    padding: 0.65rem 0.75rem;
-    font-size: 0.9rem;
-    transition: all 0.3s ease;
-  }
-
-  .modern-modal select:focus {
-    border-color: #667eea;
-    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.25);
-  }
-
-  .modern-modal .alert {
-    border-radius: 0;
-    font-size: 0.85rem;
-    padding: 0.65rem 0.85rem;
-  }
-
-  .modern-modal .modal-footer {
-    border-top: none;
-    background: #f1f3ff;
-    padding: 1rem 1.5rem;
-    display: flex;
-    justify-content: center;
-  }
-
-  .modern-modal .btn-primary {
-    background: #434afa !important;
-    border: 1px solid #434afa !important;
-    border-radius: 0;
-    padding: 0.6rem 1.5rem;
-    font-weight: 600;
-    box-shadow: none;
-    color: #fff !important;
-  }
-
-  .modern-modal .btn-secondary {
-    border-radius: 0;
-    font-weight: 600;
-  }
-
-  .modern-modal textarea {
-    border: 1px solid #cbd5e1;
-    border-radius: 0;
-    padding: 0.65rem 0.75rem;
-    transition: all 0.3s ease;
-  }
-
-  .modern-modal textarea:focus {
-    border-color: #667eea;
-    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+    padding: 0.75rem 1.25rem;
   }
 
   .comments-section {
     max-height: 200px;
     overflow-y: auto;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    padding: 0.75rem;
-    margin-bottom: 1rem;
+    background: #F8FAFD;
+    border: 1px solid #E6E8F0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
     scrollbar-width: thin;
   }
-  .comments-section::-webkit-scrollbar { width: 6px; }
-  .comments-section::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-  
+
   .comment-item {
-    border-bottom: 1px solid #f0f0f0;
-    padding-bottom: 0.5rem;
-    margin-bottom: 0.5rem;
+    border-bottom: 1px solid #E6E8F0;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
   }
   .comment-item:last-child {
     border-bottom: none;
@@ -515,18 +131,18 @@
     margin-bottom: 0;
   }
   .comment-date {
-    font-size: 0.65rem;
-    color: #94a3b8;
+    font-size: 11px;
+    color: #6B7280;
     font-weight: 600;
   }
   .comment-text {
-    font-size: 0.8rem;
-    color: #334155;
+    font-size: 12.5px;
+    color: #1D1E20;
     white-space: pre-wrap;
-    line-height: 1.4;
+    line-height: 1.45;
   }
   .im-clickable-remark:hover {
-    color: #434AFA !important;
+    color: #1D74F9 !important;
     text-decoration: underline;
   }
 </style>
@@ -534,101 +150,130 @@
 
 @section('content')
 <div class="container-fluid px-2">
+  <!-- KPI Summary Cards -->
   <div class="summary-cards">
-    <div class="summary-card card-1">
-      <div class="summary-card-icon icon-sky">
-        <img src="{{ asset('img/icons/new.png') }}" alt="New Leads">
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">New Leads</span>
+        <span class="sc-icon c-sky"><i class="bi bi-stars"></i></span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">New Leads</div>
-        <div class="summary-card-value" id="newLeadsCount">0</div>
-      </div>
-    </div>
-    <div class="summary-card card-2">
-      <div class="summary-card-icon icon-amber">
-        <img src="{{ asset('img/icons/underprocess.png') }}" alt="Processing">
-      </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Processing</div>
-        <div class="summary-card-value" id="processingLeadsCount">0</div>
+      <div class="sc-val" id="newLeadsCount">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-sky">Fresh</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
     </div>
-    <div class="summary-card card-3">
-      <div class="summary-card-icon icon-emerald">
-        <img src="{{ asset('img/icons/tick.png') }}" alt="Converted">
+
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Processing</span>
+        <span class="sc-icon c-amber"><i class="bi bi-hourglass-split"></i></span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Converted</div>
-        <div class="summary-card-value" id="convertedLeadsCount">0</div>
-      </div>
-    </div>
-    <div class="summary-card card-4">
-      <div class="summary-card-icon icon-violet">
-        <img src="{{ asset('img/icons/call.png') }}" alt="Assigned">
-      </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Assigned</div>
-        <div class="summary-card-value" id="assignedLeadsCount">0</div>
+      <div class="sc-val" id="processingLeadsCount">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-amber">In Progress</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
     </div>
-    <div class="summary-card card-5">
-      <div class="summary-card-icon icon-rose">
-        <img src="{{ asset('img/icons/pending.png') }}" alt="Junk">
+
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Converted</span>
+        <span class="sc-icon c-emerald"><i class="bi bi-check-circle"></i></span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Junk</div>
-        <div class="summary-card-value" id="junkLeadsCount">0</div>
+      <div class="sc-val" id="convertedLeadsCount">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-emerald">Won</span>
+        <span class="sc-arrow">&rarr;</span>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Assigned</span>
+        <span class="sc-icon c-violet"><i class="bi bi-person-check"></i></span>
+      </div>
+      <div class="sc-val" id="assignedLeadsCount">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-violet">Allocated</span>
+        <span class="sc-arrow">&rarr;</span>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Junk</span>
+        <span class="sc-icon c-rose"><i class="bi bi-trash3"></i></span>
+      </div>
+      <div class="sc-val" id="junkLeadsCount">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-rose">Discarded</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
     </div>
   </div>
 
-  <div class="filterBox mb-2">
-    <div>
-      <label class="form-label-modern" for="im_status"><i class="bi bi-tag"></i> Status</label>
-      <select id="im_status" class="form-control form-control-modern">
-        <option value="">All</option>
-      </select>
+  <!-- Inline Toolbar: Title + Search + Filter Toggle -->
+  <div class="lms-toolbar-row">
+    <div class="d-flex align-items-center gap-2" style="white-space: nowrap;">
+      <span class="fw-bold" style="font-size: 14px; color: #1D1E20;">External Leads</span>
     </div>
-    <div>
-      <label class="form-label-modern" for="im_query_type"><i class="bi bi-funnel"></i> Query Type</label>
-      <select id="im_query_type" class="form-control form-control-modern">
-        <option value="">All</option>
-      </select>
+    <div class="table-search-field" style="min-width: 220px;">
+      <i class="bi bi-search"></i>
+      <input id="im_search" type="text" placeholder="Search name, mobile, email, product, message..." />
     </div>
-    <div>
-      <label class="form-label-modern" for="im_from"><i class="bi bi-calendar-event"></i> From Date</label>
-      <input id="im_from" type="date" class="form-control form-control-modern" />
+    <div class="lms-toolbar-actions">
+      <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#imFilterCollapse">
+        <i class="bi bi-sliders"></i>
+        <span>Filters</span>
+        <span class="lms-filter-badge d-none">0</span>
+      </button>
     </div>
-    <div>
-      <label class="form-label-modern" for="im_to"><i class="bi bi-calendar-check"></i> To Date</label>
-      <input id="im_to" type="date" class="form-control form-control-modern" />
+  </div>
+
+  <!-- Collapsible Filter Drawer -->
+  <div class="lms-filter-collapse" id="imFilterCollapse">
+    <div class="filterBox">
+      <div class="filter-group">
+        <label class="form-label-modern" for="im_status"><i class="bi bi-tag"></i> Status</label>
+        <select id="im_status" class="form-control form-control-modern">
+          <option value="">All</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="form-label-modern" for="im_query_type"><i class="bi bi-funnel"></i> Query Type</label>
+        <select id="im_query_type" class="form-control form-control-modern">
+          <option value="">All</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="form-label-modern" for="im_from"><i class="bi bi-calendar-event"></i> From Date</label>
+        <input id="im_from" type="date" class="form-control form-control-modern" />
+      </div>
+      <div class="filter-group">
+        <label class="form-label-modern" for="im_to"><i class="bi bi-calendar-check"></i> To Date</label>
+        <input id="im_to" type="date" class="form-control form-control-modern" />
+      </div>
     </div>
   </div>
 
   <div id="bulk_actions">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-      <span id="selected_count" class="fw-semibold" style="font-size: 10px;">0 leads selected</span>
+      <span id="selected_count" class="fw-bold" style="font-size: 12.5px; color: #1D74F9;">0 leads selected</span>
       <div class="d-flex gap-2">
-        <button class="btn btn-primary btn-sm" id="bulk_assign_btn" disabled>
-          <i class="bi bi-person-plus"></i> Assign Selected
+        <button class="btn btn-primary btn-sm" style="border-radius: 8px; font-weight: 600;" id="bulk_assign_btn" disabled>
+          <i class="bi bi-person-plus me-1"></i> Assign Selected
         </button>
-        <button class="btn btn-outline-danger btn-sm" id="bulk_junk_btn" disabled>
-          <i class="bi bi-trash"></i> Mark as Junk
+        <button class="btn btn-outline-danger btn-sm" style="border-radius: 8px; font-weight: 600;" id="bulk_junk_btn" disabled>
+          <i class="bi bi-trash me-1"></i> Mark as Junk
         </button>
       </div>
     </div>
   </div>
 
-  <div class="table-search mb-2">
-    <div class="table-search-field">
-      <i class="bi bi-search"></i>
-      <input id="im_search" type="text" placeholder="Search name, mobile, email, product, message..." />
-    </div>
-  </div>
-
   <div class="modern-card data-table-card">
     <div class="modern-card-body">
-      <div class="table-scroll">
+      <div class="table-responsive">
         <table class="table custom-table" id="im_table">
           <thead>
             <tr>
@@ -650,23 +295,23 @@
           </thead>
           <tbody>
             <tr>
-              <td colspan="13" class="text-center py-4 text-muted">
-                <i class="bi bi-arrow-repeat me-2"></i>Loading IndiaMART leads...
+              <td colspan="14" class="loading-state">
+                <i class="bi bi-arrow-repeat"></i>
+                <p class="mt-2 mb-0">Loading IndiaMART leads...</p>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
-  </div>
 
-  <div class="table-range-meta" id="indiamartLeadsRangeInfo">
-    Showing 0-0 from 0 data
+    <div class="lms-table-foot">
+      <div class="table-range-meta" id="indiamartLeadsRangeInfo">
+        Showing 0-0 from 0 data
+      </div>
+      <ul class="pagination mb-0" id="im_pagination"></ul>
+    </div>
   </div>
-</div>
-
-<div class="mt-2 d-flex justify-content-center">
-  <ul class="pagination" id="im_pagination"></ul>
 </div>
 @endsection
 
@@ -792,10 +437,10 @@
           <td>${r.sender_city ?? 'N/A'}</td>
           <td>${statusBadge(r.status)}</td>
           <td>
-            <div class="btn-group">
-              <button class="btn btn-sm text-white im-assign-btn" style="background:#434AFA; border:1px solid #434AFA;" data-lead-id="${r.id}" ${canAssign ? '' : 'disabled'}>Assign</button>
-              <button class="btn btn-sm text-danger bg-white im-junk-btn" style="border:1px solid #434AFA;" data-lead-id="${r.id}" ${canJunk ? '' : 'disabled'}>Junk</button>
-              <button class="btn btn-sm text-info bg-white im-followup-btn" style="border:1px solid #434AFA;" data-lead-id="${r.id}" title="Follow Up"><i class="bi bi-chat-text" style="color:#434AFA !important;"></i> Remark</button>
+            <div class="d-inline-flex align-items-center gap-1">
+              <button class="im-act-btn im-act-assign im-assign-btn" data-lead-id="${r.id}" ${canAssign ? '' : 'disabled'}>Assign</button>
+              <button class="im-act-btn im-act-junk im-junk-btn" data-lead-id="${r.id}" ${canJunk ? '' : 'disabled'}>Junk</button>
+              <button class="im-act-btn im-act-remark im-followup-btn" data-lead-id="${r.id}" title="Follow Up"><i class="bi bi-chat-text"></i> Remark</button>
             </div>
           </td>
         </tr>
@@ -1138,7 +783,13 @@
             });
             $('#followup_history').html(html);
         } else {
-            $('#followup_history').html('<div class="text-center text-muted py-3" style="font-size:0.8rem;">No comments yet.</div>');
+            $('#followup_history').html(`
+                <div class="text-center text-muted py-4" style="font-size: 13px;">
+                    <i class="bi bi-chat-square-text d-block mb-2" style="font-size: 24px; color: #94A3B8;"></i>
+                    <div class="fw-semibold text-dark">No comments yet</div>
+                    <div style="font-size: 12px;">Add a follow-up remark below.</div>
+                </div>
+            `);
         }
       },
       error: function() {
@@ -1217,29 +868,31 @@
 
 <!-- Assign Modal -->
 <div class="modal fade modern-modal" id="assignModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-sm modal-dialog-zoom">
+  <div class="modal-dialog modal-dialog-centered modal-md">
     <div class="modal-content">
       <div class="modal-header">
         <div>
-          <p class="mb-1 text-uppercase text-white-50" style="font-size:0.7rem; letter-spacing:0.2em;">Assignment</p>
-          <h5 class="modal-title" id="assign_modal_title">Assign IndiaMART Lead</h5>
+          <h5 class="modal-title mb-0 d-flex align-items-center gap-2" id="assign_modal_title">
+            <i class="bi bi-person-plus"></i> Assign IndiaMART Lead
+          </h5>
         </div>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body p-3">
         <input type="hidden" id="assign_lead_id" />
-        <div class="mb-3">
-          <label class="form-label">Choose team member</label>
+        <div class="mb-2">
+          <label class="form-label fw-bold">Choose team member</label>
           <select id="assign_user_id" class="form-select">
             <option value="">Loading...</option>
           </select>
-          <small class="text-muted d-block mt-2" style="font-size:0.75rem;">Selected lead(s) will immediately move to this user’s queue.</small>
+          <small class="text-muted d-block mt-2" style="font-size: 12px;">Selected lead(s) will immediately move to this user’s queue.</small>
         </div>
-        <div class="alert alert-danger d-none" id="assign_error"></div>
-        <div class="alert alert-success d-none" id="assign_success">Lead assigned successfully.</div>
+        <div class="alert alert-danger d-none mt-2 mb-0" id="assign_error"></div>
+        <div class="alert alert-success d-none mt-2 mb-0" id="assign_success">Lead assigned successfully.</div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-primary px-5" id="assign_submit_btn">
+      <div class="modal-footer px-3 py-2">
+        <button type="button" class="btn btn-light border" style="border-radius: 10px; font-weight: 600; font-size: 13px; height: 36px; padding: 0 16px;" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary px-4" style="height: 36px;" id="assign_submit_btn">
           <i class="bi bi-send-fill me-1"></i>Assign Now
         </button>
       </div>
@@ -1249,56 +902,60 @@
 
 <!-- Junk Modal -->
 <div class="modal fade modern-modal junk-modal" id="junkModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-sm modal-dialog-zoom">
+  <div class="modal-dialog modal-dialog-centered modal-md">
     <div class="modal-content">
       <div class="modal-header">
         <div>
-          <p class="mb-1 text-uppercase text-white-50" style="font-size:0.7rem; letter-spacing:0.2em;">Cleanup</p>
-          <h5 class="modal-title">Mark Lead as Junk</h5>
+          <h5 class="modal-title mb-0 d-flex align-items-center gap-2">
+            <i class="bi bi-trash3"></i> Mark Lead as Junk
+          </h5>
         </div>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body p-3">
         <input type="hidden" id="junk_lead_id" />
-        <div class="mb-3">
-          <label class="form-label">Why mark as junk?</label>
+        <div class="mb-2">
+          <label class="form-label fw-bold">Why mark as junk?</label>
           <textarea id="junk_reason" class="form-control" rows="3" placeholder="Share a quick reason..."></textarea>
-          <small class="text-muted d-block mt-2" style="font-size:0.75rem;">This reason helps the team keep IndiaMART data healthy.</small>
+          <small class="text-muted d-block mt-2" style="font-size: 12px;">This reason helps the team keep IndiaMART data healthy.</small>
         </div>
-        <div class="alert alert-danger d-none" id="junk_error"></div>
+        <div class="alert alert-danger d-none mt-2 mb-0" id="junk_error"></div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-primary px-5" id="junk_submit_btn">Mark as Junk</button>
+      <div class="modal-footer px-3 py-2">
+        <button type="button" class="btn btn-light border" style="border-radius: 10px; font-weight: 600; font-size: 13px; height: 36px; padding: 0 16px;" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary px-4" style="height: 36px;" id="junk_submit_btn">Mark as Junk</button>
       </div>
     </div>
   </div>
 </div>
-<!-- Follow Up Modal -->
+
 <!-- Follow Up Modal -->
 <div class="modal fade" id="followupModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
-    <div class="modal-content" style="height: 75vh; overflow: hidden; border-radius: 0; border: none; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
-      <div class="modal-header py-2 text-white" style="background: #434AFA; border-bottom: 1px solid rgba(255,255,255,0.1); border-radius: 0;">
-        <h6 class="modal-title mb-0" style="font-size: 0.95rem; font-weight: 600;">External Lead Followups</h6>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" style="font-size: 0.8rem;"></button>
+  <div class="modal-dialog modal-dialog-centered modal-md">
+    <div class="modal-content" style="max-height: 75vh; overflow: hidden;">
+      <div class="modal-header py-2 text-white" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border-bottom: none; padding: 13px 18px !important;">
+        <h6 class="modal-title mb-0 fw-bold d-flex align-items-center gap-2" style="font-size: 15px;">
+          <i class="bi bi-chat-dots"></i> External Lead Followups
+        </h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body p-0 d-flex flex-column bg-light">
+      <div class="modal-body p-0 d-flex flex-column" style="background: #F8FAFD;">
         <input type="hidden" id="followup_lead_id" />
-        
-        <!-- Top Section: History (Flex Grow to take available space) -->
-        <div class="flex-grow-1 p-3 overflow-auto" id="followup_history_container" style="background: #f8fafc;">
-             <div id="followup_history" class="d-flex flex-column gap-3">
-                <!-- Comments load here -->
-             </div>
+
+        <!-- Top Section: History -->
+        <div class="flex-grow-1 p-3 overflow-auto" id="followup_history_container" style="min-height: 170px; max-height: 320px; background: #F8FAFD;">
+          <div id="followup_history" class="d-flex flex-column gap-2">
+            <!-- Comments load here -->
+          </div>
         </div>
 
-        <!-- Bottom Section: Input (Fixed height / shrink) -->
-        <div class="p-3 bg-white border-top shadow-sm" style="flex-shrink: 0; z-index: 10;">
-          <div class="d-flex gap-2">
-              <textarea id="followup_comment" class="form-control border-0 bg-light" rows="2" placeholder="Write a comment..." style="resize: none; font-size: 0.9rem; border-radius: 0; box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);"></textarea>
-              <button type="button" class="btn btn-primary px-4 d-flex align-items-center justify-content-center" id="followup_submit_btn" style="border-radius: 0; background: #434AFA; border-color: #434AFA;">
-                  <i class="bi bi-send-fill text-white"></i>
-              </button>
+        <!-- Bottom Section: Input -->
+        <div class="p-3 bg-white border-top" style="flex-shrink: 0; border-color: #E6E8F0 !important;">
+          <div class="d-flex gap-2 align-items-stretch">
+            <textarea id="followup_comment" class="form-control" rows="2" placeholder="Write a comment..." style="resize: none; min-height: 44px;"></textarea>
+            <button type="button" class="btn btn-primary d-flex align-items-center justify-content-center" id="followup_submit_btn" style="width: 48px; flex-shrink: 0;">
+              <i class="bi bi-send-fill text-white"></i>
+            </button>
           </div>
           <div class="alert alert-danger d-none mt-2 mb-0 py-2 px-3 small" id="new_followup_error"></div>
         </div>

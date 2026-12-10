@@ -4,429 +4,226 @@
 @section('page_title', 'Quotations')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('css/lms-hub.css') }}?v={{ file_exists(public_path('css/lms-hub.css')) ? filemtime(public_path('css/lms-hub.css')) : '1' }}">
 <style>
-  .container-fluid {
-    padding: 0.5rem;
-    padding-right: 0.5rem;
-    margin-right: 0;
-  }
-
-  .summary-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .summary-card {
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.5rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 70px;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .summary-card-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .summary-card-icon i {
-    font-size: 1.2rem;
-    color: white;
-  }
-
-  .icon-blue { background: linear-gradient(135deg, #434AFA, #667eea); }
-  .icon-green { background: linear-gradient(135deg, #10b981, #34d399); }
-  .icon-amber { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
-
-  .summary-card-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
-    min-width: 0;
-  }
-
-  .summary-card-label {
-    font-size: 9px;
-    font-weight: 600;
-    text-transform: uppercase;
-    margin-bottom: 0.25rem;
-    color: #4b5563;
-    flex-shrink: 0;
-    line-height: 1.2;
-    font-family: Montserrat;
-  }
-
-  .summary-card-value {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin: 0;
-    flex-grow: 1;
-    display: flex;
-    align-items: center;
-    line-height: 1;
-    color: #111827;
-    font-family: Montserrat;
-  }
-
-  .filterBox {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    background: #434AFA;
-    padding: 0.75rem;
-    color: white;
-    border-radius: 5px;
-    box-shadow: 0 2px 10px rgba(67, 74, 250, 0.3);
-    margin-bottom: 0.5rem;
-    border: 1px solid #434AFA;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .filterBox .form-label-modern {
-    color: white;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 10px;
-  }
-
-  .filterBox .form-control-modern {
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    border-radius: 6px;
-    padding: 0.35rem 0.5rem;
-    background: rgba(255, 255, 255, 0.98);
-    color: #000;
-    font-size: 9px;
-    height: auto;
-  }
-
-  .table-search {
-    width: 100%;
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .table-search-field {
-    flex: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-  }
-
-  .table-search-field input {
-    border: none;
-    background: transparent;
-    font-size: 0.85rem;
-    width: 100%;
-    outline: none;
-    color: #111827;
-  }
-
-  .table-search-btn {
-    padding: 0.35rem 1rem;
-    background: #434AFA;
-    color: white;
-    border: none;
-    border-radius: 2px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .table-search-btn:hover {
-    background: #3538d4;
-    color: white;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(67, 74, 250, 0.4);
-  }
-
-  .data-table-card {
-    border-radius: 5px;
-    border: 1px solid #f2f4f7;
-    background: #fff;
-    box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
-    overflow: hidden;
-  }
-
-  .custom-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-  }
-
-  .custom-table thead th {
-    background: #fff;
-    color: #000;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-    border-bottom: 1px solid #f1f3f5;
-    border-right: 1px solid #f1f3f5;
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    font-family: Montserrat;
-  }
-
-  .custom-table tbody td {
-    font-size: 0.8rem;
-    padding: 0.5rem 0.75rem;
-    color: #111827;
-    border-bottom: 1px solid #f4f4f6;
-    background: transparent;
-    font-family: Montserrat;
-    white-space: nowrap;
-  }
-
-  .custom-table tbody tr:hover {
-    background: #f8f9ff;
-  }
-
   .action-buttons {
-    display: flex;
-    gap: 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
 
   .btn-action {
-    border: none;
-    color: white;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid transparent;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
     text-decoration: none;
-    min-width: 30px;
-    height: 30px;
+    transition: all 0.15s ease;
+    padding: 0;
   }
-
-  .btn-download { background: #434AFA; }
-  .btn-revise { background: #434AFA; }
-  .btn-history { background: #434AFA; }
 
   .btn-action:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-download {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    color: #DC2626;
+  }
+  .btn-download:hover {
+    background: #FEE2E2;
+    color: #B91C1C;
+  }
+
+  .btn-revise {
+    background: #EFF6FF;
+    border-color: #DBEAFE;
+    color: #1D74F9;
+  }
+  .btn-revise:hover {
+    background: #DBEAFE;
+    color: #1D4ED8;
+  }
+
+  .btn-history {
+    background: #F5F3FF;
+    border-color: #EDE9FE;
+    color: #7C3AED;
+  }
+  .btn-history:hover {
+    background: #EDE9FE;
+    color: #6D28D9;
+  }
+
+  #revisionModal .modal-content {
+    border-radius: 18px !important;
+    border: 1px solid #DCE3F2 !important;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.28) !important;
+  }
+
+  #revisionModal .modal-header {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    border-bottom: none !important;
+    padding: 14px 20px !important;
+  }
+
+  #revisionModal .btn-close {
+    filter: brightness(0) invert(1) !important;
     opacity: 0.9;
-    transform: translateY(-1px);
-    color: white;
-  }
-
-  /* Pagination Styling */
-  .pagination .page-link {
-    color: #434afa;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
-    padding: 0.25rem 0.5rem;
-    margin: 0 2px;
-    font-size: 10px;
-    transition: all 0.3s ease;
-    font-weight: 500;
-    font-family: Montserrat, sans-serif;
-  }
-
-  .pagination .page-item.active .page-link {
-    background: #434afa;
-    border-color: #434afa;
-    color: white;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-  }
-
-  .pagination .page-link:hover {
-    background: rgba(67, 74, 250, 0.15);
-    border-color: #434afa;
-    transform: translateY(-1px);
-    color: #3538d4;
-  }
-
-  .loading-state {
-    text-align: center;
-    padding: 3rem !important;
-  }
-
-  .loading-spinner {
-    width: 40px;
-    height: 40px;
-    border: 3px solid #f3f3f3;
-    border-top: 3px solid #434AFA;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin: 0 auto;
-  }
-
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  /* Modal Styles */
-  .modal-content {
-      border-radius: 0;
-      border: none;
-  }
-  .modal-header {
-      background: #434AFA;
-      color: white;
-      border-radius: 0;
-  }
-  .spinner-border-sm {
-    width: 1rem;
-    height: 1rem;
   }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid">
+<div class="container-fluid px-2 lms-canvas-container">
     <!-- Summary Cards -->
     <div class="summary-cards">
-        <div class="summary-card">
-            <div class="summary-card-icon icon-blue">
-                <i class="bi bi-file-earmark-text"></i>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Total Quotations</span>
+                <span class="sc-icon c-blue">
+                    <i class="bi bi-file-earmark-text"></i>
+                </span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Total Quotations</div>
-                <div class="summary-card-value" id="totalQuotations">0</div>
-            </div>
-        </div>
-        <div class="summary-card">
-            <div class="summary-card-icon icon-green">
-                <i class="bi bi-currency-rupee"></i>
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Overall Value</div>
-                <div class="summary-card-value" id="totalValue">₹0</div>
+            <div class="sc-val"><span id="totalQuotations">0</span></div>
+            <div class="sc-foot">
+                <span class="sc-pill p-blue">Generated</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
-        <div class="summary-card">
-            <div class="summary-card-icon icon-amber">
-                <i class="bi bi-clock-history"></i>
+
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Overall Value</span>
+                <span class="sc-icon c-emerald">
+                    <i class="bi bi-currency-rupee"></i>
+                </span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">This Month</div>
-                <div class="summary-card-value" id="monthQuotations">0</div>
+            <div class="sc-val"><span id="totalValue">₹0</span></div>
+            <div class="sc-foot">
+                <span class="sc-pill p-emerald">Pipeline</span>
+                <span class="sc-arrow">&rarr;</span>
+            </div>
+        </div>
+
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">This Month</span>
+                <span class="sc-icon c-amber">
+                    <i class="bi bi-clock-history"></i>
+                </span>
+            </div>
+            <div class="sc-val"><span id="monthQuotations">0</span></div>
+            <div class="sc-foot">
+                <span class="sc-pill p-amber">Current Month</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
     </div>
 
-    <!-- Filter Box -->
-    <div class="filterBox">
-        <div>
-            <label class="form-label-modern"><i class="bi bi-person"></i> Executive</label>
-            <select class="form-control-modern w-100" id="filter_user">
-                <option value="">All Executives</option>
-            </select>
+    <!-- Workspace Toolbar + Inline Search + Filter Toggle + New Quotation -->
+    <div class="lms-toolbar-row">
+        <div class="d-flex align-items-center gap-2" style="white-space: nowrap;">
+            <span class="fw-bold" style="font-size: 14px; color: #1D1E20;">All Quotations</span>
         </div>
-        <div>
-            <label class="form-label-modern"><i class="bi bi-person-badge"></i> Customer</label>
-            <select class="form-control-modern w-100" id="filter_customer">
-                <option value="">All Customers</option>
-            </select>
-        </div>
-        <div>
-            <label class="form-label-modern"><i class="bi bi-person-lines-fill"></i> Prospect</label>
-            <select class="form-control-modern w-100" id="filter_prospect">
-                <option value="">All Prospects</option>
-            </select>
-        </div>
-        <div>
-            <label class="form-label-modern"><i class="bi bi-calendar"></i> From</label>
-            <input type="date" class="form-control-modern w-100" id="filter_from_date">
-        </div>
-        <div>
-            <label class="form-label-modern"><i class="bi bi-calendar"></i> To</label>
-            <input type="date" class="form-control-modern w-100" id="filter_to_date">
-        </div>
-        <div>
-            <label class="form-label-modern"><i class="bi bi-tag"></i> Type</label>
-            <select class="form-control-modern w-100" id="customer_type">
-                <option value="">All Types</option>
-                <option value="customer">Customer</option>
-                <option value="prospect">Prospect</option>
-            </select>
-        </div>
-    </div>
-
-    <!-- Search and Add -->
-    <div class="table-search">
-        <div class="table-search-field">
+        <div class="table-search-field" style="min-width: 220px;">
             <i class="bi bi-search"></i>
             <input type="text" id="searchInput" placeholder="Search by quotation number or customer name...">
         </div>
-        <a href="{{ route('quotation.create') }}" class="table-search-btn">
-            <i class="bi bi-plus-lg"></i> New Quotation
-        </a>
-    </div>
-
-    <!-- Table Section -->
-    <div class="data-table-card">
-        <div class="table-responsive">
-            <table class="custom-table" id="quotationsTable">
-                <thead>
-                    <tr>
-                        <th>Quotation No.</th>
-                        <th>Customer / Prospect</th>
-                        <th>Executive</th>
-                        <th>Total Amount</th>
-                        <th>Versions</th>
-                        <th style="border-right: none;">Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="quotationsBody">
-                    <tr>
-                        <td colspan="6" class="loading-state">
-                            <div class="loading-spinner"></div>
-                            <p class="mt-2 mb-0">Loading quotations...</p>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="lms-toolbar-actions">
+            <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#quotationFilterCollapse">
+                <i class="bi bi-sliders"></i>
+                <span>Filters</span>
+                <span class="lms-filter-badge d-none">0</span>
+            </button>
+            <a href="{{ route('quotation.create') }}" class="table-search-btn text-decoration-none">
+                <i class="bi bi-plus-lg me-1"></i>New Quotation
+            </a>
         </div>
     </div>
 
-    <!-- Pagination Placeholder -->
-    <div class="d-flex justify-content-between align-items-center mt-3 px-2">
-        <div class="text-muted small" id="paginationRangeInfo">
-            Showing 0-0 from 0 data
+    <!-- Collapsible Filter Drawer -->
+    <div class="lms-filter-collapse" id="quotationFilterCollapse">
+        <div class="filterBox">
+            <div class="filter-group">
+                <label for="filter_user" class="form-label-modern"><i class="bi bi-person"></i> Executive</label>
+                <select class="form-control form-control-modern" id="filter_user">
+                    <option value="">All Executives</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter_customer" class="form-label-modern"><i class="bi bi-person-badge"></i> Customer</label>
+                <select class="form-control form-control-modern" id="filter_customer">
+                    <option value="">All Customers</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter_prospect" class="form-label-modern"><i class="bi bi-person-lines-fill"></i> Prospect</label>
+                <select class="form-control form-control-modern" id="filter_prospect">
+                    <option value="">All Prospects</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="customer_type" class="form-label-modern"><i class="bi bi-tag"></i> Type</label>
+                <select class="form-control form-control-modern" id="customer_type">
+                    <option value="">All Types</option>
+                    <option value="customer">Customer</option>
+                    <option value="prospect">Prospect</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter_from_date" class="form-label-modern"><i class="bi bi-calendar-event"></i> From Date</label>
+                <input type="date" class="form-control form-control-modern" id="filter_from_date">
+            </div>
+            <div class="filter-group">
+                <label for="filter_to_date" class="form-label-modern"><i class="bi bi-calendar-check"></i> To Date</label>
+                <input type="date" class="form-control form-control-modern" id="filter_to_date">
+            </div>
         </div>
-        <nav aria-label="Page navigation">
-            <ul class="pagination pagination-sm m-0" id="paginationLinks">
-                <!-- Links will be injected by JS -->
-            </ul>
-        </nav>
+    </div>
+
+    <!-- Table Card + Unified Footer -->
+    <div class="modern-card data-table-card">
+        <div class="modern-card-body">
+            <div class="table-responsive">
+                <table class="table custom-table" id="quotationsTable">
+                    <thead>
+                        <tr>
+                            <th>Quotation No.</th>
+                            <th>Customer / Prospect</th>
+                            <th>Executive</th>
+                            <th>Total Amount</th>
+                            <th>Versions</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quotationsBody">
+                        <tr>
+                            <td colspan="6" class="loading-state">
+                                <i class="bi bi-arrow-repeat"></i>
+                                <p class="mt-2 mb-0">Loading quotations...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="lms-table-foot">
+            <div class="table-range-meta" id="paginationRangeInfo">
+                Showing 0-0 from 0 data
+            </div>
+            <div class="lms-foot-pagination">
+                <ul class="pagination" id="paginationLinks"></ul>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -548,7 +345,7 @@ function loadQuotations(page = 1) {
         per_page: 10
     };
 
-    $('#quotationsBody').html('<tr><td colspan="7" class="loading-state"><div class="loading-spinner"></div><p class="mt-2 mb-0">Loading quotations...</p></td></tr>');
+    $('#quotationsBody').html('<tr><td colspan="6" class="loading-state"><i class="bi bi-arrow-repeat"></i><p class="mt-2 mb-0">Loading quotations...</p></td></tr>');
 
     $.get("{{ route('quotation.list') }}", params)
         .done(function(resp) {
@@ -558,7 +355,7 @@ function loadQuotations(page = 1) {
             updateSummary(resp);
         })
         .fail(function() {
-            $('#quotationsBody').html('<tr><td colspan="7" class="text-center text-danger py-4">Failed to load data.</td></tr>');
+            $('#quotationsBody').html('<tr><td colspan="6" class="empty-state"><i class="bi bi-exclamation-triangle"></i><h5>Unable to Load</h5><p>Failed to load quotations. Please try again.</p></td></tr>');
         });
 }
 
@@ -573,7 +370,7 @@ function updateSummary(resp) {
 
 function renderTable(data, offset) {
     if (!data.length) {
-        $('#quotationsBody').html('<tr><td colspan="6" class="text-center text-muted py-4">No records found.</td></tr>');
+        $('#quotationsBody').html('<tr><td colspan="6" class="empty-state"><i class="bi bi-file-earmark-x"></i><h5>No Quotations Found</h5><p>Try adjusting your search or filter criteria.</p></td></tr>');
         return;
     }
 
@@ -591,9 +388,9 @@ function renderTable(data, offset) {
             <tr>
                 <td><strong>${qNo}</strong></td>
                 <td>${customer}</td>
-                <td>${executive}</td>
+                <td><span class="lms-owner-pill">${executive}</span></td>
                 <td>₹${amount.toLocaleString('en-IN')}</td>
-                <td>${version}</td>
+                <td><span class="badge rounded-pill" style="background: #EFF6FF; color: #1D74F9; font-weight: 700; font-size: 11.5px; padding: 4px 10px;">v${version}</span></td>
                 <td>
                     <div class="action-buttons">
                         <a href="${fileUrl}" target="_blank" class="btn-action btn-download" title="Download PDF">

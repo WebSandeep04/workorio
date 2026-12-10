@@ -491,7 +491,6 @@ function loadData(page = 1) {
 
       data.forEach(item => {
         const rawRemark = item.latest_remark || '';
-        const shortRemark = rawRemark.length > 20 ? rawRemark.substring(0, 20) + '...' : rawRemark;
         const fullRemark = rawRemark.replace(/"/g, '&quot;');
 
 
@@ -499,7 +498,7 @@ function loadData(page = 1) {
           <tr>
             <td>${item.status_name ?? '-'}</td>
             <td>${item.prospectus_name ?? '-'}</td>
-            <td>${rawRemark ? `<a href="#" class="remark-link text-decoration-underline text-primary" onclick="showRemarksModal(${item.id})" title="${fullRemark}">${shortRemark}</a>` : '-'}</td>
+            <td>${rawRemark ? `<a href="#" class="remark-link text-decoration-underline text-primary" onclick="showRemarksModal(${item.id})" title="${fullRemark}">${rawRemark}</a>` : '-'}</td>
             <td>${item.next_follow_up_date ?? '-'}</td>
             <td>${item.leads_name ?? '-'}</td>
             <td>${item.contact_person ?? '-'}</td>
@@ -600,14 +599,13 @@ function loadSearchData(page = 1) {
       } else {
         data.forEach((item) => {
           const rawRemark = item.last_remark || ''; 
-          const shortRemark = rawRemark.length > 20 ? rawRemark.substring(0, 20) + '...' : rawRemark;
           const fullRemark = rawRemark.replace(/"/g, '&quot;');
           
           tbody.append(`
             <tr>
               <td>${item.status_name ?? '-'}</td>
               <td>${item.prospectus_name ?? '-'}</td>
-              <td>${rawRemark ? `<a href="#" class="remark-link text-decoration-underline text-primary" onclick="showRemarksModal(${item.id})" title="${fullRemark}">${shortRemark}</a>` : '-'}</td>
+              <td>${rawRemark ? `<a href="#" class="remark-link text-decoration-underline text-primary" onclick="showRemarksModal(${item.id})" title="${fullRemark}">${rawRemark}</a>` : '-'}</td>
               <td>${item.next_follow_up_date ?? '-'}</td>
               <td>${item.leads_name ?? '-'}</td>
               <td>${item.contact_person ?? '-'}</td>
@@ -661,13 +659,12 @@ function loadFilteredFollowups(page = 1) {
       } else {
         data.forEach(function (item) {
           const rawRemark = item.last_remark || item.latest_remark || '';
-          const shortRemark = rawRemark.length > 20 ? rawRemark.substring(0, 20) + '...' : rawRemark;
           const fullRemark = rawRemark.replace(/"/g, '&quot;');
           tbody.append(`
             <tr>
               <td>${item.status_name ?? '-'}</td>
               <td>${item.prospectus_name ?? '-'}</td>
-              <td>${rawRemark ? `<a href="#" class="remark-link text-decoration-underline text-primary" onclick="showRemarksModal(${item.id})" title="${fullRemark}">${shortRemark}</a>` : '-'}</td>
+              <td>${rawRemark ? `<a href="#" class="remark-link text-decoration-underline text-primary" onclick="showRemarksModal(${item.id})" title="${fullRemark}">${rawRemark}</a>` : '-'}</td>
               <td>${item.next_follow_up_date ?? '-'}</td>
               <td>${item.leads_name ?? '-'}</td>
               <td>${item.contact_person ?? '-'}</td>

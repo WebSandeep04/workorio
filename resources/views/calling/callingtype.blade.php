@@ -5,366 +5,79 @@
 
 @push('styles')
 <style>
-  .container-fluid {
-    padding: 0.5rem;
-    padding-right: 0.5rem;
-    margin-right: 0;
+  .btn-action {
+    border: none !important;
+    padding: 0.3rem 0.55rem;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-
-  .data-table-card .custom-table thead th {
-    
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
-   
+  .btn-action-edit {
+    color: #1D74F9 !important;
+    background: #EEF4FF !important;
   }
-
-  /* Table Search & Buttons */
-  .table-search {
-    width: 100%;
-    margin-bottom: 0.5rem;
-    display: flex;
+  .btn-action-edit:hover {
+    background: #DBEAFE !important;
+  }
+  .btn-action-delete {
+    color: #DC2626 !important;
+    background: #FEF2F2 !important;
+  }
+  .btn-action-delete:hover {
+    background: #FEE2E2 !important;
+  }
+  .btn-modern {
+    padding: 0.55rem 1.25rem;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: none;
+    display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    font-size: 13.5px;
   }
-
-  .table-search-field {
-    flex: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  .btn-modern-primary {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #fff;
   }
-
-  .table-search-btn {
-    padding: 0.35rem 1rem;
-    background: #434AFA;
-    color: white;
-    border: none;
-    border-radius: 2px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
+  .btn-modern-primary:hover {
+    opacity: 0.94;
+    color: #fff;
   }
-
-  .table-search-btn:hover {
-    background: #3538d4;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(67, 74, 250, 0.4);
-    color: white;
-    text-decoration: none;
+  .btn-modern-danger {
+    background: #DC2626;
+    color: #fff;
   }
-
-  .table-search-field i {
-    color: #9ca3af;
-    font-size: 0.85rem;
+  .btn-modern-danger:hover {
+    background: #B91C1C;
+    color: #fff;
   }
-
-  .table-search-field input {
-    border: none;
-    background: transparent;
-    font-size: 0.85rem;
-    width: 100%;
-    outline: none;
-    color: #111827;
-  }
-
-  /* Modern Card & Table */
-  .modern-card {
-    padding: 0;
-    margin-bottom: 0.5rem;
-  }
-
-  .modern-card-body {
-    padding: 0.5rem;
-  }
-
-  .data-table-card {
-    border-radius: 5px;
-    border: 1px solid #f2f4f7;
-    background: #fff;
-    box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
-    overflow: hidden;
-  }
-
-  .data-table-card .modern-card-body {
-    padding: 0;
-  }
-
-  .data-table-card .table-responsive {
-    border-radius: 5px;
-    border: none;
-    box-shadow: none;
-    padding: 0.5rem 0.75rem 1rem;
-    overflow-x: auto;
-    background: transparent;
-  }
-
-  .data-table-card .table-responsive::-webkit-scrollbar {
-    height: 8px;
-  }
-
-  .data-table-card .table-responsive::-webkit-scrollbar-track {
-    background: #e4e7ec;
-    border-radius: 999px;
-  }
-
-  .data-table-card .table-responsive::-webkit-scrollbar-thumb {
-    background: #434AFA;
-    border-radius: 999px;
-  }
-
-  .data-table-card .table-responsive {
-    scrollbar-color: #434AFA #e4e7ec;
-  }
-
-  .data-table-card .custom-table {
-    border-collapse: separate;
-    border-spacing: 0;
-    width: 100%;
-    font-size: 0.85rem;
-    background: transparent;
-    table-layout: auto;
-    min-width: 100%;
-  }
-
-  .data-table-card .custom-table thead th {
-    background: #fff;
-    color: #000;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    /* text-transform: removed */
-    font-weight: 700;
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-    border-bottom: 1px solid #f1f3f5;
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    white-space: nowrap;
-    font-family: Montserrat;
-  }
-
-  .data-table-card .custom-table tbody td {
-    font-size: 0.85rem;
-    padding: 0.65rem 0.75rem;
-    color: #000;
-    border-bottom: 1px solid #f4f4f6;
-    text-align: left;
-    background: transparent;
-    white-space: nowrap;
-    font-family: Montserrat;
-  }
-
-  .data-table-card .custom-table tbody tr {
-    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  }
-
-  .data-table-card .custom-table tbody tr:hover {
-    background: #f8f9ff;
-    box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08);
-    transform: translateY(-1px);
-  }
-
-  .data-table-card .custom-table tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  /* Range Info */
-  .table-range-meta {
-    font-size: 0.75rem;
-    color: #6b7280;
-    margin: 0.35rem 0 0.75rem;
-  }
-
-  .btn-action {
-    background: transparent !important;
-    border: none !important;
-    padding: 0.25rem 0.5rem;
-    color: #6c757d;
-    transition: all 0.2s ease;
-    cursor: pointer;
-  }
-  
-  .btn-action-edit {
-    color: white;
-    background: #343AFA !important;
-    border-radius: 4px;
-  }
-
-  .btn-action-delete {
-   color: white;
-   background: #343AFA !important;
-    border-radius: 4px;
-  }
-
-  .btn-action i {
-    font-size: 0.8rem;
-  }
-  
-  /* Pagination */
-  .pagination .page-link {
-    color: #667eea;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
-    padding: 0.25rem 0.5rem;
-    margin: 0 2px;
-    font-size: 10px;
-    transition: all 0.3s ease;
-    font-weight: 500;
-  }
-
-  .pagination .page-item.active .page-link {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border-color: #667eea;
-    color: white;
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-  }
-
-  .pagination .page-link:hover {
-    background: rgba(102, 126, 234, 0.15);
-    border-color: #667eea;
-    transform: translateY(-1px);
-  }
-
   .loading-state, .empty-state {
     text-align: center;
-    padding: 1rem;
-    color: #667eea;
-    font-size: 10px;
-  }
-  
-  .empty-state {
-    color: #6c757d;
-  }
-
-  .loading-state i, .empty-state i {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-  }
-  
-  /* Modal Styles */
-  .modal-content {
-      border-radius: 0px !important;
-      border: none;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-      overflow: hidden;
-  }
-  
-  .modal-header {
-      border-radius: 0px !important;
-      background: #434AFA !important;
-      color: white;
-      border-bottom: none;
-      padding: 1rem 1.5rem;
-  }
-  
-  .modal-footer {
-      border-top: 1px solid #f0f0f0;
-      padding: 1rem 1.5rem;
-      background: #fff;
-  }
-
-  .form-label-modern {
-    color: #434AFA;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 0.9rem;
-  }
-  
-  .form-control-modern {
-    border: 1px solid #e0e0e0;
-    border-radius: 4px;
-    padding: 0.75rem 1rem;
-    transition: all 0.3s ease;
-    font-size: 0.95rem;
-  }
-  
-  .form-control-modern:focus {
-    border-color: #434AFA;
-    box-shadow: 0 0 0 4px rgba(67, 74, 250, 0.1);
-    outline: none;
-  }
-  
-  .btn-modern {
-    padding: 0.6rem 1.5rem;
-    border-radius: 4px;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    border: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.9rem;
-  }
-  
-  .btn-modern-primary {
-    background: #434AFA;
-    color: white;
-  }
-  
-  .btn-modern-primary:hover {
-    background: #3538d4;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(67, 74, 250, 0.2);
-    color: white;
-  }
-
-  .btn-modern-danger {
-    background: #dc3545;
-    color: white;
-  }
-  
-  .btn-modern-danger:hover {
-    background: #b02a37;
-    color: white;
-  }
-  
-   @media (max-width: 767px){
-    .container-fluid{
-      padding-left: 0.5rem;
-      padding-right: 0.5rem;
-      margin-right: 0;
-    }
-
-    .table-search {
-      flex-direction: row;
-      gap: 0.5rem;
-    }
-    
-    .table-search-btn {
-      width: auto;
-      padding: 0.35rem 0.75rem;
-    }
-
-    .table-search-field {
-        width: 100%;
-    }
+    padding: 1.5rem;
+    color: #6B7280;
+    font-size: 13px;
   }
 </style>
 @endpush
 
 @section('content')
 <div class="container-fluid px-2">
-  <div class="table-search mb-2">
-    <div class="table-search-field">
+  <div class="lms-toolbar-row">
+    <span class="fw-bold" style="font-size: 13px; color: #1D1E20; white-space: nowrap;">Calling Types</span>
+    <div class="table-search-field" style="flex: 1; min-width: 220px;">
       <i class="bi bi-search"></i>
       <input type="text" id="search" placeholder="Search calling type..." />
     </div>
-    <button class="table-search-btn" data-bs-toggle="modal" data-bs-target="#callingTypeModal">
-      <i class="bi bi-plus me-1"></i>Add Calling Type
-    </button>
+    <div class="lms-toolbar-actions">
+      <button class="table-search-btn" data-bs-toggle="modal" data-bs-target="#callingTypeModal">
+        <i class="bi bi-plus-lg me-1"></i> Add Calling Type
+      </button>
+    </div>
   </div>
 
   <div class="modern-card data-table-card">
@@ -391,13 +104,12 @@
       </div>
     </div>
   </div>
-  
-  <div class="table-range-meta" id="callingTypeRangeInfo">
-    Showing 0-0 from 0 data
-  </div>
-  
-  <div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="paginationLinks"></ul>
+
+  <div class="lms-table-foot">
+    <div class="table-range-meta" id="callingTypeRangeInfo">
+      Showing 0-0 from 0 data
+    </div>
+    <ul class="pagination mb-0" id="paginationLinks"></ul>
   </div>
 </div>
 
@@ -406,8 +118,8 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" style ="font-size: 1.1rem; font-weight: 600;" id="callingTypeModalLabel">
-          <i class="bi bi-plus-circle text-white"></i>
+        <h5 class="modal-title" style="font-size: 15px; font-weight: 600;" id="callingTypeModalLabel">
+          <i class="bi bi-plus-circle text-white me-1"></i>
           Add Calling Type
         </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -422,7 +134,8 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="submit" class="btn-modern btn-modern-primary w-100 justify-content-center" id="saveCallingType">
+          <button type="button" class="lms-btn-outline" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn-modern btn-modern-primary justify-content-center" id="saveCallingType">
             <i class="bi bi-check-circle"></i>
             Save
           </button>
@@ -437,17 +150,17 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" style ="font-size: 1.1rem; font-weight: 600;" id="deleteModalLabel">
-          <i class="bi bi-exclamation-triangle text-white"></i>
+        <h5 class="modal-title" style="font-size: 15px; font-weight: 600;" id="deleteModalLabel">
+          <i class="bi bi-exclamation-triangle text-white me-1"></i>
           Confirm Delete
         </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body pt-4 pb-4">
-        <p class="mb-0 text-center fs-6">Are you sure you want to delete this calling type?</p>
+        <p class="mb-0 text-center" style="font-size: 14px; color: #1D1E20;">Are you sure you want to delete this calling type?</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="lms-btn-outline" data-bs-dismiss="modal">Cancel</button>
         <button type="button" class="btn-modern btn-modern-danger" id="confirmDelete">
           <i class="bi bi-trash"></i>
           Delete

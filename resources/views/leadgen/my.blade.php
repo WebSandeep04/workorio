@@ -5,197 +5,67 @@
 
 @push('styles')
 <style>
-  .container-fluid {
-    padding: 0.5rem;
-    padding-right: 0.5rem;
-    margin-right: 0;
-  }
-
-  .summary-cards,
-  .status-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .summary-card {
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.5rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 70px;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .metric-arrow {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    color: #000;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  .remark-link {
+    color: #1D74F9;
     text-decoration: none;
-    transition: all 0.2s ease;
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
-    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .remark-link:hover {
+    color: #1558C4;
+    text-decoration: underline;
   }
 
-  .metric-arrow:hover { background: #5b59f7; color: #fff; }
+  .blur-active {
+    filter: blur(4px);
+    pointer-events: none;
+  }
 
-  .summary-card-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+  #addLeadModal .modal-header,
+  #addProspectusModal .modal-header {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF;
+    border-bottom: none;
+    padding: 0.75rem 1.25rem;
+  }
+
+  .lg-pill-owner {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #EEF4FF;
+    border: 1px solid #D5E3FF;
+    color: #1D74F9;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
-  .summary-card-icon img { width: 24px; height: 24px; object-fit: contain; }
-
-  .icon-sunrise { background: linear-gradient(135deg, #f97316, #fb923c); }
-  .icon-amber { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
-  .icon-emerald { background: linear-gradient(135deg, #34d399, #10b981); }
-  .icon-rose { background: linear-gradient(135deg, #fb7185, #f43f5e); }
-  .icon-sky { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-  .icon-violet { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
-
-  .summary-card-content { display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; min-width: 0; }
-  .summary-card:hover { transform: translateY(-2px); box-shadow: 0px 8px 8px 0px #0000000A; }
-  .summary-card-label { font-size: 9px; font-weight: 600; text-transform: uppercase; margin-bottom: 0.25rem; color: #000; line-height: 1.2; font-family: Montserrat; }
-  .summary-card-value { font-size: 1.2rem; font-weight: 700; margin: 0; display: flex; align-items: center; line-height: 1; color: #101828; font-family: Montserrat; }
-
-  .status-card {
-    border-radius: 8px;
-    padding: 0.5rem;
-    color: white;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 70px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  .lg-pill-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    color: #B45309;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
-  .status-card:nth-child(6n+1) { background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); }
-  .status-card:nth-child(6n+2) { background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%); }
-  .status-card:nth-child(6n+3) { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
-  .status-card:nth-child(6n+4) { background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%); }
-  .status-card:nth-child(6n+5) { background: linear-gradient(135deg, #16a085 0%, #27ae60 100%); }
-  .status-card:nth-child(6n+6) { background: linear-gradient(135deg, #d35400 0%, #e67e22 100%); }
-  .status-card-label { font-size: 9px; font-weight: 600; text-transform: uppercase; margin-bottom: 0.25rem; }
-  .status-card-value { font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; line-height: 1; }
-
-  .filterBox {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
-    background: #434AFA;
-    padding: 0.75rem;
-    color: white;
-    border-radius: 5px;
-    box-shadow: 0 2px 10px rgba(67, 74, 250, 0.3);
-    margin-bottom: 0.5rem;
-    border: 1px solid #434AFA;
-    font-family: Montserrat, sans-serif;
-  }
-  .filterBox .form-label-modern { color: white; font-weight: 600; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.25rem; font-size: 10px; }
-  .filterBox .form-control-modern { border: 2px solid rgba(255, 255, 255, 0.4); border-radius: 6px; padding: 0.35rem 0.5rem; background: rgba(255, 255, 255, 0.98); color: #000; font-size: 10px; }
-
-  .table-search { width: 100%; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
-  .table-search-field { flex: 1; display: inline-flex; align-items: center; gap: 0.35rem; background: #f4f5f7; border: 1px solid #e5e7eb; border-radius: 2px; padding: 0.35rem 0.9rem; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6); }
-  .table-search-field input { border: none; background: transparent; font-size: 0.85rem; width: 100%; outline: none; color: #111827; }
-  .table-search-field i { color: #9ca3af; font-size: 0.85rem; }
-  .table-search-btn { padding: 0.35rem 1rem; background: #434AFA; color: white; border: none; border-radius: 2px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-flex; align-items: center; box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3); }
-  .table-search-btn:hover { background: #3538d4; color: white; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(67, 74, 250, 0.4); }
-
-  .data-table-card { border-radius: 5px; border: 1px solid #f2f4f7; background: #fff; box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08); overflow: hidden; }
-  .custom-table thead th { background: #fff; color: #000; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; padding: 0.6rem 0.75rem; border-bottom: 1px solid #f1f3f5; font-family: Montserrat; text-align: left; }
-  .custom-table tbody td { font-size: 0.85rem; padding: 0.65rem 0.75rem; color: #000; border-bottom: 1px solid #f4f4f6; font-family: Montserrat; white-space: nowrap; text-align: left; }
-
-  .status-badge { color: #000; font-size: 0.85rem; font-family: Montserrat; }
-  .pagination .page-link { color: #434afa; border: 2px solid #e0e0e0; border-radius: 6px; padding: 0.25rem 0.5rem; font-size: 10px; }
-  .pagination .page-item.active .page-link { background: #434afa; border-color: #434afa; color: white; }
-  .remark-link { color: #667eea; text-decoration: none; font-weight: 500; }
-  .loading-state { text-align: center; padding: 1rem; color: #667eea; }
-  .assign-select { font-size: 9px; padding: 2px 4px; border: 1px solid #e0e0e0; border-radius: 4px; width: 100%; max-width: 120px; }
-
-  /* Modal Specific Styles from My Leads */
-  .modal-content { border-radius: 0px !important; border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
-  .modal-header { background: #434AFA !important; color: white; padding: 0.6rem 1rem; border-radius: 0; }
-  .form-label-modern { color: #434AFA; font-weight: 600; font-size: 0.75rem; font-family: Montserrat; display: block; margin-bottom: 2px; }
-  .form-control-modern, .form-select-modern { border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.4rem 0.6rem; font-size: 0.8rem; font-family: Montserrat; width: 100%; }
-  .btn-modern-primary { background: #434AFA; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
-  .btn-modern-primary:hover { background: #3538d4; }
-  .blur-active { filter: blur(2px); pointer-events: none; }
-
-  /* Prospect Search Box */
-  .prospect-search-wrapper {
-      width: 215px;
-      max-width: 60%;
-  }
-  .prospect-search-box {
-      border: 1px solid #d8dbe0;
-      border-radius: 4px;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      height: 28px;
-      padding: 0 8px;
-      transition: all 0.2s ease;
-  }
-  .prospect-search-box:focus-within {
-      border-color: #434AFA;
-      box-shadow: 0 0 0 2px rgba(67, 74, 250, 0.12);
-  }
-  .prospect-search-box input {
-      border: none !important;
-      outline: none !important;
-      background: transparent !important;
-      box-shadow: none !important;
-      font-size: 0.76rem !important;
-      font-family: Montserrat, sans-serif !important;
-      width: 100%;
-      padding: 0 6px !important;
-      color: #334155;
-      height: 100%;
-  }
-  .prospect-search-box input::placeholder {
-      color: #94a3b8;
-  }
-  .prospect-search-box .search-icon {
-      color: #434AFA;
-      font-size: 0.72rem;
-      flex-shrink: 0;
-  }
-  .prospect-search-box .clear-btn {
-      background: none;
-      border: none;
-      padding: 0 2px;
-      color: #94a3b8;
-      font-size: 0.72rem;
-      cursor: pointer;
-      display: none;
-      flex-shrink: 0;
-      line-height: 1;
-  }
-  .prospect-search-box .clear-btn:hover {
-      color: #475569;
+  .lg-pill-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #F5F3FF;
+    border: 1px solid #E4DDFF;
+    color: #6D28D9;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
   }
 </style>
 @endpush
@@ -204,51 +74,119 @@
 <div class="container-fluid px-2">
   <!-- Summary Cards -->
   <div class="summary-cards">
-    <div class="summary-card card-1">
-      <div class="summary-card-icon icon-sunrise"><img src="{{ asset('img/icons/call.png') }}" alt="Calls"></div>
-      <div class="summary-card-content"><div class="summary-card-label">Today's Follow Ups</div><div class="summary-card-value" id="todayFollowups">0</div></div>
-      <a href="{{ route('todayfollowupstable') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Today's Followups</span>
+        <span class="sc-icon c-amber"><i class="bi bi-telephone"></i></span>
+      </div>
+      <div class="sc-val" id="todayFollowups">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-amber">Scheduled</span>
+        <a href="{{ route('todayfollowupstable') }}" class="sc-arrow" aria-label="View Today's Followups">&rarr;</a>
+      </div>
     </div>
-    <div class="summary-card card-2">
-      <div class="summary-card-icon icon-amber"><img src="{{ asset('img/icons/underprocess.png') }}" alt="Under Process"></div>
-      <div class="summary-card-content"><div class="summary-card-label">Under Process</div><div class="summary-card-value" id="underProcess">0</div></div>
-      <a href="{{ route('underprocesstable') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
+
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Under Process</span>
+        <span class="sc-icon c-emerald"><i class="bi bi-activity"></i></span>
+      </div>
+      <div class="sc-val" id="underProcess">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-emerald">In Pipeline</span>
+        <a href="{{ route('underprocesstable') }}" class="sc-arrow" aria-label="View Under Process">&rarr;</a>
+      </div>
     </div>
-    <div class="summary-card card-3">
-      <div class="summary-card-icon icon-emerald"><img src="{{ asset('img/icons/tick.png') }}" alt="Completed"></div>
-      <div class="summary-card-content"><div class="summary-card-label">Today Completed</div><div class="summary-card-value" id="todayCompleted">0</div></div>
-      <a href="{{ route('todaycompletedtable') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
+
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Today Completed</span>
+        <span class="sc-icon c-blue"><i class="bi bi-check-circle"></i></span>
+      </div>
+      <div class="sc-val" id="todayCompleted">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-blue">Done Today</span>
+        <a href="{{ route('todaycompletedtable') }}" class="sc-arrow" aria-label="View Today Completed">&rarr;</a>
+      </div>
     </div>
-    <div class="summary-card card-4">
-      <div class="summary-card-icon icon-rose"><img src="{{ asset('img/icons/pending.png') }}" alt="Pending"></div>
-      <div class="summary-card-content"><div class="summary-card-label">Today Pending</div><div class="summary-card-value" id="todayPending">0</div></div>
-      <a href="{{ route('todaypendingtable') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
+
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Today Pending</span>
+        <span class="sc-icon c-violet"><i class="bi bi-calendar-event"></i></span>
+      </div>
+      <div class="sc-val" id="todayPending">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-violet">Action Due</span>
+        <a href="{{ route('todaypendingtable') }}" class="sc-arrow" aria-label="View Today Pending">&rarr;</a>
+      </div>
     </div>
-    <div class="summary-card card-5">
-      <div class="summary-card-icon icon-sky"><img src="{{ asset('img/icons/new.png') }}" alt="New"></div>
-      <div class="summary-card-content"><div class="summary-card-label">Today New</div><div class="summary-card-value" id="todayNew">0</div></div>
-      <a href="{{ route('todaynewtable') }}" class="metric-arrow"><i class="bi bi-arrow-right"></i></a>
+
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Today New</span>
+        <span class="sc-icon c-rose"><i class="bi bi-person-plus"></i></span>
+      </div>
+      <div class="sc-val" id="todayNew">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-rose">Fresh</span>
+        <a href="{{ route('todaynewtable') }}" class="sc-arrow" aria-label="View Today New">&rarr;</a>
+      </div>
     </div>
   </div>
 
-  <!-- Status Cards -->
+  <!-- Status Cards Dock -->
   <div class="status-cards" id="statusCardsContainer"></div>
 
-  <!-- Filters -->
-  <div class="filterBox mb-2">
-    <div><label class="form-label-modern">Status</label><select id="sales_status" class="form-control-modern"><option value="">Select</option></select></div>
-    <div><label class="form-label-modern">State</label><select id="state" class="form-control-modern"><option value="">Select</option></select></div>
-    <div><label class="form-label-modern">City</label><select id="city" class="form-control-modern"><option value="">Select</option></select></div>
-    <div><label class="form-label-modern">Business Type</label><select id="business_type" class="form-control-modern"><option value="">Select</option></select></div>
-    <div><label class="form-label-modern">Lead Source</label><select id="lead_source" class="form-control-modern"><option value="">Select</option></select></div>
-    <div><label class="form-label-modern">Product</label><select id="product_type" class="form-control-modern"><option value="">Select</option></select></div>
+  <!-- Inline Toolbar: Title + Search + Filter Toggle + Add Gen Lead -->
+  <div class="lms-toolbar-row">
+    <div class="d-flex align-items-center gap-2" style="white-space: nowrap;">
+      <span class="fw-bold" style="font-size: 14px; color: #1D1E20;">My Gen Leads</span>
+    </div>
+    <div class="table-search-field" style="min-width: 220px;">
+      <i class="bi bi-search"></i>
+      <input type="text" id="search" placeholder="Search generated leads..." />
+    </div>
+    <div class="lms-toolbar-actions">
+      <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#leadgenFilterCollapse">
+        <i class="bi bi-sliders"></i>
+        <span>Filters</span>
+        <span class="lms-filter-badge d-none">0</span>
+      </button>
+      <button type="button" class="table-search-btn" id="addBtn" data-bs-toggle="modal" data-bs-target="#addLeadModal">
+        <i class="bi bi-plus-lg me-1"></i> Add Gen Lead
+      </button>
+    </div>
   </div>
 
-  <div class="table-search mb-2">
-    <div class="table-search-field"><i class="bi bi-search"></i><input type="text" id="search" placeholder="Search generated leads..." /></div>
-    <button type="button" class="table-search-btn" id="addBtn" data-bs-toggle="modal" data-bs-target="#addLeadModal">
-      <i class="bi bi-plus me-1"></i>Add Gen Lead
-    </button>
+  <!-- Collapsible Filter Drawer -->
+  <div class="lms-filter-collapse" id="leadgenFilterCollapse">
+    <div class="filterBox">
+      <div class="filter-group">
+        <label class="form-label-modern" for="sales_status"><i class="bi bi-tag"></i> Status</label>
+        <select id="sales_status" class="form-control form-control-modern"><option value="">Select</option></select>
+      </div>
+      <div class="filter-group">
+        <label class="form-label-modern" for="state"><i class="bi bi-geo-alt"></i> State</label>
+        <select id="state" class="form-control form-control-modern"><option value="">Select</option></select>
+      </div>
+      <div class="filter-group">
+        <label class="form-label-modern" for="city"><i class="bi bi-building"></i> City</label>
+        <select id="city" class="form-control form-control-modern"><option value="">Select</option></select>
+      </div>
+      <div class="filter-group">
+        <label class="form-label-modern" for="business_type"><i class="bi bi-briefcase"></i> Business Type</label>
+        <select id="business_type" class="form-control form-control-modern"><option value="">Select</option></select>
+      </div>
+      <div class="filter-group">
+        <label class="form-label-modern" for="lead_source"><i class="bi bi-funnel"></i> Lead Source</label>
+        <select id="lead_source" class="form-control form-control-modern"><option value="">Select</option></select>
+      </div>
+      <div class="filter-group">
+        <label class="form-label-modern" for="product_type"><i class="bi bi-box-seam"></i> Product</label>
+        <select id="product_type" class="form-control form-control-modern"><option value="">Select</option></select>
+      </div>
+    </div>
   </div>
 
   <div class="modern-card data-table-card">
@@ -264,70 +202,114 @@
         </table>
       </div>
     </div>
+
+    <div class="lms-table-foot">
+      <div class="table-range-meta" id="leadgenRangeInfo">Showing 0-0 from 0 data</div>
+      <ul class="pagination mb-0" id="paginationLinks"></ul>
+    </div>
   </div>
-
-  <div class="table-range-meta" id="leadgenRangeInfo"></div>
 </div>
-
-<div class="mt-2 d-flex justify-content-center"><ul class="pagination" id="paginationLinks"></ul></div>
 
 @include('partials.remarks-modal')
 
-<!-- Add Lead Modal -->
+<!-- Add Lead Modal (Compact 3-Column Layout) -->
 <div class="modal fade" id="addLeadModal" tabindex="-1" aria-labelledby="addLeadModalLabel" aria-hidden="true" data-bs-backdrop="static">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
     <div class="modal-content blur-target">
       <div class="modal-header">
-        <h5 class="modal-title"><i class="bi bi-person-plus-fill me-2 text-white"></i>Add New Generated Lead</h5>
+        <h5 class="modal-title fw-bold d-flex align-items-center gap-2" id="addLeadModalLabel" style="font-size: 15px;">
+          <i class="bi bi-person-plus-fill"></i> Add New Generated Lead
+        </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
-      <div class="modal-body py-2">
+      <div class="modal-body p-3">
         <form id="addLeadForm">
-           <div class="row g-2">
-              <div class="col-md-6">
-                 <div class="d-flex justify-content-between align-items-center mb-1" style="min-height: 28px;">
-                   <label for="add_lead_prospectus" class="form-label-modern mb-0">Prospect <span style="color:red;">*</span></label>
-                   <div class="prospect-search-wrapper">
-                     <div class="prospect-search-box">
-                       <i class="bi bi-search search-icon"></i>
-                       <input type="text" id="search_prospect_input" placeholder="Search prospect..." autocomplete="off">
-                       <button type="button" id="clear_prospect_search" class="clear-btn" title="Clear">
-                         <i class="bi bi-x-circle-fill"></i>
-                       </button>
-                     </div>
-                   </div>
-                 </div>
-                 <div class="input-group input-group-sm">
-                   <select id="add_lead_prospectus" class="form-select-modern" required><option value="">Select Prospect</option></select>
-                   <button type="button" class="btn btn-outline-primary btn-sm" onclick="openProspectusModal()"><i class="bi bi-plus-lg"></i></button>
-                 </div>
-                 
-                 <label class="form-label-modern mt-2">Lead Name</label><input type="text" id="add_lead_leadsName" class="form-control-modern">
-                 <label class="form-label-modern mt-2">Contact Person</label><input type="text" id="add_lead_contactPerson" class="form-control-modern">
-                 <label class="form-label-modern mt-2">Contact Number</label><input type="text" id="add_lead_contactNumber" class="form-control-modern">
-                 <label class="form-label-modern mt-2">Status <span style="color:red;">*</span></label><select id="add_lead_sales_status" class="form-select-modern" required><option value="">Loading...</option></select>
-                 
-                 <label class="form-label-modern mt-2">Address</label><input type="text" id="add_lead_address" class="form-control-modern">
-                 <label class="form-label-modern mt-2">State</label><select id="add_lead_state" class="form-select-modern"><option value="">Select State</option></select>
-                 <label class="form-label-modern mt-2">City</label><select id="add_lead_city" class="form-select-modern"><option value="">Select City</option></select>
+          <div class="row g-2">
+            <!-- Row 1 -->
+            <div class="col-md-4">
+              <label for="add_lead_prospectus" class="form-label-modern">Prospect <span class="text-danger">*</span></label>
+              <div class="d-flex align-items-center gap-2">
+                <div class="flex-grow-1" style="min-width: 0;">
+                  <select id="add_lead_prospectus" class="form-select-modern" required><option value="">Select Prospect</option></select>
+                </div>
+                <button type="button" class="btn d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; border-radius: 10px; background: #EEF4FF; border: 1px solid #D5E3FF; color: #1D74F9;" onclick="openProspectusModal()" title="Add New Prospect"><i class="bi bi-plus-lg"></i></button>
               </div>
-              <div class="col-md-6">
-                 <label class="form-label-modern">Email ID</label><input type="email" id="add_lead_email" class="form-control-modern">
-                 <label class="form-label-modern mt-2">Website</label><input type="url" id="add_lead_website_link" class="form-control-modern">
-                 <label class="form-label-modern mt-2">Next Follow-up Date <span style="color:red;">*</span></label><input type="date" id="add_lead_next_follow_up" class="form-control-modern" required>
-                 
-                 <label class="form-label-modern mt-2">Business Type</label><select id="add_lead_business_type" class="form-select-modern"><option value="">Loading...</option></select>
-                 <label class="form-label-modern mt-2">Lead Sources</label><select id="add_lead_lead_source" class="form-select-modern"><option value="">Loading...</option></select>
-                 <label class="form-label-modern mt-2">Product Type</label><select id="add_lead_product_type" class="form-select-modern"><option value="">Loading...</option></select>
-                 
-                 <label class="form-label-modern mt-2">Remark <span style="color:red;">*</span></label><textarea id="add_lead_remark" class="form-control-modern" rows="2" placeholder="Enter Remark" required></textarea>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern" for="add_lead_leadsName">Lead Name</label>
+              <input type="text" id="add_lead_leadsName" class="form-control-modern" placeholder="Enter Lead Name">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern" for="add_lead_contactPerson">Contact Person</label>
+              <input type="text" id="add_lead_contactPerson" class="form-control-modern" placeholder="Enter Contact Person">
+            </div>
 
-                 <label class="form-label-modern mt-2">Assign to <span style="color:red;">*</span></label><select id="add_lead_assign_to" class="form-select-modern" required><option value="">Select User</option></select>
-              </div>
-           </div>
+            <!-- Row 2 -->
+            <div class="col-md-4">
+              <label class="form-label-modern" for="add_lead_contactNumber">Contact Number</label>
+              <input type="text" id="add_lead_contactNumber" class="form-control-modern" placeholder="Enter Contact Number">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern" for="add_lead_email">Email ID</label>
+              <input type="email" id="add_lead_email" class="form-control-modern" placeholder="Enter Email ID">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern" for="add_lead_website_link">Website</label>
+              <input type="url" id="add_lead_website_link" class="form-control-modern" placeholder="Enter Website URL">
+            </div>
+
+            <!-- Row 3 -->
+            <div class="col-md-4">
+              <label class="form-label-modern" for="add_lead_address">Address</label>
+              <input type="text" id="add_lead_address" class="form-control-modern" placeholder="Enter Address">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern" for="add_lead_state">State</label>
+              <select id="add_lead_state" class="form-select-modern"><option value="">Select State</option></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern" for="add_lead_city">City</label>
+              <select id="add_lead_city" class="form-select-modern"><option value="">Select City</option></select>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="col-md-4">
+              <label class="form-label-modern" for="add_lead_business_type">Business Type</label>
+              <select id="add_lead_business_type" class="form-select-modern"><option value="">Loading...</option></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern" for="add_lead_lead_source">Lead Sources</label>
+              <select id="add_lead_lead_source" class="form-select-modern"><option value="">Loading...</option></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label-modern" for="add_lead_product_type">Product Type</label>
+              <select id="add_lead_product_type" class="form-select-modern"><option value="">Loading...</option></select>
+            </div>
+
+            <!-- Row 5 -->
+            <div class="col-md-3">
+              <label class="form-label-modern" for="add_lead_sales_status">Status <span class="text-danger">*</span></label>
+              <select id="add_lead_sales_status" class="form-select-modern" required><option value="">Loading...</option></select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label-modern" for="add_lead_next_follow_up">Next Follow-up Date <span class="text-danger">*</span></label>
+              <input type="date" id="add_lead_next_follow_up" class="form-control-modern" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label-modern" for="add_lead_assign_to">Assign to <span class="text-danger">*</span></label>
+              <select id="add_lead_assign_to" class="form-select-modern" required><option value="">Select User</option></select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label-modern" for="add_lead_remark">Remark <span class="text-danger">*</span></label>
+              <input type="text" id="add_lead_remark" class="form-control-modern" placeholder="Enter Remark" required>
+            </div>
+          </div>
         </form>
       </div>
-      <div class="modal-footer"><button type="button" onclick="submitLead(event)" class="btn-modern-primary w-100">Submit Lead</button></div>
+      <div class="modal-footer px-3 py-2">
+        <button type="button" class="btn btn-light border" style="border-radius: 10px; font-weight: 600; font-size: 13px; height: 36px; padding: 0 16px;" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" onclick="submitLead(event)" class="btn btn-modern-primary" style="height: 36px; padding: 0 20px;"><i class="bi bi-check-lg me-1"></i> Submit Lead</button>
+      </div>
     </div>
   </div>
 </div>
@@ -336,23 +318,31 @@
 <div class="modal fade" id="addProspectusModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header"><h5><i class="bi bi-building-add text-white me-2"></i>Add New Prospect</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
-      <div class="modal-body py-2">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold d-flex align-items-center gap-2" style="font-size: 15px;">
+          <i class="bi bi-building-add"></i> Add New Prospect
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-3">
         <form id="addProspectusForm">
-           <div class="row g-2">
-             <div class="col-md-6"><label class="form-label-modern">Prospect Name <span style="color:red;">*</span></label><input type="text" id="modalnewProspectusName" class="form-control-modern" required></div>
-             <div class="col-md-6"><label class="form-label-modern">Contact Person</label><input type="text" id="modal_contact_person" class="form-control-modern"></div>
-             <div class="col-md-6"><label class="form-label-modern">Contact Number</label><input type="text" id="modal_contact_number" class="form-control-modern"></div>
-             <div class="col-md-6"><label class="form-label-modern">Address</label><input type="text" id="modal_address" class="form-control-modern"></div>
-             <div class="col-md-6"><label class="form-label-modern">State</label><select id="modal_state" class="form-select-modern"><option value="">Select State</option></select></div>
-             <div class="col-md-6"><label class="form-label-modern">City</label><select id="modal_city" class="form-select-modern"><option value="">Select City</option></select></div>
-             <div class="col-md-6"><label class="form-label-modern">Email</label><input type="email" id="modal_email" class="form-control-modern"></div>
-             <div class="col-md-6"><label class="form-label-modern">Website</label><input type="url" id="modal_website_link" class="form-control-modern"></div>
-             <div class="col-md-6"><label class="form-label-modern">Business Type</label><select id="modal_business_type" class="form-select-modern"><option value="">Loading...</option></select></div>
-           </div>
+          <div class="row g-2">
+            <div class="col-md-4"><label class="form-label-modern">Prospect Name <span class="text-danger">*</span></label><input type="text" id="modalnewProspectusName" class="form-control-modern" placeholder="Prospect Name" required></div>
+            <div class="col-md-4"><label class="form-label-modern">Contact Person</label><input type="text" id="modal_contact_person" class="form-control-modern" placeholder="Contact Person"></div>
+            <div class="col-md-4"><label class="form-label-modern">Contact Number</label><input type="text" id="modal_contact_number" class="form-control-modern" placeholder="Contact Number"></div>
+            <div class="col-md-4"><label class="form-label-modern">Email</label><input type="email" id="modal_email" class="form-control-modern" placeholder="Email Address"></div>
+            <div class="col-md-4"><label class="form-label-modern">Website</label><input type="url" id="modal_website_link" class="form-control-modern" placeholder="Website URL"></div>
+            <div class="col-md-4"><label class="form-label-modern">Business Type</label><select id="modal_business_type" class="form-select-modern"><option value="">Loading...</option></select></div>
+            <div class="col-md-4"><label class="form-label-modern">State</label><select id="modal_state" class="form-select-modern"><option value="">Select State</option></select></div>
+            <div class="col-md-4"><label class="form-label-modern">City</label><select id="modal_city" class="form-select-modern"><option value="">Select City</option></select></div>
+            <div class="col-md-4"><label class="form-label-modern">Address</label><input type="text" id="modal_address" class="form-control-modern" placeholder="Enter Address"></div>
+          </div>
         </form>
       </div>
-      <div class="modal-footer"><button type="button" onclick="submitProspect(event)" class="btn-modern-primary w-100">Save Prospect</button></div>
+      <div class="modal-footer px-3 py-2">
+        <button type="button" class="btn btn-light border" style="border-radius: 10px; font-weight: 600; font-size: 13px; height: 36px; padding: 0 16px;" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" onclick="submitProspect(event)" class="btn btn-modern-primary" style="height: 36px; padding: 0 20px;"><i class="bi bi-check-lg me-1"></i> Save Prospect</button>
+      </div>
     </div>
   </div>
 </div>
@@ -400,10 +390,9 @@ function loadGenLeads(page = 1) {
             let rem = '-'; 
             if (r.latest_remark) {
                 const fullRemark = r.latest_remark.remark || '';
-                const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                rem = `<a href="javascript:void(0)" class="remark-link" onclick="showRemarksModal(${r.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
+                rem = `<a href="javascript:void(0)" class="remark-link" onclick="showRemarksModal(${r.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${fullRemark}</a>`;
             }
-            h += `<tr><td>${r.status?.status_name ?? ''}</td><td>${r.user?.name ?? 'Not Assigned'}</td><td>${r.prospectus?.prospectus_name ?? ''}</td><td>${r.leads_name ?? ''}</td><td>${r.contact_person ?? ''}</td><td>${r.contact_number ?? ''}</td><td>${rem}</td><td>${formatDateOnly(r.next_follow_up_date)}</td><td>${r.address ?? ''}</td><td>${r.state?.state_name ?? ''}</td><td>${r.city?.city_name ?? ''}</td><td>${r.email ?? ''}</td><td>${r.business_type?.business_name ?? ''}</td><td>${r.lead_source?.source_name ?? ''}</td><td>${r.product?.product_name ?? ''}</td><td>${r.ticket_value ?? 0}</td></tr>`;
+            h += `<tr><td><span class="lg-pill-status">${r.status?.status_name ?? '-'}</span></td><td><span class="lg-pill-owner">${r.user?.name ?? 'Not Assigned'}</span></td><td>${r.prospectus?.prospectus_name ?? ''}</td><td>${r.leads_name ?? ''}</td><td>${r.contact_person ?? ''}</td><td>${r.contact_number ?? ''}</td><td>${rem}</td><td><span class="lg-pill-date"><i class="bi bi-calendar2"></i> ${formatDateOnly(r.next_follow_up_date)}</span></td><td>${r.address ?? ''}</td><td>${r.state?.state_name ?? ''}</td><td>${r.city?.city_name ?? ''}</td><td>${r.email ?? ''}</td><td>${r.business_type?.business_name ?? ''}</td><td>${r.lead_source?.source_name ?? ''}</td><td>${r.product?.product_name ?? ''}</td><td>${r.ticket_value ?? 0}</td></tr>`;
         });
         $('#sales_table tbody').html(h);
         buildSimplePagination($('#paginationLinks'), d.current_page, d.last_page);
