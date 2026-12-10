@@ -62,6 +62,7 @@
             <th>Field</th>
             <th>Break</th>
             <th>Late Reason</th>
+            <th>Status</th>
         </tr>
     </thead>
     <tbody>
@@ -110,11 +111,12 @@
                     <td>{{ formatH($d['field_hours']) }}</td>
                     <td>{{ formatH($d['break_time']) }}</td>
                     <td>{{ $d['description'] ?? '-' }}</td>
+                    <td>{{ $d['today_status'] ?? 'Absent' }}</td>
                 </tr>
             @endforeach
         @else
             <tr>
-                <td colspan="9">No data found for this date.</td>
+                <td colspan="10">No data found for this date.</td>
             </tr>
         @endif
     </tbody>
