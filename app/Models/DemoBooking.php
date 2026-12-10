@@ -31,6 +31,12 @@ class DemoBooking extends Model
         return $this->belongsTo(Employee::class, 'demo_employee_id');
     }
 
+    public function demoEmployees()
+    {
+        return $this->belongsToMany(Employee::class, 'demo_booking_resources', 'demo_booking_id', 'demo_employee_id')
+            ->withTimestamps();
+    }
+
     public function bookedBy()
     {
         return $this->belongsTo(User::class, 'booked_by_user_id');

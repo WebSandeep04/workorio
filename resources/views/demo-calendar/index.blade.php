@@ -124,11 +124,12 @@
                     <div class="alert alert-light border py-2 px-3 mb-3" style="font-size:12.5px;">
                         <strong id="book_summary_date"></strong> • <span id="book_summary_slot" class="text-primary fw-semibold"></span>
                     </div>
-                    <div class="mb-2">
-                        <label class="form-label fw-semibold" style="font-size:12.5px;">Assign Demo Employee <span class="text-danger">*</span></label>
-                        <select class="form-select form-select-sm" name="demo_employee_id" id="book_demo_employee_id" required>
-                            <option value="">Select Demo Employee...</option>
-                        </select>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label fw-semibold mb-0" style="font-size:12.5px;">Assign Demo Resources <span class="text-danger">*</span></label>
+                            <input type="text" id="book_resource_search" class="form-control form-control-sm" placeholder="Search resource..." style="width:190px;">
+                        </div>
+                        <div id="book_demo_employees_list" class="border rounded p-2" style="max-height:145px;overflow-y:auto;background:#f8f9fa;"></div>
                     </div>
                     <div class="mb-2">
                         <label class="form-label fw-semibold" style="font-size:12.5px;">Title / Agenda <span class="text-danger">*</span></label>
@@ -144,7 +145,10 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold" style="font-size:12.5px;">Select Record</label>
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label class="form-label fw-semibold mb-0" style="font-size:12.5px;">Select Record</label>
+                                <input type="text" id="book_source_search" class="form-control form-control-sm" placeholder="Search record..." style="width:160px;">
+                            </div>
                             <select class="form-select form-select-sm" name="source_id" id="book_source_id">
                                 <option value="">Select...</option>
                             </select>
@@ -551,7 +555,7 @@ $(function() {
                     ${b.cancel_reason ? `<tr><th class="table-light text-danger">Cancel Reason</th><td colspan="3" class="text-danger fw-semibold">${b.cancel_reason}</td></tr>` : ''}
                 </tbody>
             </table>
-            ${(myDemoEmpId && Number(b.demo_employee_id) === Number(myDemoEmpId)) ? `
+            ${(myDemoEmpId && ((b.demo_employees && b.demo_employees.some(e => Number(e.id) === Number(myDemoEmpId))) || Number(b.demo_employee_id) === Number(myDemoEmpId))) ? `
             <div class="d-flex flex-wrap justify-content-end gap-2 mt-3 pt-2 border-top">
                 ${b.meeting_link ? `<a href="${b.meeting_link}" target="_blank" class="btn btn-sm text-white fw-semibold" style="background:#434AFA;border-color:#434AFA;border-radius:6px;"><i class="bi bi-camera-video me-1"></i>Join Meeting</a>` : ''}
                 ${b.status === 'scheduled' ? `
@@ -638,7 +642,9 @@ $(function() {
                     let cellHtml = '';
                     cellBookings.forEach(b => {
                         const bg = b.status === 'completed' ? '#16a34a' : (b.status === 'cancelled' ? '#dc2626' : '#434AFA');
-                        const empName = b.demo_employee ? b.demo_employee.name : '-';
+                        const empName = (b.demo_employees && b.demo_employees.length)
+                            ? b.demo_employees.map(e => e.name).join(', ')
+                            : (b.demo_employee ? b.demo_employee.name : '-');
                         const statusLabel = b.status ? (b.status.charAt(0).toUpperCase() + b.status.slice(1)) : 'Scheduled';
                         cellHtml += `
                             <div class="text-white px-2 py-1 mb-1 shadow-sm" style="background:${bg};border-radius:6px;cursor:pointer;font-size:11px;" onclick="openAllBookingDetail(${b.id})">
@@ -683,34 +689,32 @@ $(function() {
         $('#book_summary_date').text(targetDate);
         $('#book_summary_slot').text(slotLabel);
 
-        let empOpts = '<option value="">Select Demo Employee...</option>';
-        let tableRows = '';
+        let empCheckboxes = '';
         lastResourcesData.forEach(emp => {
             const s = emp.slots.find(x => Number(x.slot_id) === Number(slotId));
             const state = s ? s.state : 'available';
             const disabled = state !== 'available' ? 'disabled' : '';
-            const suffix = state === 'on_leave' ? ' (On Leave)' : (state === 'busy' ? ' (Busy)' : (state !== 'available' ? ' (Booked)' : ' (Available)'));
-            empOpts += `<option value="${emp.id}" ${disabled}>${emp.name}${suffix}</option>`;
+            const checked = (preselectEmpId && Number(preselectEmpId) === Number(emp.id) && state === 'available') ? 'checked' : '';
 
-            let badge = '<span class="badge bg-success">Available</span>';
-            let details = '-';
+            let badge = '<span class="badge bg-success" style="font-size:10px;">Available</span>';
             if (state === 'on_leave') {
-                badge = '<span class="badge bg-warning text-dark">On Leave</span>';
-                details = 'Approved leave';
+                badge = '<span class="badge bg-warning text-dark" style="font-size:10px;">On Leave</span>';
             } else if (state === 'busy') {
-                badge = '<span class="badge bg-secondary">Busy</span>';
-                details = s.block_reason || 'Marked busy';
+                badge = '<span class="badge bg-secondary" style="font-size:10px;">Busy</span>';
             } else if (state === 'booked_by_me' || state === 'booked') {
-                badge = '<span class="badge bg-danger">Booked</span>';
-                details = s.booking ? `${s.booking.title} (${s.booking.booked_by})` : 'Booked';
+                badge = '<span class="badge bg-danger" style="font-size:10px;">Booked</span>';
             }
-            tableRows += `<tr><td>${emp.name}</td><td>${badge}</td><td>${details}</td></tr>`;
+            empCheckboxes += `
+                <label class="d-flex justify-content-between align-items-center py-1 px-2 mb-1 bg-white border rounded ${disabled ? 'opacity-50' : ''}" style="cursor:${disabled ? 'not-allowed' : 'pointer'};font-size:12.5px;">
+                    <span>
+                        <input type="checkbox" class="form-check-input me-2" name="demo_employee_ids[]" value="${emp.id}" ${disabled} ${checked}>
+                        <strong>${emp.name}</strong>
+                    </span>
+                    ${badge}
+                </label>
+            `;
         });
-        $('#book_demo_employee_id').html(empOpts);
-        if (preselectEmpId) {
-            $('#book_demo_employee_id').val(preselectEmpId);
-        }
-        $('#slotAssignedTableBody').html(tableRows || '<tr><td colspan="3" class="text-center text-muted">No demo resources</td></tr>');
+        $('#book_demo_employees_list').html(empCheckboxes || '<div class="text-muted small">No demo resources found.</div>');
         $('#bookSlotModal').modal('show');
     };
 
@@ -759,19 +763,52 @@ $(function() {
         });
     };
 
+    $('#book_resource_search').on('input', function() {
+        const q = $(this).val().toLowerCase().trim();
+        $('#book_demo_employees_list label').each(function() {
+            const txt = $(this).text().toLowerCase();
+            $(this).toggle(!q || txt.includes(q));
+        });
+    });
+
+    let sourceRecordsCache = [];
+
+    function renderSourceOptions(filterText = '') {
+        const q = filterText.toLowerCase().trim();
+        let opts = '<option value="">Select...</option>';
+        sourceRecordsCache.forEach(item => {
+            const label = `${item.name || 'Record #' + item.id} (${item.phone || '-'})`;
+            if (!q || label.toLowerCase().includes(q) || (item.email && item.email.toLowerCase().includes(q))) {
+                opts += `<option value="${item.id}" data-name="${item.name || ''}" data-phone="${item.phone || ''}" data-email="${item.email || ''}">${label}</option>`;
+            }
+        });
+        $('#book_source_id').html(opts);
+    }
+
+    let sourceSearchTimer;
+    $('#book_source_search').on('input', function() {
+        const q = $(this).val().trim();
+        const sourceType = $('#book_source_type').val();
+        if (!sourceType) return;
+        clearTimeout(sourceSearchTimer);
+        sourceSearchTimer = setTimeout(function() {
+            $.get("{{ route('whatsapp-campaigns.source-data') }}", { source_type: sourceType, search: q }, function(res) {
+                sourceRecordsCache = res.data || [];
+                renderSourceOptions('');
+            });
+        }, 300);
+    });
+
     $('#book_source_type').on('change', function() {
         const sourceType = $(this).val();
         if (!sourceType) {
-            $('#book_source_id').html('<option value="">Select...</option>');
+            sourceRecordsCache = [];
+            renderSourceOptions();
             return;
         }
         $.get("{{ route('whatsapp-campaigns.source-data') }}", { source_type: sourceType }, function(res) {
-            let opts = '<option value="">Select...</option>';
-            const items = res.data || [];
-            items.forEach(item => {
-                opts += `<option value="${item.id}" data-name="${item.name || ''}" data-phone="${item.phone || ''}" data-email="${item.email || ''}">${item.name || 'Record #' + item.id} (${item.phone || '-'})</option>`;
-            });
-            $('#book_source_id').html(opts);
+            sourceRecordsCache = res.data || [];
+            renderSourceOptions($('#book_source_search').val());
         });
     });
 
