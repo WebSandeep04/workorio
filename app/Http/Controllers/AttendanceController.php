@@ -1456,6 +1456,18 @@ class AttendanceController extends Controller
             $dailyData = $this->reportService->generateDailyBreakdown($userAttendance, $startDateObj, $endDateObj, $holidays, $leaveArr, $holidaysData, $user);
             
             foreach ($dailyData as $dayData) {
+                $attRecord = $userAttendance->first(fn($a) => Carbon::parse($a->date)->toDateString() === $dayData['date']);
+                $hasIn = !empty($dayData['first_in']) && $dayData['first_in'] !== '-';
+                $hasOut = !empty($dayData['last_out']) && $dayData['last_out'] !== '-';
+
+                if (!$hasIn) {
+                    $dayData['today_status'] = 'Absent';
+                } elseif (!$hasOut) {
+                    $dayData['today_status'] = 'Present';
+                } else {
+                    $dayData['today_status'] = ($attRecord && !empty($attRecord->computed_status)) ? $attRecord->computed_status : 'Present';
+                }
+
                 $dayData['user'] = [
                     'id' => $user->id,
                     'name' => $user->name,

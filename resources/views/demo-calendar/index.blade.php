@@ -1,47 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Demo Calendar')
-@section('page_title', 'Demo Calendar')
+@section('title', 'Appointment Booking')
+@section('page_title', 'Appointment Booking')
 
 @section('content')
 <div class="container-fluid px-2">
-    <!-- Top Tabs -->
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
-        <div class="d-flex flex-wrap gap-2">
-            @if($myDemoEmployee)
-            <button type="button" class="btn btn-sm btn-primary demo-tab-btn" data-tab="my" style="background:#434AFA;border-color:#434AFA;border-radius:6px;font-weight:600;">
-                <i class="bi bi-person-check me-1"></i> My Bookings
-            </button>
-            @endif
-            <button type="button" class="btn btn-sm {{ $myDemoEmployee ? 'btn-outline-secondary bg-white text-dark border' : 'btn-primary' }} demo-tab-btn" data-tab="calendar" style="{{ $myDemoEmployee ? '' : 'background:#434AFA;border-color:#434AFA;' }}border-radius:6px;font-weight:600;">
-                <i class="bi bi-calendar3 me-1"></i> Book Slot
-            </button>
-            @if($isAdmin)
-            <button type="button" class="btn btn-sm btn-outline-secondary bg-white text-dark border demo-tab-btn" data-tab="all" style="border-radius:6px;font-weight:600;">
-                <i class="bi bi-grid me-1"></i> All Bookings
-            </button>
-            @endif
-        </div>
 
-        <div class="d-flex align-items-center gap-2">
-            @if($myDemoEmployee)
-            <button type="button" class="btn btn-sm btn-primary fw-semibold" id="btnOpenBusyModal" style="background:#434AFA;border-color:#434AFA;border-radius:6px;display:none;">
-                <i class="bi bi-slash-circle me-1"></i> Mark Busy
-            </button>
-            @endif
-            <div class="d-flex align-items-center gap-2 d-none" id="calendarControls">
-            <select id="demoEmployeeFilter" class="form-select form-select-sm" style="width:200px;">
-                <option value="">All Demo Resources</option>
-                @foreach($demoEmployees as $emp)
-                    <option value="{{ $emp->id }}">{{ $emp->name }} ({{ $emp->employee_code }})</option>
-                @endforeach
-            </select>
-            </div>
-        </div>
-    </div>
 
     <!-- Tab 1: Slot Calendar -->
-    <div id="tab-calendar">
+    <div id="tab-calendar" style="display:none;">
         <div class="row g-3 align-items-stretch" style="min-height:calc(100vh - 175px);">
             <div class="col-lg-3 d-flex">
                 <div class="card border-0 shadow-sm w-100 h-100" style="border-radius:12px;">
@@ -94,18 +61,18 @@
         </div>
     </div>
 
-    <!-- Tab 3: All Bookings (Calendar-style Filter + Table View) -->
-    <div id="tab-bookings" style="display:none;">
+    <!-- Tab 3: All Bookings (7-Day Weekly Calendar Grid) -->
+    <div id="tab-bookings">
         <div class="card border-0 shadow-sm mb-3" style="border-radius:12px;">
             <div class="card-body py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div class="d-flex align-items-center gap-2">
-                    <button type="button" class="btn btn-sm btn-outline-secondary" id="allPrevDay" title="Previous Day">&laquo;</button>
-                    <input type="date" id="allFilterDate" class="form-control form-control-sm" value="{{ date('Y-m-d') }}" style="width:145px;">
-                    <button type="button" class="btn btn-sm btn-outline-secondary" id="allNextDay" title="Next Day">&raquo;</button>
-                    <button type="button" class="btn btn-sm btn-light border" id="allShowAllDates" style="font-size:12px;">All Dates</button>
+                    <button type="button" class="btn btn-sm text-white fw-semibold" id="allThisWeek" style="background:#434AFA;border-color:#434AFA;border-radius:6px;">This Week</button>
+                    <button type="button" class="btn btn-sm text-white fw-semibold" id="allPrevWeek" title="Previous Week" style="background:#434AFA;border-color:#434AFA;border-radius:6px;">&laquo; Prev Week</button>
+                    <strong id="allWeekLabel" style="font-size:14px;min-width:170px;text-align:center;"></strong>
+                    <button type="button" class="btn btn-sm text-white fw-semibold" id="allNextWeek" title="Next Week" style="background:#434AFA;border-color:#434AFA;border-radius:6px;">Next Week &raquo;</button>
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-2">
-                    <select id="allFilterEmp" class="form-select form-select-sm" style="width:170px;">
+                    <select id="allFilterEmp" class="form-select form-select-sm" style="width:175px;">
                         <option value="">All Demo Resources</option>
                         @foreach($demoEmployees as $emp)
                             <option value="{{ $emp->id }}">{{ $emp->name }}</option>
@@ -118,28 +85,21 @@
                         <option value="cancelled">Cancelled</option>
                     </select>
                     <input type="text" id="allFilterSearch" class="form-control form-control-sm" placeholder="Search title, client..." style="width:180px;">
+                    @if($myDemoEmployee)
+                    <button type="button" class="btn btn-sm text-white fw-semibold" id="btnOpenBusyModal" style="background:#434AFA;border-color:#434AFA;border-radius:6px;">
+                        <i class="bi bi-slash-circle me-1"></i> Mark Busy
+                    </button>
+                    @endif
                 </div>
             </div>
         </div>
         <div class="card border-0 shadow-sm" style="border-radius:12px;">
             <div class="card-body p-0">
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0" style="font-size:13px;">
-                        <thead class="table-light">
-                            <tr>
-                                <th>Date</th>
-                                <th>Slot</th>
-                                <th>Demo Resource</th>
-                                <th>Title / Agenda</th>
-                                <th>Client / Source</th>
-                                <th>Booked By</th>
-                                <th>Status</th>
-                                <th>Cancel Reason</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="bookingsTableBody">
-                            <tr><td colspan="9" class="text-center py-4 text-muted">Loading...</td></tr>
+                    <table class="table table-bordered align-top mb-0" style="font-size:12px;table-layout:fixed;min-width:980px;">
+                        <thead class="table-light" id="allWeekHead"></thead>
+                        <tbody id="allWeekBody">
+                            <tr><td colspan="8" class="text-center py-4 text-muted">Loading weekly calendar...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -164,15 +124,21 @@
                     <div class="alert alert-light border py-2 px-3 mb-3" style="font-size:12.5px;">
                         <strong id="book_summary_date"></strong> • <span id="book_summary_slot" class="text-primary fw-semibold"></span>
                     </div>
-                    <div class="mb-2">
-                        <label class="form-label fw-semibold" style="font-size:12.5px;">Assign Demo Employee <span class="text-danger">*</span></label>
-                        <select class="form-select form-select-sm" name="demo_employee_id" id="book_demo_employee_id" required>
-                            <option value="">Select Demo Employee...</option>
-                        </select>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label fw-semibold mb-0" style="font-size:12.5px;">Assign Demo Resources <span class="text-danger">*</span></label>
+                            <input type="text" id="book_resource_search" class="form-control form-control-sm" placeholder="Search resource..." style="width:190px;">
+                        </div>
+                        <div id="book_demo_employees_list" class="border rounded p-2" style="max-height:145px;overflow-y:auto;background:#f8f9fa;"></div>
                     </div>
                     <div class="mb-2">
                         <label class="form-label fw-semibold" style="font-size:12.5px;">Title / Agenda <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control form-control-sm" name="title" id="book_title" required placeholder="e.g. Product Demo for Acme Corp">
+                        <select class="form-select form-select-sm" name="title" id="book_title" required>
+                            <option value="">Select Title / Agenda...</option>
+                            @foreach($agendas as $agenda)
+                                <option value="{{ $agenda->title }}">{{ $agenda->title }}</option>
+                            @endforeach
+                        </select>
                     </div>
                     <div class="row g-2 mb-2">
                         <div class="col-md-6">
@@ -184,25 +150,32 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold" style="font-size:12.5px;">Select Record</label>
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label class="form-label fw-semibold mb-0" style="font-size:12.5px;">Select Record</label>
+                                <input type="text" id="book_source_search" class="form-control form-control-sm" placeholder="Search record..." style="width:160px;">
+                            </div>
                             <select class="form-select form-select-sm" name="source_id" id="book_source_id">
                                 <option value="">Select...</option>
                             </select>
                         </div>
                     </div>
                     <div class="row g-2 mb-2">
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <label class="form-label fw-semibold" style="font-size:12.5px;">Client Name</label>
                             <input type="text" class="form-control form-control-sm" name="client_name" id="book_client_name">
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <label class="form-label fw-semibold" style="font-size:12.5px;">Client Phone</label>
                             <input type="text" class="form-control form-control-sm" name="client_phone" id="book_client_phone">
                         </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold" style="font-size:12.5px;">Source Email</label>
+                            <input type="email" class="form-control form-control-sm" id="book_client_email" readonly placeholder="-">
+                        </div>
                     </div>
                     <div class="mb-2">
-                        <label class="form-label fw-semibold" style="font-size:12.5px;">Meeting Link</label>
-                        <input type="url" class="form-control form-control-sm" name="meeting_link" id="book_meeting_link" placeholder="https://meet.google.com/...">
+                        <label class="form-label fw-semibold" style="font-size:12.5px;">Meeting Link <span class="text-danger">*</span></label>
+                        <input type="url" class="form-control form-control-sm" name="meeting_link" id="book_meeting_link" placeholder="https://meet.google.com/..." required>
                     </div>
                     <div class="mb-2">
                         <label class="form-label fw-semibold" style="font-size:12.5px;">Notes</label>
@@ -587,6 +560,16 @@ $(function() {
                     ${b.cancel_reason ? `<tr><th class="table-light text-danger">Cancel Reason</th><td colspan="3" class="text-danger fw-semibold">${b.cancel_reason}</td></tr>` : ''}
                 </tbody>
             </table>
+            ${(myDemoEmpId && ((b.demo_employees && b.demo_employees.some(e => Number(e.id) === Number(myDemoEmpId))) || Number(b.demo_employee_id) === Number(myDemoEmpId))) ? `
+            <div class="d-flex flex-wrap justify-content-end gap-2 mt-3 pt-2 border-top">
+                ${b.meeting_link ? `<a href="${b.meeting_link}" target="_blank" class="btn btn-sm text-white fw-semibold" style="background:#434AFA;border-color:#434AFA;border-radius:6px;"><i class="bi bi-camera-video me-1"></i>Join Meeting</a>` : ''}
+                ${b.status === 'scheduled' ? `
+                    <button type="button" class="btn btn-sm btn-success fw-semibold" style="border-radius:6px;" onclick="$('#myBookingDetailModal').modal('hide'); updateBookingStatus(${b.id}, 'completed');"><i class="bi bi-check-circle me-1"></i>Complete</button>
+                    <button type="button" class="btn btn-sm btn-warning text-dark fw-semibold" style="border-radius:6px;" onclick="$('#myBookingDetailModal').modal('hide'); openRescheduleModal(${b.id}, ${b.demo_employee_id});"><i class="bi bi-arrow-repeat me-1"></i>Reschedule</button>
+                    <button type="button" class="btn btn-sm btn-danger fw-semibold" style="border-radius:6px;" onclick="$('#myBookingDetailModal').modal('hide'); openCancelModal(${b.id});"><i class="bi bi-x-circle me-1"></i>Cancel</button>
+                ` : ''}
+            </div>
+            ` : ''}
         `);
 
         $('#myBookingDetailModal').modal('show');
@@ -594,87 +577,149 @@ $(function() {
 
     $('#myDemoDate').on('change', renderMyCalendar);
 
+    let allWeekStart = getMonday(new Date());
+    let allBookingsCache = [];
+
+    function getMonday(d) {
+        const dt = new Date(d);
+        const day = dt.getDay();
+        const diff = dt.getDate() - day + (day === 0 ? -6 : 1);
+        return new Date(dt.setDate(diff));
+    }
+
+    function fmtYmd(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+    }
+
     function loadBookings(scope) {
-        const params = { scope };
-        if (scope === 'all') {
-            params.date = $('#allFilterDate').val();
-            params.demo_employee_id = $('#allFilterEmp').val();
-            params.status = $('#allFilterStatus').val();
-            params.search = $('#allFilterSearch').val();
-        }
-        $.get("{{ route('demo-calendar.bookings') }}", params, function(res) {
-            const rows = res.data?.data || [];
-            if (scope === 'my') {
-                myBookingsCache = rows;
+        if (scope === 'my') {
+            $.get("{{ route('demo-calendar.bookings') }}", { scope: 'my' }, function(res) {
+                myBookingsCache = res.data?.data || [];
                 renderMyCalendar();
-                return;
-            }
-            if (!rows.length) {
-                $('#bookingsTableBody').html('<tr><td colspan="9" class="text-center py-4 text-muted">No bookings found.</td></tr>');
-                return;
-            }
-            let html = '';
-            rows.forEach(b => {
-                const statusBadge = b.status === 'completed' ? 'bg-success' : (b.status === 'cancelled' ? 'bg-danger' : 'bg-primary');
-                const actionBtns = b.status === 'scheduled'
-                    ? `<button class="btn btn-xs btn-outline-success me-1" onclick="updateBookingStatus(${b.id}, 'completed')">Complete</button>
-                       <button class="btn btn-xs btn-outline-primary me-1" onclick="openRescheduleModal(${b.id}, ${b.demo_employee_id})">Reschedule</button>
-                       <button class="btn btn-xs btn-outline-danger" onclick="openCancelModal(${b.id})">Cancel</button>`
-                    : '-';
-                const reasonText = b.status === 'cancelled' && b.cancel_reason ? b.cancel_reason : '-';
-                html += `
-                    <tr>
-                        <td>${b.booking_date ? b.booking_date.substring(0, 10) : '-'}</td>
-                        <td>${b.slot ? b.slot.label : '-'}</td>
-                        <td>${b.demo_employee ? b.demo_employee.name : '-'}</td>
-                        <td class="fw-semibold">${b.title}</td>
-                        <td>${b.client_name || '-'} ${b.source_type ? `<span class="badge bg-light text-dark border">${b.source_type} #${b.source_id || ''}</span>` : ''}</td>
-                        <td>${b.booked_by ? b.booked_by.name : '-'}</td>
-                        <td><span class="badge ${statusBadge}">${b.status}</span></td>
-                        <td class="text-muted">${reasonText}</td>
-                        <td>${actionBtns}</td>
-                    </tr>
-                `;
             });
-            $('#bookingsTableBody').html(html);
+            return;
+        }
+
+        const days = [];
+        for (let i = 0; i < 7; i++) {
+            const d = new Date(allWeekStart);
+            d.setDate(allWeekStart.getDate() + i);
+            days.push(d);
+        }
+        const startStr = fmtYmd(days[0]);
+        const endStr = fmtYmd(days[6]);
+        $('#allWeekLabel').text(`${days[0].toLocaleDateString('en-GB', { day:'2-digit', month:'short' })} – ${days[6].toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' })}`);
+
+        $.get("{{ route('demo-calendar.bookings') }}", {
+            scope: 'all',
+            start_date: startStr,
+            end_date: endStr,
+            demo_employee_id: $('#allFilterEmp').val(),
+            status: $('#allFilterStatus').val(),
+            search: $('#allFilterSearch').val()
+        }, function(res) {
+            const slots = res.slots || [];
+            lastSlotsData = slots;
+            allBookingsCache = res.bookings || [];
+            const todayStr = '{{ date("Y-m-d") }}';
+
+            let headHtml = '<tr><th style="width:130px;">Time Slot</th>';
+            days.forEach(d => {
+                const ds = fmtYmd(d);
+                const isToday = ds === todayStr;
+                const dayLabel = d.toLocaleDateString('en-GB', { weekday:'short', day:'2-digit', month:'short' });
+                headHtml += `<th class="text-center ${isToday ? 'text-white' : ''}" style="min-width:175px;${isToday ? 'background:#434AFA;' : ''}">${dayLabel}</th>`;
+            });
+            headHtml += '</tr>';
+            $('#allWeekHead').html(headHtml);
+
+            let bodyHtml = '';
+            slots.forEach(slot => {
+                bodyHtml += `<tr><td class="fw-semibold text-muted bg-light align-middle text-center" style="font-size:11.5px;">${slot.label}</td>`;
+                days.forEach(d => {
+                    const ds = fmtYmd(d);
+                    const cellBookings = allBookingsCache.filter(b =>
+                        b.booking_date && b.booking_date.substring(0, 10) === ds && Number(b.demo_slot_id) === Number(slot.id)
+                    );
+                    let cellHtml = '';
+                    cellBookings.forEach(b => {
+                        const bg = b.status === 'completed' ? '#16a34a' : (b.status === 'cancelled' ? '#dc2626' : '#434AFA');
+                        const empName = (b.demo_employees && b.demo_employees.length)
+                            ? b.demo_employees.map(e => e.name).join(', ')
+                            : (b.demo_employee ? b.demo_employee.name : '-');
+                        const statusLabel = b.status ? (b.status.charAt(0).toUpperCase() + b.status.slice(1)) : 'Scheduled';
+                        cellHtml += `
+                            <div class="text-white px-2 py-1 mb-1 shadow-sm" style="background:${bg};border-radius:6px;cursor:pointer;font-size:11px;" onclick="openAllBookingDetail(${b.id})">
+                                <div class="d-flex justify-content-between align-items-center gap-1">
+                                    <span class="fw-bold text-truncate">${b.title}</span>
+                                    <span class="badge bg-white text-dark" style="font-size:9px;padding:2px 5px;border-radius:4px;">${statusLabel}</span>
+                                </div>
+                                <div class="text-truncate" style="opacity:0.9;font-size:10px;"><i class="bi bi-person me-1"></i>${empName}</div>
+                            </div>
+                        `;
+                    });
+                    cellHtml += `<button type="button" class="btn btn-sm btn-outline-primary w-100 mt-1 py-0" style="font-size:10.5px;border-style:dashed;border-radius:6px;" onclick="openBookModalForDate('${ds}', ${slot.id}, '${slot.label.replace(/'/g, "\\'")}')"><i class="bi bi-plus-lg"></i> Book</button>`;
+                    bodyHtml += `<td class="align-top" style="min-width:175px;height:90px;padding:8px;background:#fff;">${cellHtml}</td>`;
+                });
+                bodyHtml += '</tr>';
+            });
+            $('#allWeekBody').html(bodyHtml || '<tr><td colspan="8" class="text-center py-4 text-muted">No slots configured.</td></tr>');
         });
     }
 
-    window.openBookModal = function(slotId, slotLabel, preselectEmpId = null) {
+    window.openAllBookingDetail = function(id) {
+        const b = allBookingsCache.find(x => Number(x.id) === Number(id));
+        if (!b) return;
+        if (!myBookingsCache.find(x => Number(x.id) === Number(id))) {
+            myBookingsCache.push(b);
+        }
+        openMyBookingAction(id);
+    };
+
+    window.openBookModalForDate = function(dateStr, slotId, slotLabel) {
+        $.get("{{ route('demo-calendar.slots') }}", { date: dateStr }, function(res) {
+            lastResourcesData = res.resources || [];
+            openBookModal(slotId, slotLabel, null, dateStr);
+        });
+    };
+
+    window.openBookModal = function(slotId, slotLabel, preselectEmpId = null, dateOverride = null) {
+        const targetDate = dateOverride || $('#demoDate').val() || '{{ date("Y-m-d") }}';
         $('#bookSlotForm')[0].reset();
-        $('#book_date').val($('#demoDate').val());
+        $('#book_date').val(targetDate);
         $('#book_slot_id').val(slotId);
-        $('#book_summary_date').text($('#demoDate').val());
+        $('#book_summary_date').text(targetDate);
         $('#book_summary_slot').text(slotLabel);
 
-        let empOpts = '<option value="">Select Demo Employee...</option>';
-        let tableRows = '';
+        let empCheckboxes = '';
         lastResourcesData.forEach(emp => {
             const s = emp.slots.find(x => Number(x.slot_id) === Number(slotId));
             const state = s ? s.state : 'available';
             const disabled = state !== 'available' ? 'disabled' : '';
-            const suffix = state === 'on_leave' ? ' (On Leave)' : (state === 'busy' ? ' (Busy)' : (state !== 'available' ? ' (Booked)' : ' (Available)'));
-            empOpts += `<option value="${emp.id}" ${disabled}>${emp.name}${suffix}</option>`;
+            const checked = (preselectEmpId && Number(preselectEmpId) === Number(emp.id) && state === 'available') ? 'checked' : '';
 
-            let badge = '<span class="badge bg-success">Available</span>';
-            let details = '-';
+            let badge = '<span class="badge bg-success" style="font-size:10px;">Available</span>';
             if (state === 'on_leave') {
-                badge = '<span class="badge bg-warning text-dark">On Leave</span>';
-                details = 'Approved leave';
+                badge = '<span class="badge bg-warning text-dark" style="font-size:10px;">On Leave</span>';
             } else if (state === 'busy') {
-                badge = '<span class="badge bg-secondary">Busy</span>';
-                details = s.block_reason || 'Marked busy';
+                badge = '<span class="badge bg-secondary" style="font-size:10px;">Busy</span>';
             } else if (state === 'booked_by_me' || state === 'booked') {
-                badge = '<span class="badge bg-danger">Booked</span>';
-                details = s.booking ? `${s.booking.title} (${s.booking.booked_by})` : 'Booked';
+                badge = '<span class="badge bg-danger" style="font-size:10px;">Booked</span>';
             }
-            tableRows += `<tr><td>${emp.name}</td><td>${badge}</td><td>${details}</td></tr>`;
+            empCheckboxes += `
+                <label class="d-flex justify-content-between align-items-center py-1 px-2 mb-1 bg-white border rounded ${disabled ? 'opacity-50' : ''}" style="cursor:${disabled ? 'not-allowed' : 'pointer'};font-size:12.5px;">
+                    <span>
+                        <input type="checkbox" class="form-check-input me-2" name="demo_employee_ids[]" value="${emp.id}" ${disabled} ${checked}>
+                        <strong>${emp.name}</strong>
+                    </span>
+                    ${badge}
+                </label>
+            `;
         });
-        $('#book_demo_employee_id').html(empOpts);
-        if (preselectEmpId) {
-            $('#book_demo_employee_id').val(preselectEmpId);
-        }
-        $('#slotAssignedTableBody').html(tableRows || '<tr><td colspan="3" class="text-center text-muted">No demo resources</td></tr>');
+        $('#book_demo_employees_list').html(empCheckboxes || '<div class="text-muted small">No demo resources found.</div>');
         $('#bookSlotModal').modal('show');
     };
 
@@ -723,19 +768,52 @@ $(function() {
         });
     };
 
+    $('#book_resource_search').on('input', function() {
+        const q = $(this).val().toLowerCase().trim();
+        $('#book_demo_employees_list label').each(function() {
+            const txt = $(this).text().toLowerCase();
+            $(this).toggle(!q || txt.includes(q));
+        });
+    });
+
+    let sourceRecordsCache = [];
+
+    function renderSourceOptions(filterText = '') {
+        const q = filterText.toLowerCase().trim();
+        let opts = '<option value="">Select...</option>';
+        sourceRecordsCache.forEach(item => {
+            const label = `${item.name || 'Record #' + item.id} (${item.phone || '-'})`;
+            if (!q || label.toLowerCase().includes(q) || (item.email && item.email.toLowerCase().includes(q))) {
+                opts += `<option value="${item.id}" data-name="${item.name || ''}" data-phone="${item.phone || ''}" data-email="${item.email || ''}">${label}</option>`;
+            }
+        });
+        $('#book_source_id').html(opts);
+    }
+
+    let sourceSearchTimer;
+    $('#book_source_search').on('input', function() {
+        const q = $(this).val().trim();
+        const sourceType = $('#book_source_type').val();
+        if (!sourceType) return;
+        clearTimeout(sourceSearchTimer);
+        sourceSearchTimer = setTimeout(function() {
+            $.get("{{ route('whatsapp-campaigns.source-data') }}", { source_type: sourceType, search: q }, function(res) {
+                sourceRecordsCache = res.data || [];
+                renderSourceOptions('');
+            });
+        }, 300);
+    });
+
     $('#book_source_type').on('change', function() {
         const sourceType = $(this).val();
         if (!sourceType) {
-            $('#book_source_id').html('<option value="">Select...</option>');
+            sourceRecordsCache = [];
+            renderSourceOptions();
             return;
         }
         $.get("{{ route('whatsapp-campaigns.source-data') }}", { source_type: sourceType }, function(res) {
-            let opts = '<option value="">Select...</option>';
-            const items = res.data || [];
-            items.forEach(item => {
-                opts += `<option value="${item.id}" data-name="${item.name || ''}" data-phone="${item.phone || ''}">${item.name || 'Record #' + item.id} (${item.phone || '-'})</option>`;
-            });
-            $('#book_source_id').html(opts);
+            sourceRecordsCache = res.data || [];
+            renderSourceOptions($('#book_source_search').val());
         });
     });
 
@@ -743,13 +821,18 @@ $(function() {
         const opt = $(this).find(':selected');
         if (opt.data('name')) $('#book_client_name').val(opt.data('name'));
         if (opt.data('phone')) $('#book_client_phone').val(opt.data('phone'));
+        $('#book_client_email').val(opt.data('email') || '');
     });
 
     $('#bookSlotForm').on('submit', function(e) {
         e.preventDefault();
         $.post("{{ route('demo-calendar.store') }}", $(this).serialize(), function() {
             $('#bookSlotModal').modal('hide');
-            loadSlots();
+            if (activeTab === 'all') {
+                loadBookings('all');
+            } else {
+                loadSlots();
+            }
         }).fail(function(xhr) {
             alert(xhr.responseJSON?.message || 'Failed to book slot.');
         });
@@ -892,23 +975,43 @@ $(function() {
             $('#tab-reschedules').show();
             loadRescheduleRequests();
         } else {
-            $('#tab-calendar, #tab-my-calendar, #tab-reschedules, #btnOpenBusyModal').hide();
+            $('#tab-calendar, #tab-my-calendar, #tab-reschedules').hide();
             $('#calendarControls').addClass('d-none');
             $('#tab-bookings').show();
             loadBookings(activeTab);
         }
     });
 
-    $('#btnOpenBusyModal').on('click', function() {
-        $('#busy_block_date').val($('#demoDate').val());
+    function populateBusySlotOptions(dateStr) {
+        const bookedSlotIds = new Set(
+            (allBookingsCache || [])
+                .filter(b =>
+                    b.booking_date && b.booking_date.substring(0, 10) === dateStr &&
+                    Number(b.demo_employee_id) === Number(myDemoEmpId) &&
+                    b.status !== 'cancelled'
+                )
+                .map(b => Number(b.demo_slot_id))
+        );
         let slotOpts = '<option value="">Full Day</option>';
         if (lastSlotsData && lastSlotsData.length) {
             lastSlotsData.forEach(s => {
-                slotOpts += `<option value="${s.id}">${s.label}</option>`;
+                if (!bookedSlotIds.has(Number(s.id))) {
+                    slotOpts += `<option value="${s.id}">${s.label}</option>`;
+                }
             });
         }
         $('#busy_slot_id').html(slotOpts);
+    }
+
+    $('#btnOpenBusyModal').on('click', function() {
+        const defaultDate = $('#demoDate').val() || '{{ date("Y-m-d") }}';
+        $('#busy_block_date').val(defaultDate);
+        populateBusySlotOptions(defaultDate);
         $('#markBusyModal').modal('show');
+    });
+
+    $('#busy_block_date').on('change', function() {
+        populateBusySlotOptions($(this).val());
     });
 
     $('#markBusyForm').on('submit', function(e) {
@@ -928,25 +1031,19 @@ $(function() {
         });
     });
 
-    $('#allPrevDay').on('click', function() {
-        const cur = $('#allFilterDate').val() || '{{ date("Y-m-d") }}';
-        const d = new Date(cur + 'T00:00:00');
-        d.setDate(d.getDate() - 1);
-        $('#allFilterDate').val(d.toISOString().substring(0, 10));
+    $('#allPrevWeek').on('click', function() {
+        allWeekStart.setDate(allWeekStart.getDate() - 7);
         loadBookings('all');
     });
-    $('#allNextDay').on('click', function() {
-        const cur = $('#allFilterDate').val() || '{{ date("Y-m-d") }}';
-        const d = new Date(cur + 'T00:00:00');
-        d.setDate(d.getDate() + 1);
-        $('#allFilterDate').val(d.toISOString().substring(0, 10));
+    $('#allNextWeek').on('click', function() {
+        allWeekStart.setDate(allWeekStart.getDate() + 7);
         loadBookings('all');
     });
-    $('#allShowAllDates').on('click', function() {
-        $('#allFilterDate').val('');
+    $('#allThisWeek').on('click', function() {
+        allWeekStart = getMonday(new Date());
         loadBookings('all');
     });
-    $('#allFilterDate, #allFilterEmp, #allFilterStatus').on('change', function() { loadBookings('all'); });
+    $('#allFilterEmp, #allFilterStatus').on('change', function() { loadBookings('all'); });
     let allSearchTimer;
     $('#allFilterSearch').on('input', function() {
         clearTimeout(allSearchTimer);
@@ -954,7 +1051,10 @@ $(function() {
     });
 
     $('#demoDate, #demoEmployeeFilter').on('change', loadSlots);
-    $('.demo-tab-btn').first().trigger('click');
+    activeTab = 'all';
+    $('#tab-calendar, #tab-my-calendar, #tab-reschedules').hide();
+    $('#tab-bookings').show();
+    loadBookings('all');
 });
 </script>
 @endpush

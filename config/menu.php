@@ -84,7 +84,7 @@ return [
                     'items' => [
                         ['route' => 'calendar.index', 'title' => 'Calendar', 'icon' => 'bi bi-calendar3', 'permission' => 'calendar.view'],
                         ['route' => 'calendar-client-event.links', 'title' => 'Manage Calendar', 'icon' => 'bi bi-diagram-2', 'permission' => 'calendar.client_event_links'],
-                        ['route' => 'demo-calendar.index', 'title' => 'Demo Calendar', 'icon' => 'bi bi-calendar-event', 'permission' => 'demo_calendar.view'],
+                        ['route' => 'demo-calendar.index', 'title' => 'Appointment Booking', 'icon' => 'bi bi-calendar-event', 'permission' => 'demo_calendar.view'],
                     ],
                 ],
                 [
@@ -363,6 +363,15 @@ return [
                         ['route' => 'late-reasons.index', 'title' => 'Late Reasons', 'icon' => 'bi bi-clock-history', 'permission' => 'setup.late_reasons', 'feature_flag' => 'is_master_setup_enabled'],
                         ['route' => 'calendar-missed-reasons.index', 'title' => 'Missed Reason', 'icon' => 'bi bi-calendar-x', 'feature_flag' => 'is_calendar_setup_enabled', 'permission' => 'setup.calendar_missed_reasons'],
                         ['route' => 'leave-type.index', 'title' => 'Leave Types', 'icon' => 'bi bi-airplane', 'permission' => 'setup.leave_types', 'feature_flag' => 'is_master_setup_enabled'],
+                    ]
+                ],
+                [
+                    'key' => 'appointment_booking_setup',
+                    'title' => 'Appointment Booking Setup',
+                    'icon' => 'bi bi-calendar-event',
+                    'roles' => ['admin'],
+                    'items' => [
+                        ['route' => 'demo-agendas.index', 'title' => 'Title / Agenda', 'icon' => 'bi bi-card-checklist', 'permission' => 'setup.demo_agendas'],
                     ]
                 ],
                 [

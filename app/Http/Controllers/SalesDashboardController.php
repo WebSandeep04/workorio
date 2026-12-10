@@ -1077,7 +1077,6 @@ public function calendarSummary(Request $request)
                     'lt.name as leave_type_name'
                 )
                 ->orderBy('lr.start_date', 'asc')
-                ->limit(5)
                 ->get();
         }
         return response()->json(['list' => $list]);
