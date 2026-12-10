@@ -177,7 +177,7 @@ class DemoCalendarController extends Controller
             'source_id' => 'nullable|integer',
             'client_name' => 'nullable|string|max:255',
             'client_phone' => 'nullable|string|max:50',
-            'meeting_link' => 'nullable|url|max:500',
+            'meeting_link' => 'required|url|max:500',
             'notes' => 'nullable|string',
         ]);
 
@@ -262,13 +262,15 @@ class DemoCalendarController extends Controller
             ->orderByDesc('booking_date')
             ->orderByDesc('id');
 
-        if ($scope !== 'all' || !$isAdmin) {
+        if ($scope !== 'all') {
             $query->whereHas('demoEmployee.user', function ($eq) use ($currentUserId) {
                 $eq->where('id', $currentUserId);
             });
         }
 
-        if ($request->filled('date')) {
+        if ($request->filled('start_date') && $request->filled('end_date')) {
+            $query->whereBetween('booking_date', [$request->start_date, $request->end_date]);
+        } elseif ($request->filled('date')) {
             $query->whereDate('booking_date', $request->date);
         }
 
@@ -287,6 +289,14 @@ class DemoCalendarController extends Controller
                   ->orWhere('client_name', 'like', "%{$term}%")
                   ->orWhere('client_phone', 'like', "%{$term}%");
             });
+        }
+
+        if ($request->filled('start_date') && $request->filled('end_date')) {
+            return response()->json([
+                'success' => true,
+                'slots' => DemoSlot::active()->get(),
+                'bookings' => $query->get(),
+            ]);
         }
 
         return response()->json([
