@@ -527,7 +527,7 @@
                 @elseif($widget === 'leaves')
                 <div class="card">
                     <div class="chead">
-                        <span class="ctitle">Upcoming Leaves</span>
+                        <span class="ctitle">Approved Leaves</span>
                     </div>
                     <div class="dash-center-body">
                         <div id="upcoming-leaves-list" class="leave-list-wrap">
