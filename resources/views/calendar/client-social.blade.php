@@ -305,8 +305,9 @@
 
 @section('content')
 <div class="container-fluid px-2">
-  <div class="table-search mb-2">
-    <div class="table-search-field">
+  <div class="lms-toolbar-row">
+    <span class="fw-bold" style="font-size: 13px; color: #1D1E20; white-space: nowrap;">Client Social Handles</span>
+    <div class="table-search-field" style="flex: 1; min-width: 220px;">
       <i class="bi bi-search"></i>
       <input type="text" id="search" placeholder="Search client social handles..." />
     </div>
@@ -335,13 +336,12 @@
       </div>
     </div>
   </div>
-  
-  <div class="table-range-meta" id="rangeInfo">
-    Showing 0-0 from 0 data
-  </div>
-  
-  <div class="mt-2 d-flex justify-content-center">
-    <ul class="pagination" id="paginationLinks"></ul>
+
+  <div class="lms-table-foot">
+    <div class="table-range-meta" id="rangeInfo">
+      Showing 0-0 from 0 data
+    </div>
+    <ul class="pagination mb-0" id="paginationLinks"></ul>
   </div>
 </div>
 
@@ -367,11 +367,10 @@
         </div>
         <div class="alert alert-danger d-none mt-2" id="clientSocialError"></div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn-modern btn-modern-danger" id="saveClientSocial">
-          <i class="bi bi-check-circle"></i>
-          Save
+      <div class="modal-footer gap-2">
+        <button type="button" class="lms-btn-outline" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="table-search-btn" id="saveClientSocial">
+          <i class="bi bi-check-circle me-1"></i> Save
         </button>
       </div>
     </div>

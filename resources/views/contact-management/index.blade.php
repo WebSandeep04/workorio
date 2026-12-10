@@ -5,272 +5,37 @@
 
 @push('styles')
 <style>
-  .container-fluid {
-    padding: 0.5rem;
-    padding-right: 0.5rem;
-    margin-right: 0;
-  }
-  .data-table-card .custom-table thead th {
-    
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
-   
-  }
-
-  .summary-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .summary-card {
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.4rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 55px;
-    height: 55px;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .summary-card-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .summary-card-icon i {
-      font-size: 16px;
-      color: white;
-  }
-
-  .icon-blue { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-  .icon-green { background: linear-gradient(135deg, #34d399, #10b981); }
-  .icon-orange { background: linear-gradient(135deg, #f97316, #fb923c); }
-  .icon-purple { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
-  .icon-red { background: linear-gradient(135deg, #fb7185, #f43f5e); }
-
-  .summary-card-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
-    min-width: 0;
-  }
-
-  .summary-card-label {
-    font-size: 8px;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 0.15rem;
-    color: #000;
-    flex-shrink: 0;
-    line-height: 1.1;
-    font-family: Montserrat;
-  }
-
-  .summary-card-value {
-    font-size: 0.9rem;
-    font-weight: 700;
-    margin: 0;
-    flex-grow: 1;
-    display: flex;
-    align-items: center;
-    line-height: 1;
-    color: #101828;
-    font-family: Montserrat;
-  }
-  
-  .table-search {
-    width: 100%;
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .table-search-field {
-    flex: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-
-  .table-search-btn {
-    padding: 0.35rem 1rem;
-    background: #434afa;
-    color: white;
-    border: none;
-    border-radius: 2px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-  }
-  
-  .table-search-btn:hover {
-      background: #3538d4;
-      color: white;
-  }
-
-  .table-search-field input {
-    border: none;
-    background: transparent;
-    font-size: 0.85rem;
-    width: 100%;
-    outline: none;
-    color: #111827;
-  }
-  
-  .data-table-card {
-    border-radius: 5px;
-    border: 1px solid #f2f4f7;
-    background: #fff;
-    box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
-    overflow: hidden;
-  }
-
-  .data-table-card .table-responsive {
-    border-radius: 18px;
-    border: none;
-    box-shadow: none;
-    padding: 0.5rem 0.75rem 1rem;
-    overflow-x: auto;
-    background: transparent;
-  }
-
-  .data-table-card .custom-table {
-    border-collapse: separate;
-    border-spacing: 0;
-    width: 100%;
-    font-size: 0.85rem;
-    background: transparent;
-    table-layout: auto;
-    min-width: 100%;
-  }
-
-  .data-table-card .custom-table thead th {
-    background: #fff;
-    color: #000;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-    border-bottom: 1px solid #f1f3f5;
-    font-family: Montserrat;
-    white-space: nowrap;
-  }
-  
-  .data-table-card .custom-table tbody td {
-    font-size: 0.85rem;
-    padding: 0.65rem 0.75rem;
-    color: #000;
-    border-bottom: 1px solid #f4f4f6;
-    text-align: left;
-    background: transparent;
-    font-family: Montserrat;
-    white-space: nowrap;
-  }
-  
-  .data-table-card .custom-table tbody tr:hover {
-    background: #f8f9ff;
-    box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08);
-    transform: translateY(-1px);
-  }
-
-  .pagination .page-link {
-    color: #434afa;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
-    padding: 0.25rem 0.5rem;
-    margin: 0 2px;
-    font-size: 10px;
-    transition: all 0.3s ease;
-    font-weight: 500;
-  }
-  
-  .pagination .page-item.active .page-link {
-      background: #434afa;
-      border-color: #434afa;
-      color: white;
-      box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-  }
-
-  .pagination .page-link:hover {
-    background: rgba(67, 74, 250, 0.15);
-    border-color: #434afa;
-    transform: translateY(-1px);
-  }
-
-  /* Modal Styles */
-  .modal-content {
-      border-radius: 0px !important;
-      border: none;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-  }
-  
-  .modal-header {
-      border-radius: 0px !important;
-      background: #434AFA !important;
-      color: white;
-      border-bottom: none;
-      padding: 0.6rem 1rem;
-  }
-  
-  .btn-close {
-    filter: invert(1) grayscale(100%) brightness(200%);
-  }
-  
-  .form-label-modern {
-      color: #000;
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-      font-size: 0.75rem;
-      font-family: Montserrat, sans-serif;
-  }
-  
-  .form-control-modern {
-      border: 1px solid #e0e0e0;
-      border-radius: 4px;
-      padding: 0.4rem 0.6rem;
-      font-size: 0.8rem;
-      font-family: Montserrat, sans-serif;
-  }
-  
-  .form-control-modern:focus {
-      border-color: #434AFA;
-      box-shadow: 0 0 0 2px rgba(67, 74, 250, 0.1);
-      outline: none;
-  }
-
   .no-data {
       text-align: center;
       padding: 2rem;
-      color: #6c757d;
+      color: #6B7280;
   }
+  .cm-view-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #F8FAFD;
+      border: 1px solid #EAECEF;
+      border-radius: 10px;
+      padding: 6px 12px;
+  }
+  .cm-action-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+  }
+  .cm-action-view { background: #E0F2FE; color: #0284C7; }
+  .cm-action-view:hover { background: #BAE6FD; }
+  .cm-action-edit { background: #EEF4FF; color: #1D74F9; }
+  .cm-action-edit:hover { background: #DBEAFE; }
+  .cm-action-del { background: #FEF2F2; color: #DC2626; }
+  .cm-action-del:hover { background: #FEE2E2; }
 </style>
 @endpush
 
@@ -278,198 +43,197 @@
 <div class="container-fluid px-2">
   <!-- Summary Cards -->
   <div class="summary-cards">
-    <div class="summary-card">
-      <div class="summary-card-icon icon-blue">
-        <i class="bi bi-people"></i>
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Total Contacts</span>
+        <span class="sc-icon c-blue"><i class="bi bi-people"></i></span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Total Contacts</div>
-        <div class="summary-card-value" id="totalContacts">0</div>
-      </div>
-    </div>
-    <div class="summary-card">
-      <div class="summary-card-icon icon-green">
-        <i class="bi bi-person-plus"></i>
-      </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">New Today</div>
-        <div class="summary-card-value" id="newToday">0</div>
+      <div class="sc-val" id="totalContacts">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-blue">All</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
     </div>
-    <div class="summary-card">
-        <div class="summary-card-icon icon-purple">
-          <i class="bi bi-envelope"></i>
-        </div>
-        <div class="summary-card-content">
-          <div class="summary-card-label">With Email</div>
-          <div class="summary-card-value" id="withEmail">0</div>
-        </div>
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">New Today</span>
+        <span class="sc-icon c-emerald"><i class="bi bi-person-plus"></i></span>
       </div>
-      <div class="summary-card">
-        <div class="summary-card-icon icon-orange">
-          <i class="bi bi-telephone"></i>
-        </div>
-        <div class="summary-card-content">
-          <div class="summary-card-label">With Phone</div>
-          <div class="summary-card-value" id="withPhone">0</div>
-        </div>
+      <div class="sc-val" id="newToday">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-emerald">Fresh</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
+    </div>
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">With Email</span>
+        <span class="sc-icon c-violet"><i class="bi bi-envelope"></i></span>
+      </div>
+      <div class="sc-val" id="withEmail">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-violet">Email</span>
+        <span class="sc-arrow">&rarr;</span>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">With Phone</span>
+        <span class="sc-icon c-amber"><i class="bi bi-telephone"></i></span>
+      </div>
+      <div class="sc-val" id="withPhone">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-amber">Phone</span>
+        <span class="sc-arrow">&rarr;</span>
+      </div>
+    </div>
   </div>
 
-  <div class="table-search mb-2">
-    <div class="table-search-field">
+  <div class="lms-toolbar-row">
+    <span class="fw-bold" style="font-size: 13px; color: #1D1E20; white-space: nowrap;">Contacts</span>
+    @if(session('user_role') == 1)
+    <div class="cm-view-switch">
+      <div class="form-check form-switch m-0">
+        <input class="form-check-input" type="checkbox" id="adminViewAllToggle">
+        <label class="form-check-label ms-1 fw-semibold" for="adminViewAllToggle" style="font-size: 12.5px; color: #1D1E20;">View All</label>
+      </div>
+    </div>
+    @endif
+    <div class="table-search-field" style="flex: 1; min-width: 220px;">
       <i class="bi bi-search"></i>
       <input type="text" id="searchInput" placeholder="Search contacts by name, email, phone..." />
     </div>
-    
-    <button type="button" class="table-search-btn" id="addBtn" data-bs-toggle="modal" data-bs-target="#contactModal">
-      <i class="bi bi-plus me-1"></i>Add Contact
-    </button>
+    <div class="lms-toolbar-actions">
+      <button type="button" class="table-search-btn" id="addBtn" data-bs-toggle="modal" data-bs-target="#contactModal">
+        <i class="bi bi-plus-lg me-1"></i> Add Contact
+      </button>
+    </div>
   </div>
-  
-  @if(session('user_role') == 1)
-  <div class="d-flex align-items-center mb-3 ms-1">
-      <div class="form-check form-switch m-0">
-          <input class="form-check-input" type="checkbox" id="adminViewAllToggle">
-          <label class="form-check-label ms-1" for="adminViewAllToggle" style="font-size: 0.8rem; font-weight: 600;">View All</label>
-      </div>
-  </div>
-  @endif
 
-  <div class="data-table-card">
-    <div class="table-responsive">
-      <table class="table custom-table">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Company</th>
-            <th>Industry</th>
-            <th>Designation</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Address</th>
-            <th>Other Text</th>
-            <th>Remark</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="contactsTableBody">
-            <!-- Data will be loaded here -->
-        </tbody>
-      </table>
-      <div id="loadingState" class="text-center py-3" style="display: none;">
-        <i class="bi bi-arrow-repeat spin"></i> Loading...
-      </div>
-      <div id="emptyState" class="no-data" style="display: none;">
-        <i class="bi bi-inbox fs-2"></i>
-        <p>No contacts found.</p>
+  <div class="modern-card data-table-card">
+    <div class="modern-card-body">
+      <div class="table-responsive">
+        <table class="table custom-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Company</th>
+              <th>Industry</th>
+              <th>Designation</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Other Text</th>
+              <th>Remark</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="contactsTableBody">
+              <!-- Data will be loaded here -->
+          </tbody>
+        </table>
+        <div id="loadingState" class="text-center py-3" style="display: none;">
+          <i class="bi bi-arrow-repeat spin"></i> Loading...
+        </div>
+        <div id="emptyState" class="no-data" style="display: none;">
+          <i class="bi bi-inbox fs-2"></i>
+          <p>No contacts found.</p>
+        </div>
       </div>
     </div>
-    <div class="p-2 d-flex justify-content-center" id="paginationContainer">
-        <ul class="pagination" id="paginationLinks"></ul>
-    </div>
+  </div>
+
+  <div class="lms-table-foot" id="paginationContainer">
+      <div class="table-range-meta" id="cmRangeInfo">Showing 0-0 from 0 data</div>
+      <ul class="pagination mb-0" id="paginationLinks"></ul>
   </div>
 </div>
 
 <!-- Add/Edit Contact Modal -->
 <div class="modal fade" id="contactModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 1020px;">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="modalTitle">Add Contact</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body p-4">
         <form id="contactForm">
           @csrf
           <input type="hidden" id="contactId" name="id">
-          
-          <div class="row">
-            <div class="col-md-6 mb-3">
-                <label for="name" class="form-label-modern">Name <span class="text-danger">*</span></label>
-                <input type="text" class="form-control form-control-modern" id="name" name="name" required>
+
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label for="name" class="form-label-modern">Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-modern" id="name" name="name" placeholder="Enter Name" required>
             </div>
-            <div class="col-md-6 mb-3">
-                <label for="designation" class="form-label-modern">Designation</label>
-                <input type="text" class="form-control form-control-modern" id="designation" name="designation">
+            <div class="col-md-4">
+              <label for="designation" class="form-label-modern">Designation</label>
+              <input type="text" class="form-control form-control-modern" id="designation" name="designation" placeholder="Enter Designation">
             </div>
-          </div>
+            <div class="col-md-4">
+              <label for="company_name" class="form-label-modern">Company Name</label>
+              <input type="text" class="form-control form-control-modern" id="company_name" name="company_name" placeholder="Enter Company Name">
+            </div>
 
-          <div class="row">
-               <div class="col-md-6 mb-3">
-                <label for="company_name" class="form-label-modern">Company Name</label>
-                <input type="text" class="form-control form-control-modern" id="company_name" name="company_name">
-              </div>
-              <div class="col-md-6 mb-3">
-                <label for="industry" class="form-label-modern">Industry</label>
-                <input type="text" class="form-control form-control-modern" id="industry" name="industry">
-              </div>
-          </div>
+            <div class="col-md-4">
+              <label for="industry" class="form-label-modern">Industry</label>
+              <input type="text" class="form-control form-control-modern" id="industry" name="industry" placeholder="Enter Industry">
+            </div>
+            <div class="col-md-4">
+              <label for="email" class="form-label-modern">Email</label>
+              <input type="email" class="form-control form-control-modern" id="email" name="email" placeholder="Enter Email">
+            </div>
+            <div class="col-md-4">
+              <label for="phone_primary" class="form-label-modern">Phone (Primary)</label>
+              <input type="text" class="form-control form-control-modern" id="phone_primary" name="phone_primary" placeholder="Enter Primary Phone">
+            </div>
 
-          <div class="row">
-              <div class="col-md-6 mb-3">
-                <label for="email" class="form-label-modern">Email</label>
-                <input type="email" class="form-control form-control-modern" id="email" name="email">
-              </div>
-              <div class="col-md-6 mb-3">
-                <label for="phone_primary" class="form-label-modern">Phone (Primary)</label>
-                <input type="text" class="form-control form-control-modern" id="phone_primary" name="phone_primary">
-              </div>
-          </div>
-          
-          <div class="row">
-             <div class="col-md-6 mb-3">
-                <label for="phone_secondary" class="form-label-modern">Phone (Secondary)</label>
-                <input type="text" class="form-control form-control-modern" id="phone_secondary" name="phone_secondary">
-              </div>
-              <div class="col-md-6 mb-3">
-                <label for="website" class="form-label-modern">Website</label>
-                <input type="text" class="form-control form-control-modern" id="website" name="website">
-              </div>
-          </div>
+            <div class="col-md-4">
+              <label for="phone_secondary" class="form-label-modern">Phone (Secondary)</label>
+              <input type="text" class="form-control form-control-modern" id="phone_secondary" name="phone_secondary" placeholder="Enter Secondary Phone">
+            </div>
+            <div class="col-md-4">
+              <label for="website" class="form-label-modern">Website</label>
+              <input type="text" class="form-control form-control-modern" id="website" name="website" placeholder="Enter Website">
+            </div>
+            <div class="col-md-4">
+              <label for="city" class="form-label-modern">City</label>
+              <input type="text" class="form-control form-control-modern" id="city" name="city" placeholder="Enter City">
+            </div>
 
-          <div class="mb-3">
-            <label for="address" class="form-label-modern">Address</label>
-            <textarea class="form-control form-control-modern" id="address" name="address" rows="2"></textarea>
-          </div>
-          
-          <div class="row">
-              <div class="col-md-6 mb-3">
-                  <label for="city" class="form-label-modern">City</label>
-                  <input type="text" class="form-control form-control-modern" id="city" name="city">
-              </div>
-              <div class="col-md-6 mb-3">
-                  <label for="state" class="form-label-modern">State</label>
-                  <input type="text" class="form-control form-control-modern" id="state" name="state">
-              </div>
-          </div>
-          
-          <div class="row">
-              <div class="col-md-6 mb-3">
-                  <label for="country" class="form-label-modern">Country</label>
-                  <input type="text" class="form-control form-control-modern" id="country" name="country">
-              </div>
-               <div class="col-md-6 mb-3">
-                  <label for="pincode" class="form-label-modern">Pincode</label>
-                  <input type="text" class="form-control form-control-modern" id="pincode" name="pincode">
-              </div>
-          </div>
+            <div class="col-md-4">
+              <label for="state" class="form-label-modern">State</label>
+              <input type="text" class="form-control form-control-modern" id="state" name="state" placeholder="Enter State">
+            </div>
+            <div class="col-md-4">
+              <label for="country" class="form-label-modern">Country</label>
+              <input type="text" class="form-control form-control-modern" id="country" name="country" placeholder="Enter Country">
+            </div>
+            <div class="col-md-4">
+              <label for="pincode" class="form-label-modern">Pincode</label>
+              <input type="text" class="form-control form-control-modern" id="pincode" name="pincode" placeholder="Enter Pincode">
+            </div>
 
-          <div class="mb-3">
-            <label for="raw_text" class="form-label-modern">Other Text</label>
-            <textarea class="form-control form-control-modern" id="raw_text" name="raw_text" rows="2"></textarea>
-          </div>
-
-          <div class="mb-3">
-            <label for="remark" class="form-label-modern">Remark</label>
-            <textarea class="form-control form-control-modern" id="remark" name="remark" rows="2"></textarea>
+            <div class="col-md-4">
+              <label for="address" class="form-label-modern">Address</label>
+              <textarea class="form-control form-control-modern" id="address" name="address" rows="2" placeholder="Enter Address"></textarea>
+            </div>
+            <div class="col-md-4">
+              <label for="raw_text" class="form-label-modern">Other Text</label>
+              <textarea class="form-control form-control-modern" id="raw_text" name="raw_text" rows="2" placeholder="Enter Other Text"></textarea>
+            </div>
+            <div class="col-md-4">
+              <label for="remark" class="form-label-modern">Remark</label>
+              <textarea class="form-control form-control-modern" id="remark" name="remark" rows="2" placeholder="Enter Remark"></textarea>
+            </div>
           </div>
 
         </form>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary btn-sm" id="saveBtn" style="background: #434AFA; border-color: #434AFA;">Save</button>
+        <button type="button" class="lms-btn-outline" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="table-search-btn" id="saveBtn">Save</button>
       </div>
     </div>
   </div>
@@ -491,22 +255,20 @@
   </div>
 </div>
 
-</div>
-
 <!-- View Card Modal -->
 <div class="modal fade" id="viewCardModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content" style="border-radius: 10px; overflow: hidden;">
-      <div class="modal-header" style="background: #434AFA; color: white;">
+    <div class="modal-content">
+      <div class="modal-header">
         <h5 class="modal-title"><i class="bi bi-card-heading me-2"></i>Contact Details</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: brightness(0) invert(1);"></button>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body p-4">
           <div class="text-center mb-4">
-              <h3 id="card_name" style="font-weight: 700; color: #333; margin-bottom: 0.2rem;">-</h3>
-              <div id="card_designation" style="font-size: 0.9rem; color: #666; font-weight: 500; text-transform: uppercase; letter-spacing: 1px;">-</div>
-              <div id="card_company" style="font-size: 1.1rem; color: #434AFA; font-weight: 600; margin-top: 0.5rem;">-</div>
-              <div id="card_industry" style="font-size: 0.85rem; color: #888; margin-top: 0.2rem;">-</div>
+              <h3 id="card_name" style="font-weight: 700; color: #1D1E20; margin-bottom: 0.2rem;">-</h3>
+              <div id="card_designation" style="font-size: 12px; color: #525563; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">-</div>
+              <div id="card_company" style="font-size: 16px; color: #1D74F9; font-weight: 600; margin-top: 0.4rem;">-</div>
+              <div id="card_industry" style="font-size: 12.5px; color: #6B7280; margin-top: 0.2rem;">-</div>
           </div>
           
           <div class="row g-3">
@@ -759,7 +521,7 @@ $(document).ready(function() {
                     let str = String(text);
                     if(str.length > 7) {
                         let safeContent = str.replace(/"/g, '&quot;');
-                        return `<span class="view-details" data-bs-toggle="modal" data-bs-target="#viewDetailsModal" data-title="${label}" data-content="${safeContent}" style="cursor:pointer;">${str.substring(0, 7)}...</span>`;
+                        return `<span class="view-details" data-bs-toggle="modal" data-bs-target="#viewDetailsModal" data-title="${label}" data-content="${safeContent}" style="cursor:pointer;">${str}</span>`;
                     }
                     return str;
                 };
@@ -778,20 +540,24 @@ $(document).ready(function() {
                             <td>${formatCell(contact.raw_text, 'Other Text')}</td>
                             <td>${formatCell(contact.remark, 'Remark')}</td>
                             <td>
-                                <button class="btn btn-sm text-info view-card-btn" data-id="${contact.id}" title="View Card"><i class="bi bi-eye"></i></button>
-                                <button class="btn btn-sm text-primary edit-btn" data-id="${contact.id}"><i class="bi bi-pencil"></i></button>
-                                <button class="btn btn-sm text-danger delete-btn" data-id="${contact.id}"><i class="bi bi-trash"></i></button>
+                                <div class="d-flex gap-1">
+                                    <button class="cm-action-btn cm-action-view view-card-btn" data-id="${contact.id}" title="View Card"><i class="bi bi-eye"></i></button>
+                                    <button class="cm-action-btn cm-action-edit edit-btn" data-id="${contact.id}" title="Edit"><i class="bi bi-pencil"></i></button>
+                                    <button class="cm-action-btn cm-action-del delete-btn" data-id="${contact.id}" title="Delete"><i class="bi bi-trash"></i></button>
+                                </div>
                             </td>
                         </tr>`;
                     });
                     $('#contactsTableBody').html(rows).show();
+                    $('#cmRangeInfo').text(`Showing ${response.from || 0}-${response.to || 0} from ${response.total || 0} data`);
                     
                     // Render Pagination
                     renderPagination(response);
                 } else {
                     $('#emptyState').show();
                     $('#contactsTableBody').empty();
-                    $('#paginationContainer').empty();
+                    $('#cmRangeInfo').text('Showing 0-0 from 0 data');
+                    $('#paginationLinks').empty();
                 }
             }
         });

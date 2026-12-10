@@ -5,206 +5,227 @@
 
 @push('styles')
 <style>
-    .calling-page { padding: 0.5rem; background: #f7f8fc; }
-
-    /* Hero Metrics */
-    .hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
-    .hero-metric-card {
-        background: #fff; border-radius: 10px; border: 1px solid #eceef3; padding: 0.75rem 1rem; width: 100%;
-        box-shadow: 0px 4px 4px 0px #0000000A; display: flex; align-items: center; gap: 0.75rem; transition: all 0.3s ease;
-    }
-    .hero-metric-card:hover { transform: translateY(-2px); box-shadow: 0px 8px 8px 0px #0000000A; }
-    .hero-metric-icon { width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .hero-metric-icon img { width: 24px; height: 24px; object-fit: contain; }
-    .icon-sky { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-    .icon-emerald { background: linear-gradient(135deg, #34d399, #10b981); }
-    .icon-amber { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
-
-    .metric-label { display: block; font-size: 0.65rem; color: #000; letter-spacing: 0.05em; margin-bottom: 0.2rem; font-weight: 600; font-family: Montserrat; }
-    .metric-value { font-size: 1.2rem; font-weight: 700; color: #101828; font-family: Montserrat; }
-
-    /* Filter Box */
-    .filterBox {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.5rem;
-        background: #434AFA; padding: 0.75rem; border-radius: 5px; color: #fff; border: 1px solid #434AFA;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); margin-bottom: 1rem; font-family: Montserrat;
-    }
-    .form-label-modern { color: #fff; font-size: 10px; font-weight: 600; margin-bottom: 0.25rem; font-family: Montserrat; }
-    .form-control-modern { border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 6px; padding: 0.35rem 0.5rem; background: #fff; color: #000; font-size: 10px; font-family: Montserrat; width: 100%; }
-    .filter-reset-btn { border: 2px solid rgba(255, 255, 255, 0.4); border-radius: 6px; background: rgba(255, 255, 255, 0.18); color: white; padding: 0.35rem 0.5rem; font-weight: 600; font-size: 10px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
-
-    /* Search Section */
-    .table-search-field {
-        width: 100%; display: inline-flex; align-items: center; gap: 0.35rem; background: #f4f5f7; border: 1px solid #e5e7eb; border-radius: 2px; padding: 0.35rem 0.9rem; margin-bottom: 1rem;
-    }
-    .table-search-field i { color: #9ca3af; }
-    .table-search-field input { border: none; background: transparent; font-size: 0.85rem; width: 100%; outline: none; font-family: Montserrat; }
-
-    /* Table System */
-    .data-table-card { border-radius: 5px; border: 1px solid #f2f4f7; background: #fff; box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08); overflow: hidden; margin-bottom: 1rem; }
-    .table-scroll { width: 100%; overflow-x: auto; padding: 0.5rem 0.75rem 1rem; }
-    .custom-table { border-collapse: separate; border-spacing: 0; width: 100%; font-family: Montserrat; }
-    .custom-table thead th { background: #fff; color: #000; font-size: 0.65rem; letter-spacing: 0.08em; font-weight: 700; padding: 0.6rem 0.75rem; border-bottom: 1px solid #f1f3f5; position: sticky; top: 0; z-index: 5; white-space: nowrap; box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important; }
-    .custom-table tbody td { font-size: 0.85rem; padding: 0.65rem 0.75rem; color: #1f2937; border-bottom: 1px solid #f4f4f6; white-space: nowrap; }
-    .custom-table tbody tr:hover { background: #f8f9ff; transform: translateY(-1px); }
-
-    .chip-btn { border-radius: 4px; border: none; padding: 0.4rem 0.8rem; font-size: 0.7rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s; font-family: Montserrat; }
-    .chip-btn.primary { background: linear-gradient(135deg, #434AFA, #667eea); color: #fff; box-shadow: 0 4px 12px rgba(67, 74, 250, 0.2); }
-    .chip-btn.primary:hover:not(:disabled) { transform: translateY(-1px); }
-    .chip-btn.ghost { background: #f3f5ff; color: #434afa; }
-
-    .pagination .page-link { color: #434afa; border: 2px solid #e0e0e0; border-radius: 6px; padding: 0.25rem 0.5rem; margin: 0 2px; font-size: 10px; font-family: Montserrat; }
-    .pagination .page-item.active .page-link { background: #434afa; border-color: #434afa; color: white; box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3); }
-    .table-range-meta { font-size: 0.75rem; color: #6b7280; margin: 0.35rem 0 0.75rem; font-family: Montserrat; }
-
-    /* Selection Command Center */
     .selection-command-bar {
-        background: #fff; border-radius: 12px; border: 1px solid #e0e0e0; padding: 0.75rem 1.25rem;
-        margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.05); z-index: 100; font-family: Montserrat;
+        background: #EEF4FF;
+        border: 1px solid #D5E3FF;
+        border-radius: 12px;
+        padding: 9px 14px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
     }
+
     .selection-badge {
-        background: #434AFA; color: #fff; font-weight: 800; font-size: 11px; padding: 0.35rem 0.85rem;
-        border-radius: 40px; letter-spacing: 0.05em; box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 11.5px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        letter-spacing: 0.03em;
     }
+
     .selection-action-btn {
-        border-radius: 8px; border: none; padding: 0.5rem 1rem; font-size: 11px; font-weight: 700;
-        display: inline-flex; align-items: center; transition: all 0.2s; font-family: Montserrat;
+        border-radius: 9px;
+        border: 1px solid transparent;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.16s ease;
     }
-    .selection-action-btn.primary { background: #f0f7ff; color: #007bff; }
-    .selection-action-btn.primary:hover { background: #007bff; color: white; }
-    .selection-action-btn.ghost { background: #fff5f5; color: #e53e3e; }
-    .selection-action-btn.ghost:hover { background: #e53e3e; color: white; }
-    .bg-soft-primary { background-color: #f0f4ff; }
+
+    .selection-action-btn.primary {
+        background: #FFFFFF;
+        border-color: #D5E3FF;
+        color: #1D74F9;
+    }
+    .selection-action-btn.primary:hover { background: #1D74F9; color: #FFFFFF; }
+
+    .selection-action-btn.ghost {
+        background: #FEF2F2;
+        border-color: #FECACA;
+        color: #DC2626;
+    }
+    .selection-action-btn.ghost:hover { background: #DC2626; color: #FFFFFF; }
+
+    .filter-reset-btn {
+        height: 36px;
+        border: 1px solid #DADCE5;
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: #454856;
+        padding: 0 12px;
+        font-weight: 600;
+        font-size: 12.5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.16s ease;
+    }
+    .filter-reset-btn:hover { background: #F4F5FA; color: #1D74F9; border-color: #BAC6E8; }
+
+    #campaignModal .modal-header {
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+        color: #FFFFFF;
+        border-bottom: none;
+        padding: 0.85rem 1.25rem;
+    }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2 calling-page">
+<div class="container-fluid px-2">
     <div id="alertContainer"></div>
 
-    <!-- Hero Metrics -->
-    <div class="hero-metrics">
-        <div class="hero-metric-card">
-            <div class="hero-metric-icon icon-sky">
-                <img src="{{ asset('img/icons/call.png') }}" alt="Total Records">
+    <!-- KPI Metrics -->
+    <div class="summary-cards">
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Total Records</span>
+                <span class="sc-icon c-blue"><i class="bi bi-telephone-outbound"></i></span>
             </div>
-            <div class="hero-metric-content">
-                <span class="metric-label">Total Records</span>
-                <span class="metric-value" id="totalCallings">0</span>
-            </div>
-        </div>
-        <div class="hero-metric-card">
-            <div class="hero-metric-icon icon-emerald">
-                <img src="{{ asset('img/icons/tick.png') }}" alt="Selected">
-            </div>
-            <div class="hero-metric-content">
-                <span class="metric-label">Selected Count</span>
-                <span class="metric-value" id="heroSelected">0</span>
+            <div class="sc-val" id="totalCallings">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-blue">Master Pool</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
-        <div class="hero-metric-card">
-            <div class="hero-metric-icon icon-amber">
-                <img src="{{ asset('img/icons/underprocess.png') }}" alt="Active Filters">
+
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Selected Count</span>
+                <span class="sc-icon c-emerald"><i class="bi bi-check2-square"></i></span>
             </div>
-            <div class="hero-metric-content">
-                <span class="metric-label">Active Filters</span>
-                <span class="metric-value" id="activeFilters">0</span>
+            <div class="sc-val" id="heroSelected">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-emerald">Queued</span>
+                <span class="sc-arrow">&rarr;</span>
+            </div>
+        </div>
+
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Active Filters</span>
+                <span class="sc-icon c-amber"><i class="bi bi-funnel"></i></span>
+            </div>
+            <div class="sc-val" id="activeFilters">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-amber">Applied</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
     </div>
 
-    <div class="filterBox">
-        <div>
-            <label for="filter_campaign" class="form-label-modern"><i class="bi bi-megaphone"></i> Campaign View</label>
-            <select id="filter_campaign" class="form-control-modern">
-                <option value="">Master Lead Pool</option>
-            </select>
+    <!-- Inline Toolbar -->
+    <div class="lms-toolbar-row">
+        <div class="d-flex align-items-center gap-2" style="white-space: nowrap;">
+            <span class="fw-bold" style="font-size: 14px; color: #1D1E20;">Campaign Master</span>
         </div>
-        <div>
-            <label for="filter_list" class="form-label-modern"><i class="bi bi-list-task"></i> Lead List</label>
-            <select id="filter_list" class="form-control-modern">
-                <option value="">All Lists</option>
-            </select>
+        <div class="table-search-field" style="min-width: 220px;">
+            <i class="bi bi-search"></i>
+            <input type="text" id="filter_name" placeholder="Search by name, contact, or company..." />
         </div>
-        <div>
-            <label for="filter_state" class="form-label-modern"><i class="bi bi-geo-alt"></i> State</label>
-            <select id="filter_state" class="form-control-modern"><option value="">All States</option></select>
-        </div>
-        <div>
-            <label for="filter_city" class="form-label-modern"><i class="bi bi-buildings"></i> City</label>
-            <select id="filter_city" class="form-control-modern"><option value="">All Cities</option></select>
-        </div>
-        <div>
-            <label class="form-label-modern" style="visibility: hidden;">Reset</label>
-            <button id="resetFilters" class="filter-reset-btn w-100">
-                <i class="bi bi-arrow-counterclockwise"></i> Reset
+        <div class="lms-toolbar-actions flex-wrap">
+            <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#callingFilterCollapse">
+                <i class="bi bi-sliders"></i>
+                <span>Filters</span>
+                <span class="lms-filter-badge d-none">0</span>
+            </button>
+            <button id="selectAllBtn" type="button" class="lms-btn-outline">
+                <i class="bi bi-check2-square"></i> Select All
+            </button>
+            <button id="openCampaignModalBtn" type="button" class="table-search-btn" disabled>
+                <i class="bi bi-plus-circle me-1"></i> Create Campaign (<span id="selectedCount">0</span>)
             </button>
         </div>
     </div>
 
-    <div class="table-search-field">
-        <i class="bi bi-search"></i>
-        <input type="text" id="filter_name" placeholder="Search by name, contact, or company..." />
+    <!-- Collapsible Filter Drawer -->
+    <div class="lms-filter-collapse" id="callingFilterCollapse">
+        <div class="filterBox">
+            <div class="filter-group">
+                <label for="filter_campaign" class="form-label-modern"><i class="bi bi-megaphone"></i> Campaign View</label>
+                <select id="filter_campaign" class="form-control form-control-modern">
+                    <option value="">Master Lead Pool</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter_list" class="form-label-modern"><i class="bi bi-list-task"></i> Lead List</label>
+                <select id="filter_list" class="form-control form-control-modern">
+                    <option value="">All Lists</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter_state" class="form-label-modern"><i class="bi bi-geo-alt"></i> State</label>
+                <select id="filter_state" class="form-control form-control-modern"><option value="">All States</option></select>
+            </div>
+            <div class="filter-group">
+                <label for="filter_city" class="form-label-modern"><i class="bi bi-buildings"></i> City</label>
+                <select id="filter_city" class="form-control form-control-modern"><option value="">All Cities</option></select>
+            </div>
+            <div class="filter-group d-flex flex-column justify-content-end">
+                <button id="resetFilters" type="button" class="filter-reset-btn w-100">
+                    <i class="bi bi-arrow-counterclockwise"></i> Reset
+                </button>
+            </div>
+        </div>
     </div>
 
-    <!-- Selection Command Center (Robust Pattern) -->
-    <div id="selectionCommandCenter" class="selection-command-bar shadow-sm animate__animated animate__fadeInDown" style="display: none;">
-        <div class="d-flex align-items-center gap-3">
+    <!-- Selection Command Center -->
+    <div id="selectionCommandCenter" class="selection-command-bar" style="display: none;">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
             <div class="selection-badge">
                 <span id="selectionCountText">0</span> SELECTED
             </div>
-            <div id="globalSelectionStatus" class="badge bg-soft-primary text-primary border border-primary px-3 py-2" style="display: none; border-radius: 20px; font-weight: 600;">
+            <div id="globalSelectionStatus" class="badge bg-white text-primary border border-primary px-3 py-1" style="display: none; border-radius: 999px; font-weight: 600;">
                 <i class="bi bi-globe me-1"></i> Global Selection
             </div>
         </div>
         <div class="d-flex gap-2">
-            <button id="selectAllMatchingBtn" class="selection-action-btn primary">
+            <button id="selectAllMatchingBtn" type="button" class="selection-action-btn primary">
                 <i class="bi bi-lightning-fill me-1"></i> Select All Matching
             </button>
-            <button id="clearSelectionBtn" class="selection-action-btn ghost">
+            <button id="clearSelectionBtn" type="button" class="selection-action-btn ghost">
                 <i class="bi bi-x-lg me-1"></i> Clear
             </button>
         </div>
     </div>
 
-    <div class="data-table-card">
-        <div class="table-scroll">
-            <table class="table custom-table" id="callingTable">
-                <thead>
-                    <tr>
-                        <th style="width: 40px;">
-                            <input type="checkbox" id="selectAllCheckbox" class="form-check-input">
-                        </th>
-                        <th>Lead Name</th>
-                        <th>Company Name</th>
-                        <th>Contact Person</th>
-                        <th>Email</th>
-                        <th>Legal Status</th>
-                        <th>GST No</th>
-                        <th>Turnover</th>
-                        <th>State</th>
-                        <th>City</th>
-                        <th>Phone</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td colspan="11" class="text-center p-5 text-muted">Awaiting data stream...</td></tr>
-                </tbody>
-            </table>
+    <div class="modern-card data-table-card">
+        <div class="modern-card-body">
+            <div class="table-responsive">
+                <table class="table custom-table" id="callingTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;">
+                                <input type="checkbox" id="selectAllCheckbox" class="form-check-input">
+                            </th>
+                            <th>Lead Name</th>
+                            <th>Company Name</th>
+                            <th>Contact Person</th>
+                            <th>Email</th>
+                            <th>Legal Status</th>
+                            <th>GST No</th>
+                            <th>Turnover</th>
+                            <th>State</th>
+                            <th>City</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="11" class="loading-state">Awaiting data stream...</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
-    </div>
 
-    <div class="d-flex justify-content-between align-items-center mt-2 px-1">
-        <div class="d-flex gap-2">
-            <button id="selectAllBtn" class="chip-btn ghost">
-                <i class="bi bi-check2-square"></i> Select All
-            </button>
-            <button id="openCampaignModalBtn" class="chip-btn primary" disabled>
-                <i class="bi bi-plus-circle"></i> Create Campaign (<span id="selectedCount">0</span>)
-            </button>
-        </div>
-        <div class="d-flex flex-column align-items-end">
+        <div class="lms-table-foot">
             <div class="table-range-meta" id="callingRangeInfo">Showing 0-0 from 0 data</div>
             <ul class="pagination mb-0" id="paginationFilterLinks"></ul>
         </div>
@@ -214,34 +235,35 @@
 <!-- Campaign Creation Modal -->
 <div class="modal fade" id="campaignModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow-lg" style="border-radius: 12px; overflow: hidden;">
-            <div class="modal-header border-0 bg-primary text-white p-4">
-                <h5 class="modal-title fw-bold" style="font-family: Montserrat;"><i class="bi bi-megaphone-fill me-2"></i> New Campaign</h5>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold d-flex align-items-center gap-2" style="font-size: 15px;">
+                    <i class="bi bi-megaphone-fill"></i> New Campaign
+                </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body p-4">
-                <div class="mb-4">
-                    <label for="campaignName" class="form-label fw-bold small text-muted text-uppercase" style="font-family: Montserrat;">Define Campaign Identity</label>
-                    <input type="text" id="campaignName" class="form-control form-control-lg border-2" style="border-radius: 8px; font-family: Montserrat;" placeholder="e.g. Summer Outreach 2026">
+            <div class="modal-body p-3">
+                <div class="mb-3">
+                    <label for="campaignName" class="form-label-modern">Define Campaign Identity</label>
+                    <input type="text" id="campaignName" class="form-control form-control-modern" placeholder="e.g. Summer Outreach 2026">
                 </div>
-                <div class="p-3 bg-light rounded-3 d-flex align-items-center gap-3">
-                    <div class="fs-3 text-primary"><i class="bi bi-people-fill"></i></div>
+                <div class="p-3 rounded-3 d-flex align-items-center gap-3" style="background: #F8FAFD; border: 1px solid #E6E8F0;">
+                    <div class="fs-4 text-primary"><i class="bi bi-people-fill"></i></div>
                     <div>
-                        <span class="d-block fw-bold text-dark" style="font-family: Montserrat;">Assignment Scope</span>
-                        <span class="text-muted small">You are grouping <span id="modalSelectedCount" class="fw-bold text-primary">0</span> contacts.</span>
+                        <span class="d-block fw-bold text-dark" style="font-size: 13px;">Assignment Scope</span>
+                        <span class="text-muted" style="font-size: 12.5px;">You are grouping <span id="modalSelectedCount" class="fw-bold text-primary">0</span> contacts.</span>
                     </div>
                 </div>
             </div>
-            <div class="modal-footer border-0 p-4 pt-0">
-                <button type="button" class="btn btn-link text-muted text-decoration-none fw-bold" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" id="confirmCampaignBtn" class="btn px-4 py-2 fw-bold text-white shadow-sm" style="background: #434AFA; border-radius: 8px; font-family: Montserrat;">
+            <div class="modal-footer px-3 py-2">
+                <button type="button" class="btn btn-light border" style="border-radius: 10px; font-weight: 600; font-size: 13px; height: 36px; padding: 0 16px;" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="confirmCampaignBtn" class="btn btn-primary" style="height: 36px; padding: 0 20px;">
                     Launch Campaign
                 </button>
             </div>
         </div>
     </div>
 </div>
-
 @endsection
 
 @push('scripts')

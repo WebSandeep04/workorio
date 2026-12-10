@@ -5,196 +5,114 @@
 
 @push('styles')
 <style>
-    .calling-page {
-        padding: 0.5rem;
-        background: #f7f8fc;
-        min-height: calc(100vh - 110px);
-        display: flex;
-        flex-direction: column;
-    }
-
-    /* Hero Metrics */
-    .hero-metrics {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.75rem;
-        margin-bottom: 1rem;
-    }
-
-    .hero-metric-card {
-        background: #fff;
-        border-radius: 10px;
-        border: 1px solid #eceef3;
-        padding: 0.75rem 1rem;
-        width: 100%;
-        box-shadow: 0px 4px 4px 0px #0000000A;
-        display: flex;
+    .badge-records {
+        display: inline-flex;
         align-items: center;
-        gap: 0.75rem;
-        transition: all 0.3s ease;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #EEF4FF;
+        border: 1px solid #D5E3FF;
+        color: #1D74F9;
+        font-weight: 600;
+        font-size: 11.5px;
     }
 
-    .hero-metric-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0px 8px 8px 0px #0000000A;
-    }
+    .list-name { font-weight: 700; color: #1D1E20; }
+    .list-date { font-size: 12.5px; color: #6B7280; }
 
-    .hero-metric-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
+    .btn-del-list {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: #FEF2F2;
+        border: 1px solid #FECACA;
+        color: #DC2626;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        flex-shrink: 0;
+        transition: all 0.16s ease;
     }
-
-    .icon-sky { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-    .icon-indigo { background: linear-gradient(135deg, #434AFA, #667eea); }
-    .icon-teal { background: linear-gradient(135deg, #0ea5e9, #2dd4bf); }
-
-    .hero-metric-icon i {
-        color: #fff;
-        font-size: 1.2rem;
-    }
-
-    .hero-metric-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        flex-grow: 1;
-        min-width: 0;
-    }
-
-    .metric-label {
-        display: block;
-        font-size: 0.65rem;
-        color: #000;
-        letter-spacing: 0.05em;
-        margin-bottom: 0.2rem;
-        font-weight: 600;
-        font-family: Montserrat;
-    }
-
-    .metric-value {
-        font-size: 1.2rem;
-        font-weight: 700;
-        line-height: 1.2;
-        display: block;
-        color: #101828;
-        font-family: Montserrat;
-    }
-
-    /* Table System */
-    .data-table-card { border-radius: 5px; border: 1px solid #f2f4f7; background: #fff; box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08); overflow: hidden; margin-bottom: 1rem; flex-grow: 1; display: flex; flex-direction: column; }
-    .table-scroll { width: 100%; overflow-x: auto; padding: 0.5rem 0.75rem 1rem; flex-grow: 1; }
-    .custom-table { border-collapse: separate; border-spacing: 0; width: 100%; font-family: Montserrat; }
-    .custom-table thead th { background: #fff; color: #000; font-size: 0.65rem; letter-spacing: 0.08em; font-weight: 700; padding: 0.6rem 0.75rem; border-bottom: 1px solid #f1f3f5; position: sticky; top: 0; z-index: 5; white-space: nowrap; box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important; }
-    .custom-table tbody td { font-size: 0.85rem; padding: 0.6rem 0.75rem; color: #1f2937; border-bottom: 1px solid #f4f4f6; white-space: nowrap; }
-    .custom-table tbody tr:hover { background: #f8f9ff; transform: translateY(-1px); }
-
-    .btn-create-list { 
-        background: #434AFA; 
-        color: #fff !important; 
-        border: none; 
-        padding: 0.5rem 1rem; 
-        border-radius: 6px; 
-        font-weight: 700; 
-        font-size: 0.75rem; 
-        display: inline-flex; 
-        align-items: center; 
-        gap: 0.5rem; 
-        transition: all 0.2s; 
-        text-decoration: none; 
-        font-family: Montserrat;
-    }
-    .btn-create-list:hover { background: #3339d6; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(67, 74, 250, 0.2); }
-
-    .badge-records { 
-        background: #f1f5ff; 
-        color: #434afa; 
-        padding: 0.25rem 0.6rem; 
-        border-radius: 4px; 
-        font-weight: 700; 
-        font-size: 0.7rem; 
-    }
-    
-    .list-name { font-weight: 700; color: #101828; }
-    .list-date { font-size: 0.75rem; color: #667085; }
-
-    .pagination .page-link { color: #434afa; border: 2px solid #e0e0e0; border-radius: 6px; padding: 0.25rem 0.5rem; margin: 0 2px; font-size: 10px; font-family: Montserrat; }
-    .pagination .page-item.active .page-link { background: #434afa; border-color: #434afa; color: white; box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3); }
-
-    .table-range-meta { font-size: 0.75rem; color: #6b7280; margin: 0.35rem 0 0.75rem; font-family: Montserrat; }
+    .btn-del-list:hover { background: #DC2626; color: #FFFFFF; }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2 calling-page">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <div>
-            <h5 class="fw-bold mb-0" style="font-family: Montserrat; font-size: 1.1rem; color: #101828;">Lead Segments</h5>
-            <p class="text-muted small mb-0" style="font-size: 0.75rem;">Manage and monitor your imported data lists</p>
+<div class="container-fluid px-2">
+    <!-- KPI Cards -->
+    <div class="summary-cards">
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Total Segments</span>
+                <span class="sc-icon c-blue"><i class="bi bi-layers"></i></span>
+            </div>
+            <div class="sc-val" id="totalLists">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-blue">Lists</span>
+                <span class="sc-arrow">&rarr;</span>
+            </div>
         </div>
-        <a href="{{ route('calling.list.create') }}" class="btn-create-list">
-            <i class="bi bi-cloud-arrow-up-fill"></i> Import New List
-        </a>
-    </div>
 
-    <div class="hero-metrics">
-        <div class="hero-metric-card">
-            <div class="hero-metric-icon icon-sky">
-                <img src="{{ asset('img/icons/all.png') }}" alt="Total Segments">
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Total Leads</span>
+                <span class="sc-icon c-amber"><i class="bi bi-people"></i></span>
             </div>
-            <div class="hero-metric-content">
-                <span class="metric-label">Total Segments</span>
-                <span class="metric-value text-primary" id="totalLists">0</span>
-            </div>
-        </div>
-        <div class="hero-metric-card">
-            <div class="hero-metric-icon icon-amber">
-                <img src="{{ asset('img/icons/pending.png') }}" alt="Total Leads">
-            </div>
-            <div class="hero-metric-content">
-                <span class="metric-label">Total Leads</span>
-                <span class="metric-value text-warning" id="totalLeads">0</span>
+            <div class="sc-val" id="totalLeads">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-amber">Contacts</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
-        <div class="hero-metric-card">
-            <div class="hero-metric-icon icon-emerald">
-                <img src="{{ asset('img/icons/tick.png') }}" alt="Active Status">
-            </div>
-            <div class="hero-metric-content">
-                <span class="metric-label">Latest refresh</span>
-                <span class="metric-value text-success" id="lastRefreshed">--:--</span>
-            </div>
-        </div>
-    </div>
 
-    <div class="data-table-card">
-        <div class="table-scroll">
-            <table class="table custom-table" id="listsTable">
-                <thead>
-                    <tr>
-                        <th style="width: 80px;">ID</th>
-                        <th>Segment Name</th>
-                        <th>Records Volume</th>
-                        <th>Created On</th>
-                        <th class="text-end" style="width: 100px;">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td colspan="5" class="text-center p-5 text-muted">Indexing lead segments...</td></tr>
-                </tbody>
-            </table>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Latest Refresh</span>
+                <span class="sc-icon c-emerald"><i class="bi bi-clock-history"></i></span>
+            </div>
+            <div class="sc-val" id="lastRefreshed">--:--</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-emerald">Synced</span>
+                <span class="sc-arrow">&rarr;</span>
+            </div>
         </div>
     </div>
 
-    <div class="d-flex justify-content-between align-items-center mt-2 px-1">
-        <div class="table-range-meta" id="rangeInfo">
-            Showing 0-0 from 0 segments
+    <!-- Inline Toolbar -->
+    <div class="lms-toolbar-row">
+        <div class="d-flex align-items-center gap-2" style="white-space: nowrap;">
+            <span class="fw-bold" style="font-size: 14px; color: #1D1E20;">Lead Segments</span>
         </div>
-        <ul class="pagination mb-0" id="paginationLinks"></ul>
+        <div class="lms-toolbar-actions">
+            <a href="{{ route('calling.list.create') }}" class="table-search-btn text-decoration-none">
+                <i class="bi bi-cloud-arrow-up-fill me-1"></i> Import New List
+            </a>
+        </div>
+    </div>
+
+    <div class="modern-card data-table-card">
+        <div class="modern-card-body">
+            <div class="table-responsive">
+                <table class="table custom-table" id="listsTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">ID</th>
+                            <th>Segment Name</th>
+                            <th>Records Volume</th>
+                            <th>Created On</th>
+                            <th class="text-end" style="width: 100px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="5" class="loading-state">Indexing lead segments...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lms-table-foot">
+            <div class="table-range-meta" id="rangeInfo">Showing 0-0 from 0 segments</div>
+            <ul class="pagination mb-0" id="paginationLinks"></ul>
+        </div>
     </div>
 </div>
 @endsection
@@ -234,8 +152,8 @@
                                 </div>
                             </td>
                             <td class="text-end">
-                                <button class="btn btn-link text-danger p-0" onclick="deleteList(${r.id})" title="Remove List">
-                                    <i class="bi bi-trash-fill fs-5"></i>
+                                <button class="btn-del-list" onclick="deleteList(${r.id})" title="Remove List">
+                                    <i class="bi bi-trash-fill"></i>
                                 </button>
                             </td>
                         </tr>`;

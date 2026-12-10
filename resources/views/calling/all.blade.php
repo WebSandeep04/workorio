@@ -5,505 +5,103 @@
 
 @push('styles')
 <style>
-    .calling-page {
-        padding: 0.5rem;
-        background: #f7f8fc;
-    }
-
-    .data-table-card .custom-table thead th {
-    
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
-   
-  }
-
-    .calling-hero-card {
-        background: transparent;
-        border-radius: 0;
-        color: inherit;
-        padding: 0;
-        display: flex;
-        justify-content: flex-start;
-        align-items: center;
-        gap: 1rem;
-        flex-wrap: wrap;
-        margin-bottom: 1rem;
-    }
-
-    .calling-hero-card > div:first-child {
-        display: none;
-    }
-
-    .eyebrow-text {
-        display: none;
-    }
-
-    .hero-title {
-        display: none;
-    }
-
-    .hero-metrics {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.75rem;
-        width: 100%;
-    }
-
-    .hero-metric-card {
-        background: #fff;
-        border-radius: 10px;
-        border: 1px solid #eceef3;
-        padding: 0.75rem 1rem;
-        width: 100%;
-        box-shadow: 0px 4px 4px 0px #0000000A;
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        transition: all 0.3s ease;
-    }
-
-    .hero-metric-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0px 8px 8px 0px #0000000A;
-    }
-
-    .hero-metric-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-    }
-
-    .hero-metric-icon img {
-        width: 24px;
-        height: 24px;
-        object-fit: contain;
-    }
-
-    .icon-sunrise { background: linear-gradient(135deg, #f97316, #fb923c); }
-    .icon-amber { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
-    .icon-emerald { background: linear-gradient(135deg, #34d399, #10b981); }
-    .icon-rose { background: linear-gradient(135deg, #fb7185, #f43f5e); }
-    .icon-sky { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-    .icon-violet { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
-
-    .hero-metric-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        flex-grow: 1;
-        min-width: 0;
-    }
-
-    .metric-label {
-        display: block;
-        font-size: 0.65rem;
-        color: #000;
-        /* text-transform: uppercase; removed */
-        letter-spacing: 0.05em;
-        margin-bottom: 0.2rem;
-        font-weight: 600;
-        font-family: Montserrat;
-    }
-
-    .metric-value {
-        font-size: 1.2rem;
-        font-weight: 700;
-        line-height: 1.2;
-        display: block;
-        color: #101828;
-        font-family: Montserrat;
-    }
-
-    .filterBox {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-        gap: 0.5rem;
-        background: #434AFA;
-        padding: 0.75rem;
-        border-radius: 5px;
-        color: #fff;
-        border: 1px solid #434AFA;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-        margin-bottom: 1rem;
-        justify-items: stretch;
-        font-family: Montserrat, sans-serif;
-    }
-
-    .filterBox > div {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        height: 100%;
-        gap: 0.35rem;
-    }
-
-    .form-label-modern {
-        color: #fff;
-        font-size: 10px;
-        font-weight: 600;
-        margin-bottom: 0.25rem;
-        display: flex;
-        align-items: center;
-        gap: 0.25rem;
-        /* text-transform: uppercase; removed */
-        letter-spacing: 0.05em;
-        text-shadow: none;
-        font-family: Montserrat, sans-serif;
-    }
-
-    .form-control-modern {
-        border: 1px solid rgba(255, 255, 255, 0.4);
-        border-radius: 6px;
-        padding: 0.35rem 0.5rem;
-        background: #fff;
-        color: #000;
-        transition: all 0.3s ease;
-        font-size: 10px;
-        font-family: Montserrat, sans-serif;
-    }
-
-    .filterBox .form-control-modern option {
-        color: #000;
-        background: #fff;
-        font-family: Montserrat, sans-serif;
-    }
-
-    .filterBox .form-control-modern:focus {
-        outline: none;
-        border-color: #fff;
-        background: #fff;
-        color: #000;
-        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
-        transform: translateY(-1px);
-    }
-
-    .filterBox .form-control-modern:hover {
-        border-color: rgba(255, 255, 255, 0.6);
-        background: #fff;
-        color: #000;
-    }
-
-    .table-range-meta {
-        font-size: 0.75rem;
-        color: #6b7280;
-        margin: 0.35rem 0 0.75rem;
-    }
-
-    .table-search-field {
-        width: 100%; display: inline-flex; align-items: center; gap: 0.35rem; background: #f4f5f7; border: 1px solid #e5e7eb; border-radius: 2px; padding: 0.35rem 0.9rem; margin-bottom: 1rem;
-    }
-    .table-search-field i { color: #9ca3af; }
-    .table-search-field input { border: none; background: transparent; font-size: 0.85rem; width: 100%; outline: none; font-family: Montserrat; }
-
-    .filter-reset-btn {
-        border: 2px solid rgba(255, 255, 255, 0.4);
-        border-radius: 6px;
-        background: rgba(255, 255, 255, 0.18);
-        color: white;
-        padding: 0.35rem 0.5rem;
-        font-weight: 600;
-        font-size: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.35rem;
-        transition: all 0.3s ease;
-    }
-
-    .filter-reset-btn:hover {
-        background: rgba(255, 255, 255, 0.28);
-        border-color: rgba(255, 255, 255, 0.6);
-    }
-
-    .modern-card-header {
-        padding: 0px;
-        border-bottom: 1px solid #eef0f6;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-        background: white;
-    }
-
-    .section-eyebrow {
-        font-size: 0.45rem;
-        letter-spacing: 0.1em;
-        /* text-transform: uppercase; removed */
-        color: #9ca3af;
-        margin-bottom: 0.05rem;
-        line-height: 1;
-    }
-
-    .card-title-modern {
-        margin: 0;
-        font-size: 0.7rem;
-        font-weight: 600;
-        color: #101828;
-        line-height: 1.2;
-    }
-
-    .modern-card {
-        padding: 0;
-        margin-bottom: 0.5rem;
-    }
-
-    .modern-card-body {
-        padding: 0px;
-    }
-
-    .data-table-card {
-        border-radius: 5px;
-        border: 1px solid #f2f4f7;
-        background: #fff;
-        box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08);
-        overflow: hidden;
-    }
-
-    .data-table-card .modern-card-body {
-        padding: 0;
-    }
-
-    .data-table-card .table-scroll {
-        width: 100%;
-        overflow-x: auto;
-        padding: 0.5rem 0.75rem 1rem;
-        margin-bottom: 0;
-        background: transparent;
-    }
-
-    .data-table-card .table-scroll::-webkit-scrollbar {
-        height: 8px;
-    }
-
-    .data-table-card .table-scroll::-webkit-scrollbar-track {
-        background: #e4e7ec;
-        border-radius: 999px;
-    }
-
-    .data-table-card .table-scroll::-webkit-scrollbar-thumb {
-        background: #434AFA;
-        border-radius: 999px;
-    }
-
-    .data-table-card .table-scroll {
-        scrollbar-color: #434AFA #e4e7ec;
-    }
-
-    .data-table-card .custom-table {
-        border-collapse: separate;
-        border-spacing: 0;
-        width: 100%;
-        min-width: 900px;
-        background: transparent;
-        font-size: 0.85rem;
-        table-layout: auto;
-    }
-
-    .data-table-card .custom-table thead th {
-        background: #fff;
-        color: #000;
-        font-size: 0.65rem;
-        letter-spacing: 0.08em;
-        /* text-transform: uppercase; removed */
-        font-weight: 700;
-        padding: 0.6rem 0.75rem;
-        text-align: left;
-        border-bottom: 1px solid #f1f3f5;
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        white-space: nowrap;
-        font-family: Montserrat;
-    }
-
-    .data-table-card .custom-table tbody td {
-        font-size: 0.85rem;
-        padding: 0.65rem 0.75rem;
-        color: #1f2937;
-        border-bottom: 1px solid #f4f4f6;
-        text-align: left;
-        background: transparent;
-        white-space: nowrap;
-        font-family: Montserrat;
-    }
-
-
-    .data-table-card .custom-table tbody tr {
-        transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-    }
-
-    .data-table-card .custom-table tbody tr:hover {
-        background: #f8f9ff;
-        box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08);
-        transform: translateY(-1px);
-    }
-
-    .data-table-card .custom-table tbody tr:last-child td {
-        border-bottom: none;
-    }
-
-    .data-table-card .custom-table tbody td:nth-child(1) { min-width: 160px; }
-    .data-table-card .custom-table tbody td:nth-child(2) { min-width: 150px; }
-    .data-table-card .custom-table tbody td:nth-child(3) { min-width: 140px; }
-    .data-table-card .custom-table tbody td:nth-child(4) { min-width: 120px; }
-    .data-table-card .custom-table tbody td:nth-child(5) { min-width: 130px; }
-    .data-table-card .custom-table tbody td:nth-child(6) { min-width: 180px; }
-    .data-table-card .custom-table tbody td:nth-child(7) { min-width: 140px; }
-    .data-table-card .custom-table tbody td:nth-child(8) { min-width: 220px; }
-    .data-table-card .custom-table tbody td:nth-child(9) { min-width: 150px; }
-    .data-table-card .custom-table tbody td:nth-child(10) { min-width: 220px; }
-
     .remark-link {
-        color: #667eea;
+        color: #1D74F9;
         text-decoration: none;
-        font-weight: 500;
-        transition: all 0.3s ease;
+        font-weight: 600;
+        transition: color 0.15s ease;
     }
-
     .remark-link:hover {
-        color: #764ba2;
+        color: #0D58D6;
         text-decoration: underline;
     }
-
-    .pagination-wrapper {
-        margin-top: 1.5rem;
-        display: flex;
-        justify-content: center;
-    }
-
-    .pagination .page-link {
-        color: #434afa;
-        border: 2px solid #e0e0e0;
-        border-radius: 6px;
-        padding: 0.25rem 0.5rem;
-        margin: 0 2px;
-        font-size: 10px;
-        transition: all 0.3s ease;
-        font-weight: 500;
-    }
-
-    .pagination .page-item.active .page-link {
-        background: #434afa;
-        border-color: #434afa;
-        color: white;
-        box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-    }
-
-    .pagination .page-link:hover {
-        background: rgba(67, 74, 250, 0.15);
-        border-color: #434afa;
-        transform: translateY(-1px);
-    }
-
-    #alertContainer .alert,
-    .alert-holder .alert {
-        border-radius: 12px;
-        border: none;
-        padding: 0.85rem 1rem;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    }
-
-     @media (max-width: 767px){
-    .container-fluid{
-      padding-left: 0.5rem;
-      padding-right: 0.5rem;
-      margin-left: 0;
-    }
-
-    .hero-metrics{
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.5rem;
-    }
-
-    .hero-metric-card{
-        margin-bottom: 0;
-    }
-}
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2 calling-page">
-    <div class="calling-hero-card">
-        <div>
-            <p class="eyebrow-text">Global queue</p>
-            <h2 class="hero-title">All Calls</h2>
-            <p class="mb-0">View all calling data across all users.</p>
+<div class="container-fluid px-2">
+    <div class="summary-cards">
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Total Calls</span>
+                <span class="sc-icon c-blue"><i class="bi bi-telephone-fill"></i></span>
+            </div>
+            <div class="sc-val" id="totalDue">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-blue">Global Queue</span>
+                <span class="sc-arrow">&rarr;</span>
+            </div>
         </div>
-        <div class="hero-metrics">
-            <div class="hero-metric-card">
-                <div class="hero-metric-icon icon-sky">
-                    <img src="{{ asset('img/icons/call.png') }}" alt="Due Today">
-                </div>
-                <div class="hero-metric-content">
-                    <span class="metric-label">Total Calls</span>
-                    <span class="metric-value" id="totalDue">0</span>
-                </div>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Active Filters</span>
+                <span class="sc-icon c-amber"><i class="bi bi-funnel-fill"></i></span>
             </div>
-            <div class="hero-metric-card">
-                <div class="hero-metric-icon icon-amber">
-                    <img src="{{ asset('img/icons/underprocess.png') }}" alt="Active Filters">
-                </div>
-                <div class="hero-metric-content">
-                    <span class="metric-label">Active Filters</span>
-                    <span class="metric-value" id="activeFilters">0</span>
-                </div>
+            <div class="sc-val" id="activeFilters">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-amber">Applied</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
-            <div class="hero-metric-card">
-                <div class="hero-metric-icon icon-emerald">
-                    <img src="{{ asset('img/icons/tick.png') }}" alt="Last Update">
-                </div>
-                <div class="hero-metric-content">
-                    <span class="metric-label">Last update</span>
-                    <span class="metric-value" id="lastUpdated">--</span>
-                </div>
+        </div>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Last Update</span>
+                <span class="sc-icon c-emerald"><i class="bi bi-clock-history"></i></span>
+            </div>
+            <div class="sc-val" id="lastUpdated">--</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-emerald">Synced</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
     </div>
 
     <div id="alertContainer" class="alert-holder"></div>
 
-    <div class="filterBox">
-        <div>
-            <label for="filter_state" class="form-label-modern"><i class="bi bi-geo-alt"></i> State</label>
-            <select id="filter_state" class="form-control-modern">
-                <option value="">All States</option>
-            </select>
+    <div class="lms-toolbar-row">
+        <span class="fw-bold" style="font-size: 13px; color: #1D1E20; white-space: nowrap;">All Calls</span>
+        <div class="table-search-field" style="flex: 1; min-width: 220px;">
+            <i class="bi bi-search"></i>
+            <input type="text" id="filter_name" placeholder="Search by name, contact, or company..." />
         </div>
-        <div>
-            <label for="filter_city" class="form-label-modern"><i class="bi bi-buildings"></i> City</label>
-            <select id="filter_city" class="form-control-modern">
-                <option value="">All Cities</option>
-            </select>
-        </div>
-        <div>
-            <label for="filter_calling_type" class="form-label-modern"><i class="bi bi-telephone"></i> Calling Type</label>
-            <select id="filter_calling_type" class="form-control-modern">
-                <option value="">All Types</option>
-            </select>
-        </div>
-        <div>
-            <label class="form-label-modern" style="visibility: hidden;">Reset</label>
-            <button id="resetFilters" class="filter-reset-btn w-100">
-                <i class="bi bi-arrow-counterclockwise"></i> Reset
+        <div class="lms-toolbar-actions">
+            <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#allCallingFilterCollapse">
+                <i class="bi bi-funnel"></i> Filters <span class="lms-filter-badge d-none">0</span>
             </button>
         </div>
     </div>
 
-    <div class="table-search-field">
-        <i class="bi bi-search"></i>
-        <input type="text" id="filter_name" placeholder="Search by name, contact, or company..." />
+    <div class="lms-filter-collapse" id="allCallingFilterCollapse">
+        <div class="filterBox">
+            <div class="filter-group">
+                <label for="filter_state" class="form-label-modern"><i class="bi bi-geo-alt"></i> State</label>
+                <select id="filter_state" class="form-control-modern">
+                    <option value="">All States</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter_city" class="form-label-modern"><i class="bi bi-buildings"></i> City</label>
+                <select id="filter_city" class="form-control-modern">
+                    <option value="">All Cities</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter_calling_type" class="form-label-modern"><i class="bi bi-telephone"></i> Calling Type</label>
+                <select id="filter_calling_type" class="form-control-modern">
+                    <option value="">All Types</option>
+                </select>
+            </div>
+            <div class="filter-group d-flex align-items-end">
+                <button id="resetFilters" class="filter-reset-btn w-100">
+                    <i class="bi bi-arrow-counterclockwise"></i> Reset
+                </button>
+            </div>
+        </div>
     </div>
 
     <div class="modern-card data-table-card">
-        <div class="modern-card-header">
-        </div>
         <div class="modern-card-body">
-            <div class="table-scroll">
+            <div class="table-responsive">
                 <table class="table custom-table" id="callingTable">
                     <thead>
                         <tr>
@@ -528,15 +126,14 @@
         </div>
     </div>
 
-    <div class="table-range-meta" id="allCallingRangeInfo">
-        Showing 0-0 from 0 data
-    </div>
-
-    <div class="pagination-wrapper">
-        <ul class="pagination" id="paginationLinks"></ul>
-    </div>
-    <div class="pagination-wrapper">
-        <ul class="pagination" id="paginationFilterLinks"></ul>
+    <div class="lms-table-foot">
+        <div class="table-range-meta" id="allCallingRangeInfo">
+            Showing 0-0 from 0 data
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <ul class="pagination mb-0" id="paginationLinks"></ul>
+            <ul class="pagination mb-0" id="paginationFilterLinks"></ul>
+        </div>
     </div>
     @include('partials.remarks-modal')
 </div>
@@ -700,9 +297,7 @@ $(function () {
                 const cityName = r.city || '-';
                 const phone = r.phone || r.mobile || '';
                 const fullRemark = (r.latest_remark && r.latest_remark.remark) ? r.latest_remark.remark : '';
-                const shortRemark = fullRemark ? (fullRemark.length > 12 ? `${fullRemark.substring(0, 12)}...` : fullRemark) : '-';
-                
-                const remarkLink = `<a href="javascript:void(0)" class="remark-link" onclick="showRemarksModal(${r.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
+                const remarkLink = `<a href="javascript:void(0)" class="remark-link" onclick="showRemarksModal(${r.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${fullRemark || '-'}</a>`;
                 
                 const cTypeId = r.calling_type_id ? Number(r.calling_type_id) : 0;
                 let cTypeObj = window.callingTypes ? window.callingTypes.find(ct => Number(ct.id) === cTypeId) : null;

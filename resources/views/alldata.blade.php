@@ -1356,8 +1356,7 @@
               let remark = '-';
               if (record.latest_remark) {
                 const fullRemark = record.latest_remark || '';
-                const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
+                remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${fullRemark}</a>`;
               }
 
               let assignToColumn = '';
@@ -1521,7 +1520,6 @@
           } else {
             data.forEach(function (record, index) {
               const fullRemark = record.last_remark || '';
-              const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
 
               let assignToColumn = '';
               @if(auth()->check() && (auth()->user()->subordinates()->exists() || auth()->user()->role_id == 1))
@@ -1544,7 +1542,7 @@
                             <tr>
                                 <td>${renderStatusPill(record.status_name)}</td>
                                 <td>${record.prospectus_name ?? 'N/A'}</td>
-                                <td>${fullRemark ? `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>` : '-'}</td>
+                                <td>${fullRemark ? `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${fullRemark}</a>` : '-'}</td>
                                 <td>${window.renderLmsDatePill(record.next_follow_up_date ?? 'N/A')}</td>
                                 <td>${record.leads_name ?? 'N/A'}</td>
                                 <td>${record.contact_person ?? 'N/A'}</td>
@@ -1783,8 +1781,7 @@
               let remark = '-';
               if (record.last_remark) {
                 const fullRemark = record.last_remark || '';
-                const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
+                remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${fullRemark}</a>`;
               }
 
               let assignToColumn = '';
@@ -1901,8 +1898,7 @@
               let remark = '-';
               if (record.last_remark) {
                 const fullRemark = record.last_remark || '';
-                const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
+                remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${fullRemark}</a>`;
               }
 
               let assignToColumn = '';

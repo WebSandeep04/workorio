@@ -650,8 +650,7 @@ function loadTeamLeads(page = 1) {
                         let remark = '-';
                         if (record.latest_remark) {
                             const fullRemark = record.latest_remark.remark || '';
-                            const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                            remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
+                            remark = `<a href="#" class="remark-link" onclick="showRemarksModal(${record.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${fullRemark}</a>`;
                         }
 
                         const statusName = record.status?.status_name ?? 'N/A';

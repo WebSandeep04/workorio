@@ -286,6 +286,7 @@ body,
 .summary-cards .sc-arrow {
   color: #525563 !important;
   font-size: 13.5px !important;
+  text-decoration: none !important;
 }
 
 .summary-cards .sc:hover .sc-arrow {
@@ -578,6 +579,30 @@ body,
 .filterBox .nx-auto-trigger:hover,
 .filterBox .nx-date-trigger:hover {
   border-color: #B4B8CC !important;
+}
+
+.filterBox .filter-reset-btn {
+  height: 36px !important;
+  min-height: 36px !important;
+  border: 1px solid #DADCE5 !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  color: #1D1E20 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 0 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+  transition: all 0.14s ease !important;
+}
+
+.filterBox .filter-reset-btn:hover {
+  background: #EEF4FF !important;
+  border-color: #1D74F9 !important;
+  color: #1D74F9 !important;
 }
 
 .filterBox .form-control-modern:focus,
@@ -1176,12 +1201,34 @@ div:has(> ul.pagination) > ul.pagination {
   box-shadow: 0 20px 48px -12px rgba(29, 30, 32, 0.2) !important;
 }
 
+.modal-content .modal-header {
+  background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+  color: #FFFFFF !important;
+  border-top-left-radius: 15px !important;
+  border-top-right-radius: 15px !important;
+  border-bottom: none !important;
+  padding: 14px 20px !important;
+}
+
+.modal-content .modal-header .modal-title {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+}
+
+.modal-content .modal-header .btn-close {
+  filter: brightness(0) invert(1) !important;
+  opacity: 0.9 !important;
+}
+
 .modal-content .form-control,
 .modal-content .form-select,
 .modal-content .form-control-modern,
 .modal-content .form-select-modern,
 .modal-content .nx-auto-trigger,
 .modal-content .nx-date-trigger {
+  width: 100%;
+  display: block;
   background: rgba(244, 248, 253, 0.92) !important;
   border: 1px solid #CFD9EB !important;
   border-radius: 10px !important;
@@ -1191,6 +1238,17 @@ div:has(> ul.pagination) > ul.pagination {
   color: #111827 !important;
   min-height: 38px !important;
   transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease !important;
+}
+
+.modal-content .nx-auto-trigger,
+.modal-content .nx-date-trigger {
+  display: flex;
+}
+
+.modal-content .input-group > .form-control,
+.modal-content .input-group > .form-control-modern {
+  width: 1%;
+  flex: 1 1 auto;
 }
 
 .modal-content .form-control::placeholder,

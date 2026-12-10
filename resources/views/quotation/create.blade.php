@@ -584,20 +584,65 @@
         gap: 8px;
     }
 
+    .q-action-split {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .btn-preview-quote {
+        flex: 0 0 58%;
+        height: 40px;
+        padding: 0 10px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+        transition: all 0.16s ease;
+    }
+
+    .btn-preview-quote:disabled {
+        background: #F1F5F9;
+        color: #94A3B8;
+        border: 1px solid #E2E8F0;
+        cursor: not-allowed;
+        opacity: 0.78;
+        box-shadow: none;
+    }
+
+    .btn-preview-quote:not(:disabled) {
+        background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+        color: #FFFFFF;
+        border: none;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+        cursor: pointer;
+    }
+
+    .btn-preview-quote:not(:disabled):hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.36);
+    }
+
     .btn-save {
         background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
         color: #FFFFFF;
         border: none;
         height: 40px;
-        width: 100%;
-        padding: 0 18px;
+        flex: 1;
+        padding: 0 12px;
         border-radius: 10px;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 600;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 7px;
+        gap: 6px;
+        white-space: nowrap;
         box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25);
         transition: all 0.16s ease;
     }
@@ -878,12 +923,17 @@
                         </div>
 
                         <div class="q-sidebar-actions">
-                            <button type="button" id="saveQuotationBtn" class="btn-save" onclick="saveQuotation()">
-                                <i class="bi bi-check2-circle"></i> Save Quotation
-                            </button>
+                            <div class="q-action-split">
+                                <button type="button" id="previewQuotationBtn" class="btn-preview-quote" onclick="previewQuotation()" disabled>
+                                    <i class="bi bi-file-earmark-pdf"></i> Preview Quotation
+                                </button>
+                                <button type="button" id="saveQuotationBtn" class="btn-save" onclick="saveQuotation()">
+                                    <i class="bi bi-check2-circle"></i> Save
+                                </button>
+                            </div>
                             <a href="{{ route('quotation') }}" class="btn-cancel-quote">Cancel</a>
                             <div class="q-sidebar-note">
-                                <i class="bi bi-file-earmark-pdf text-primary me-1"></i>Saving generates and opens the quotation PDF
+                                <i class="bi bi-file-earmark-pdf text-primary me-1"></i>Preview opens PDF in popup; Save stores &amp; redirects to Quotations
                             </div>
                         </div>
                     </div>
@@ -892,6 +942,34 @@
 
         </div>
     </form>
+</div>
+
+<!-- Quotation Preview Modal -->
+<div class="modal fade" id="quotationPreviewModal" tabindex="-1" aria-labelledby="quotationPreviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 1120px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="quotationPreviewModalLabel">
+                    <i class="bi bi-file-earmark-pdf me-2"></i>Quotation Preview
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0" style="background: #F8FAFD; min-height: 76vh; position: relative;">
+                <div id="previewLoadingBox" class="d-flex flex-column align-items-center justify-content-center" style="height: 76vh;">
+                    <div class="spinner-border text-primary mb-2" role="status"></div>
+                    <div class="fw-semibold" style="color: #1D1E20; font-size: 14px;">Generating Quotation Preview...</div>
+                    <div class="text-muted" style="font-size: 12.5px;">Please wait a moment</div>
+                </div>
+                <iframe id="quotationPreviewFrame" style="width: 100%; height: 76vh; border: none; display: none;"></iframe>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <a id="previewOpenNewTabBtn" href="#" target="_blank" class="lms-btn-outline d-none">
+                    <i class="bi bi-box-arrow-up-right"></i> Open in New Tab
+                </a>
+                <button type="button" class="lms-btn-outline ms-auto" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
 </div>
 @endsection
 
@@ -1128,11 +1206,17 @@ function removeProductRow(index) {
     updateLiveTotals();
 }
 
+function updatePreviewBtnState() {
+    const hasItems = quotationItems.length > 0;
+    $('#previewQuotationBtn').prop('disabled', !hasItems);
+}
+
 function renderItemsTable() {
     const tbody = $('#quotationItemsBody');
     const count = quotationItems.length;
     $('#itemsCountBadge').text(count + (count === 1 ? ' Item' : ' Items'));
     $('#summary-items-count').text(count);
+    updatePreviewBtnState();
 
     if (!count) {
         tbody.html(`
@@ -1286,16 +1370,15 @@ function resetForm() {
     updateLiveTotals();
 }
 
-// Save quotation function
-function saveQuotation() {
-    // Check if user left an un-added item in the single entry bar
+// Collect & validate quotation data for Save and Preview
+function collectQuotationFormData() {
     const pendingProductId = $('#entry_product_id').val();
     const pendingPrice = $('#entry_price').val();
     if (pendingProductId || (pendingPrice !== '' && parseFloat(pendingPrice) > 0)) {
         const pendingItem = validateAndBuildEntryItem();
         if (!pendingItem) {
-            showAlert('error', 'Please complete the product entry or clear it before saving.');
-            return;
+            showAlert('error', 'Please complete the product entry or clear it before continuing.');
+            return null;
         }
         if (editingItemIndex >= 0 && editingItemIndex < quotationItems.length) {
             quotationItems[editingItemIndex] = pendingItem;
@@ -1330,6 +1413,89 @@ function saveQuotation() {
         show_payment_terms: true
     };
 
+    if (!formData.customer_type || !formData.customer_id) {
+        showAlert('error', 'Please select customer type and customer/prospect.');
+        return null;
+    }
+
+    if (products.length === 0) {
+        showEntryError('Please select a product, quantity, and price, then click Add Item.', ['entry_product_id']);
+        showAlert('error', 'Please add at least one product before continuing.');
+        return null;
+    }
+
+    const invalidProducts = products.filter(p => p.product_id === "" || p.product_id === null || p.price === "" || p.price === null || isNaN(p.price));
+    if (invalidProducts.length > 0) {
+        showAlert('error', 'Please fill in all product details (product and price are required).');
+        return null;
+    }
+
+    const totals = calculateTotalAmount(products, formData.discount);
+    formData.total_amount = totals.total;
+
+    const url = new URL(window.location.href);
+    const existingQuote = url.searchParams.get('quote');
+    if (existingQuote) {
+        formData.quotation_number = existingQuote;
+    }
+
+    return formData;
+}
+
+let currentPreviewBlobUrl = null;
+
+// Preview quotation PDF inside popup modal before saving
+async function previewQuotation() {
+    const formData = collectQuotationFormData();
+    if (!formData) return;
+
+    const $btn = $('#previewQuotationBtn');
+    const originalHtml = $btn.html();
+    $btn.prop('disabled', true).html('<i class="bi bi-arrow-repeat spin"></i> Loading...');
+
+    $('#previewLoadingBox').removeClass('d-none').addClass('d-flex');
+    $('#quotationPreviewFrame').hide().attr('src', 'about:blank');
+    $('#previewOpenNewTabBtn').addClass('d-none').attr('href', '#');
+    $('#quotationPreviewModal').modal('show');
+
+    try {
+        const resp = await fetch("{{ route('quotation.preview') }}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/pdf, application/json',
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            body: JSON.stringify(formData)
+        });
+
+        if (!resp.ok) {
+            const errJson = await resp.json().catch(() => ({}));
+            throw new Error(errJson.message || 'Failed to generate preview');
+        }
+
+        const blob = await resp.blob();
+        if (currentPreviewBlobUrl) URL.revokeObjectURL(currentPreviewBlobUrl);
+        currentPreviewBlobUrl = URL.createObjectURL(blob);
+
+        $('#previewLoadingBox').removeClass('d-flex').addClass('d-none');
+        $('#quotationPreviewFrame').attr('src', currentPreviewBlobUrl).show();
+        $('#previewOpenNewTabBtn').removeClass('d-none').attr('href', currentPreviewBlobUrl);
+    } catch (err) {
+        $('#quotationPreviewModal').modal('hide');
+        console.error('Preview quotation failed', err);
+        showAlert('error', err.message || 'Failed to preview quotation');
+    } finally {
+        $btn.html(originalHtml);
+        updatePreviewBtnState();
+    }
+}
+
+// Save quotation function
+function saveQuotation() {
+    const formData = collectQuotationFormData();
+    if (!formData) return;
+
     const $btn = $('#saveQuotationBtn');
     const originalText = $btn.html();
     $btn.prop('disabled', true).html('<i class="bi bi-arrow-repeat spin"></i> Saving...');
@@ -1338,30 +1504,7 @@ function saveQuotation() {
         $btn.prop('disabled', false).html(originalText);
     };
 
-    if (!formData.customer_type || !formData.customer_id) {
-        showAlert('error', 'Please select customer type and customer/prospect.');
-        restoreBtn();
-        return;
-    }
-
-    if (products.length === 0) {
-        showEntryError('Please select a product, quantity, and price, then click Add Item.', ['entry_product_id']);
-        showAlert('error', 'Please add at least one product before saving.');
-        restoreBtn();
-        return;
-    }
-
-    const invalidProducts = products.filter(p => p.product_id === "" || p.product_id === null || p.price === "" || p.price === null || isNaN(p.price));
-    if (invalidProducts.length > 0) {
-        showAlert('error', 'Please fill in all product details (product and price are required).');
-        restoreBtn();
-        return;
-    }
-
-    const url = new URL(window.location.href);
-    const existingQuote = url.searchParams.get('quote');
-    if (existingQuote) {
-        formData.quotation_number = existingQuote;
+    if (formData.quotation_number) {
         generateQuotationPdfAndUpload(formData);
         return;
     }
@@ -1397,6 +1540,10 @@ function showAlert(type, message) {
     `;
 
     $('#alertContainer').html(alertHtml);
+    const alertEl = document.getElementById('alertContainer');
+    if (alertEl) {
+        alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
 
     if (type === 'success') {
         setTimeout(function() {
@@ -1457,12 +1604,9 @@ function generatePDF(data) {
         },
         success: function(r) {
             showAlert('success', 'Quotation saved successfully');
-            if (r && r.data && r.data.file_url) {
-                window.open(r.data.file_url, '_blank');
-                setTimeout(() => {
-                    window.location.href = "{{ route('quotation') }}";
-                }, 1500);
-            }
+            setTimeout(() => {
+                window.location.href = "{{ route('quotation') }}";
+            }, 700);
         },
         error: function(xhr) {
             console.error('Save quotation failed', xhr.responseText);

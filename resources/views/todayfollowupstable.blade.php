@@ -856,7 +856,7 @@ $('#followupSearch').on('keyup', function () {
             <tr>
               <td>${item.status_name ?? '-'}</td>
               <td>${item.prospectus_name ?? '-'}</td>
-              <td>${(item.latest_remark && item.latest_remark.length > 12) ? item.latest_remark.substring(0, 12) + '...' : (item.latest_remark ?? '-')}</td>
+              <td>${item.latest_remark ?? '-'}</td>
               <td>${item.next_follow_up_date ?? '-'}</td>
               <td>${item.leads_name ?? '-'}</td>
               <td>${item.contact_person ?? '-'}</td>

@@ -228,9 +228,11 @@
             <!-- Row 1 -->
             <div class="col-md-4">
               <label for="add_lead_prospectus" class="form-label-modern">Prospect <span class="text-danger">*</span></label>
-              <div class="input-group input-group-sm">
-                <select id="add_lead_prospectus" class="form-select-modern" required><option value="">Select Prospect</option></select>
-                <button type="button" class="btn btn-outline-primary" style="border-radius: 0 10px 10px 0; border-color: #CFD9EB;" onclick="openProspectusModal()" title="Add New Prospect"><i class="bi bi-plus-lg"></i></button>
+              <div class="d-flex align-items-center gap-2">
+                <div class="flex-grow-1" style="min-width: 0;">
+                  <select id="add_lead_prospectus" class="form-select-modern" required><option value="">Select Prospect</option></select>
+                </div>
+                <button type="button" class="btn d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; border-radius: 10px; background: #EEF4FF; border: 1px solid #D5E3FF; color: #1D74F9;" onclick="openProspectusModal()" title="Add New Prospect"><i class="bi bi-plus-lg"></i></button>
               </div>
             </div>
             <div class="col-md-4">
@@ -388,8 +390,7 @@ function loadGenLeads(page = 1) {
             let rem = '-'; 
             if (r.latest_remark) {
                 const fullRemark = r.latest_remark.remark || '';
-                const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                rem = `<a href="javascript:void(0)" class="remark-link" onclick="showRemarksModal(${r.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${shortRemark}</a>`;
+                rem = `<a href="javascript:void(0)" class="remark-link" onclick="showRemarksModal(${r.id})" title="${fullRemark.replace(/"/g, '&quot;')}">${fullRemark}</a>`;
             }
             h += `<tr><td><span class="lg-pill-status">${r.status?.status_name ?? '-'}</span></td><td><span class="lg-pill-owner">${r.user?.name ?? 'Not Assigned'}</span></td><td>${r.prospectus?.prospectus_name ?? ''}</td><td>${r.leads_name ?? ''}</td><td>${r.contact_person ?? ''}</td><td>${r.contact_number ?? ''}</td><td>${rem}</td><td><span class="lg-pill-date"><i class="bi bi-calendar2"></i> ${formatDateOnly(r.next_follow_up_date)}</span></td><td>${r.address ?? ''}</td><td>${r.state?.state_name ?? ''}</td><td>${r.city?.city_name ?? ''}</td><td>${r.email ?? ''}</td><td>${r.business_type?.business_name ?? ''}</td><td>${r.lead_source?.source_name ?? ''}</td><td>${r.product?.product_name ?? ''}</td><td>${r.ticket_value ?? 0}</td></tr>`;
         });

@@ -6,99 +6,109 @@
 @push('styles')
 <style>
     .import-wizard {
-        max-width: 600px;
-        margin: 2rem auto;
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        max-width: 680px;
+        margin: 12px auto 28px;
+        background: #FFFFFF;
+        border: 1px solid #E6E8F0;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(29, 30, 32, 0.05);
         overflow: hidden;
-        font-family: Montserrat;
     }
+
     .wizard-header {
-        background: #434AFA;
-        padding: 1.5rem;
-        color: #fff;
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+        padding: 18px 22px;
+        color: #FFFFFF;
         text-align: center;
     }
+
     .wizard-steps {
         display: flex;
         justify-content: center;
-        gap: 1rem;
-        padding: 1.5rem;
-        background: #f8fafc;
-        border-bottom: 1px solid #e2e8f0;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+        background: #F8FAFD;
+        border-bottom: 1px solid #E6E8F0;
     }
+
     .step-circle {
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        background: #e2e8f0;
-        color: #64748b;
+        background: #E2E8F0;
+        color: #454856;
         display: flex;
         align-items: center;
         justify-content: center;
         font-weight: 700;
-        font-size: 0.8rem;
+        font-size: 13px;
     }
-    .step-circle.active { background: #434AFA; color: #fff; }
-    .step-circle.completed { background: #10b981; color: #fff; }
-    
-    .wizard-body { padding: 2.5rem; }
-    .step-content { display: none; }
-    .step-content.active { display: block; animation: fadeIn 0.3s ease; }
-    
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .step-circle.active { background: #1D74F9; color: #FFFFFF; box-shadow: 0 3px 10px rgba(29, 116, 249, 0.25); }
+    .step-circle.completed { background: #10B981; color: #FFFFFF; }
 
-    .form-group-modern { margin-bottom: 1.5rem; }
-    .form-label-modern { display: block; font-size: 0.75rem; font-weight: 700; color: #475569; /* text-transform: uppercase; removed */ margin-bottom: 0.5rem; letter-spacing: 0.05em; }
-    .form-control-modern { width: 100%; border: 2px solid #e2e8f0; border-radius: 8px; padding: 0.75rem; font-size: 0.9rem; transition: all 0.2s; }
-    .form-control-modern:focus { border-color: #434AFA; outline: none; box-shadow: 0 0 0 4px rgba(67, 74, 250, 0.1); }
+    .wizard-body { padding: 24px; }
+    .step-content { display: none; }
+    .step-content.active { display: block; animation: fadeIn 0.25s ease; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .form-group-modern { margin-bottom: 16px; }
+    .form-label-modern { display: block; font-size: 12.5px; font-weight: 700; color: #1D1E20; margin-bottom: 6px; }
+    .form-control-modern { width: 100%; border: 1px solid #DADCE5; border-radius: 10px; padding: 9px 12px; font-size: 13.5px; color: #111827; background: #FFFFFF; transition: all 0.16s ease; }
+    .form-control-modern:focus { border-color: #1D74F9; outline: none; box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12); }
 
     .file-drop-zone {
-        border: 2px dashed #cbd5e1;
-        border-radius: 12px;
-        padding: 3rem;
+        border: 2px dashed #CBD5E1;
+        border-radius: 14px;
+        padding: 36px 24px;
         text-align: center;
         cursor: pointer;
-        transition: all 0.2s;
-        background: #fbfcfe;
+        transition: all 0.18s ease;
+        background: #F8FAFD;
     }
-    .file-drop-zone:hover { border-color: #434AFA; background: #f3f5ff; }
-    .file-drop-zone i { font-size: 2.5rem; color: #94a3b8; display: block; margin-bottom: 1rem; }
-    .file-name-display { margin-top: 1rem; font-weight: 600; color: #434AFA; font-size: 0.85rem; display: none; }
+    .file-drop-zone:hover { border-color: #1D74F9; background: #EEF4FF; }
+    .file-drop-zone i { font-size: 36px; color: #1D74F9; display: block; margin-bottom: 10px; }
+    .file-name-display { margin-top: 10px; font-weight: 600; color: #1D74F9; font-size: 13px; display: none; }
 
-    .wizard-footer { padding: 1.5rem 2.5rem; background: #fbfcfe; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; }
-    .btn-wizard { padding: 0.65rem 1.5rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem; transition: all 0.2s; border: none; }
-    .btn-next { background: #434AFA; color: #fff; }
-    .btn-next:hover { background: #3339d6; transform: translateY(-1px); }
-    .btn-prev { background: #e2e8f0; color: #475569; }
-    
+    .wizard-footer { padding: 14px 24px; background: #F8FAFD; border-top: 1px solid #E6E8F0; display: flex; justify-content: space-between; align-items: center; }
+    .btn-wizard { padding: 8px 18px; border-radius: 10px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; transition: all 0.16s ease; border: none; }
+    .btn-next { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); color: #FFFFFF; box-shadow: 0 3px 10px rgba(29, 116, 249, 0.25); }
+    .btn-next:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-prev { background: #FFFFFF; border: 1px solid #DADCE5; color: #454856; }
+
     .template-card {
-        background: #fff8f0;
-        border: 1px solid #feebc8;
-        border-radius: 8px;
-        padding: 1rem;
-        margin-top: 1.5rem;
+        background: #FFFBEB;
+        border: 1px solid #FDE68A;
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-top: 16px;
         display: flex;
         align-items: flex-start;
-        gap: 0.75rem;
+        gap: 10px;
     }
-    .template-card i { color: #f6ad55; font-size: 1.2rem; }
-    .template-card p { font-size: 0.75rem; color: #7b341e; margin: 0; }
+    .template-card i { color: #D97706; font-size: 18px; }
+    .template-card p { font-size: 12px; color: #78350F; margin: 0; }
 </style>
 @endpush
 
 @section('content')
 <div class="container-fluid px-2">
+    <div class="lms-toolbar-row mb-2" style="max-width: 680px; margin: 0 auto;">
+        <a href="{{ route('calling.list.index') }}" class="lms-btn-outline text-decoration-none" style="height: 34px; padding: 0 12px; border-radius: 10px; font-size: 12.5px;">
+            <i class="bi bi-arrow-left"></i> Back to Lists
+        </a>
+    </div>
+
     <div class="import-wizard">
         <div class="wizard-header">
-            <h4 class="mb-0 fw-bold"><i class="bi bi-file-earmark-arrow-up me-2"></i> New Lead List</h4>
-            <p class="mb-0 small opacity-75">Follow the steps to ingest your contacts</p>
+            <h4 class="mb-1 fw-bold" style="font-size: 17px;"><i class="bi bi-file-earmark-arrow-up me-2"></i>New Lead List</h4>
+            <p class="mb-0 small opacity-90">Follow the steps to ingest your contacts</p>
         </div>
-        
+
         <div class="wizard-steps">
             <div class="step-circle active" id="dot1">1</div>
-            <div style="width: 40px; height: 2px; background: #e2e8f0; margin-top: 15px;"></div>
+            <div style="width: 48px; height: 2px; background: #E2E8F0;"></div>
             <div class="step-circle" id="dot2">2</div>
         </div>
 
@@ -111,18 +121,18 @@
                         <label for="listName" class="form-label-modern">Give your list a name</label>
                         <input type="text" name="name" id="listName" class="form-control-modern" placeholder="e.g. Real Estate HNI - Mumbai" required>
                     </div>
-                    <div class="mt-4 p-3 bg-light rounded-3">
-                        <small class="text-muted d-block mb-1">PRO TIP</small>
+                    <div class="mt-3 p-3 rounded-3" style="background: #F8FAFD; border: 1px solid #E6E8F0;">
+                        <small class="fw-bold d-block mb-1" style="color: #1D74F9; font-size: 11px;">PRO TIP</small>
                         <p class="small mb-0 text-dark">A descriptive name helps you identify the lead source when creating future campaigns.</p>
                     </div>
                 </div>
 
                 <!-- Step 2: Data Upload -->
                 <div class="step-content" id="step2">
-                    <div class="alert alert-warning py-2 mb-3 border-0" style="background: #fff8f0; border-radius: 8px;">
+                    <div class="alert alert-warning py-2 mb-3 border-0" style="background: #FFFBEB; border: 1px solid #FDE68A !important; border-radius: 10px;">
                         <p class="small mb-0 text-dark"><i class="bi bi-exclamation-triangle-fill me-2 text-warning"></i> <strong>Important:</strong> Please save your Excel file as <strong>CSV (Comma Delimited)</strong> before uploading.</p>
                     </div>
-                    
+
                     <label class="form-label-modern">Upload Data Source (CSV Only)</label>
                     <div class="file-drop-zone" id="dropZone">
                         <i class="bi bi-file-earmark-spreadsheet"></i>
@@ -135,13 +145,13 @@
                     <div class="template-card">
                         <i class="bi bi-info-circle-fill"></i>
                         <div class="w-100">
-                            <div class="d-flex justify-content-between align-items-start">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
                                 <div>
                                     <p><strong>Recommended Headers:</strong> Name, Email, Phone, Address, City, State, Company Name, Contact Person, Legal Status, GST Number, Turnover.</p>
                                     <p class="mt-1">While only Name and Phone are mandatory, including these headers ensures all data is successfully mapped.</p>
                                 </div>
-                                <a href="{{ route('calling.list.download-template') }}" class="btn btn-sm btn-outline-primary fw-bold text-nowrap ms-2" style="font-size: 10px; border-radius: 4px;">
-                                    <i class="bi bi-download me-1"></i> Dummy Template
+                                <a href="{{ route('calling.list.download-template') }}" class="lms-btn-outline text-decoration-none text-nowrap" style="height: 30px; font-size: 11.5px; padding: 0 10px;">
+                                    <i class="bi bi-download"></i> Dummy Template
                                 </a>
                             </div>
                         </div>

@@ -5,137 +5,110 @@
 
 @push('styles')
 <style>
-    .calling-page { padding: 0.5rem; background: #f7f8fc; }
-
-    /* Hero Metrics */
-    .hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
-    .hero-metric-card {
-        background: #fff; border-radius: 10px; border: 1px solid #eceef3; padding: 0.75rem 1rem; width: 100%;
-        box-shadow: 0px 4px 4px 0px #0000000A; display: flex; align-items: center; gap: 0.75rem; transition: all 0.3s ease;
-    }
-    .hero-metric-card:hover { transform: translateY(-2px); box-shadow: 0px 8px 8px 0px #0000000A; }
-    .hero-metric-icon { width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .icon-rose { background: linear-gradient(135deg, #fb7185, #f43f5e); }
-    .icon-amber { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
-    .icon-sky { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-    .metric-label { display: block; font-size: 0.65rem; color: #000; /* text-transform: uppercase; removed */ letter-spacing: 0.05em; font-weight: 600; font-family: Montserrat; }
-    .metric-value { font-size: 1.2rem; font-weight: 700; color: #101828; font-family: Montserrat; }
-
-    /* Filter Box */
-    .filterBox {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.5rem;
-        background: #434AFA; padding: 0.75rem; border-radius: 5px; color: #fff; margin-bottom: 1rem; font-family: Montserrat;
-    }
-    .form-label-modern { color: #fff; font-size: 10px; font-weight: 600; margin-bottom: 0.25rem; /* text-transform: uppercase; removed */ font-family: Montserrat; }
-    .form-control-modern { border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 6px; padding: 0.35rem 0.5rem; background: #fff; color: #000; font-size: 10px; font-family: Montserrat; width: 100%; }
-    .filter-reset-btn { border: 2px solid rgba(255, 255, 255, 0.4); border-radius: 6px; background: rgba(255, 255, 255, 0.18); color: white; padding: 0.35rem 0.5rem; font-weight: 600; font-size: 10px; display: flex; align-items: center; justify-content: center; gap: 0.35rem; transition: all 0.3s ease; }
-
-    /* Search Section */
-    .table-search-field {
-        width: 100%; display: inline-flex; align-items: center; gap: 0.35rem; background: #f4f5f7; border: 1px solid #e5e7eb; border-radius: 2px; padding: 0.35rem 0.9rem; margin-bottom: 1rem;
-    }
-    .table-search-field i { color: #9ca3af; }
-    .table-search-field input { border: none; background: transparent; font-size: 0.85rem; width: 100%; outline: none; font-family: Montserrat; }
-
-    /* Table System */
-    .data-table-card { border-radius: 5px; border: 1px solid #f2f4f7; background: #fff; box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08); overflow: hidden; margin-bottom: 1rem; }
-    .table-scroll { width: 100%; overflow-x: auto; padding: 0.5rem 0.75rem 1rem; }
-    .custom-table { border-collapse: separate; border-spacing: 0; width: 100%; font-family: Montserrat; }
-    .custom-table thead th { background: #fff; color: #000; font-size: 0.65rem; letter-spacing: 0.08em; /* text-transform: uppercase; removed */ font-weight: 700; padding: 0.6rem 0.75rem; border-bottom: 1px solid #f1f3f5; position: sticky; top: 0; z-index: 5; white-space: nowrap; box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important; }
-    .custom-table tbody td { font-size: 0.85rem; padding: 0.65rem 0.75rem; color: #1f2937; border-bottom: 1px solid #f4f4f6; white-space: nowrap; }
-    .custom-table tbody tr:hover { background: #f8f9ff; transform: translateY(-1px); }
-
-    .remark-link { color: #434AFA; text-decoration: none; font-weight: 500; }
-    .badge-junk { background: #fee2e2; color: #ef4444; font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 700; }
-    
-    .pagination .page-link { color: #434afa; border: 2px solid #e0e0e0; border-radius: 6px; padding: 0.25rem 0.5rem; margin: 0 2px; font-size: 10px; font-family: Montserrat; }
-    .pagination .page-item.active .page-link { background: #434afa; border-color: #434afa; color: white; box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3); }
-    .table-range-meta { font-size: 0.75rem; color: #6b7280; margin: 0.35rem 0 0.75rem; font-family: Montserrat; }
+    .remark-link { color: #1D74F9; text-decoration: none; font-weight: 600; }
+    .remark-link:hover { color: #0D58D6; text-decoration: underline; }
+    .badge-junk { background: #FEF2F2; color: #DC2626; font-size: 11px; padding: 3px 10px; border-radius: 999px; font-weight: 600; border: 1px solid #FECACA; }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2 calling-page">
-    <div class="hero-metrics">
-        <div class="hero-metric-card">
-            <div class="hero-metric-icon icon-rose">
-                <i class="bi bi-trash3-fill text-white fs-4"></i>
+<div class="container-fluid px-2">
+    <div class="summary-cards">
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Total Junk Leads</span>
+                <span class="sc-icon c-rose"><i class="bi bi-trash3-fill"></i></span>
             </div>
-            <div class="hero-metric-content">
-                <span class="metric-label">Total Junk Leads</span>
-                <span class="metric-value" id="totalJunk">0</span>
-            </div>
-        </div>
-        <div class="hero-metric-card">
-            <div class="hero-metric-icon icon-amber">
-                <i class="bi bi-funnel-fill text-white fs-4"></i>
-            </div>
-            <div class="hero-metric-content">
-                <span class="metric-label">Active Filters</span>
-                <span class="metric-value" id="activeFilters">0</span>
+            <div class="sc-val" id="totalJunk">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-rose">Junk Pool</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
-        <div class="hero-metric-card">
-            <div class="hero-metric-icon icon-sky">
-                <i class="bi bi-clock-history text-white fs-4"></i>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Active Filters</span>
+                <span class="sc-icon c-amber"><i class="bi bi-funnel-fill"></i></span>
             </div>
-            <div class="hero-metric-content">
-                <span class="metric-label">Last Update</span>
-                <span class="metric-value" id="lastUpdated">--</span>
+            <div class="sc-val" id="activeFilters">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-amber">Applied</span>
+                <span class="sc-arrow">&rarr;</span>
+            </div>
+        </div>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Last Update</span>
+                <span class="sc-icon c-blue"><i class="bi bi-clock-history"></i></span>
+            </div>
+            <div class="sc-val" id="lastUpdated">--</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-blue">Synced</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
     </div>
 
-    <div class="filterBox">
-        <div>
-            <label for="filter_state" class="form-label-modern">State</label>
-            <select id="filter_state" class="form-control-modern"><option value="">All States</option></select>
+    <div class="lms-toolbar-row">
+        <span class="fw-bold" style="font-size: 13px; color: #1D1E20; white-space: nowrap;">Junk Calling</span>
+        <div class="table-search-field" style="flex: 1; min-width: 220px;">
+            <i class="bi bi-search"></i>
+            <input type="text" id="filter_name" placeholder="Search by name, contact, or campaign..." />
         </div>
-        <div>
-            <label for="filter_city" class="form-label-modern">City</label>
-            <select id="filter_city" class="form-control-modern"><option value="">All Cities</option></select>
-        </div>
-        <div style="visibility: hidden;"></div>
-        <div>
-            <label class="form-label-modern" style="visibility: hidden;">Reset</label>
-            <button id="resetFilters" class="filter-reset-btn w-100">
-                <i class="bi bi-arrow-counterclockwise"></i> Reset
+        <div class="lms-toolbar-actions">
+            <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#junkFilterCollapse">
+                <i class="bi bi-funnel"></i> Filters <span class="lms-filter-badge d-none">0</span>
             </button>
         </div>
     </div>
 
-    <div class="table-search-field">
-        <i class="bi bi-search"></i>
-        <input type="text" id="filter_name" placeholder="Search by name, contact, or campaign..." />
-    </div>
-
-    <div class="data-table-card">
-        <div class="table-scroll">
-            <table class="table custom-table" id="junkTable">
-                <thead>
-                    <tr>
-                        <th>Campaign</th>
-                        <th>Lead Name</th>
-                        <th>Company</th>
-                        <th>Contact Person</th>
-                        <th>Agent</th>
-                        <th>Legal Status</th>
-                        <th>GST No</th>
-                        <th>Turnover</th>
-                        <th>State</th>
-                        <th>City</th>
-                        <th>Phone</th>
-                        <th>Status</th>
-                        <th style="width: 140px;">Operations</th>
-                        <th style="width: 160px;">Remarks</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
+    <div class="lms-filter-collapse" id="junkFilterCollapse">
+        <div class="filterBox">
+            <div class="filter-group">
+                <label for="filter_state" class="form-label-modern"><i class="bi bi-geo-alt"></i> State</label>
+                <select id="filter_state" class="form-control-modern"><option value="">All States</option></select>
+            </div>
+            <div class="filter-group">
+                <label for="filter_city" class="form-label-modern"><i class="bi bi-buildings"></i> City</label>
+                <select id="filter_city" class="form-control-modern"><option value="">All Cities</option></select>
+            </div>
+            <div class="filter-group d-flex align-items-end">
+                <button id="resetFilters" class="filter-reset-btn w-100">
+                    <i class="bi bi-arrow-counterclockwise"></i> Reset
+                </button>
+            </div>
         </div>
     </div>
 
-    <div class="d-flex justify-content-between align-items-center px-1">
+    <div class="modern-card data-table-card">
+        <div class="modern-card-body">
+            <div class="table-responsive">
+                <table class="table custom-table" id="junkTable">
+                    <thead>
+                        <tr>
+                            <th>Campaign</th>
+                            <th>Lead Name</th>
+                            <th>Company</th>
+                            <th>Contact Person</th>
+                            <th>Agent</th>
+                            <th>Legal Status</th>
+                            <th>GST No</th>
+                            <th>Turnover</th>
+                            <th>State</th>
+                            <th>City</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th style="width: 140px;">Operations</th>
+                            <th style="width: 160px;">Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="lms-table-foot">
         <div class="table-range-meta" id="rangeInfo">Showing 0-0 from 0 data</div>
         <ul class="pagination mb-0" id="paginationLinks"></ul>
     </div>
@@ -170,7 +143,7 @@
             var html = '';
             if (rows && rows.length) {
                 rows.forEach(function(r){
-                    let remarkText = r.latest_remark ? r.latest_remark.substring(0, 15) + (r.latest_remark.length > 15 ? '...' : '') : 'Remarks';
+                    let remarkText = r.latest_remark ? r.latest_remark : 'Remarks';
                     html += `<tr>
                         <td>${r.campaign_name || 'Legacy'}</td>
                         <td>${r.name || '-'}</td>

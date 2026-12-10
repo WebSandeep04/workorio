@@ -871,7 +871,7 @@ document.addEventListener('DOMContentLoaded', function () {
       styleEl.textContent = css;
     };
 
-    document.querySelectorAll('.data-table-card .custom-table').forEach(table => {
+    function attachResizersToTable(table) {
       const headerRow = table.querySelector('thead tr');
       if (!headerRow) return;
       const ths = Array.from(headerRow.children);
@@ -936,6 +936,16 @@ document.addEventListener('DOMContentLoaded', function () {
           syncTableColCss(table);
         });
       });
+    }
+
+    document.querySelectorAll('.data-table-card .custom-table').forEach(table => {
+      attachResizersToTable(table);
+      const thead = table.querySelector('thead');
+      if (thead && !thead.dataset.nxResizerObserved) {
+        thead.dataset.nxResizerObserved = '1';
+        const obs = new MutationObserver(() => attachResizersToTable(table));
+        obs.observe(thead, { childList: true, subtree: true });
+      }
     });
 
     // Sleek hover tooltip for truncated table cells

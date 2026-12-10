@@ -987,8 +987,7 @@ function loadMyLeads(page = 1) {
                     let remark = '-';
                     if (record.latest_remark) {
                         const fullRemark = record.latest_remark.remark || '';
-                        const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                        remark = `<a href="/remark?sales_record_id=${record.id}" title="${fullRemark.replace(/"/g, '&quot;')}" class="remark-link">${shortRemark}</a>`;
+                        remark = `<a href="/remark?sales_record_id=${record.id}" title="${fullRemark.replace(/"/g, '&quot;')}" class="remark-link">${fullRemark}</a>`;
                     }
 
                     // Create dropdown options for team members (if user is manager)
@@ -1121,8 +1120,7 @@ function searchMyLeads(page = 1) {
                     let remark = '-';
                     if (record.latest_remark) {
                         const fullRemark = record.latest_remark.remark || '';
-                        const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                        remark = `<a href="/remark?sales_record_id=${record.id}" title="${fullRemark.replace(/"/g, '&quot;')}" class="remark-link">${shortRemark}</a>`;
+                        remark = `<a href="/remark?sales_record_id=${record.id}" title="${fullRemark.replace(/"/g, '&quot;')}" class="remark-link">${fullRemark}</a>`;
                     }
 
                     // Create dropdown options for team members (if user is manager)
@@ -1347,8 +1345,7 @@ function loadFilteredMyLeads(page = 1) {
                     let remark = '-';
                     if (record.latest_remark) {
                         const fullRemark = record.latest_remark.remark || '';
-                        const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                        remark = `<a href="/remark?sales_record_id=${record.id}" title="${fullRemark.replace(/"/g, '&quot;')}" class="remark-link">${shortRemark}</a>`;
+                        remark = `<a href="/remark?sales_record_id=${record.id}" title="${fullRemark.replace(/"/g, '&quot;')}" class="remark-link">${fullRemark}</a>`;
                     }
 
                     // Create dropdown options for team members (if user is manager)
@@ -1443,8 +1440,7 @@ function loadDateFilteredMyLeads(from_date = '', to_date = '', page = 1) {
                     let remark = '-';
                     if (record.latest_remark) {
                         const fullRemark = record.latest_remark.remark || '';
-                        const shortRemark = fullRemark.length > 15 ? fullRemark.substring(0, 15) + '...' : fullRemark;
-                        remark = `<a href="/remark?sales_record_id=${record.id}" title="${fullRemark.replace(/"/g, '&quot;')}" class="remark-link">${shortRemark}</a>`;
+                        remark = `<a href="/remark?sales_record_id=${record.id}" title="${fullRemark.replace(/"/g, '&quot;')}" class="remark-link">${fullRemark}</a>`;
                     }
 
                     // Create dropdown options for team members (if user is manager)

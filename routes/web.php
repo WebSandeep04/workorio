@@ -492,6 +492,7 @@ Route::middleware(['auth.or.session'])->group(function () {
     Route::get('/quotation/generate-number', [QuotationController::class, 'generateQuotationNumber'])->name('quotation.generate-number');
     Route::get('/quotation/current-date', [QuotationController::class, 'getCurrentDate'])->name('quotation.current-date');
     Route::post('/quotation/store', [QuotationController::class, 'store'])->name('quotation.store');
+    Route::post('/quotation/preview', [QuotationController::class, 'previewDraft'])->name('quotation.preview');
     Route::get('/quotation/list', [QuotationController::class, 'list'])->name('quotation.list');
     Route::get('/quotation/show/{number}', [QuotationController::class, 'showByNumber'])->name('quotation.show');
     Route::get('/quotation/latest', [QuotationController::class, 'latestForEntity'])->name('quotation.latest');

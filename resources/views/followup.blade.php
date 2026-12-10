@@ -823,9 +823,8 @@ function buildRemark(record) {
     if (!remarkSource) {
         return '-';
     }
-    const shortRemark = remarkSource.length > 15 ? `${remarkSource.substring(0, 15)}...` : remarkSource;
     const safeRemark = remarkSource.replace(/"/g, '&quot;');
-    return `<a href="/remark?sales_record_id=${record.id}" class="remark-link" title="${safeRemark}">${shortRemark}</a>`;
+    return `<a href="/remark?sales_record_id=${record.id}" class="remark-link" title="${safeRemark}">${remarkSource}</a>`;
 }
 
 function buildTableRow(record) {

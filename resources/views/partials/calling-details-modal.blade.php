@@ -2,36 +2,36 @@
 <div class="modal fade" id="callingDetailsModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-xl">
         <div class="modal-content" style="border-radius: 12px; overflow: hidden; border: none;">
-            <div class="modal-header" style="background: #434AFA; padding: 1rem 1.5rem;">
-                <h5 class="modal-title text-white fw-bold" style="font-family: Montserrat; font-size: 1.1rem;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); padding: 1rem 1.5rem;">
+                <h5 class="modal-title text-white fw-bold" style="font-size: 16px;">
                     <i class="bi bi-person-badge-fill me-2"></i> Lead Profile & History
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             
-            <div class="modal-body" style="background: #f8f9fa; padding: 1.5rem;">
+            <div class="modal-body" style="background: #F8FAFD; padding: 1.5rem;">
                 <!-- Lead Summary Card -->
-                <div class="card mb-4" style="border: none; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                <div class="card mb-4" style="border: 1px solid #EAECEF; border-radius: 14px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);">
                     <div class="card-header bg-white border-0 py-3">
                         <div class="d-flex justify-content-between align-items-center">
-                            <h6 class="mb-0 fw-bold text-dark" style="font-family: Montserrat;">LEAD SUMMARY</h6>
-                            <span class="badge status-pill" id="cdModalStatus" style="background: #e0e7ff; color: #434AFA; padding: 6px 12px; border-radius: 20px; font-size: 0.75rem;">-</span>
+                            <h6 class="mb-0 fw-bold" style="color: #1D1E20; font-size: 13px;">LEAD SUMMARY</h6>
+                            <span class="badge status-pill" id="cdModalStatus" style="background: #EEF4FF; color: #1D74F9; border: 1px solid #BFDBFE; padding: 6px 12px; border-radius: 999px; font-size: 11.5px;">-</span>
                         </div>
                     </div>
                     <div class="card-body pt-0">
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <h5 class="fw-bold mb-1" id="cdModalName" style="color: #101828; font-family: Montserrat;">-</h5>
-                                <div class="text-muted small mb-3" style="font-family: Montserrat;">
+                                <h5 class="fw-bold mb-1" id="cdModalName" style="color: #1D1E20;">-</h5>
+                                <div class="text-muted small mb-3">
                                     <i class="bi bi-megaphone me-1"></i> Campaign: <span id="cdModalCampaign" class="fw-bold">-</span>
                                 </div>
                                 <div class="d-flex flex-column gap-2 small">
                                     <div class="d-flex align-items-center gap-2">
-                                        <div style="width: 24px; color: #434AFA;"><i class="bi bi-telephone-fill"></i></div>
+                                        <div style="width: 24px; color: #1D74F9;"><i class="bi bi-telephone-fill"></i></div>
                                         <span id="cdModalPhone">-</span>
                                     </div>
                                     <div class="d-flex align-items-center gap-2">
-                                        <div style="width: 24px; color: #434AFA;"><i class="bi bi-envelope-fill"></i></div>
+                                        <div style="width: 24px; color: #1D74F9;"><i class="bi bi-envelope-fill"></i></div>
                                         <span id="cdModalEmail">-</span>
                                     </div>
                                 </div>
@@ -39,14 +39,14 @@
                             <div class="col-md-6 border-start ps-4">
                                 <div class="d-flex flex-column gap-3 small">
                                     <div class="d-flex align-items-start gap-2">
-                                        <div style="width: 24px; color: #434AFA;"><i class="bi bi-geo-alt-fill"></i></div>
+                                        <div style="width: 24px; color: #1D74F9;"><i class="bi bi-geo-alt-fill"></i></div>
                                         <div>
                                             <div id="cdModalCityState" class="fw-semibold">-</div>
-                                            <div id="cdModalAddress" class="text-muted" style="font-size: 0.7rem;">-</div>
+                                            <div id="cdModalAddress" class="text-muted" style="font-size: 0.75rem;">-</div>
                                         </div>
                                     </div>
                                     <div class="d-flex align-items-center gap-2 mt-auto">
-                                        <div style="width: 24px; color: #434AFA;"><i class="bi bi-calendar-check-fill"></i></div>
+                                        <div style="width: 24px; color: #1D74F9;"><i class="bi bi-calendar-check-fill"></i></div>
                                         <div>Created On: <span class="fw-semibold" id="cdModalCreated">-</span></div>
                                     </div>
                                 </div>
@@ -56,9 +56,9 @@
                 </div>
 
                 <!-- Remarks History Timeline -->
-                <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                <div class="card" style="border: 1px solid #EAECEF; border-radius: 14px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);">
                     <div class="card-header bg-white border-0 py-3">
-                        <h6 class="mb-0 fw-bold text-dark" style="font-family: Montserrat;">INTERACTION HISTORY</h6>
+                        <h6 class="mb-0 fw-bold" style="color: #1D1E20; font-size: 13px;">INTERACTION HISTORY</h6>
                     </div>
                     <div class="card-body pt-0">
                         <div id="cdRemarksList" class="remarks-timeline" style="max-height: 350px; overflow-y: auto; padding-right: 10px;">
@@ -93,10 +93,10 @@
     top: 0;
     width: 12px;
     height: 12px;
-    background: #434AFA;
+    background: #1D74F9;
     border: 2px solid #fff;
     border-radius: 50%;
-    box-shadow: 0 0 0 1px #434AFA;
+    box-shadow: 0 0 0 1px #1D74F9;
 }
 .remark-header {
     display: flex;
@@ -105,9 +105,9 @@
     margin-bottom: 6px;
 }
 .remark-date {
-    font-size: 0.7rem;
+    font-size: 11px;
     font-weight: 700;
-    color: #434AFA;
+    color: #1D74F9;
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }

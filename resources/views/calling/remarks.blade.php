@@ -127,7 +127,7 @@
                 </div>
             </div>
 
-            <button type="submit" id="submit_btn" class="btn btn-primary w-100 py-2" style="background: #434AFA; border: none; font-weight: 600;">
+            <button type="submit" id="submit_btn" class="btn btn-primary w-100 py-2" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 10px; font-weight: 600;">
               Save Interaction
             </button>
           </form>
@@ -179,7 +179,7 @@
 <div class="modal fade" id="whatsappTemplateModal" tabindex="-1" aria-labelledby="whatsappTemplateModalLabel" aria-hidden="true" data-bs-backdrop="static">
   <div class="modal-dialog modal-dialog-centered modal-xl" style="max-width: 1100px;">
     <div class="modal-content border-0 shadow-lg">
-      <div class="modal-header text-white py-2 px-3" style="background-color: #434AFA;">
+      <div class="modal-header text-white py-2 px-3" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);">
         <h5 class="modal-title d-flex align-items-center mb-0" id="whatsappTemplateModalLabel" style="font-size: 1.05rem;">
           <i class="bi bi-whatsapp me-2 fs-5"></i> Compose WhatsApp Message
         </h5>
@@ -308,20 +308,20 @@
 
 @push('styles')
 <style>
-.calling-remarks-page { background: #f8f9fa; min-height: calc(100vh - 100px); padding-bottom: 3rem; }
+.calling-remarks-page { min-height: calc(100vh - 100px); padding-bottom: 2.5rem; }
 .doc-item-row { transition: all 0.2s ease; margin-left: 0 !important; }
-.doc-item-row:hover { background-color: #f0f4ff !important; border-color: #c7d2fe !important; }
+.doc-item-row:hover { background-color: #F4F8FD !important; border-color: #BFDBFE !important; }
 .cursor-pointer { cursor: pointer; }
-.ui-card { border-radius: 12px; border: 1px solid #eef0f6; box-shadow: 0 4px 12px rgba(0,0,0,0.03); overflow: hidden; min-height: 500px; }
-.ui-header { background: #434AFA; color: #fff; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.05em; padding: 14px 16px; border: none; }
-.ui-body { padding: 1.5rem; }
-.form-label-modern { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 0.4rem; display: block; font-family: Montserrat; color: #667085; }
+.ui-card { border-radius: 16px; border: 1px solid #EAECEF; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); overflow: hidden; min-height: 500px; background: #fff; }
+.ui-header { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); color: #fff; font-weight: 600; font-size: 14px; padding: 14px 18px; border: none; }
+.ui-body { padding: 1.25rem; }
+.form-label-modern { font-size: 12.5px; font-weight: 600; margin-bottom: 0.4rem; display: block; color: #1D1E20; }
 .remark-scroll { max-height: 750px; overflow-y: auto; }
-.remark-scroll::-webkit-scrollbar { width: 4px; }
-.remark-scroll::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 4px; }
-.form-control, .form-select { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.7rem; font-size: 0.85rem; }
-.form-control:focus, .form-select:focus { border-color: #434AFA; box-shadow: 0 0 0 3px rgba(67, 74, 250, 0.1); }
-.remark-item:hover { background-color: #fcfdfe; }
+.remark-scroll::-webkit-scrollbar { width: 5px; }
+.remark-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+.calling-remarks-page .form-control, .calling-remarks-page .form-select { border: 1px solid #DADCE5; border-radius: 10px; padding: 0.6rem 0.75rem; font-size: 13.5px; background: #F8FAFD; color: #1D1E20; }
+.calling-remarks-page .form-control:focus, .calling-remarks-page .form-select:focus { border-color: #1D74F9; background: #fff; box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12); }
+.remark-item:hover { background-color: #F8FAFD; border-radius: 8px; }
 </style>
 @endpush
 
