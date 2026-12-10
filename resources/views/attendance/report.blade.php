@@ -434,6 +434,7 @@
                                     <th>Late By</th>
                                     
                                     <th>Late Reason</th>
+                                    <th>Status</th>
                                     <th class="text-center">Details</th>
                                 </tr>
                             </thead>
@@ -694,6 +695,7 @@
                                     <th>Late By</th>
                                     
                                     <th>Late Reason</th>
+                                    <th>Status</th>
                                     <th class="text-center">Details</th>
                                 </tr>
                             </thead>
@@ -802,6 +804,7 @@
                                     <th>Late By</th>
                                     
                                     <th>Late Reason</th>
+                                    <th>Status</th>
                                     <th class="text-center">Details</th>
                                 </tr>
                             </thead>
@@ -1112,6 +1115,16 @@ function loadReport(){
                     const firstIn = findFirstIn(d.movements);
                     const lastOut = findLastOut(d.movements);
                     
+                    const todayStatusVal = d.today_status || 'Absent';
+                    let todayStatusBadge = 'bg-info text-dark';
+                    if (todayStatusVal.toLowerCase() === 'present') {
+                        todayStatusBadge = 'bg-success';
+                    } else if (todayStatusVal.toLowerCase() === 'absent') {
+                        todayStatusBadge = 'bg-danger';
+                    } else if (todayStatusVal.toLowerCase().includes('half')) {
+                        todayStatusBadge = 'bg-warning text-dark';
+                    }
+
                     tr.innerHTML = `
                         <td class="fw-bold text-dark">
                             ${d.display_date} 
@@ -1487,6 +1500,16 @@ function loadDateReport() {
                          tr.style.backgroundColor = '#fff5f5';
                     }
 
+                    const todayStatusVal = d.today_status || 'Absent';
+                    let todayStatusBadge = 'bg-info text-dark';
+                    if (todayStatusVal.toLowerCase() === 'present') {
+                        todayStatusBadge = 'bg-success';
+                    } else if (todayStatusVal.toLowerCase() === 'absent') {
+                        todayStatusBadge = 'bg-danger';
+                    } else if (todayStatusVal.toLowerCase().includes('half')) {
+                        todayStatusBadge = 'bg-warning text-dark';
+                    }
+
                     tr.innerHTML = `
                         <td class="fw-bold text-dark">${d.date}</td>
                         <td class="fw-bold text-dark">
@@ -1503,6 +1526,7 @@ function loadDateReport() {
                         <td>${hoursClock(d.break_time)}</td>
                         <td class="text-danger fw-bold" style="font-size: 0.8rem;">${d.late_by || '-'}</td>
                         <td class="text-break" style="font-size: 0.85rem;">${d.late_reason || '-'}</td>
+                        <td><span class="badge ${todayStatusBadge}">${todayStatusVal}</span></td>
                         <td class="text-center">
                             <button class="btn-view-details shadow-sm" type="button" data-bs-toggle="collapse" data-bs-target="#date-mov-${idx}" aria-expanded="false">
                                 <i class="bi bi-chevron-down"></i>
@@ -1595,6 +1619,16 @@ function loadTodayReport() {
                          tr.style.backgroundColor = '#fff5f5';
                     }
 
+                    const todayStatusVal = d.today_status || 'Absent';
+                    let todayStatusBadge = 'bg-info text-dark';
+                    if (todayStatusVal.toLowerCase() === 'present') {
+                        todayStatusBadge = 'bg-success';
+                    } else if (todayStatusVal.toLowerCase() === 'absent') {
+                        todayStatusBadge = 'bg-danger';
+                    } else if (todayStatusVal.toLowerCase().includes('half')) {
+                        todayStatusBadge = 'bg-warning text-dark';
+                    }
+
                     tr.innerHTML = `
                         <td class="fw-bold text-dark">
                             ${d.user.name} 
@@ -1609,6 +1643,7 @@ function loadTodayReport() {
                         <td>${hoursClock(d.break_time)}</td>
                         <td class="text-danger fw-bold" style="font-size: 0.8rem;">${d.late_by || '-'}</td>
                         <td class="text-break" style="font-size: 0.85rem;">${d.late_reason || '-'}</td>
+                        <td><span class="badge ${todayStatusBadge}">${todayStatusVal}</span></td>
                         <td class="text-center">
                             <button class="btn-view-details shadow-sm" type="button" data-bs-toggle="collapse" data-bs-target="#today-mov-${idx}" aria-expanded="false">
                                 <i class="bi bi-chevron-down"></i>
@@ -1617,7 +1652,7 @@ function loadTodayReport() {
                     tbody.appendChild(tr);
                     
                     const trDet = document.createElement('tr');
-                    trDet.innerHTML = `<td colspan="12" class="p-0 border-0">
+                    trDet.innerHTML = `<td colspan="13" class="p-0 border-0">
                         <div id="today-mov-${idx}" class="collapse bg-light border-bottom">
                             ${renderMovements(d.movements)}
                         </div>
