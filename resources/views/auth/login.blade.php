@@ -78,6 +78,12 @@
                                 <img src="{{ asset('img/olamap.png') }}" alt="Ola Maps" style="height: 17px; width: auto; object-fit: contain; display: block; mix-blend-mode: multiply;">
                             </div>
 
+                            <!-- Google Maps -->
+                            <div class="partner-logo-item" title="Google Maps">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Google_Maps_icon_%282020%29.svg" alt="Google Maps" style="height: 25px; width: 25px; object-fit: contain; display: block;">
+                                <span>Google Maps</span>
+                            </div>
+
                         </div>
                     </div>
 

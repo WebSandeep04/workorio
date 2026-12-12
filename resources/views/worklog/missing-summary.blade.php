@@ -158,6 +158,17 @@
   .modal-title { font-weight: 600; font-size: 1rem; }
   .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
   .btn { border-radius: 0; }
+.filterBox { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 12px !important; padding: 0.75rem 1rem !important; color: #1e293b !important; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important; }
+.filterBox .form-label-modern { color: #475569 !important; font-size: 0.75rem !important; }
+.filterBox .form-control-modern { border: 1px solid #cbd5e1 !important; border-radius: 8px !important; background: #f8fafc !important; color: #0f172a !important; font-size: 0.8rem !important; }
+.table-search-field { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 0.5rem 0.9rem !important; }
+.table-search-btn { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border: none !important; border-radius: 10px !important; color: #fff !important; }
+.data-table-card { border-radius: 14px !important; border: 1px solid #e2e8f0 !important; }
+.data-table-card .custom-table thead th { background: #eff4ff !important; color: #1e293b !important; font-size: 0.78rem !important; letter-spacing: 0.01em !important; text-transform: none !important; font-weight: 600 !important; padding: 0.7rem 0.75rem !important; border-bottom: 1px solid #e2e8f0 !important; box-shadow: none !important; }
+.data-table-card .custom-table thead th:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+.data-table-card .custom-table thead th:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+.modal-content { border-radius: 16px !important; border: none !important; overflow: hidden; }
+.modal-header { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; color: #fff !important; border-bottom: none !important; }
 </style>
 @endpush
 
@@ -167,13 +178,15 @@
     
     <!-- Summary Cards -->
     <div class="summary-cards">
-        <div class="summary-card">
-            <div class="summary-card-icon icon-blue">
-                <i class="bi bi-calendar-x"></i>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Dates with Missing Entries</span>
+                <span class="sc-icon c-blue"><i class="bi bi-calendar-x"></i></span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Dates with Missing Entries</div>
-                <div class="summary-card-value" id="cardTotalDates">0</div>
+            <div class="sc-val" id="cardTotalDates">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-blue">Missing</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
     </div>
@@ -306,7 +319,7 @@ function renderTable() {
                 <td>${item.count}</td>
                 <td class="text-muted small">${names}</td>
                 <td class="text-center">
-                    <button class="btn btn-sm text-white shadow-sm" style="background-color: #434afa; border:none; padding: 0.25rem 0.75rem; border-radius: 4px;" onclick="showMissingUsers('${item.date}', ${usersJson})">
+                    <button class="btn btn-sm text-white shadow-sm" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border:none; padding: 0.3rem 0.8rem; border-radius: 8px;" onclick="showMissingUsers('${item.date}', ${usersJson})">
                         <i class="bi bi-eye"></i> View
                     </button>
                 </td>

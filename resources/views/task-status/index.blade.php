@@ -356,6 +356,15 @@
     display: inline-block;
     border: 1px solid rgba(15, 23, 42, 0.1);
   }
+  .table-search-field { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 0.5rem 0.9rem !important; }
+  .table-search-btn { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border: none !important; border-radius: 10px !important; padding: 0.5rem 1.1rem !important; }
+  .data-table-card { border-radius: 14px !important; border: 1px solid #e2e8f0 !important; }
+  .data-table-card .custom-table thead th { background: #eff4ff !important; color: #1e293b !important; font-size: 0.78rem !important; letter-spacing: 0.01em !important; text-transform: none !important; font-weight: 600 !important; padding: 0.7rem 0.75rem !important; border-bottom: 1px solid #e2e8f0 !important; box-shadow: none !important; }
+  .data-table-card .custom-table thead th:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+  .data-table-card .custom-table thead th:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+  .modal-content { border-radius: 16px !important; border: none !important; overflow: hidden; }
+  .modal-header { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; color: #fff !important; border-bottom: none !important; }
+  .pagination .page-item.active .page-link { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border-color: transparent !important; color: #fff !important; }
 </style>
 @endpush
 

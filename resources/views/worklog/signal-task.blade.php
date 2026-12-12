@@ -1110,10 +1110,23 @@
 }
 
 .btn-check:checked + .btn-outline-primary {
-    background-color: #434AFA !important;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
     color: #fff !important;
-    border-color: #434AFA !important;
+    border-color: transparent !important;
 }
+.filterBox { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 12px !important; padding: 0.75rem 1rem !important; color: #1e293b !important; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important; }
+.filterBox .form-label-modern { color: #475569 !important; font-size: 0.75rem !important; }
+.filterBox .form-control-modern { border: 1px solid #cbd5e1 !important; border-radius: 8px !important; background: #f8fafc !important; color: #0f172a !important; font-size: 0.8rem !important; }
+.filterBox .form-control-modern:focus { border-color: #1D74F9 !important; background: #ffffff !important; box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12) !important; }
+.table-search-field { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 0.5rem 0.9rem !important; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important; }
+.table-search-btn { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border: none !important; border-radius: 10px !important; padding: 0.5rem 1.1rem !important; box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25) !important; }
+.data-table-card { border-radius: 14px !important; border: 1px solid #e2e8f0 !important; }
+.data-table-card .custom-table thead th { background: #eff4ff !important; color: #1e293b !important; font-size: 0.78rem !important; letter-spacing: 0.01em !important; text-transform: none !important; font-weight: 600 !important; padding: 0.7rem 0.75rem !important; border-bottom: 1px solid #e2e8f0 !important; box-shadow: none !important; }
+.data-table-card .custom-table thead th:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+.data-table-card .custom-table thead th:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+.modal-content { border-radius: 16px !important; border: none !important; overflow: hidden; }
+.modal-header { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; color: #fff !important; border-bottom: none !important; }
+.pagination .page-item.active .page-link { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border-color: transparent !important; color: #fff !important; }
 </style>
 
 
@@ -1148,7 +1161,7 @@
                         <a href="{{ route('ai-task-log.index') }}" class="btn btn-sm btn-outline-secondary shadow-sm me-2" style="border-radius: 4px; font-weight: 600;">
                             <i class="bi bi-journal-text me-1"></i> Logs
                         </a>
-                        <button id="processAiBtn" class="btn btn-sm text-white shadow-sm" style="background: #434AFA; border-radius: 4px; font-weight: 600;">
+                        <button id="processAiBtn" class="btn btn-sm text-white shadow-sm" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border-radius: 10px; border: none; font-weight: 600;">
                             <i class="fas fa-robot me-1"></i> Process AI Tasks
                         </button>
                     </div>
@@ -1398,7 +1411,7 @@
                                 <!-- Browse Button -->
                                 <button
                                 type="button"
-                                class="btn btn-sm btn-primary mb-2" style= "background: #434AFA;"
+                                class="btn btn-sm btn-primary mb-2" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px;"
                                 onclick="document.getElementById('task_images').click()"
                                 >
                                 Browse Files

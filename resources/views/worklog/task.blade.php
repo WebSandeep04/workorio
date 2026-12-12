@@ -669,10 +669,70 @@
     /* margin-top: 2px !important; */
 }
 
-.select{
-    background-color: #434AFA;
+.select {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    border-radius: 10px !important;
 }
 
+/* Workorio Unified UI Theme */
+.filterBox {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1rem !important;
+    color: #1e293b !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+.filterBox .form-label-modern {
+    color: #475569 !important;
+    font-size: 0.75rem !important;
+}
+.filterBox .form-control-modern {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    font-size: 0.8rem !important;
+}
+.filterBox .form-control-modern:focus {
+    border-color: #1D74F9 !important;
+    background: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12) !important;
+}
+.table-search-field {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    padding: 0.5rem 0.9rem !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+.table-search-btn {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.5rem 1.1rem !important;
+    box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25) !important;
+}
+.data-table-card {
+    border-radius: 14px !important;
+    border: 1px solid #e2e8f0 !important;
+}
+.data-table-card .custom-table thead th {
+    background: #eff4ff !important;
+    color: #1e293b !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.01em !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    padding: 0.7rem 0.75rem !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+}
+.data-table-card .custom-table thead th:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+.data-table-card .custom-table thead th:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+.modal-content { border-radius: 16px !important; border: none !important; overflow: hidden; }
+.modal-header { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; color: #fff !important; border-bottom: none !important; }
+.pagination .page-item.active .page-link { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border-color: transparent !important; color: #fff !important; }
 </style>
 @endpush
 
@@ -680,54 +740,65 @@
 <div class="container-fluid px-2">
   <!-- Summary Cards -->
   <div class="summary-cards">
-    <div class="summary-card card-1">
-      <div class="summary-card-icon icon-sunrise">
-        <img src="{{ asset('img/icons/call.png') }}" alt="Total Tasks">
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Total Tasks</span>
+        <span class="sc-icon c-blue"><i class="bi bi-list-task"></i></span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Total Tasks</div>
-        <div class="summary-card-value" id="totalTasks">0</div>
-      </div>
-    </div>
-    <div class="summary-card card-2">
-      <div class="summary-card-icon icon-amber">
-        <img src="{{ asset('img/icons/underprocess.png') }}" alt="In Progress">
-      </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">In Progress</div>
-        <div class="summary-card-value" id="inProgressTasks">0</div>
+      <div class="sc-val" id="totalTasks">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-blue">All</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
     </div>
-    <div class="summary-card card-3">
-      <div class="summary-card-icon icon-emerald">
-        <img src="{{ asset('img/icons/tick.png') }}" alt="Completed">
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">In Progress</span>
+        <span class="sc-icon c-amber"><i class="bi bi-hourglass-split"></i></span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Completed</div>
-        <div class="summary-card-value" id="completedTasks">0</div>
-      </div>
-    </div>
-    <div class="summary-card card-4">
-      <div class="summary-card-icon icon-rose">
-        <img src="{{ asset('img/icons/pending.png') }}" alt="Pending">
-      </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Pending</div>
-        <div class="summary-card-value" id="pendingTasks">0</div>
+      <div class="sc-val" id="inProgressTasks">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-amber">Active</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
     </div>
-    <div class="summary-card card-5">
-      <div class="summary-card-icon icon-sky">
-        <img src="{{ asset('img/icons/new.png') }}" alt="Today's Tasks">
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Completed</span>
+        <span class="sc-icon c-emerald"><i class="bi bi-check-circle-fill"></i></span>
       </div>
-      <div class="summary-card-content">
-        <div class="summary-card-label">Today's Tasks</div>
-        <div class="summary-card-value" id="todayTasks">0</div>
+      <div class="sc-val" id="completedTasks">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-emerald">Done</span>
+        <span class="sc-arrow">&rarr;</span>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Pending</span>
+        <span class="sc-icon c-rose"><i class="bi bi-clock-history"></i></span>
+      </div>
+      <div class="sc-val" id="pendingTasks">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-rose">Waiting</span>
+        <span class="sc-arrow">&rarr;</span>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc-top">
+        <span class="sc-label">Today's Tasks</span>
+        <span class="sc-icon c-sky"><i class="bi bi-calendar-check-fill"></i></span>
+      </div>
+      <div class="sc-val" id="todayTasks">0</div>
+      <div class="sc-foot">
+        <span class="sc-pill p-sky">Today</span>
+        <span class="sc-arrow">&rarr;</span>
       </div>
     </div>
   </div>
 
-  <!-- Filters -->
+  <!-- Collapsible Filters -->
+  <div class="lms-filter-collapse" id="tasksFilterCollapse">
   <div class="filterBox mb-2">
     <div class="mb-2">
       <label for="filter_user" class="form-label-modern">
@@ -778,13 +849,19 @@
       <input type="date" id="filter_date_to" class="form-control-modern">
     </div>
   </div>
+  </div>
 
   <div class="table-search mb-2">
     <div class="table-search-field">
       <i class="bi bi-search"></i>
       <input type="text" id="search" placeholder="Search tasks..." />
     </div>
-    <button type="button" onclick="handleExport()" class="table-search-btn" style="background: #434afa; border:none; color: white; box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);">
+    <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#tasksFilterCollapse">
+      <i class="bi bi-sliders"></i>
+      <span>Filters</span>
+      <span class="lms-filter-badge d-none">0</span>
+    </button>
+    <button type="button" onclick="handleExport()" class="table-search-btn" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border:none; color: white; border-radius: 10px;">
       <i class="bi bi-file-earmark-excel me-1"></i>Export Excel
     </button>
     <button type="button" class="table-search-btn" data-bs-toggle="modal" data-bs-target="#createTaskModal">
@@ -1016,7 +1093,7 @@
                                 <!-- Browse Button -->
                                 <button
                                 type="button"
-                                class="btn btn-sm btn-primary mb-2" style= "background: #434AFA;"
+                                class="btn btn-sm btn-primary mb-2" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px;"
                                 onclick="document.getElementById('task_images').click()"
                                 >
                                 Browse Files
@@ -1048,7 +1125,7 @@
 <div class="modal fade" id="viewTaskModal" tabindex="-1" aria-labelledby="viewTaskModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content border-0 shadow-lg">
-      <div class="modal-header text-white" style="background: #434AFA;">
+      <div class="modal-header text-white" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);">
         <h5 class="modal-title fw-bold" id="viewTaskModalLabel">
             <i class="bi bi-card-text me-2"></i>Task Details
         </h5>
@@ -1305,7 +1382,7 @@
                                 <!-- Browse Button -->
                                 <button
                                 type="button"
-                                class="btn btn-sm btn-primary mb-2" style= "background: #434AFA;"
+                                class="btn btn-sm btn-primary mb-2" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px;"
                                 onclick="document.getElementById('edit_task_images').click()"
                                 >
                                 Browse Files
@@ -1969,17 +2046,17 @@ $(document).ready(function() {
               <td><input type="checkbox" class="task-checkbox form-check-input" value="${task.id}" ${isChecked}></td>
               <td>
                 <a href="javascript:void(0)" onclick="viewTaskDetails(${task.id})" class="text-dark text-decoration-none" title="${assignedTo}">
-                  ${assignedTo.length > 7 ? assignedTo.substring(0, 7) + '...' : assignedTo}
+                  ${assignedTo}
                 </a>
               </td>
               <td>
                 <a href="javascript:void(0)" onclick="viewTaskDetails(${task.id})" class="text-dark text-decoration-none" title="${task.customer?.name || 'N/A'}">
-                  ${(task.customer?.name || 'N/A').length > 7 ? (task.customer?.name || 'N/A').substring(0, 7) + '...' : (task.customer?.name || 'N/A')}
+                  ${task.customer?.name || 'N/A'}
                 </a>
               </td>
               <td>
                 <a href="javascript:void(0)" onclick="viewTaskDetails(${task.id})" class="text-decoration-none" style="color: #212529;" title="${task.task_name || ''}">
-                  ${(task.task_name || 'N/A').length > 7 ? (task.task_name || 'N/A').substring(0, 7) + '...' : (task.task_name || 'N/A')}
+                  ${task.task_name || 'N/A'}
                 </a>
               </td>
               <td>
@@ -1993,7 +2070,7 @@ $(document).ready(function() {
               <td>${dueDate}</td>
               <td>
                 <a href="javascript:void(0)" onclick="viewTaskDetails(${task.id})" class="text-dark text-decoration-none" title="${task.creator?.name || 'N/A'}">
-                  ${(task.creator?.name || 'N/A').length > 7 ? (task.creator?.name || 'N/A').substring(0, 7) + '...' : (task.creator?.name || 'N/A')}
+                  ${task.creator?.name || 'N/A'}
                 </a>
               </td>
               <td>${createdAt}</td>
@@ -2690,7 +2767,7 @@ $(document).ready(function() {
                         }
 
                         const rawName = (task.task_name || '').toString();
-                        const shortName = rawName.length > 7 ? rawName.substring(0, 7) + '...' : rawName;
+                        const shortName = rawName;
                         
                         // Task Type badge
                         const taskType = task.task_type || 'task';
@@ -2707,12 +2784,12 @@ $(document).ready(function() {
                                 <td><input type="checkbox" class="task-checkbox form-check-input" value="${task.id}" ${isChecked}></td>
                                 <td>
                                     <a href="javascript:void(0)" onclick="viewTaskDetails(${task.id})" class="text-dark text-decoration-none" title="${assignedToText}">
-                                        ${assignedToText.length > 7 ? assignedToText.substring(0, 7) + '...' : assignedToText}
+                                        ${assignedToText}
                                     </a>
                                 </td>
                                 <td>
                                     <a href="javascript:void(0)" onclick="viewTaskDetails(${task.id})" class="text-dark text-decoration-none" title="${task.customer ? task.customer.name : 'N/A'}">
-                                        ${(task.customer ? task.customer.name : 'N/A').length > 7 ? (task.customer ? task.customer.name : 'N/A').substring(0, 7) + '...' : (task.customer ? task.customer.name : 'N/A')}
+                                        ${task.customer ? task.customer.name : 'N/A'}
                                     </a>
                                 </td>
                                 <td>
@@ -2726,7 +2803,7 @@ $(document).ready(function() {
                                 <td>${dueDateFormatted}</td>
                                 <td>
                                     <a href="javascript:void(0)" onclick="viewTaskDetails(${task.id})" class="text-dark text-decoration-none" title="${task.creator ? task.creator.name : 'N/A'}">
-                                        ${(task.creator ? task.creator.name : 'N/A').length > 7 ? (task.creator ? task.creator.name : 'N/A').substring(0, 7) + '...' : (task.creator ? task.creator.name : 'N/A')}
+                                        ${task.creator ? task.creator.name : 'N/A'}
                                     </a>
                                 </td>
                                 <td>${createdDate}</td>

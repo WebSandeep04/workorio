@@ -129,43 +129,51 @@
 
     <!-- Summary Cards -->
     <div class="summary-cards mb-3 mt-1">
-        <div class="summary-card" data-status="all" onclick="setFilterStatus('all', this)">
-            <div class="summary-card-icon icon-blue">
-                <i class="bi bi-people"></i>
+        <div class="sc" data-status="all" onclick="setFilterStatus('all', this)" style="cursor:pointer;">
+            <div class="sc-top">
+                <span class="sc-label">Total Employees</span>
+                <span class="sc-icon c-blue"><i class="bi bi-people"></i></span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Total Employees</div>
-                <div class="summary-card-value" id="countTotal">0</div>
-            </div>
-        </div>
-
-        <div class="summary-card active-tab" data-status="pending" onclick="setFilterStatus('pending', this)">
-            <div class="summary-card-icon icon-orange">
-                <i class="bi bi-hourglass-split"></i>
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Pending Approval</div>
-                <div class="summary-card-value" id="countPending">0</div>
+            <div class="sc-val" id="countTotal">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-blue">All</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
 
-        <div class="summary-card" data-status="approved" onclick="setFilterStatus('approved', this)">
-            <div class="summary-card-icon icon-green">
-                <i class="bi bi-check-circle"></i>
+        <div class="sc active-tab" data-status="pending" onclick="setFilterStatus('pending', this)" style="cursor:pointer;">
+            <div class="sc-top">
+                <span class="sc-label">Pending Approval</span>
+                <span class="sc-icon c-amber"><i class="bi bi-hourglass-split"></i></span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Approved</div>
-                <div class="summary-card-value" id="countApproved">0</div>
+            <div class="sc-val" id="countPending">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-amber">Pending</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
 
-        <div class="summary-card" data-status="rejected" onclick="setFilterStatus('rejected', this)">
-            <div class="summary-card-icon icon-red">
-                <i class="bi bi-x-circle"></i>
+        <div class="sc" data-status="approved" onclick="setFilterStatus('approved', this)" style="cursor:pointer;">
+            <div class="sc-top">
+                <span class="sc-label">Approved</span>
+                <span class="sc-icon c-emerald"><i class="bi bi-check-circle"></i></span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Rejected</div>
-                <div class="summary-card-value" id="countRejected">0</div>
+            <div class="sc-val" id="countApproved">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-emerald">Approved</span>
+                <span class="sc-arrow">&rarr;</span>
+            </div>
+        </div>
+
+        <div class="sc" data-status="rejected" onclick="setFilterStatus('rejected', this)" style="cursor:pointer;">
+            <div class="sc-top">
+                <span class="sc-label">Rejected</span>
+                <span class="sc-icon c-rose"><i class="bi bi-x-circle"></i></span>
+            </div>
+            <div class="sc-val" id="countRejected">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-rose">Rejected</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
     </div>

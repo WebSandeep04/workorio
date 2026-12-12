@@ -18,40 +18,48 @@
 
     <!-- Summary Cards -->
     <div class="summary-cards">
-        <div class="summary-card card-4">
-            <div class="summary-card-icon icon-violet">
-                <i class="bi bi-people fs-5 text-white"></i>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Total Members</span>
+                <span class="sc-icon c-indigo"><i class="bi bi-people"></i></span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label" style="text-transform: none !important;">Total Members</div>
-                <div class="summary-card-value text-dark">{{ $totalMembers }}</div>
-            </div>
-        </div>
-        <div class="summary-card card-5">
-            <div class="summary-card-icon icon-rose">
-                <i class="bi bi-check-circle fs-5 text-white"></i>
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label" style="text-transform: none !important;">Successfully Sent</div>
-                <div class="summary-card-value text-success">{{ $sentCount }}</div>
+            <div class="sc-val">{{ $totalMembers }}</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-indigo">Audience</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
-        <div class="summary-card card-1">
-            <div class="summary-card-icon icon-sunrise">
-                <i class="bi bi-x-circle fs-5 text-white"></i>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Successfully Sent</span>
+                <span class="sc-icon c-emerald"><i class="bi bi-check-circle"></i></span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label" style="text-transform: none !important;">Failed</div>
-                <div class="summary-card-value text-danger">{{ $failedCount }}</div>
+            <div class="sc-val">{{ $sentCount }}</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-emerald">Delivered</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
-        <div class="summary-card card-4">
-            <div class="summary-card-icon icon-violet">
-                <i class="bi bi-hourglass fs-5 text-white"></i>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Failed</span>
+                <span class="sc-icon c-rose"><i class="bi bi-x-circle"></i></span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label" style="text-transform: none !important;">Pending</div>
-                <div class="summary-card-value text-warning">{{ $pendingCount }}</div>
+            <div class="sc-val">{{ $failedCount }}</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-rose">Failed</span>
+                <span class="sc-arrow">&rarr;</span>
+            </div>
+        </div>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Pending</span>
+                <span class="sc-icon c-amber"><i class="bi bi-hourglass"></i></span>
+            </div>
+            <div class="sc-val">{{ $pendingCount }}</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-amber">Queued</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
     </div>

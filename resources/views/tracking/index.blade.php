@@ -374,7 +374,7 @@
                     <!-- Reset Option (All Employees) -->
                     <div class="employee-card active" data-emp-id="">
                         <div class="employee-avatar-wrapper">
-                            <div class="employee-avatar" style="background: #434AFA; color: white; border-color: #434AFA;">
+                            <div class="employee-avatar" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); color: white; border-color: transparent;">
                                 <i class="bi bi-people-fill"></i>
                             </div>
                         </div>
@@ -1320,7 +1320,7 @@
 <div class="modal fade" id="mapSettingsModal" tabindex="-1" aria-labelledby="mapSettingsModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">
-            <div class="modal-header border-bottom pb-3">
+            <div class="modal-header text-white" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border-radius: 16px 16px 0 0;">
                 <div class="d-flex align-items-center gap-2">
                     <div class="p-2 rounded bg-primary bg-opacity-10 text-primary">
                         <i class="bi bi-key-fill fs-5"></i>

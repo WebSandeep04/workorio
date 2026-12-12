@@ -24,35 +24,35 @@
     flex: 1;
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    gap: 0.5rem;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.5rem 0.9rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   }
 
   .table-search-btn {
-    padding: 0.35rem 1rem;
-    background: #434AFA;
+    padding: 0.5rem 1.1rem;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
     color: white;
     border: none;
-    border-radius: 2px;
+    border-radius: 10px;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
     white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
+    box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25);
     text-decoration: none;
     display: inline-flex;
     align-items: center;
   }
 
   .table-search-btn:hover {
-    background: #3538d4;
+    opacity: 0.92;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(67, 74, 250, 0.4);
+    box-shadow: 0 6px 16px rgba(168, 17, 247, 0.3);
     color: white;
     text-decoration: none;
   }
@@ -131,20 +131,30 @@
   }
 
   .data-table-card .custom-table thead th {
-    background: #fff;
-    color: #000;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 0.6rem 0.75rem;
+    background: #eff4ff;
+    color: #1e293b;
+    font-size: 0.78rem;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    font-weight: 600;
+    padding: 0.7rem 0.75rem;
     text-align: left;
-    border-bottom: 1px solid #f1f3f5;
+    border-bottom: 1px solid #e2e8f0;
     position: sticky;
     top: 0;
     z-index: 5;
     white-space: nowrap;
-    font-family: Montserrat;
+    font-family: inherit;
+  }
+
+  .data-table-card .custom-table thead th:first-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+  }
+
+  .data-table-card .custom-table thead th:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
   }
 
   .data-table-card .custom-table tbody td {
@@ -269,15 +279,15 @@
   
   /* Modal Styles */
   .modal-content {
-      border-radius: 0px !important;
+      border-radius: 16px !important;
       border: none;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.16);
       overflow: hidden;
   }
   
   .modal-header {
-      border-radius: 0px !important;
-      background: #434AFA !important;
+      border-radius: 16px 16px 0 0 !important;
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
       color: white;
       border-bottom: none;
       padding: 1rem 1.5rem;
@@ -571,7 +581,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn-modern btn-modern-danger w-100 justify-content-center" style="background: #434AFA; color: white;">
+                    <button type="submit" class="btn-modern btn-modern-danger w-100 justify-content-center" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px; color: white;">
                         <i class="bi bi-check-circle"></i>
                         Open Project Service
                     </button>
@@ -717,7 +727,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn-modern btn-modern-danger w-100 justify-content-center" style="background: #434AFA; color: white;">
+                    <button type="submit" class="btn-modern btn-modern-danger w-100 justify-content-center" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px; color: white;">
                         <i class="bi bi-check-circle"></i>
                         Update Project
                     </button>

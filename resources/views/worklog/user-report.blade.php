@@ -146,6 +146,16 @@
       .btn-load, .btn-pdf { width: 100%; margin-top: 0.5rem; text-align: center; }
       .summary-cards { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
   }
+.filterBox { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 12px !important; padding: 0.75rem 1rem !important; color: #1e293b !important; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important; }
+.filterBox .form-label-modern { color: #475569 !important; font-size: 0.75rem !important; }
+.filterBox .form-control-modern { border: 1px solid #cbd5e1 !important; border-radius: 8px !important; background: #f8fafc !important; color: #0f172a !important; font-size: 0.8rem !important; }
+.table-search-field { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 0.5rem 0.9rem !important; }
+.table-search-btn, .btn-load { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border: none !important; border-radius: 10px !important; color: #fff !important; }
+.data-table-card { border-radius: 14px !important; border: 1px solid #e2e8f0 !important; }
+.data-table-card .custom-table thead th { background: #eff4ff !important; color: #1e293b !important; font-size: 0.78rem !important; letter-spacing: 0.01em !important; text-transform: none !important; font-weight: 600 !important; padding: 0.7rem 0.75rem !important; border-bottom: 1px solid #e2e8f0 !important; box-shadow: none !important; }
+.data-table-card .custom-table thead th:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+.data-table-card .custom-table thead th:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+.pagination .page-item.active .page-link { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border-color: transparent !important; color: #fff !important; }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 @endpush
@@ -193,22 +203,26 @@
     <!-- Summary Section -->
     <div id="userSummary" class="mb-3" style="display:none;">
         <div class="summary-cards">
-            <div class="summary-card">
-                <div class="summary-card-icon icon-purple">
-                    <i class="bi bi-list-check"></i>
+            <div class="sc">
+                <div class="sc-top">
+                    <span class="sc-label">Entries</span>
+                    <span class="sc-icon c-indigo"><i class="bi bi-list-check"></i></span>
                 </div>
-                <div class="summary-card-content">
-                    <div class="summary-card-label">Entries</div>
-                    <div class="summary-card-value" id="sumEntries">0</div>
+                <div class="sc-val" id="sumEntries">0</div>
+                <div class="sc-foot">
+                    <span class="sc-pill p-indigo">Total</span>
+                    <span class="sc-arrow">&rarr;</span>
                 </div>
             </div>
-            <div class="summary-card">
-                <div class="summary-card-icon icon-green">
-                    <i class="bi bi-clock-history"></i>
+            <div class="sc">
+                <div class="sc-top">
+                    <span class="sc-label">Total Time</span>
+                    <span class="sc-icon c-emerald"><i class="bi bi-clock-history"></i></span>
                 </div>
-                <div class="summary-card-content">
-                    <div class="summary-card-label">Total Time</div>
-                    <div class="summary-card-value" id="sumTime">0:00</div>
+                <div class="sc-val" id="sumTime">0:00</div>
+                <div class="sc-foot">
+                    <span class="sc-pill p-emerald">Logged</span>
+                    <span class="sc-arrow">&rarr;</span>
                 </div>
             </div>
         </div>

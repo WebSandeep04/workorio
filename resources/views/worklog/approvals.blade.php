@@ -127,6 +127,13 @@
   .custom-alert-success { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
   .custom-alert-error { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
   .custom-alert-close { background: transparent; border: none; font-size: 1.25rem; font-weight: bold; cursor: pointer; color: inherit; }
+.table-search-field { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 0.5rem 0.9rem !important; }
+.table-search-btn { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border: none !important; border-radius: 10px !important; }
+.data-table-card { border-radius: 14px !important; border: 1px solid #e2e8f0 !important; }
+.data-table-card .custom-table thead th { background: #eff4ff !important; color: #1e293b !important; font-size: 0.78rem !important; letter-spacing: 0.01em !important; text-transform: none !important; font-weight: 600 !important; padding: 0.7rem 0.75rem !important; border-bottom: 1px solid #e2e8f0 !important; box-shadow: none !important; }
+.data-table-card .custom-table thead th:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+.data-table-card .custom-table thead th:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+.modal-content { border-radius: 16px !important; border: none !important; overflow: hidden; }
 </style>
 @endpush
 
@@ -233,7 +240,7 @@ function loadPendingApprovals() {
                         </td>
                         <td class="text-center">
                             <div class="d-flex gap-1 justify-content-center">
-                                <button class="btn btn-sm text-white approveBtn" data-id="${worklog.id}" title="Approve" style="background-color: #434afa; border:none; border-radius: 4px; padding: 0.35rem 0.6rem;">
+                                <button class="btn btn-sm text-white approveBtn" data-id="${worklog.id}" title="Approve" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border:none; border-radius: 8px; padding: 0.35rem 0.6rem;">
                                     <i class="bi bi-check-lg"></i>
                                 </button>
                                 <button class="btn btn-sm btn-danger rejectBtn" data-id="${worklog.id}" title="Reject" style="border:none; border-radius: 4px; padding: 0.35rem 0.6rem;">
@@ -252,7 +259,7 @@ function loadPendingApprovals() {
                         <div class="d-flex justify-content-between align-items-center group-actions">
                             <span class="text-muted small fw-bold text-uppercase" style="letter-spacing: 0.5px;">Bulk Actions for this Date:</span>
                             <div class="d-flex gap-2">
-                                <button class="btn btn-sm text-white approveGroupBtn" data-user="${group.user_name}" data-date="${group.work_date}" title="Approve All" style="background-color: #434afa; border:none; border-radius: 4px; padding: 0.5rem 1.25rem;">
+                                <button class="btn btn-sm text-white approveGroupBtn" data-user="${group.user_name}" data-date="${group.work_date}" title="Approve All" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border:none; border-radius: 10px; padding: 0.5rem 1.25rem;">
                                     <i class="bi bi-check-all me-1"></i> Approve All
                                 </button>
                                 <button class="btn btn-sm btn-danger rejectGroupBtn" data-user="${group.user_name}" data-date="${group.work_date}" title="Reject All" style="border:none; border-radius: 4px; padding: 0.5rem 1.25rem;">
@@ -354,7 +361,7 @@ $(document).on('submit', '#rejectionForm', function(e) {
 <div class="modal fade" id="approvalModal" tabindex="-1">
   <div class="modal-dialog">
     <form id="approvalForm" class="modal-content">
-      <div class="modal-header text-white" style="background-color: #434afa; border-radius: 8px 8px 0 0;">
+      <div class="modal-header text-white" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border-radius: 16px 16px 0 0;">
         <h5 class="modal-title">Approve Worklog</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
@@ -379,7 +386,7 @@ $(document).on('submit', '#rejectionForm', function(e) {
         </div>
       </div>
       <div class="modal-footer border-0">
-        <button type="submit" class="btn text-white" style="background-color: #434afa; border:none; border-radius: 4px; padding: 0.5rem 1.5rem; box-shadow: 0 4px 12px rgba(67, 74, 250, 0.2);">Approve</button>
+        <button type="submit" class="btn text-white" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border:none; border-radius: 10px; padding: 0.5rem 1.5rem; box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25);">Approve</button>
       </div>
     </form>
   </div>
@@ -389,7 +396,7 @@ $(document).on('submit', '#rejectionForm', function(e) {
 <div class="modal fade" id="rejectionModal" tabindex="-1">
   <div class="modal-dialog">
     <form id="rejectionForm" class="modal-content">
-      <div class="modal-header text-white" style="background-color: #434afa; border-radius: 8px 8px 0 0;">
+      <div class="modal-header text-white" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border-radius: 16px 16px 0 0;">
         <h5 class="modal-title">Reject Worklog</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>

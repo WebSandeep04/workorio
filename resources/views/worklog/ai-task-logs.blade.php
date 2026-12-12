@@ -29,12 +29,20 @@
         .data-table-card .custom-table tbody tr:last-child td { border-bottom: none; }
         
         .pagination .page-link { color: #434afa; border: 2px solid #e0e0e0; border-radius: 6px; padding: 0.25rem 0.5rem; margin: 0 2px; font-size: 10px; transition: all 0.3s ease; font-weight: 500; }
-        .pagination .page-item.active .page-link { background: #434afa; border-color: #434afa; color: white; box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3); }
-        .pagination .page-link:hover { background: rgba(67, 74, 250, 0.15); border-color: #434afa; transform: translateY(-1px); }
+        .pagination .page-item.active .page-link { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border-color: transparent !important; color: white; box-shadow: 0 2px 8px rgba(29, 116, 249, 0.25); }
+        .pagination .page-link:hover { background: rgba(29, 116, 249, 0.12); border-color: #1D74F9; transform: translateY(-1px); }
         
         .dataTables_wrapper .dataTables_paginate { padding-top: 10px; }
         
-        .btn-action-edit { color: white; background: #343AFA !important; border-radius: 4px; padding: 0.25rem 0.5rem; border: none; }
+        .btn-action-edit { color: white; background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border-radius: 8px; padding: 0.3rem 0.65rem; border: none; }
+        .table-search-field { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 0.5rem 0.9rem !important; }
+        .table-search-btn { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border: none !important; border-radius: 10px !important; padding: 0.5rem 1.1rem !important; }
+        .data-table-card { border-radius: 14px !important; border: 1px solid #e2e8f0 !important; }
+        .data-table-card .custom-table thead th { background: #eff4ff !important; color: #1e293b !important; font-size: 0.78rem !important; letter-spacing: 0.01em !important; text-transform: none !important; font-weight: 600 !important; padding: 0.7rem 0.75rem !important; border-bottom: 1px solid #e2e8f0 !important; box-shadow: none !important; }
+        .data-table-card .custom-table thead th:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+        .data-table-card .custom-table thead th:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+        .modal-content { border-radius: 16px !important; border: none !important; overflow: hidden; }
+        .modal-header { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; color: #fff !important; border-bottom: none !important; }
     </style>
 @endpush
 
@@ -176,7 +184,7 @@ $(document).ready(function() {
                 searchable: false,
                 render: function(data, type, row) {
                     const logData = encodeURIComponent(JSON.stringify(row));
-                    return `<button class="btn btn-sm text-white view-log-btn" style="background: #434afa;" data-log="${logData}">View Details</button>`;
+                    return `<button class="btn btn-sm text-white view-log-btn" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px;" data-log="${logData}">View Details</button>`;
                 }
             }
         ],

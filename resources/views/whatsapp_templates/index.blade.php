@@ -11,31 +11,37 @@
 <div class="container-fluid">
     <!-- Summary Cards -->
     <div class="summary-cards">
-        <div class="summary-card card-4">
-            <div class="summary-card-icon icon-violet">
-                <i class="bi bi-layout-text-window text-white"></i>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Total Templates</span>
+                <span class="sc-icon c-indigo"><i class="bi bi-layout-text-window"></i></span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Total Templates</div>
-                <div class="summary-card-value text-primary" id="summaryTotal">0</div>
-            </div>
-        </div>
-        <div class="summary-card card-5">
-            <div class="summary-card-icon icon-rose">
-                <i class="bi bi-check-circle fs-5 text-white"></i>
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Approved Templates</div>
-                <div class="summary-card-value text-success" id="summaryApproved">0</div>
+            <div class="sc-val" id="summaryTotal">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-indigo">Templates</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
-        <div class="summary-card card-1">
-            <div class="summary-card-icon icon-sunrise">
-                <i class="bi bi-exclamation-circle fs-5 text-white"></i>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Approved Templates</span>
+                <span class="sc-icon c-emerald"><i class="bi bi-check-circle"></i></span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Rejected / Pending</div>
-                <div class="summary-card-value text-warning" id="summaryRejected">0</div>
+            <div class="sc-val" id="summaryApproved">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-emerald">Approved</span>
+                <span class="sc-arrow">&rarr;</span>
+            </div>
+        </div>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Rejected / Pending</span>
+                <span class="sc-icon c-amber"><i class="bi bi-exclamation-circle"></i></span>
+            </div>
+            <div class="sc-val" id="summaryRejected">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-amber">Review</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
     </div>
@@ -249,16 +255,18 @@
                         <td class="text-muted">${item.category}</td>
                         <td class="text-muted">${item.language}</td>
                         <td>${statusBadge}</td>
-                        <td class="text-end">
-                            <button type="button" class="btn btn-sm text-white px-3 py-1 shadow-sm me-1" style="background-color: #434afa; border-radius: 4px; font-weight: 500;" onclick="showPreview(${index})" title="Show Preview">
-                                <i class="bi bi-eye"></i> Preview
-                            </button>
-                            <button type="button" class="btn btn-sm text-white px-3 py-1 shadow-sm me-1" style="background-color: #20c997; border-radius: 4px; font-weight: 500;" onclick="openMappingModal(${index})" title="Map Variables">
-                                <i class="bi bi-diagram-3"></i> Map Variables
-                            </button>
-                            <button type="button" class="btn btn-sm text-white px-3 py-1 shadow-sm" style="background-color: #f39c12; border-radius: 4px; font-weight: 500;" onclick="openTestModal('${item.name}')" title="Test Template">
-                                <i class="bi bi-send"></i> Test
-                            </button>
+                        <td class="text-center" style="white-space: nowrap;">
+                            <div class="d-inline-flex align-items-center justify-content-center gap-2 flex-nowrap">
+                                <button type="button" class="btn btn-sm text-white px-3 py-1 shadow-sm" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px; font-weight: 500; white-space: nowrap;" onclick="showPreview(${index})" title="Show Preview">
+                                    <i class="bi bi-eye me-1"></i>Preview
+                                </button>
+                                <button type="button" class="btn btn-sm text-white px-3 py-1 shadow-sm" style="background-color: #10b981; border: none; border-radius: 8px; font-weight: 500; white-space: nowrap;" onclick="openMappingModal(${index})" title="Map Variables">
+                                    <i class="bi bi-diagram-3 me-1"></i>Map Variables
+                                </button>
+                                <button type="button" class="btn btn-sm text-white px-3 py-1 shadow-sm" style="background-color: #f59e0b; border: none; border-radius: 8px; font-weight: 500; white-space: nowrap;" onclick="openTestModal('${item.name}')" title="Test Template">
+                                    <i class="bi bi-send me-1"></i>Test
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `;
