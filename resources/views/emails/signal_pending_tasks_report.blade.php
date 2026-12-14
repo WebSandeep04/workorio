@@ -144,11 +144,44 @@
             </tr>
         </table>
 
-        <!-- Single Last Task Created Row -->
-        <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 14px; margin-bottom: 14px; font-size: 11px; color: #334155;">
-            <strong>Last Task Created:</strong>
-            <span style="color: #0284c7; font-weight: 700;">{{ $payload['last_task_ago'] ?? 'N/A' }}</span>
-        </div>
+        <!-- Signal Health & Activity Status -->
+        @php
+            $isStale = !empty($payload['signal_is_stale']);
+            $msgStatusColor = $isStale ? '#dc2626' : '#15803d';
+            $msgBoxBorder = $isStale ? '#fecaca' : '#bbf7d0';
+            $msgBoxBg = $isStale ? '#fef2f2' : '#f0fdf4';
+        @endphp
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 12px;">
+            <tr>
+                <td style="background-color: {{ $msgBoxBg }}; border: 1px solid {{ $msgBoxBorder }}; border-radius: 6px; padding: 8px 12px; font-size: 11px; color: #334155;">
+                    <div style="margin-bottom: 4px;">
+                        <strong>Last Signal Message Received:</strong>
+                        <span style="color: {{ $msgStatusColor }}; font-weight: 700;">{{ $payload['last_msg_ago'] ?? 'N/A' }}</span>
+                        @if (!empty($payload['last_msg_at']))
+                            <span style="color: #64748b; font-size: 10px;">({{ $payload['last_msg_at'] }} IST)</span>
+                        @endif
+                    </div>
+                    @if (!empty($payload['last_msg_chat']) || !empty($payload['last_msg_sender']) || !empty($payload['last_msg_preview']))
+                        <div style="font-size: 10px; color: #475569; margin-bottom: 4px;">
+                            @if (!empty($payload['last_msg_sender']))
+                                <strong>From:</strong> {{ $payload['last_msg_sender'] }}
+                            @endif
+                            @if (!empty($payload['last_msg_chat']))
+                                @if (!empty($payload['last_msg_sender'])) &bull; @endif
+                                <strong>Chat:</strong> {{ $payload['last_msg_chat'] }}
+                            @endif
+                            @if (!empty($payload['last_msg_preview']))
+                                &bull; <strong>Msg:</strong> "{{ \Illuminate\Support\Str::limit($payload['last_msg_preview'], 70, '...') }}"
+                            @endif
+                        </div>
+                    @endif
+                    <div style="border-top: 1px solid #e2e8f0; padding-top: 4px; margin-top: 4px;">
+                        <strong>Last Task Created:</strong>
+                        <span style="color: #0284c7; font-weight: 700;">{{ $payload['last_task_ago'] ?? 'N/A' }}</span>
+                    </div>
+                </td>
+            </tr>
+        </table>
 
         <!-- Tasks Table (Compact, legible font, horizontal scroll enabled) -->
         <div class="table-wrap">

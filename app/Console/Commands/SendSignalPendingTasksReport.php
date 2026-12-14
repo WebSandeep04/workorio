@@ -126,6 +126,8 @@ class SendSignalPendingTasksReport extends Command
                   ->orWhereNull('signal_ai_tasks.status');
             })->get()->map(function ($task) {
                 $msgTime = $task->msg_created_at ?: $task->created_at;
+                $parsedMsgTime = $this->parseSignalTimestamp($msgTime);
+                $parsedCreated = $this->parseSignalTimestamp($task->created_at);
                 return [
                     'id' => $task->id,
                     'task_type' => 'ai',
@@ -136,8 +138,8 @@ class SendSignalPendingTasksReport extends Command
                     'requested_by' => $task->ai_requested_by ?: ($task->msg_sender ?? '-'),
                     'status' => $task->status ?: 'pending',
                     'created_at' => $task->created_at,
-                    'created_at_formatted' => $task->created_at ? Carbon::parse($task->created_at)->timezone('Asia/Kolkata')->format('d M Y') : 'N/A',
-                    'last_msg_ago' => $msgTime ? Carbon::parse($msgTime)->timezone('Asia/Kolkata')->diffForHumans() : '-',
+                    'created_at_formatted' => $parsedCreated ? $parsedCreated->copy()->timezone('Asia/Kolkata')->format('d M Y') : 'N/A',
+                    'last_msg_ago' => $parsedMsgTime ? $parsedMsgTime->copy()->timezone('Asia/Kolkata')->diffForHumans() : '-',
                 ];
             });
 
@@ -169,9 +171,12 @@ class SendSignalPendingTasksReport extends Command
             // Combine and sort by newest first
             $allTasks = $aiTasks->concat($manualTasks)->sortByDesc('created_at')->values();
             $latestCreatedAt = $allTasks->first()['created_at'] ?? null;
-            $lastTaskAgo = $latestCreatedAt
-                ? Carbon::parse($latestCreatedAt)->timezone('Asia/Kolkata')->diffForHumans()
+            $latestTaskTime = $latestCreatedAt ? $this->parseSignalTimestamp($latestCreatedAt) : null;
+            $lastTaskAgo = $latestTaskTime
+                ? $latestTaskTime->copy()->timezone('Asia/Kolkata')->diffForHumans()
                 : 'N/A';
+
+            $lastMsgInfo = $this->getLastSignalMessageInfo($hasMsgTable);
 
             $payload = [
                 'tenant_name' => $tenant->tenant_name,
@@ -181,6 +186,12 @@ class SendSignalPendingTasksReport extends Command
                 'ai_count' => $aiTasks->count(),
                 'manual_count' => $manualTasks->count(),
                 'last_task_ago' => $lastTaskAgo,
+                'last_msg_ago' => $lastMsgInfo['last_msg_ago'],
+                'last_msg_at' => $lastMsgInfo['last_msg_at'],
+                'last_msg_chat' => $lastMsgInfo['last_msg_chat'],
+                'last_msg_sender' => $lastMsgInfo['last_msg_sender'],
+                'last_msg_preview' => $lastMsgInfo['last_msg_preview'],
+                'signal_is_stale' => $lastMsgInfo['signal_is_stale'],
                 'tasks' => $allTasks->toArray(),
                 'app_url' => url('/signal-task'),
             ];
@@ -195,7 +206,10 @@ class SendSignalPendingTasksReport extends Command
                     'TASK_SIGNAL_PENDING',
                     $recipient['email'],
                     new SignalPendingTasksReportMail($recipientPayload),
-                    ['total_pending' => $allTasks->count()]
+                    [
+                        'total_pending' => $allTasks->count(),
+                        'last_msg_at' => $lastMsgInfo['last_msg_at'],
+                    ]
                 );
 
                 if ($sent) {
@@ -206,6 +220,104 @@ class SendSignalPendingTasksReport extends Command
             }
         } catch (Exception $e) {
             $this->error("  ✗ Error processing tenant {$tenant->tenant_name}: " . $e->getMessage());
+        } finally {
+            DB::setDefaultConnection('mysql');
+        }
+    }
+
+    /**
+     * Get the most recent WhatsApp message received by the Signal app
+     * so admins can verify whether Signal ingestion is active or down.
+     */
+    private function getLastSignalMessageInfo(bool $hasMsgTable): array
+    {
+        $default = [
+            'last_msg_ago' => 'No messages found',
+            'last_msg_at' => null,
+            'last_msg_chat' => null,
+            'last_msg_sender' => null,
+            'last_msg_preview' => null,
+            'signal_is_stale' => true,
+        ];
+
+        if (!$hasMsgTable) {
+            $default['last_msg_ago'] = 'N/A';
+            return $default;
+        }
+
+        $hasInsertedAt = Schema::hasColumn('signal_whatsapp_msg', 'inserted_at');
+
+        $query = DB::table('signal_whatsapp_msg');
+        if ($hasInsertedAt) {
+            $query->selectRaw('*, TIMESTAMPDIFF(SECOND, inserted_at, NOW()) as age_seconds')
+                ->orderByDesc('inserted_at');
+        }
+        $latestMsg = $query->orderByDesc('id')->first();
+
+        if (!$latestMsg) {
+            return $default;
+        }
+
+        $istTime = null;
+        $nowIst = Carbon::now('Asia/Kolkata');
+
+        if ($hasInsertedAt && $latestMsg->age_seconds !== null) {
+            $istTime = $nowIst->copy()->subSeconds(max(0, (int) $latestMsg->age_seconds));
+        } elseif (!empty($latestMsg->created_at)) {
+            $parsed = $this->parseSignalTimestamp($latestMsg->created_at);
+            if ($parsed) {
+                $istTime = $parsed->copy()->timezone('Asia/Kolkata');
+            }
+        }
+
+        $sender = !empty($latestMsg->sender)
+            ? $latestMsg->sender
+            : (!empty($latestMsg->sender_phone) ? $latestMsg->sender_phone : null);
+
+        if (!$istTime) {
+            return [
+                'last_msg_ago' => !empty($latestMsg->created_at) ? (string) $latestMsg->created_at : 'Unknown',
+                'last_msg_at' => !empty($latestMsg->created_at) ? (string) $latestMsg->created_at : null,
+                'last_msg_chat' => $latestMsg->chat ?: null,
+                'last_msg_sender' => $sender,
+                'last_msg_preview' => $latestMsg->message_text ?: null,
+                'signal_is_stale' => true,
+            ];
+        }
+
+        return [
+            'last_msg_ago' => $istTime->diffForHumans(),
+            'last_msg_at' => $istTime->format('d M Y, h:i A'),
+            'last_msg_chat' => $latestMsg->chat ?: null,
+            'last_msg_sender' => $sender,
+            'last_msg_preview' => $latestMsg->message_text ?: null,
+            'signal_is_stale' => $istTime->diffInHours($nowIst) >= 12,
+        ];
+    }
+
+    /**
+     * Safely parse datetime strings or Unix timestamps (seconds or milliseconds).
+     */
+    private function parseSignalTimestamp($rawTime): ?Carbon
+    {
+        if (empty($rawTime)) {
+            return null;
+        }
+
+        try {
+            if (is_numeric($rawTime)) {
+                $num = (int) $rawTime;
+                if ($num > 9999999999) {
+                    return Carbon::createFromTimestampMs($num, 'UTC');
+                }
+                if ($num > 1000000000) {
+                    return Carbon::createFromTimestamp($num, 'UTC');
+                }
+            }
+
+            return Carbon::parse((string) $rawTime);
+        } catch (\Throwable $e) {
+            return null;
         }
     }
 }

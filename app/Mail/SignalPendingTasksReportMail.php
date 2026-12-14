@@ -27,7 +27,7 @@ class SignalPendingTasksReportMail extends Mailable
      */
     public function envelope(): Envelope
     {
-        $prefix = !empty($this->payload['alert_prefix']) ? "[{$this->payload['alert_prefix']}] " : "";
+        $prefix = !empty($this->payload['alert_prefix']) ? "[Workorio Alert : {$this->payload['alert_prefix']}] " : "";
         $tenantName = $this->payload['tenant_name'] ?? 'Workorio';
         $dateDisplay = $this->payload['dateDisplay'] ?? date('d M Y');
 

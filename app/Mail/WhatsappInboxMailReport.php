@@ -28,7 +28,7 @@ class WhatsappInboxMailReport extends Mailable
      */
     public function envelope(): Envelope
     {
-        $prefix = !empty($this->payload['alert_prefix']) ? "[{$this->payload['alert_prefix']}] " : "";
+        $prefix = !empty($this->payload['alert_prefix']) ? "[Workorio Alert : {$this->payload['alert_prefix']}] " : "";
         return new Envelope(
             subject: $prefix . 'WhatsApp Inbox Report - ' . $this->payload['dateDisplay'],
         );
