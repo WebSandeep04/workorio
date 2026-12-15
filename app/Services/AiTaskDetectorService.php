@@ -117,8 +117,9 @@ EOT;
     /**
      * Call the OpenAI API to analyze the messages.
      */
-    public function detectTasks(array $messages, string $model = 'gpt-5-nano'): array
+    public function detectTasks(array $messages, ?string $model = null): array
     {
+        $model = $model ?: env('OPENAI_SIGNAL_MODEL', 'gpt-6-luna');
         $apiKey = \App\Services\AiKeyResolverService::getOpenAiKey();
         if (empty($apiKey)) {
             Log::error('OpenAI API Key is missing.');
