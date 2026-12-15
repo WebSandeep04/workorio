@@ -148,6 +148,8 @@ $(document).ready(function() {
                     // Basic pricing logic (per 1k tokens)
                     if (model.includes('gpt-4')) {
                         price = (pTokens * 0.005) + (cTokens * 0.015);
+                    } else if (model.includes('gpt-6-luna')) {
+                        price = ((pTokens / 1000000) * 0.10) + ((cTokens / 1000000) * 0.50);
                     } else if (model.includes('gpt-5-nano')) {
                         // Assuming nano pricing is similar to mini
                         price = (pTokens * 0.00015) + (cTokens * 0.00060);
