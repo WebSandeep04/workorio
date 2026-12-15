@@ -115,7 +115,30 @@ EOT;
     }
 
     /**
-     * Call the OpenAI API to analyze the messages.
+     * Extract text output from an OpenAI Responses API payload.
+     */
+    private function extractResponseText(array $data): ?string
+    {
+        if (!empty($data['output_text']) && is_string($data['output_text'])) {
+            return $data['output_text'];
+        }
+
+        foreach (($data['output'] ?? []) as $item) {
+            if (($item['type'] ?? null) !== 'message') {
+                continue;
+            }
+            foreach (($item['content'] ?? []) as $part) {
+                if (($part['type'] ?? null) === 'output_text' && !empty($part['text'])) {
+                    return $part['text'];
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Call the OpenAI Responses API to analyze the messages.
      */
     public function detectTasks(array $messages, ?string $model = null): array
     {
@@ -129,16 +152,18 @@ EOT;
         try {
             $response = Http::withToken($apiKey)
                 ->timeout(60)
-                ->post('https://api.openai.com/v1/chat/completions', [
+                ->post('https://api.openai.com/v1/responses', [
                     'model' => $model,
-                    'messages' => $messages,
-                    'response_format' => ['type' => 'json_object'],
+                    'input' => $messages,
+                    'text' => [
+                        'format' => ['type' => 'json_object'],
+                    ],
                 ]);
 
             if ($response->failed()) {
                 Log::error('OpenAI API Error', ['body' => $response->body()]);
                 \App\Models\AiApiLog::create([
-                    'endpoint' => 'chat/completions',
+                    'endpoint' => 'responses',
                     'model' => $model,
                     'prompt_tokens' => 0,
                     'completion_tokens' => 0,
@@ -151,16 +176,20 @@ EOT;
             }
 
             $data = $response->json();
-            $content = $data['choices'][0]['message']['content'] ?? null;
+            $content = $this->extractResponseText($data);
+
+            $inputTokens = $data['usage']['input_tokens'] ?? 0;
+            $outputTokens = $data['usage']['output_tokens'] ?? 0;
+            $totalTokens = $data['usage']['total_tokens'] ?? ($inputTokens + $outputTokens);
 
             if (!$content) {
                 Log::error('OpenAI response had no content.');
                 \App\Models\AiApiLog::create([
-                    'endpoint' => 'chat/completions',
+                    'endpoint' => 'responses',
                     'model' => $model,
-                    'prompt_tokens' => $data['usage']['prompt_tokens'] ?? 0,
-                    'completion_tokens' => $data['usage']['completion_tokens'] ?? 0,
-                    'total_tokens' => $data['usage']['total_tokens'] ?? 0,
+                    'prompt_tokens' => $inputTokens,
+                    'completion_tokens' => $outputTokens,
+                    'total_tokens' => $totalTokens,
                     'payload' => $messages,
                     'response' => $data,
                     'error_message' => 'OpenAI response had no content.',
@@ -171,11 +200,11 @@ EOT;
             $parsed = json_decode($content, true);
 
             \App\Models\AiApiLog::create([
-                'endpoint' => 'chat/completions',
+                'endpoint' => 'responses',
                 'model' => $model,
-                'prompt_tokens' => $data['usage']['prompt_tokens'] ?? 0,
-                'completion_tokens' => $data['usage']['completion_tokens'] ?? 0,
-                'total_tokens' => $data['usage']['total_tokens'] ?? 0,
+                'prompt_tokens' => $inputTokens,
+                'completion_tokens' => $outputTokens,
+                'total_tokens' => $totalTokens,
                 'payload' => $messages,
                 'response' => $parsed,
                 'error_message' => null,
@@ -183,8 +212,8 @@ EOT;
 
             return [
                 'results' => isset($parsed['results']) && is_array($parsed['results']) ? $parsed['results'] : [],
-                'promptTokens' => $data['usage']['prompt_tokens'] ?? 0,
-                'completionTokens' => $data['usage']['completion_tokens'] ?? 0,
+                'promptTokens' => $inputTokens,
+                'completionTokens' => $outputTokens,
             ];
         } catch (\Exception $e) {
             Log::error('Error communicating with OpenAI: ' . $e->getMessage());
