@@ -62,7 +62,11 @@
                     <td style="padding:6px 8px;font-size:11px;color:#6b7280;font-weight:700;">Lead Source</td>
                     <td style="padding:6px 8px;font-size:11px;color:#111827;">{{ optional(optional($lead)->leadSource)->source_name ?? 'N/A' }}</td>
                 </tr>
-                <tr style="background:#f9fafb;">
+                <tr style="background:#f9fafb;border-bottom:1px solid #e5e7eb;">
+                    <td style="padding:6px 8px;font-size:11px;color:#6b7280;font-weight:700;">Services</td>
+                    <td style="padding:6px 8px;font-size:11px;color:#111827;">{{ optional(optional($lead)->product)->product_name ?? 'N/A' }}</td>
+                </tr>
+                <tr style="background:#ffffff;">
                     <td style="padding:6px 8px;font-size:11px;color:#6b7280;font-weight:700;">Initial Remark</td>
                     <td style="padding:6px 8px;font-size:11px;color:#111827;white-space:normal;">{{ $remarkText ?? 'N/A' }}</td>
                 </tr>
