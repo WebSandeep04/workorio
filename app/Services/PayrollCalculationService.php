@@ -86,13 +86,11 @@ class PayrollCalculationService
         $joiningDeductionAmount = 0;
 
         if ($isMidMonthJoiner) {
-            // Count total calendar days in month vs remaining days from joining date (inclusive of joining day)
-            $totalMonthDays = $monthStart->daysInMonth;
-            $remainingDays = $joiningDate->copy()->startOfDay()->diffInDays($monthEnd->copy()->startOfDay()) + 1;
-            
-            $proRataFactor = max(0.0, min(1.0, $remainingDays / $totalMonthDays));
-            // Joining deduction amount: the portion of monthly gross for calendar days prior to joining
-            $joiningDeductionAmount = round($fullGrossSalary * (1.0 - $proRataFactor));
+            // Mid-month joiner: pay for working days at (gross / 26) rate; attendance LOP is deducted separately below
+            $workingDays = max(0.0, (float) ($summary->total_working_days ?? 0));
+            $entitledForWorkingDays = round(($fullGrossSalary / 26) * $workingDays);
+            $joiningDeductionAmount = max(0, $fullGrossSalary - $entitledForWorkingDays);
+            $proRataFactor = $fullGrossSalary > 0 ? max(0.0, min(1.0, $entitledForWorkingDays / $fullGrossSalary)) : 0.0;
         }
 
         // Mid-month joiner tenure prorated gross (for statutory context and net calculation)
