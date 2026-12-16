@@ -77,7 +77,7 @@ return [
                 ],
                 [
                     'key' => 'social_media',
-                    'title' => 'Social Media',
+                    'title' => 'Calendars',
                     'icon' => 'bi bi-calendar3',
                     'feature_flag' => 'is_social_media_calendar_enabled',
                     'roles' => ['admin'],

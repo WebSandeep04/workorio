@@ -152,6 +152,8 @@ class TenantFeatureService
                 'permissions' => [
                     'calendar.view' => 'Calendar: View',
                     'calendar.client_event_links' => 'Calendar: Manage Links',
+                    'demo_calendar.view' => 'Calendar: Appointment Booking',
+                    'setup.demo_agendas' => 'Setup: Appointment Agendas',
                     'setup.calendar_events' => 'Setup: Calendar Events',
                     'setup.calendar_missed_reasons' => 'Setup: Missed Reasons',
                     'setup.calendar_status' => 'Setup: Status',
