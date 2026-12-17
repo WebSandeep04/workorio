@@ -15,7 +15,7 @@
   }
 
   .data-table-card .custom-table thead th {
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
+    box-shadow: none !important;
   }
 
   /* Summary Cards */
@@ -91,20 +91,20 @@
       min-width: 0;
   }
   .btn-load {
-    padding: 0.5rem 1.5rem;
-    background: #434afa;
+    padding: 0.5rem 1.35rem;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
     color: white;
     border: none;
-    border-radius: 4px;
-    font-size: 0.9rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 2px 4px rgba(67, 74, 250, 0.2);
-    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25);
+    transition: all 0.25s ease;
     margin-left: auto;
     white-space: nowrap;
   }
-  .btn-load:hover { background: #3538d4; transform: translateY(-1px); }
+  .btn-load:hover { opacity: 0.92; color: white; transform: translateY(-1px); }
 
   /* Mobile Responsiveness */
   @media (max-width: 768px) {
@@ -164,12 +164,13 @@
   }
 
   .data-table-card .custom-table thead th {
-    background: #fff; color: #000; font-size: 0.65rem; letter-spacing: 0.08em;
-    text-transform: capitalize; font-weight: 700; padding: 0.6rem 0.75rem;
-    text-align: left; border-bottom: 1px solid #f1f3f5; border-right: 1px solid #f1f3f5;
-    position: sticky; top: 0; z-index: 5; white-space: nowrap; font-family: Montserrat;
+    background: #eff4ff; color: #1e293b; font-size: 0.78rem; letter-spacing: 0.01em;
+    text-transform: none; font-weight: 600; padding: 0.7rem 0.75rem;
+    text-align: left; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0;
+    position: sticky; top: 0; z-index: 5; white-space: nowrap; font-family: inherit;
   }
-  .data-table-card .custom-table thead th:last-child { border-right: none; }
+  .data-table-card .custom-table thead th:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+  .data-table-card .custom-table thead th:last-child { border-right: none; border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
   
   .sticky-col { position: sticky !important; }
 
@@ -269,47 +270,55 @@
                 <button type="button" id="loadReport" class="btn-load">
                     <i class="bi bi-play-circle me-1"></i> Load Report
                 </button>
-                <button type="button" id="exportExcel" class="btn-load" style="background: #434afa; box-shadow: 0 2px 4px rgba(67, 74, 250, 0.2); margin-left: 0.5rem;">
+                <button type="button" id="exportExcel" class="btn-load" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25); margin-left: 0.5rem;">
                     <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
                 </button>
             </div>
 
             <!-- Summary Cards -->
             <div id="reportSummary" class="summary-cards" style="display:none;">
-                <div class="summary-card">
-                    <div class="summary-card-icon icon-blue">
-                        <i class="bi bi-geo-alt"></i>
+                <div class="sc">
+                    <div class="sc-top">
+                        <span class="sc-label">Total KM Travelled</span>
+                        <span class="sc-icon c-blue"><i class="bi bi-geo-alt"></i></span>
                     </div>
-                    <div class="summary-card-content">
-                        <div class="summary-card-label">Total KM Travelled</div>
-                        <div class="summary-card-value" id="sumTotalDistance">0.00 km</div>
-                    </div>
-                </div>
-                <div class="summary-card">
-                    <div class="summary-card-icon icon-green">
-                        <i class="bi bi-check-circle"></i>
-                    </div>
-                    <div class="summary-card-content">
-                        <div class="summary-card-label">Days Present</div>
-                        <div class="summary-card-value" id="sumPresent">0</div>
+                    <div class="sc-val" id="sumTotalDistance">0.00 km</div>
+                    <div class="sc-foot">
+                        <span class="sc-pill p-blue">Distance</span>
+                        <span class="sc-arrow">&rarr;</span>
                     </div>
                 </div>
-                <div class="summary-card">
-                    <div class="summary-card-icon icon-red">
-                        <i class="bi bi-x-circle"></i>
+                <div class="sc">
+                    <div class="sc-top">
+                        <span class="sc-label">Days Present</span>
+                        <span class="sc-icon c-emerald"><i class="bi bi-check-circle"></i></span>
                     </div>
-                    <div class="summary-card-content">
-                        <div class="summary-card-label">Days Absent</div>
-                        <div class="summary-card-value" id="sumAbsent">0</div>
+                    <div class="sc-val" id="sumPresent">0</div>
+                    <div class="sc-foot">
+                        <span class="sc-pill p-emerald">Present</span>
+                        <span class="sc-arrow">&rarr;</span>
                     </div>
                 </div>
-                <div class="summary-card">
-                    <div class="summary-card-icon icon-purple">
-                        <i class="bi bi-calendar"></i>
+                <div class="sc">
+                    <div class="sc-top">
+                        <span class="sc-label">Days Absent</span>
+                        <span class="sc-icon c-rose"><i class="bi bi-x-circle"></i></span>
                     </div>
-                    <div class="summary-card-content">
-                        <div class="summary-card-label">Total Days</div>
-                        <div class="summary-card-value" id="sumTotalDays">0</div>
+                    <div class="sc-val" id="sumAbsent">0</div>
+                    <div class="sc-foot">
+                        <span class="sc-pill p-rose">Absent</span>
+                        <span class="sc-arrow">&rarr;</span>
+                    </div>
+                </div>
+                <div class="sc">
+                    <div class="sc-top">
+                        <span class="sc-label">Total Days</span>
+                        <span class="sc-icon c-indigo"><i class="bi bi-calendar"></i></span>
+                    </div>
+                    <div class="sc-val" id="sumTotalDays">0</div>
+                    <div class="sc-foot">
+                        <span class="sc-pill p-indigo">Period</span>
+                        <span class="sc-arrow">&rarr;</span>
                     </div>
                 </div>
             </div>
@@ -355,7 +364,7 @@
                 <button type="button" id="loadMonthlyReport" class="btn-load">
                     <i class="bi bi-play-circle me-1"></i> Load Summary
                 </button>
-                <button type="button" id="exportMonthlyExcel" class="btn-load" style="background: #434afa; box-shadow: 0 2px 4px rgba(67, 74, 250, 0.2); margin-left: 0.5rem;">
+                <button type="button" id="exportMonthlyExcel" class="btn-load" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25); margin-left: 0.5rem;">
                     <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
                 </button>
             </div>
@@ -386,47 +395,55 @@
                 <button type="button" id="loadDailyReport" class="btn-load">
                     <i class="bi bi-play-circle me-1"></i> Load Report
                 </button>
-                <button type="button" id="exportDailyExcel" class="btn-load" style="background: #434afa; box-shadow: 0 2px 4px rgba(67, 74, 250, 0.2); margin-left: 0.5rem;">
+                <button type="button" id="exportDailyExcel" class="btn-load" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25); margin-left: 0.5rem;">
                     <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
                 </button>
             </div>
 
             <!-- Daily Summary Cards -->
             <div id="dailyReportSummary" class="summary-cards" style="display:none;">
-                <div class="summary-card">
-                    <div class="summary-card-icon icon-blue">
-                        <i class="bi bi-people"></i>
+                <div class="sc">
+                    <div class="sc-top">
+                        <span class="sc-label">Total Employees</span>
+                        <span class="sc-icon c-blue"><i class="bi bi-people"></i></span>
                     </div>
-                    <div class="summary-card-content">
-                        <div class="summary-card-label">Total Employees</div>
-                        <div class="summary-card-value" id="dailySumUsers">0</div>
-                    </div>
-                </div>
-                <div class="summary-card">
-                    <div class="summary-card-icon icon-teal">
-                        <i class="bi bi-geo-alt"></i>
-                    </div>
-                    <div class="summary-card-content">
-                        <div class="summary-card-label">Total KM Travelled</div>
-                        <div class="summary-card-value" id="dailySumDistance">0.00 km</div>
+                    <div class="sc-val" id="dailySumUsers">0</div>
+                    <div class="sc-foot">
+                        <span class="sc-pill p-blue">Team</span>
+                        <span class="sc-arrow">&rarr;</span>
                     </div>
                 </div>
-                <div class="summary-card">
-                    <div class="summary-card-icon icon-green">
-                        <i class="bi bi-person-check"></i>
+                <div class="sc">
+                    <div class="sc-top">
+                        <span class="sc-label">Total KM Travelled</span>
+                        <span class="sc-icon c-sky"><i class="bi bi-geo-alt"></i></span>
                     </div>
-                    <div class="summary-card-content">
-                        <div class="summary-card-label">Present</div>
-                        <div class="summary-card-value" id="dailySumPresent">0</div>
+                    <div class="sc-val" id="dailySumDistance">0.00 km</div>
+                    <div class="sc-foot">
+                        <span class="sc-pill p-sky">Distance</span>
+                        <span class="sc-arrow">&rarr;</span>
                     </div>
                 </div>
-                <div class="summary-card">
-                    <div class="summary-card-icon icon-red">
-                        <i class="bi bi-person-x"></i>
+                <div class="sc">
+                    <div class="sc-top">
+                        <span class="sc-label">Present</span>
+                        <span class="sc-icon c-emerald"><i class="bi bi-person-check"></i></span>
                     </div>
-                    <div class="summary-card-content">
-                        <div class="summary-card-label">Absent</div>
-                        <div class="summary-card-value" id="dailySumAbsent">0</div>
+                    <div class="sc-val" id="dailySumPresent">0</div>
+                    <div class="sc-foot">
+                        <span class="sc-pill p-emerald">Active</span>
+                        <span class="sc-arrow">&rarr;</span>
+                    </div>
+                </div>
+                <div class="sc">
+                    <div class="sc-top">
+                        <span class="sc-label">Absent</span>
+                        <span class="sc-icon c-rose"><i class="bi bi-person-x"></i></span>
+                    </div>
+                    <div class="sc-val" id="dailySumAbsent">0</div>
+                    <div class="sc-foot">
+                        <span class="sc-pill p-rose">Away</span>
+                        <span class="sc-arrow">&rarr;</span>
                     </div>
                 </div>
             </div>
@@ -550,7 +567,7 @@ function loadReport(){
                     
                     let viewMapBtn = '-';
                     if (d.locations_count > 0) {
-                        viewMapBtn = `<a href="/tracking?employee_id=${res.user.id}&date=${d.date}" class="badge bg-primary text-white border-0 py-2 px-3 text-decoration-none rounded-pill" style="background-color: #434afa !important; font-size: 0.75rem;"><i class="bi bi-geo-alt-fill me-1"></i> View Route</a>`;
+                        viewMapBtn = `<a href="/tracking?employee_id=${res.user.id}&date=${d.date}" class="badge bg-primary text-white border-0 py-2 px-3 text-decoration-none rounded-pill" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; font-size: 0.75rem;"><i class="bi bi-geo-alt-fill me-1"></i> View Route</a>`;
                     }
                     
                     tr.innerHTML = `
@@ -712,7 +729,7 @@ function loadDailyReport(){
                     
                     let viewMapBtn = '-';
                     if (d.locations_count > 0) {
-                        viewMapBtn = `<a href="/tracking?employee_id=${d.user.id}&date=${res.date.date}" class="badge bg-primary text-white border-0 py-2 px-3 text-decoration-none rounded-pill" style="background-color: #434afa !important; font-size: 0.75rem;"><i class="bi bi-geo-alt-fill me-1"></i> View Route</a>`;
+                        viewMapBtn = `<a href="/tracking?employee_id=${d.user.id}&date=${res.date.date}" class="badge bg-primary text-white border-0 py-2 px-3 text-decoration-none rounded-pill" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; font-size: 0.75rem;"><i class="bi bi-geo-alt-fill me-1"></i> View Route</a>`;
                     }
                     
                     tr.innerHTML = `

@@ -221,6 +221,16 @@
     color: #6b7280;
     margin: 0.35rem 0 0.75rem;
   }
+.filterBox { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 12px !important; padding: 0.75rem 1rem !important; color: #1e293b !important; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important; }
+.filterBox .form-label-modern { color: #475569 !important; font-size: 0.75rem !important; }
+.filterBox .form-control-modern { border: 1px solid #cbd5e1 !important; border-radius: 8px !important; background: #f8fafc !important; color: #0f172a !important; font-size: 0.8rem !important; }
+.table-search-field { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 0.5rem 0.9rem !important; }
+.table-search-btn { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border: none !important; border-radius: 10px !important; }
+.data-table-card { border-radius: 14px !important; border: 1px solid #e2e8f0 !important; }
+.data-table-card .custom-table thead th { background: #eff4ff !important; color: #1e293b !important; font-size: 0.78rem !important; letter-spacing: 0.01em !important; text-transform: none !important; font-weight: 600 !important; padding: 0.7rem 0.75rem !important; border-bottom: 1px solid #e2e8f0 !important; box-shadow: none !important; }
+.data-table-card .custom-table thead th:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+.data-table-card .custom-table thead th:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+.pagination .page-item.active .page-link { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border-color: transparent !important; color: #fff !important; }
 </style>
 @endpush
 
@@ -299,7 +309,7 @@
         <div class="mb-3"><i class="bi bi-clipboard-x text-muted" style="font-size: 2rem;"></i></div>
         <h6 class="text-muted">No worklog entries found</h6>
         <p class="text-muted small">Start logging your work to see your history here.</p>
-        <a href="{{ route('worklog') }}" class="btn btn-sm btn-primary" style="background:#434afa; border:none; border-radius:0;">
+        <a href="{{ route('worklog') }}" class="btn btn-sm btn-primary" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border:none; border-radius: 10px; padding: 0.45rem 0.9rem;">
             <i class="bi bi-plus-lg me-1"></i> Add Entry
         </a>
     </div>
@@ -344,7 +354,7 @@ function loadWorklogs(page = 1) {
                 
                 // Delete button with background
                 const deleteButton = worklog.status === 'pending' ? 
-                    `<button class="btn btn-sm text-white p-1 px-2 rounded-0 deleteBtn" data-id="${worklog.id}" title="Delete" style="background:#434afa; border:none;"><i class="bi bi-trash"></i></button>` : '';
+                    `<button class="btn btn-sm text-white p-1 px-2 deleteBtn" data-id="${worklog.id}" title="Delete" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border:none; border-radius: 8px;"><i class="bi bi-trash"></i></button>` : '';
 
                 rows += `<tr>
                     <td>${new Date(worklog.work_date).toLocaleDateString()}</td>

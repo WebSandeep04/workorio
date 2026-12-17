@@ -864,8 +864,10 @@ document.addEventListener('DOMContentLoaded', function () {
         const nth = parseInt(colIdx, 10) + 1;
         if (w === 'auto') {
           css += `.${tblClass} thead th:nth-child(${nth}), .${tblClass} tbody td:not([colspan]):nth-child(${nth}) { width: auto !important; min-width: 0 !important; max-width: none !important; }\n`;
+          css += `.${tblClass} tbody td:not([colspan]):nth-child(${nth}) > * { max-width: none !important; }\n`;
         } else {
           css += `.${tblClass} thead th:nth-child(${nth}), .${tblClass} tbody td:not([colspan]):nth-child(${nth}) { width: ${w}px !important; min-width: ${w}px !important; max-width: ${w}px !important; }\n`;
+          css += `.${tblClass} tbody td:not([colspan]):nth-child(${nth}) > * { max-width: 100% !important; }\n`;
         }
       });
       styleEl.textContent = css;

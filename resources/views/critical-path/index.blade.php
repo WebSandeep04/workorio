@@ -4,8 +4,8 @@
 
 @section('content')
 <div class="container mt-2">
-    <div class="card shadow-sm">
-        <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #0d6efd, #1e90ff); color: white;">
+    <div class="card shadow-sm" style="border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden;">
+        <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); color: white; border: none; padding: 0.85rem 1.25rem;">
             <h6 class="mb-0"><i class="bi bi-diagram-3 me-2"></i>Critical Path</h6>
             <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#criticalPathModal">
                 <i class="bi bi-plus-lg"></i> Create Milestone
@@ -14,7 +14,7 @@
         <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-sm table-hover table-bordered align-middle text-center" id="criticalPathTable">
-                    <thead class="table-secondary">
+                    <thead style="background: #eff4ff; color: #1e293b;">
                         <tr>
                             <th scope="col">Milestone</th>
                             <th scope="col">Owner</th>

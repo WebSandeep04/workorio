@@ -5,42 +5,155 @@
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/whatsapp.css') }}">
 <style>
-    /* Mobile Responsive Logic ONLY - Desktop remains untouched */
+    /* WhatsApp Web Modern Inbox UI */
+    .wa-inbox-shell {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+        margin: 0;
+        overflow: hidden;
+    }
+
+    #contactListPanel {
+        background: #ffffff;
+        border-right: 1px solid #e2e8f0 !important;
+    }
+
+    .wa-sidebar-header {
+        background: #ffffff;
+        padding: 0.85rem 0.9rem 0.65rem;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .wa-search-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 999px;
+        padding: 0.35rem 0.85rem;
+        margin-bottom: 0.6rem;
+        transition: all 0.2s ease;
+    }
+    .wa-search-wrap:focus-within {
+        background: #ffffff;
+        border-color: #1D74F9;
+        box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
+    }
+    .wa-search-wrap input {
+        border: none;
+        background: transparent;
+        outline: none;
+        box-shadow: none !important;
+        font-size: 0.82rem;
+        width: 100%;
+        color: #0f172a;
+        padding: 0;
+    }
+
+    .filter-btn-container {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        flex-wrap: nowrap !important;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        cursor: grab;
+        padding: 2px 0 4px;
+        user-select: none;
+    }
+    .filter-btn-container.is-dragging {
+        cursor: grabbing;
+    }
+    .filter-btn-container::-webkit-scrollbar {
+        display: none;
+    }
+    .filter-btn-container .btn {
+        flex: 0 0 auto !important;
+        border-radius: 999px !important;
+        padding: 4px 11px !important;
+        font-size: 0.73rem !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+        line-height: 1.3 !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: all 0.2s ease;
+    }
+    .filter-btn-container .btn-primary.active {
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+        border-color: transparent !important;
+        color: #ffffff !important;
+        box-shadow: 0 2px 8px rgba(29, 116, 249, 0.25);
+    }
+    .filter-btn-container .btn-outline-primary {
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0 !important;
+        color: #475569 !important;
+    }
+    .filter-btn-container .btn-outline-primary:hover {
+        background: #eff4ff !important;
+        border-color: #1D74F9 !important;
+        color: #1D74F9 !important;
+    }
+
+    #contacts_list::-webkit-scrollbar,
+    #chatHistoryBody::-webkit-scrollbar {
+        width: 6px;
+    }
+    #contacts_list::-webkit-scrollbar-thumb,
+    #chatHistoryBody::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.45);
+        border-radius: 999px;
+    }
+
+    .wa-chat-bg {
+        background-color: #efeae2 !important;
+        background-image: radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+        background-size: 18px 18px;
+    }
+
+    .wa-reply-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 999px;
+        padding: 4px 6px 4px 10px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .wa-reply-pill input {
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        font-size: 0.88rem;
+        flex: 1;
+        outline: none;
+    }
+
+    /* Mobile Responsive Logic */
     @media (max-width: 767.98px) {
         #chatPanel {
             display: none !important;
             width: 100% !important;
         }
-
         #chatPanel.active-mobile {
             display: flex !important;
         }
-
         #contactListPanel {
             width: 100% !important;
         }
-        
         #contactListPanel.hide-mobile {
             display: none !important;
         }
-
         .btn-back-mobile {
             display: block !important;
-        }
-
-        .filter-btn-container {
-            overflow-x: auto;
-            flex-wrap: nowrap !important;
-            padding-bottom: 5px;
-        }
-        
-        .filter-btn-container::-webkit-scrollbar {
-            display: none;
-        }
-        
-        .filter-btn-container .btn {
-            flex: 0 0 auto !important;
-            border-radius: 50px !important;
         }
     }
 
@@ -48,35 +161,35 @@
         display: none;
         background: transparent;
         border: none;
-        color: #0d6efd;
+        color: #1D74F9;
         margin-right: 10px;
     }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid pt-3 pb-3" style="height: calc(100vh - 80px); display: flex; flex-direction: column;">
+<div class="container-fluid pt-2 pb-2" style="height: calc(100vh - 80px); display: flex; flex-direction: column;">
     
     <!-- Main Chat Interface -->
-    <div class="row flex-grow-1 overflow-hidden shadow-sm" style="background: white; border-radius: 8px; border: 1px solid #e2e5ec; margin: 0;">
+    <div class="row flex-grow-1 wa-inbox-shell">
         
         <!-- Left Panel: Contacts List -->
-        <div class="col-md-4 col-lg-3 border-end p-0 d-flex flex-column h-100" id="contactListPanel">
+        <div class="col-md-4 col-lg-3 p-0 d-flex flex-column h-100" id="contactListPanel">
             <!-- Header/Search -->
-            <div class="p-3 border-bottom" style="background-color: #f8f9fa;">
+            <div class="wa-sidebar-header">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <h6 class="mb-0 fw-bold" style="color: #434afa;">WhatsApp Inbox</h6>
-                    <span class="badge rounded-pill" style="background-color: #434afa; font-weight: normal;" id="total_numbers_count">0</span>
+                    <h6 class="mb-0 fw-bold" style="color: #0f172a; font-size: 0.95rem;"><i class="bi bi-whatsapp me-1" style="color: #25D366;"></i>WhatsApp Inbox</h6>
+                    <span class="badge rounded-pill" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); font-weight: 600; font-size: 0.72rem;" id="total_numbers_count">0</span>
                 </div>
-                <div class="input-group input-group-sm mb-2">
-                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
-                    <input type="text" id="search_inbox" class="form-control border-start-0 ps-0" placeholder="Search contacts..." onkeyup="filterContacts()">
+                <div class="wa-search-wrap">
+                    <i class="bi bi-search text-muted" style="font-size: 0.8rem;"></i>
+                    <input type="text" id="search_inbox" placeholder="Search contacts..." onkeyup="filterContacts()">
                 </div>
-                <div class="d-flex gap-1 filter-btn-container" style="font-size: 0.8rem;">
-                    <button class="btn btn-sm btn-primary flex-fill active" id="filter_all" onclick="setFilter('all')">All (<span id="count_all">0</span>)</button>
-                    <button class="btn btn-sm btn-outline-primary flex-fill" id="filter_unread" onclick="setFilter('unread')">Unread (<span id="count_unread">0</span>)</button>
-                    <button class="btn btn-sm btn-outline-primary flex-fill" id="filter_read" onclick="setFilter('read')">Read (<span id="count_read">0</span>)</button>
-                    <button class="btn btn-sm btn-outline-primary flex-fill" id="filter_converted" onclick="setFilter('converted')">Converted (<span id="count_converted">0</span>)</button>
+                <div class="filter-btn-container" id="inboxFilterScroll">
+                    <button class="btn btn-sm btn-primary active" id="filter_all" onclick="setFilter('all')"><i class="bi bi-chat-dots"></i> All (<span id="count_all">0</span>)</button>
+                    <button class="btn btn-sm btn-outline-primary" id="filter_unread" onclick="setFilter('unread')"><i class="bi bi-envelope"></i> Unread (<span id="count_unread">0</span>)</button>
+                    <button class="btn btn-sm btn-outline-primary" id="filter_read" onclick="setFilter('read')"><i class="bi bi-check2-all"></i> Read (<span id="count_read">0</span>)</button>
+                    <button class="btn btn-sm btn-outline-primary" id="filter_converted" onclick="setFilter('converted')"><i class="bi bi-person-check"></i> Converted (<span id="count_converted">0</span>)</button>
                 </div>
             </div>
             
@@ -92,19 +205,19 @@
             <!-- Default Empty State -->
             <div id="chat_empty_state" class="d-flex flex-column justify-content-center align-items-center h-100 w-100 bg-light" style="position: absolute; top: 0; left: 0; z-index: 10;">
                 <div class="rounded-circle d-flex justify-content-center align-items-center mb-3" style="width: 80px; height: 80px; background-color: #e2e5ec;">
-                    <i class="bi bi-whatsapp" style="font-size: 2.5rem; color: #434afa;"></i>
+                    <i class="bi bi-whatsapp" style="font-size: 2.5rem; color: #1D74F9;"></i>
                 </div>
                 <h5 class="text-muted fw-bold">Select a chat to start messaging</h5>
                 <p class="text-muted small">Choose a contact from the left panel to view history and reply.</p>
             </div>
             
             <!-- Chat Header -->
-            <div class="p-2 px-3 border-bottom d-flex justify-content-between align-items-center" style="background-color: #f8f9fa; min-height: 60px;">
+            <div class="p-2 px-3 border-bottom d-flex justify-content-between align-items-center" style="background-color: #ffffff; min-height: 62px; border-color: #e2e8f0 !important;">
                 <div class="d-flex align-items-center">
                     <button class="btn-back-mobile" onclick="closeChatMobile()">
                         <i class="bi bi-arrow-left fs-5"></i>
                     </button>
-                    <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center me-2 flex-shrink-0" style="width: 38px; height: 38px; background-color: #434afa !important;">
+                    <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center me-2 flex-shrink-0" style="width: 38px; height: 38px; background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;">
                         <i class="bi bi-person-fill fs-5"></i>
                     </div>
                     <div style="line-height: 1.2; min-width: 0; flex: 1;" class="me-2">
@@ -113,17 +226,17 @@
                     </div>
                 </div>
                 <div class="d-flex align-items-center flex-shrink-0">
-                    <button class="btn btn-sm py-1 px-2 me-1 d-flex align-items-center" style="background-color: #434afa; color: white; display: none;" id="btnMarkAsRead" onclick="markChatAsRead()" title="Mark as Read">
+                    <button class="btn btn-sm py-1 px-2 me-1 d-flex align-items-center" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px; color: white; display: none;" id="btnMarkAsRead" onclick="markChatAsRead()" title="Mark as Read">
                         <i class="bi bi-check2-all"></i> <span class="d-none d-md-inline ms-1" style="font-size: 0.85rem;">Mark as Read</span>
                     </button>
-                    <button class="btn btn-sm py-1 px-2 d-flex align-items-center" style="background-color: #434afa; color: white; display: none;" onclick="openLeadModalWithData()" id="btnConvertToLead" title="Convert to Lead">
+                    <button class="btn btn-sm py-1 px-2 d-flex align-items-center" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px; color: white; display: none;" onclick="openLeadModalWithData()" id="btnConvertToLead" title="Convert to Lead">
                         <i class="bi bi-person-plus-fill"></i> <span class="d-none d-md-inline ms-1" style="font-size: 0.85rem;">Convert to Lead</span>
                     </button>
                 </div>
             </div>
             
             <!-- Chat Body -->
-            <div class="flex-grow-1 overflow-auto p-4" id="chatHistoryBody" style="background-color: #f0f2f5;">
+            <div class="flex-grow-1 overflow-auto p-4 wa-chat-bg" id="chatHistoryBody">
                 <!-- Chat bubbles go here -->
             </div>
             
@@ -131,22 +244,22 @@
             <div id="replyExpiredAlert" class="alert alert-warning m-2" style="display: none; padding: 0.5rem 1rem; font-size: 0.85rem;">
                 <i class="bi bi-info-circle"></i> The 24-hour window for replying has expired.
             </div>
-            <div class="p-3 border-top flex-column align-items-start" id="replyFooter" style="display: none; background-color: #f8f9fa;">
+            <div class="p-2 px-3 border-top flex-column align-items-start" id="replyFooter" style="display: none; background-color: #f8fafc; border-color: #e2e8f0 !important;">
                 <div id="filePreviewContainer" style="display: none; width: 100%; margin-bottom: 8px;">
-                    <div class="d-flex align-items-center bg-white p-2 border rounded shadow-sm" style="max-width: 300px;">
+                    <div class="d-flex align-items-center bg-white p-2 border rounded-3 shadow-sm" style="max-width: 300px;">
                         <i class="bi bi-file-earmark-text text-primary fs-4 me-2" id="filePreviewIcon"></i>
                         <div class="text-truncate flex-grow-1" id="filePreviewName" style="font-size: 0.85rem;">filename.pdf</div>
                         <button type="button" class="btn-close ms-2" style="font-size: 0.7rem;" onclick="clearReplyFile()"></button>
                     </div>
                 </div>
-                <div class="input-group w-100 shadow-sm rounded">
-                    <button class="btn btn-white border bg-white" type="button" onclick="document.getElementById('replyFile').click()" title="Attach File" style="border-radius: 8px 0 0 8px;">
+                <div class="wa-reply-pill">
+                    <button class="btn btn-sm border-0 bg-transparent p-1" type="button" onclick="document.getElementById('replyFile').click()" title="Attach File">
                         <i class="bi bi-paperclip fs-5 text-secondary"></i>
                     </button>
                     <input type="file" id="replyFile" style="display: none;" onchange="handleReplyFileSelect(this)">
-                    <input type="text" id="replyMessage" class="form-control border-start-0" placeholder="Type a message..." style="box-shadow: none;" onkeypress="if(event.key === 'Enter') sendReply();">
-                    <button class="btn" style="background-color: #434afa; color: white; border-radius: 0 8px 8px 0;" id="sendReplyBtn" onclick="sendReply()">
-                        <i class="bi bi-send-fill"></i>
+                    <input type="text" id="replyMessage" class="form-control" placeholder="Type a message..." onkeypress="if(event.key === 'Enter') sendReply();">
+                    <button class="btn d-inline-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; color: white; width: 36px; height: 36px; border-radius: 50%;" id="sendReplyBtn" onclick="sendReply()">
+                        <i class="bi bi-send-fill" style="font-size: 0.85rem;"></i>
                     </button>
                 </div>
             </div>
@@ -418,7 +531,7 @@
         // Style active contact in list
         $('.contact-item').removeClass('active-chat').css({'background-color': 'transparent', 'border-left': 'none'});
         let activeEl = $(`.contact-item[data-number="${senderNumber}"]`);
-        activeEl.addClass('active-chat').css({'background-color': '#f0f2f5', 'border-left': '4px solid #434afa'});
+        activeEl.addClass('active-chat').css({'background-color': '#f0f4ff', 'border-left': '4px solid #1D74F9'});
         
         // Show or hide "Mark as Read" button
         if (activeEl.data('unread') === true) {
@@ -653,9 +766,29 @@
                 alert(xhr.responseJSON?.message || 'Error sending reply');
             },
             complete: function() {
-                $('#sendReplyBtn').prop('disabled', false).html('Send <i class="bi bi-send"></i>');
+                $('#sendReplyBtn').prop('disabled', false).html('<i class="bi bi-send-fill" style="font-size: 0.85rem;"></i>');
             }
         });
     }
+
+    (function() {
+        const slider = document.getElementById('inboxFilterScroll');
+        if (!slider) return;
+        let isDown = false, startX = 0, scrollLeft = 0;
+        slider.addEventListener('mousedown', (e) => {
+            isDown = true;
+            slider.classList.add('is-dragging');
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+        });
+        slider.addEventListener('mouseleave', () => { isDown = false; slider.classList.remove('is-dragging'); });
+        slider.addEventListener('mouseup', () => { isDown = false; slider.classList.remove('is-dragging'); });
+        slider.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - slider.offsetLeft;
+            slider.scrollLeft = scrollLeft - (x - startX) * 1.5;
+        });
+    })();
 </script>
 @endpush

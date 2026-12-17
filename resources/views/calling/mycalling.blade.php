@@ -234,6 +234,7 @@
                                 <th>Communication</th>
                                 <th>Legal Status</th>
                                 <th>GST No</th>
+                                <th>Turnover</th>
                                 <th>Region</th>
                                 <th>District</th>
                                 <th>Phone</th>

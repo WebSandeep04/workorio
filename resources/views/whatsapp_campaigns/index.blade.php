@@ -12,34 +12,37 @@
     
     <!-- Summary Cards -->
     <div class="summary-cards">
-        <div class="summary-card card-4">
-            <div class="summary-card-icon icon-violet">
-                <i class="bi bi-megaphone fs-5 text-white"></i>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Total Campaigns</span>
+                <span class="sc-icon c-indigo"><i class="bi bi-megaphone"></i></span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Total Campaigns</div>
-                <div class="summary-card-value text-dark" id="summary-total">0</div>
-            </div>
-            <a href="#" class="metric-arrow">
-                <i class="bi bi-arrow-right"></i>
-            </a>
-        </div>
-        <div class="summary-card card-5">
-            <div class="summary-card-icon icon-rose">
-                <i class="bi bi-check-circle fs-5 text-white"></i>
-            </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Active Campaigns</div>
-                <div class="summary-card-value text-danger" id="summary-active">0</div>
+            <div class="sc-val" id="summary-total">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-indigo">All</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
-        <div class="summary-card card-1">
-            <div class="summary-card-icon icon-sunrise">
-                <i class="bi bi-pencil-square fs-5 text-white"></i>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Active Campaigns</span>
+                <span class="sc-icon c-emerald"><i class="bi bi-check-circle"></i></span>
             </div>
-            <div class="summary-card-content">
-                <div class="summary-card-label">Draft Campaigns</div>
-                <div class="summary-card-value text-primary" id="summary-draft">0</div>
+            <div class="sc-val" id="summary-active">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-emerald">Running</span>
+                <span class="sc-arrow">&rarr;</span>
+            </div>
+        </div>
+        <div class="sc">
+            <div class="sc-top">
+                <span class="sc-label">Draft Campaigns</span>
+                <span class="sc-icon c-amber"><i class="bi bi-pencil-square"></i></span>
+            </div>
+            <div class="sc-val" id="summary-draft">0</div>
+            <div class="sc-foot">
+                <span class="sc-pill p-amber">Draft</span>
+                <span class="sc-arrow">&rarr;</span>
             </div>
         </div>
     </div>
@@ -237,24 +240,26 @@
                                 <td class="text-danger"><b>${campaign.failed_count || 0}</b></td>
                                 <td><span class="status-badge ${statusClass}">${campaign.status}</span></td>
                                 <td>${date}</td>
-                                <td class="text-center">
-                                    <a href="/whatsapp-campaigns/${campaign.id}" class="btn btn-sm btn-info action-btn text-white me-1" title="View Details">
-                                        <i class="bi bi-eye"></i>
-                                    </a>
-                                    <button class="btn btn-sm btn-primary action-btn me-1" onclick="openEditModal(${campaign.id}, '${campaign.name.replace(/'/g, "\\'")}', '${campaign.status}')" title="Edit">
-                                        <i class="bi bi-pencil"></i>
-                                    </button>
-                                    <button class="btn btn-sm btn-success action-btn me-1" onclick="openSendModal(${campaign.id})" title="Send">
-                                        <i class="bi bi-send"></i>
-                                    </button>
-                                    <a href="/whatsapp-campaigns/${campaign.id}/report-view" class="btn btn-sm text-white action-btn me-1" style="background-color: #20c997;" title="View Report">
-                                        <i class="bi bi-card-list"></i>
-                                    </a>
-                                    ${campaign.status === 'Draft' ? `
-                                    <button class="btn btn-sm btn-danger action-btn" onclick="deleteCampaign(${campaign.id})" title="Delete">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
-                                    ` : ''}
+                                <td class="text-center" style="white-space: nowrap;">
+                                    <div class="d-inline-flex align-items-center justify-content-center gap-1 flex-nowrap">
+                                        <a href="/whatsapp-campaigns/${campaign.id}" class="btn btn-sm btn-info text-white d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; border-radius: 8px; padding: 0;" title="View Details">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <button class="btn btn-sm btn-primary d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; border-radius: 8px; padding: 0; background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none;" onclick="openEditModal(${campaign.id}, '${campaign.name.replace(/'/g, "\\'")}', '${campaign.status}')" title="Edit">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-success d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; border-radius: 8px; padding: 0;" onclick="openSendModal(${campaign.id})" title="Send">
+                                            <i class="bi bi-send"></i>
+                                        </button>
+                                        <a href="/whatsapp-campaigns/${campaign.id}/report-view" class="btn btn-sm text-white d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; border-radius: 8px; padding: 0; background-color: #10b981; border: none;" title="View Report">
+                                            <i class="bi bi-card-list"></i>
+                                        </a>
+                                        ${campaign.status === 'Draft' ? `
+                                        <button class="btn btn-sm btn-danger d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; border-radius: 8px; padding: 0;" onclick="deleteCampaign(${campaign.id})" title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                        ` : ''}
+                                    </div>
                                 </td>
                             </tr>
                         `;

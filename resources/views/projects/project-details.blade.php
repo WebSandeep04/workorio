@@ -32,7 +32,9 @@
   .data-table-card { border-radius: 5px; border: 1px solid #f2f4f7; background: #fff; box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08); overflow: hidden; }
   .data-table-card .table-responsive { border-radius: 18px; border: none; box-shadow: none; padding: 0.5rem 0.75rem 1rem; overflow-x: auto; background: transparent; }
   .custom-table { border-collapse: separate; border-spacing: 0; width: 100%; background: transparent; font-size: 0.85rem; table-layout: auto; min-width: 100%; }
-  .data-table-card .custom-table thead th { background: #fff; color: #000; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; padding: 0.4rem 0.5rem; text-align: left; border-bottom: 1px solid #f1f3f5; position: sticky; top: 0; z-index: 5; white-space: nowrap; font-family: Montserrat; box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important; }
+  .data-table-card .custom-table thead th { background: #eff4ff; color: #1e293b; font-size: 0.78rem; letter-spacing: 0.01em; text-transform: none; font-weight: 600; padding: 0.7rem 0.75rem; text-align: left; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 5; white-space: nowrap; font-family: inherit; box-shadow: none !important; }
+  .data-table-card .custom-table thead th:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+  .data-table-card .custom-table thead th:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
   .data-table-card .custom-table tbody td { font-size: 0.85rem; padding: 0.25rem 0.5rem; color: #000; border-bottom: 1px solid #f4f4f6; text-align: left; background: transparent; white-space: nowrap; font-family: Montserrat; }
   .data-table-card .custom-table tbody tr { transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
   .data-table-card .custom-table tbody tr:hover { background: #f8f9ff; box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08); transform: translateY(-1px); }
@@ -197,49 +199,49 @@
 
     .filterBox {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-        gap: 0.5rem;
-        background: #434AFA;
-        padding: 0.75rem;
-        color: #fff;
-        border-radius: 5px;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 0.75rem;
+        background: #ffffff;
+        padding: 0.75rem 1rem;
+        color: #1e293b;
+        border-radius: 12px;
         flex-wrap: wrap;
-        box-shadow: 0 2px 10px rgba(67, 74, 250, 0.3);
-        margin-bottom: 0.5rem;
-        border: 1px solid #434AFA;
-        font-family: Montserrat, sans-serif;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        margin-bottom: 0.75rem;
+        border: 1px solid #e2e8f0;
+        font-family: inherit;
     }
     .filterBox .form-label-modern {
-        color: #fff;
+        color: #475569;
         font-weight: 600;
-        margin-bottom: 0.25rem;
+        margin-bottom: 0.3rem;
         display: flex;
         align-items: center;
-        gap: 0.25rem;
-        font-size: 10px;
-        font-family: Montserrat, sans-serif;
+        gap: 0.35rem;
+        font-size: 0.75rem;
+        font-family: inherit;
     }
     .filterBox .form-control-modern {
-        border: 2px solid rgba(255, 255, 255, 0.4);
-        border-radius: 2px;
-        padding: 0.35rem 0.5rem;
-        background: rgba(255, 255, 255, 0.98);
-        color: #000;
-        transition: all 0.3s ease;
-        font-size: 10px;
-        font-family: Montserrat, sans-serif;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 0.42rem 0.65rem;
+        background: #f8fafc;
+        color: #0f172a;
+        transition: all 0.2s ease;
+        font-size: 0.8rem;
+        font-family: inherit;
         width: 100%;
     }
-    .filterBox .form-control-modern:focus { outline: none; border-color: #fff; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4); transform: translateY(-1px); color: #000; }
+    .filterBox .form-control-modern:focus { outline: none; border-color: #1D74F9; background: #fff; box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12); color: #0f172a; }
     
-    .table-search { width: 100%; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
-    .table-search-field { flex: 1; display: inline-flex; align-items: center; gap: 0.35rem; background: #f4f5f7; border: 1px solid #e5e7eb; border-radius: 2px; padding: 0.35rem 0.9rem; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+    .table-search { width: 100%; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .table-search-field { flex: 1; display: inline-flex; align-items: center; gap: 0.5rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.5rem 0.9rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
     .table-search-field input { border: none; background: transparent; font-size: 0.85rem; width: 100%; outline: none; color: #111827; }
-    .table-search-btn { padding: 0.35rem 1rem; background: #434afa; color: white; border: none; border-radius: 2px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; white-space: nowrap; box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3); display: inline-flex; align-items: center; }
-    .table-search-btn:hover { background: #3538d4; transform: translateY(-1px); color: white; }
+    .table-search-btn { padding: 0.5rem 1.1rem; background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); color: white; border: none; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.25s ease; white-space: nowrap; box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25); display: inline-flex; align-items: center; }
+    .table-search-btn:hover { opacity: 0.92; transform: translateY(-1px); color: white; }
     
-    .action-btn { padding: 0.15rem 0.35rem; font-size: 0.7rem; border-radius: 4px; border: none; cursor: pointer; transition: all 0.2s ease; margin-right: 0.25rem; line-height: 1; }
-    .action-btn.btn-primary { background: #434afa; color: white; }
+    .action-btn { padding: 0.25rem 0.45rem; font-size: 0.75rem; border-radius: 6px; border: none; cursor: pointer; transition: all 0.2s ease; margin-right: 0.25rem; line-height: 1; }
+    .action-btn.btn-primary { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); color: white; }
     .action-btn.btn-secondary { background: #6c757d; color: white; }
     .action-btn.btn-success { background: #198754; color: white; }
     .action-btn.btn-warning { background: #ffc107; color: #000; }
@@ -297,7 +299,8 @@
     <div class="tab-content">
         <!-- Tasks Tab -->
         <div class="tab-pane fade show active" id="tasks">
-    <!-- Filters -->
+    <!-- Collapsible Filters -->
+    <div class="lms-filter-collapse" id="projectDetailsTaskFilterCollapse">
     <div class="filterBox mb-2">
         <div class="mb-2">
           <label for="filter_user" class="form-label-modern">
@@ -335,6 +338,7 @@
             <option value="cp">Critical Path</option>
           </select>
         </div>
+    </div>
     </div>
 
     <!-- Static Project Info -->
@@ -445,22 +449,22 @@
                 // User said "actuallyhours/estimated hours"
                 $actualDisplay = $hrsPart + ($minPart / 60);
                 $estimatedHours = ($u->pivot->days_allocated ?? 0) * 8;
-                $colors = ['sky', 'emerald', 'sunrise', 'rose', 'amber'];
-                $color = $colors[$index % count($colors)];
-                $borderColor = $actualDisplay > $estimatedHours ? '#ef4444' : '#10b981';
+                $scColors = ['sky', 'emerald', 'indigo', 'rose', 'amber'];
+                $scColor = $scColors[$index % count($scColors)];
+                $isOver = $actualDisplay > $estimatedHours;
+                $borderColor = $isOver ? '#ef4444' : '#10b981';
             @endphp
-            <div class="summary-card resource-card" style="border: 2px solid {{ $borderColor }}; cursor: pointer;" data-user-id="{{ $u->id }}">
-                <div class="summary-card-icon icon-{{ $color }}">
-                    <i class="bi bi-person-badge text-white"></i>
+            <div class="sc resource-card" style="border: 1.5px solid {{ $borderColor }}; cursor: pointer;" data-user-id="{{ $u->id }}">
+                <div class="sc-top">
+                    <span class="sc-label">{{ $u->name }}</span>
+                    <span class="sc-icon c-{{ $scColor }}"><i class="bi bi-person-badge"></i></span>
                 </div>
-                <div class="summary-card-content">
-                    <div class="summary-card-label">{{ $u->name }}</div>
-                    <div class="summary-card-value">
-                        <span class="text-primary">{{ number_format(round($actualDisplay), 0) }}</span> / <span class="text-dark">{{ number_format(round($estimatedHours), 0) }}</span> <small style="font-size:0.65rem; font-weight:normal;">HRS</small>
-                    </div>
-                    <div class="text-muted" style="font-size: 0.65rem; margin-top: -2px;">
-                        <span>{{ number_format(round($actualDisplay / 8), 0) }}</span> / <span>{{ number_format(round($estimatedHours / 8), 0) }}</span> <small style="font-weight:normal;">DAYS</small>
-                    </div>
+                <div class="sc-val">
+                    <span class="text-primary">{{ number_format(round($actualDisplay), 0) }}</span> / <span class="text-dark">{{ number_format(round($estimatedHours), 0) }}</span> <small style="font-size:0.7rem; font-weight:600;">HRS</small>
+                </div>
+                <div class="sc-foot">
+                    <span class="sc-pill p-{{ $isOver ? 'rose' : 'emerald' }}">{{ number_format(round($actualDisplay / 8), 0) }}/{{ number_format(round($estimatedHours / 8), 0) }} DAYS</span>
+                    <span class="sc-arrow">&rarr;</span>
                 </div>
             </div>
         @endforeach
@@ -472,6 +476,11 @@
             <i class="bi bi-search"></i>
             <input type="text" id="taskSearch" placeholder="Search tasks..." />
         </div>
+        <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#projectDetailsTaskFilterCollapse">
+            <i class="bi bi-sliders"></i>
+            <span>Filters</span>
+            <span class="lms-filter-badge d-none">0</span>
+        </button>
         <button type="button" class="table-search-btn" id="addTaskBtn">
             <i class="bi bi-plus me-1"></i>Add
         </button>
@@ -504,6 +513,14 @@
 
     <!-- Worklogs Tab -->
     <div class="tab-pane fade" id="worklogs">
+        <div class="d-flex justify-content-end mb-2">
+            <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#projectDetailsWorklogFilterCollapse">
+                <i class="bi bi-sliders"></i>
+                <span>Filters</span>
+                <span class="lms-filter-badge d-none">0</span>
+            </button>
+        </div>
+        <div class="lms-filter-collapse" id="projectDetailsWorklogFilterCollapse">
         <div class="filterBox mb-2">
             <div class="mb-2">
                 <label for="filter_worklog_user" class="form-label-modern">
@@ -536,6 +553,7 @@
                 </label>
                 <input type="date" id="filter_end_date" class="form-control-modern">
             </div>
+        </div>
         </div>
 
         <!-- Worklog Summary Cards -->
@@ -571,7 +589,7 @@
 <div class="modal fade" id="updateProjectProgressModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-sm">
     <div class="modal-content">
-      <div class="modal-header text-white" style="border-radius:0;background-color:#434afa;">
+      <div class="modal-header text-white" style="border-radius:16px 16px 0 0;background:linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);">
         <h5 class="modal-title" style="font-size: 1rem;">Update Progress</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -581,7 +599,7 @@
                 <label for="details_new_percentage" class="form-label">Completed (%)</label>
                 <input type="number" class="form-control" id="details_new_percentage" min="0" max="100" required value="{{ $project->completed_percentage ?? 0 }}">
              </div>
-             <button type="submit" class="btn btn-primary w-100" style="background-color:#434afa;">Update</button>
+             <button type="submit" class="btn btn-primary w-100" style="background:linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);border:none;border-radius:8px;">Update</button>
         </form>
       </div>
     </div>
@@ -592,7 +610,7 @@
 <div class="modal fade" id="addRemarkModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
-      <div class="modal-header text-white" style="border-radius:0;background-color:#434afa;">
+      <div class="modal-header text-white" style="border-radius:16px 16px 0 0;background:linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);">
         <h5 class="modal-title" style="font-size: 1rem;">Add New Remark</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -602,7 +620,7 @@
                 <label for="new_remark" class="form-label">Remark</label>
                 <textarea class="form-control" id="new_remark" rows="3" required placeholder="Enter new remark..."></textarea>
              </div>
-             <button type="submit" class="btn btn-primary w-100" style="background-color:#434afa;">Save Remark</button>
+             <button type="submit" class="btn btn-primary w-100" style="background:linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);border:none;border-radius:8px;">Save Remark</button>
         </form>
       </div>
     </div>
@@ -613,7 +631,7 @@
 <div class="modal fade" id="viewRemarksHistoryModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
-      <div class="modal-header text-white" style="border-radius:0;background-color:#434afa;">
+      <div class="modal-header text-white" style="border-radius:16px 16px 0 0;background:linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);">
         <h5 class="modal-title" style="font-size: 1rem;">Project Remarks History</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -819,7 +837,7 @@
                                     <!-- Browse Button -->
                                     <button
                                     type="button"
-                                    class="btn btn-sm btn-primary mb-2" style= "background: #434AFA;"
+                                    class="btn btn-sm btn-primary mb-2" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px;"
                                     onclick="document.getElementById('task_images').click()"
                                     >
                                     Browse Files
@@ -837,7 +855,7 @@
                         </div>
                     </div>
                     <div class="p-4 modal-footer-custom modal-footer bg-white border-top">
-                        <button type="submit" class="btn btn-primary" style = "background: #434AFa;" id="createTaskSubmitBtn">
+                        <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px;" id="createTaskSubmitBtn">
                             Submit
                         </button>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -999,7 +1017,7 @@
                                     <!-- Browse Button -->
                                     <button
                                     type="button"
-                                    class="btn btn-sm btn-primary mb-2" style= "background: #434AFA;"
+                                    class="btn btn-sm btn-primary mb-2" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px;"
                                     onclick="document.getElementById('edit_task_images').click()"
                                     >
                                     Browse Files
@@ -1018,7 +1036,7 @@
                     </div>
                     <div class="modal-footer border-top bg-white">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary" style="background-color:#434afa;">Update Task</button>
+                        <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border: none; border-radius: 8px;">Update Task</button>
                     </div>
                 </form>
             </div>
@@ -1414,7 +1432,7 @@ $(document).ready(function() {
                         </td>
                         <td>
                             <a href="javascript:void(0)" onclick="viewTaskDetails(${task.id})" class="text-dark text-decoration-none fw-bold" title="${task.task_name || ''}">
-                                ${(task.task_name || 'N/A').length > 30 ? (task.task_name || 'N/A').substring(0, 30) + '...' : (task.task_name || 'N/A')}
+                                ${task.task_name || 'N/A'}
                             </a>
                         </td>
                         <td>
@@ -1781,16 +1799,19 @@ $(document).ready(function() {
         let colorIdx = 0;
 
         Object.values(userTotals).forEach(data => {
-            let color = colors[colorIdx % colors.length];
+            let scColors = ['blue', 'emerald', 'amber', 'rose', 'sky'];
+            let scColor = scColors[colorIdx % scColors.length];
             colorIdx++;
             cardsHtml += `
-                <div class="summary-card">
-                    <div class="summary-card-icon icon-${color}">
-                        <i class="bi bi-person-fill text-white"></i>
+                <div class="sc">
+                    <div class="sc-top">
+                        <span class="sc-label">${data.name}</span>
+                        <span class="sc-icon c-${scColor}"><i class="bi bi-person-fill"></i></span>
                     </div>
-                    <div class="summary-card-content">
-                        <div class="summary-card-label">${data.name}</div>
-                        <div class="summary-card-value">${Math.round(data.minutes / 60)} <small style="font-size:0.6rem; font-weight:normal;">HRS</small></div>
+                    <div class="sc-val">${Math.round(data.minutes / 60)} <small style="font-size:0.7rem; font-weight:600;">HRS</small></div>
+                    <div class="sc-foot">
+                        <span class="sc-pill p-${scColor}">Logged</span>
+                        <span class="sc-arrow">&rarr;</span>
                     </div>
                 </div>
             `;

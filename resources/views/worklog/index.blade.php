@@ -12,37 +12,77 @@
     }
 
     .form-control{
-        background: #DFDFDF;
-        font-size: 14px;
-        border-radius: 3px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        font-size: 0.85rem;
+        border-radius: 8px;
+        color: #0f172a;
+        padding: 0.45rem 0.75rem;
+    }
+    .form-control:focus{
+        border-color: #1D74F9;
+        box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12);
     }
     .button2{
-        background: #434AFA;
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+        border: none !important;
+        border-radius: 10px !important;
+        color: #fff !important;
     }
 
     .card-header{
         height: 60px;
-        background: #434AfA;
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
         color: white;
+        border-bottom: none !important;
     }
     .card{
-        border-radius:0px !important;
+        border-radius: 14px !important;
+        border: 1px solid #e2e8f0 !important;
+        overflow: hidden;
     }
     .card-header:first-child{
-        border-radius:0px !important;
+        border-radius: 14px 14px 0 0 !important;
     }
 
     .sessionMain{
-        background:#DFDFDF !important;
-        padding:8px;
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px;
     }
     #sessionEntries{
-        background:#DFDFDF;
+        background: transparent;
     }
 
     .summarybox{
         display: flex;
+        align-items: center;
         justify-content: space-between;
+        gap: 1rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 14px 16px;
+    }
+    .sumary p {
+        margin-bottom: 0;
+        font-size: 0.82rem;
+        color: #475569;
+    }
+    .sumary .time {
+        font-weight: 700;
+        color: #0f172a;
+        font-size: 0.85rem;
+    }
+    #timeStatus.badge {
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        line-height: 1.2;
     }
     .submitBtn{
         display: flex;
@@ -79,6 +119,18 @@
         }
     }
 
+/* Workorio Unified UI Theme */
+.filterBox { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 12px !important; padding: 0.75rem 1rem !important; color: #1e293b !important; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important; }
+.filterBox .form-label-modern { color: #475569 !important; font-size: 0.75rem !important; }
+.filterBox .form-control-modern { border: 1px solid #cbd5e1 !important; border-radius: 8px !important; background: #f8fafc !important; color: #0f172a !important; font-size: 0.8rem !important; }
+.table-search-field { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 0.5rem 0.9rem !important; }
+.table-search-btn, .btn-primary { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border: none !important; border-radius: 10px !important; color: #fff !important; }
+.data-table-card { border-radius: 14px !important; border: 1px solid #e2e8f0 !important; }
+.data-table-card .custom-table thead th { background: #eff4ff !important; color: #1e293b !important; font-size: 0.78rem !important; letter-spacing: 0.01em !important; text-transform: none !important; font-weight: 600 !important; padding: 0.7rem 0.75rem !important; border-bottom: 1px solid #e2e8f0 !important; box-shadow: none !important; }
+.data-table-card .custom-table thead th:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+.data-table-card .custom-table thead th:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+.modal-content { border-radius: 16px !important; border: none !important; overflow: hidden; }
+.modal-header { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; color: #fff !important; border-bottom: none !important; }
 </style>
 @endpush
 <div class="container mt-4">
@@ -149,12 +201,12 @@
                             <div class="col-md-6">
                                 <div class="mb-3">
                                     <label class="form-label">Time Spent *</label>
-                                    <div class="row">
+                                    <div class="row g-2">
                                         <div class="col-6">
-                                            <input type="number" class="form-control" id="hours" name="hours" min="0" max="24" placeholder="Hours" required>
+                                            <input type="number" class="form-control" id="hours" name="hours" min="0" max="24" placeholder="Hrs" required>
                                         </div>
                                         <div class="col-6">
-                                            <input type="number" class="form-control" id="minutes" name="minutes" min="0" max="59" placeholder="Minutes" required>
+                                            <input type="number" class="form-control" id="minutes" name="minutes" min="0" max="59" placeholder="Mins" required>
                                         </div>
                                     </div>
                                 </div>
@@ -176,36 +228,36 @@
         
         <div class="col-md-6">
             <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center" style="background: white;">
-                    <h5 class="mb-0" style ="color: black;">Status</h5>
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 text-white fw-semibold">Status</h5>
                     <div>
-                        <button class="btn btn-sm button2 text-white" onclick="clearSession()">Clear All</button>
+                        <button type="button" class="btn btn-sm text-white" style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; padding: 0.3rem 0.85rem; font-size: 0.8rem;" onclick="clearSession()">Clear All</button>
                     </div>
                 </div>
                 <div class="card-body">
                     <div class="sessionMain">
                            <div id="sessionEntries">
-                                <p class="text-muted text-center">No entries in session</p>
+                                <p class="text-muted text-center mb-0 py-3" style="font-size: 0.85rem;">No entries in session</p>
                             </div>
                     </div>
                     <div id="sessionSummary" class="mt-3 summarybox" style="display: none;">
-                    <div class="sumary">
-                            <div class="d-flex justify-content-between">
+                    <div class="sumary flex-grow-1" style="max-width: 240px;">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
                             <p>Total Time:</p>
                             <span id="totalTime" class="time">0h 0m</span>
                         </div>
-                        <div class="d-flex justify-content-between">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
                             <p>Expected Time:</p>
                             <span id="expectedTime" class="time">0h 0m</span>
                         </div>
-                        <div class="d-flex justify-content-between">
+                        <div class="d-flex justify-content-between align-items-center">
                             <p>Status:</p>
                             <span id="timeStatus" class="badge">-</span>
                         </div>
                     </div>
                         
                         <div class="submitBtn">
-                            <button class="btn btn-primary button2 "onclick="submitWorklog()" id="submitBtn" disabled>
+                            <button class="btn btn-primary button2 px-4 py-2" onclick="submitWorklog()" id="submitBtn" disabled>
                                 Submit
                             </button>
                         </div>
@@ -286,20 +338,20 @@ $(function () {
         
         $.each(entries, function (i, entry) {
             totalMinutes += entry.total_minutes;
-            html += `<div class="border rounded p-2 mb-2" style='background:white';>
-                <div class="d-flex justify-content-between align-items-start">
-                    <div class="flex-grow-1">
-                        <p>${entry.customer_name || 'N/A'}</p> - ${entry.service_name || entry.project_name || 'N/A'}<br>
-                        <small class="text-muted">${entry.module_name}</small><br>
-                        <small>${entry.hours}h ${entry.minutes}m</small>
+            html += `<div class="p-3 mb-2" style="background:#ffffff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="fw-bold text-dark" style="font-size: 0.88rem;">${entry.customer_name || 'N/A'} <span class="fw-normal text-muted">&bull; ${entry.service_name || entry.project_name || 'N/A'}</span></div>
+                        <div class="text-muted mt-1" style="font-size: 0.78rem;">${entry.module_name || ''}</div>
                     </div>
-                    <button class="btn btn-sm" style= "color: #434AFA"onclick="removeFromSession('${entry.id}')">
-                        <i class="bi bi-trash"></i>
-                    </button>
+                    <div class="d-inline-flex align-items-center gap-2 flex-shrink-0">
+                        <span style="background: #eff4ff; color: #1D74F9; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;">${entry.hours}h ${entry.minutes}m</span>
+                        <button type="button" class="btn btn-sm d-inline-flex align-items-center justify-content-center" style="width: 28px; height: 28px; border-radius: 8px; background: #fef2f2; color: #ef4444; border: none; padding: 0;" onclick="removeFromSession('${entry.id}')" title="Remove">
+                            <i class="bi bi-trash" style="font-size: 0.8rem;"></i>
+                        </button>
+                    </div>
                 </div>
-                <div class="mt-1">
-                    <small>${entry.description}</small>
-                </div>
+                ${entry.description ? `<div class="mt-2 pt-2 border-top text-secondary" style="font-size: 0.78rem; border-color: #f1f5f9 !important;">${entry.description}</div>` : ''}
             </div>`;
         });
 
@@ -456,8 +508,9 @@ $(function () {
             _token: '{{ csrf_token() }}'
         }, function (response) {
             if (response.success) {
+                const preservedWorkDate = $('#work_date').val();
                 $('#worklogForm')[0].reset();
-                $('#work_date').val(new Date().toISOString().split('T')[0]);
+                $('#work_date').val(preservedWorkDate || new Date().toISOString().split('T')[0]);
                 // Set the entry type dropdown to match the session
                 $('#entry_type_id').val(response.entry.entry_type_id);
                 loadSessionEntries();

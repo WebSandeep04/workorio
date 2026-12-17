@@ -109,35 +109,41 @@
                 <div class="tab-pane fade" id="summary" role="tabpanel" aria-labelledby="summary-tab">
                     <div class="row g-3">
                         <div class="col-md-4">
-                            <div class="summary-card">
-                                <div class="summary-icon bg-primary text-white">
-                                    <i class="bi bi-diagram-3"></i>
+                            <div class="sc">
+                                <div class="sc-top">
+                                    <span class="sc-label">Total Dependencies</span>
+                                    <span class="sc-icon c-blue"><i class="bi bi-diagram-3"></i></span>
                                 </div>
-                                <div>
-                                    <div class="summary-label">Total Dependencies</div>
-                                    <div class="summary-value" id="summaryTotal">0</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="summary-card">
-                                <div class="summary-icon bg-success text-white">
-                                    <i class="bi bi-link-45deg"></i>
-                                </div>
-                                <div>
-                                    <div class="summary-label">Lag Enabled</div>
-                                    <div class="summary-value" id="summaryLagEnabled">0</div>
+                                <div class="sc-val" id="summaryTotal">0</div>
+                                <div class="sc-foot">
+                                    <span class="sc-pill p-blue">Links</span>
+                                    <span class="sc-arrow">&rarr;</span>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div class="summary-card">
-                                <div class="summary-icon bg-warning text-white">
-                                    <i class="bi bi-patch-question"></i>
+                            <div class="sc">
+                                <div class="sc-top">
+                                    <span class="sc-label">Lag Enabled</span>
+                                    <span class="sc-icon c-emerald"><i class="bi bi-link-45deg"></i></span>
                                 </div>
-                                <div>
-                                    <div class="summary-label">Unconnected Tasks</div>
-                                    <div class="summary-value" id="summaryUncovered">0</div>
+                                <div class="sc-val" id="summaryLagEnabled">0</div>
+                                <div class="sc-foot">
+                                    <span class="sc-pill p-emerald">Active</span>
+                                    <span class="sc-arrow">&rarr;</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="sc">
+                                <div class="sc-top">
+                                    <span class="sc-label">Unconnected Tasks</span>
+                                    <span class="sc-icon c-amber"><i class="bi bi-patch-question"></i></span>
+                                </div>
+                                <div class="sc-val" id="summaryUncovered">0</div>
+                                <div class="sc-foot">
+                                    <span class="sc-pill p-amber">Pending</span>
+                                    <span class="sc-arrow">&rarr;</span>
                                 </div>
                             </div>
                         </div>
@@ -614,6 +620,10 @@
     color: #0d6efd;
     margin-right: 0.35rem;
 }
+.modal-content { border-radius: 16px !important; border: none !important; overflow: hidden; }
+.modal-header { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; color: #fff !important; border-bottom: none !important; }
+.nav-tabs .nav-link.active { color: #1D74F9 !important; font-weight: 600; border-bottom: 2px solid #1D74F9 !important; }
+.table thead th { background: #eff4ff !important; color: #1e293b !important; font-weight: 600; }
 </style>
 @endpush
 

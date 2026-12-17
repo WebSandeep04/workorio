@@ -34,33 +34,39 @@
   
   .item-card {
       background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 1rem;
-      transition: all 0.3s ease;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      transition: all 0.25s ease;
       cursor: pointer;
       position: relative;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
   
   .item-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      border-color: #434afa;
+      box-shadow: 0 8px 20px rgba(29, 116, 249, 0.1);
+      border-color: #1D74F9;
   }
   
   .item-card .card-header-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 0.5rem;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
   }
   
   .item-card .card-title {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #111827;
-      margin-bottom: 0.2rem;
-      font-family: Montserrat, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0;
+      line-height: 1.35;
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+      font-family: inherit;
   }
   
   .item-card .card-subtitle {
@@ -111,30 +117,30 @@
     flex: 1;
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    gap: 0.5rem;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.5rem 0.9rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   }
   .table-search-btn {
-    padding: 0.35rem 1rem;
-    background: #434afa;
+    padding: 0.5rem 1.1rem;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
     color: white;
     border: none;
-    border-radius: 2px;
+    border-radius: 10px;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
     white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
+    box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25);
     text-decoration: none;
     display: inline-flex;
     align-items: center;
   }
-  .table-search-btn:hover { background: #3538d4; color: white; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(67, 74, 250, 0.4); }
+  .table-search-btn:hover { opacity: 0.92; color: white; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(168, 17, 247, 0.3); }
   .table-search-field input { border: none; background: transparent; font-size: 0.85rem; width: 100%; outline: none; color: #111827; }
 
   /* Back Button */
@@ -154,18 +160,22 @@
   .back-btn:hover { background: #f3f4f6; }
 
   /* Favourite Star */
+  .card-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+  }
   .favourite-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
+      position: static;
       background: transparent !important;
       border: none !important;
-      font-size: 1.1rem;
-      color: #d1d5db; /* gray */
+      font-size: 1.05rem;
+      color: #cbd5e1;
       cursor: pointer;
-      transition: all 0.3s ease;
-      z-index: 20; /* High z-index */
-      padding: 0;
+      transition: all 0.25s ease;
+      z-index: 2;
+      padding: 2px;
       line-height: 1;
       box-shadow: none !important;
   }
@@ -196,26 +206,29 @@
     gap: 0.5rem;
   }
   .status-tab {
-    padding: 0.35rem 1rem;
+    padding: 0.4rem 1rem;
     font-size: 0.8rem;
     font-weight: 600;
-    color: #6b7280;
+    color: #475569;
     cursor: pointer;
-    transition: all 0.3s ease;
-    border-radius: 4px;
-    font-family: Montserrat;
-    background: #f3f4f6;
+    transition: all 0.25s ease;
+    border-radius: 999px;
+    font-family: inherit;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
   }
   .status-tab.active {
     color: white;
-    background: #434afa;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(29, 116, 249, 0.25);
   }
   
   .cursor-pointer { cursor: pointer; }
   
   .pagination { justify-content: center; margin-top: 1rem; }
-  .pagination .page-link { color: #434afa; font-size: 0.8rem; }
-  .pagination .page-item.active .page-link { background: #434afa; border-color: #434afa; }
+  .pagination .page-link { color: #1D74F9; font-size: 0.8rem; border-radius: 8px; margin: 0 2px; }
+  .pagination .page-item.active .page-link { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border-color: transparent; color: #fff; }
   
   .no-data {
       text-align: center;
@@ -306,7 +319,9 @@
   .data-table-card { border-radius: 5px; border: 1px solid #f2f4f7; background: #fff; box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08); overflow: hidden; }
   .data-table-card .table-responsive { border-radius: 18px; border: none; box-shadow: none; padding: 0.5rem 0.75rem 1rem; overflow-x: auto; background: transparent; }
   .custom-table { border-collapse: separate; border-spacing: 0; width: 100%; background: transparent; font-size: 0.85rem; table-layout: auto; min-width: 100%; }
-  .data-table-card .custom-table thead th { background: #fff; color: #000; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; padding: 0.4rem 0.5rem; text-align: left; border-bottom: 1px solid #f1f3f5; position: sticky; top: 0; z-index: 5; white-space: nowrap; font-family: Montserrat; box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important; }
+  .data-table-card .custom-table thead th { background: #eff4ff; color: #1e293b; font-size: 0.78rem; letter-spacing: 0.01em; text-transform: none; font-weight: 600; padding: 0.7rem 0.75rem; text-align: left; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 5; white-space: nowrap; font-family: inherit; box-shadow: none !important; }
+  .data-table-card .custom-table thead th:first-child { border-top-left-radius: 10px; border-bottom-left-radius: 10px; }
+  .data-table-card .custom-table thead th:last-child { border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
   .data-table-card .custom-table tbody td { font-size: 0.85rem; padding: 0.25rem 0.5rem; color: #000; border-bottom: 1px solid #f4f4f6; text-align: left; background: transparent; white-space: nowrap; font-family: Montserrat; }
   .data-table-card .custom-table tbody tr { transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
   .data-table-card .custom-table tbody tr:hover { background: #f8f9ff; box-shadow: 0px 8px 18px rgba(124, 58, 237, 0.08); transform: translateY(-1px); }
@@ -315,40 +330,40 @@
     /* Filter Box Styles */
     .filterBox {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-        gap: 0.5rem;
-        background: #434AFA;
-        padding: 0.75rem;
-        color: #fff;
-        border-radius: 5px;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 0.75rem;
+        background: #ffffff;
+        padding: 0.75rem 1rem;
+        color: #1e293b;
+        border-radius: 12px;
         flex-wrap: wrap;
-        box-shadow: 0 2px 10px rgba(67, 74, 250, 0.3);
-        margin-bottom: 0.5rem;
-        border: 1px solid #434AFA;
-        font-family: Montserrat, sans-serif;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        margin-bottom: 0.75rem;
+        border: 1px solid #e2e8f0;
+        font-family: inherit;
     }
     .filterBox .form-label-modern {
-        color: #fff;
+        color: #475569;
         font-weight: 600;
-        margin-bottom: 0.25rem;
+        margin-bottom: 0.3rem;
         display: flex;
         align-items: center;
-        gap: 0.25rem;
-        font-size: 10px;
-        font-family: Montserrat, sans-serif;
+        gap: 0.35rem;
+        font-size: 0.75rem;
+        font-family: inherit;
     }
     .filterBox .form-control-modern {
-        border: 2px solid rgba(255, 255, 255, 0.4);
-        border-radius: 2px;
-        padding: 0.35rem 0.5rem;
-        background: rgba(255, 255, 255, 0.98);
-        color: #000;
-        transition: all 0.3s ease;
-        font-size: 10px;
-        font-family: Montserrat, sans-serif;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 0.42rem 0.65rem;
+        background: #f8fafc;
+        color: #0f172a;
+        transition: all 0.2s ease;
+        font-size: 0.8rem;
+        font-family: inherit;
         width: 100%;
     }
-    .filterBox .form-control-modern:focus { outline: none; border-color: #fff; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4); transform: translateY(-1px); color: #000; }
+    .filterBox .form-control-modern:focus { outline: none; border-color: #1D74F9; background: #fff; box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.12); color: #0f172a; }
     
     .status-select {
         border-radius: 12px;
@@ -373,27 +388,6 @@
 
 @section('content')
 <div class="container-fluid px-2">
-  <!-- Filters -->
-  <div class="filterBox mb-2">
-      <div class="mb-2">
-        <label for="filter_customer" class="form-label-modern">
-          <i class="bi bi-people"></i> Customer
-        </label>
-        <select id="filter_customer" class="form-control-modern">
-          <option value="">All Customers</option>
-        </select>
-      </div>
-      <div class="mb-2">
-        <label for="filter_service" class="form-label-modern">
-          <i class="bi bi-gear-wide-connected"></i> Service
-        </label>
-        <select id="filter_service" class="form-control-modern">
-          <option value="">All Services</option>
-        </select>
-      </div>
-
-  </div>
-
   <!-- Search & Actions -->
   <div class="table-search">
     <button class="back-btn" id="backBtn" style="display:none;">
@@ -402,6 +396,33 @@
     <div class="table-search-field">
       <i class="bi bi-search"></i>
       <input type="text" id="search" placeholder="Search..." autocomplete="off">
+    </div>
+    <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#projectTrackingFilterCollapse">
+      <i class="bi bi-sliders"></i>
+      <span>Filters</span>
+      <span class="lms-filter-badge d-none">0</span>
+    </button>
+  </div>
+
+  <!-- Collapsible Filters -->
+  <div class="lms-filter-collapse" id="projectTrackingFilterCollapse">
+    <div class="filterBox mb-2">
+        <div class="mb-2">
+          <label for="filter_customer" class="form-label-modern">
+            <i class="bi bi-people"></i> Customer
+          </label>
+          <select id="filter_customer" class="form-control-modern">
+            <option value="">All Customers</option>
+          </select>
+        </div>
+        <div class="mb-2">
+          <label for="filter_service" class="form-label-modern">
+            <i class="bi bi-gear-wide-connected"></i> Service
+          </label>
+          <select id="filter_service" class="form-control-modern">
+            <option value="">All Services</option>
+          </select>
+        </div>
     </div>
   </div>
 
@@ -449,7 +470,7 @@
 <div class="modal fade" id="addProjectModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
-      <div class="modal-header text-white" style="border-radius:0;background-color:#434afa;">
+      <div class="modal-header text-white" style="border-radius:16px 16px 0 0;background:linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);">
         <h5 class="modal-title">Add Project</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -505,7 +526,7 @@
           </div>
           <div class="modal-footer border-0">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            <button type="button" class="btn btn-primary" style="background-color:#434afa;" id="saveProjectBtn">Save Project</button>
+            <button type="button" class="btn btn-primary" style="background:linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);border:none;border-radius:8px;" id="saveProjectBtn">Save Project</button>
           </div>
         </form>
       </div>
@@ -519,7 +540,7 @@
 <div class="modal fade" id="updateProgressModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-sm">
     <div class="modal-content">
-      <div class="modal-header text-white" style="border-radius:0;background-color:#434afa;">
+      <div class="modal-header text-white" style="border-radius:16px 16px 0 0;background:linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);">
         <h5 class="modal-title" style="font-size: 1rem;">Update Progress</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -530,7 +551,7 @@
                 <label for="new_percentage" class="form-label">Completed (%)</label>
                 <input type="number" class="form-control" id="new_percentage" min="0" max="100" required>
              </div>
-             <button type="submit" class="btn btn-primary w-100" style="background-color:#434afa;">Update</button>
+             <button type="submit" class="btn btn-primary w-100" style="background:linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);border:none;border-radius:8px;">Update</button>
         </form>
       </div>
     </div>
@@ -785,16 +806,18 @@ $(document).ready(function() {
 
                 html += `
                     <div class="item-card project-card" data-id="${item.id}" data-name="${item.project_name}" data-customer="${item.customer_id}">
-                        <button class="favourite-btn ${starActiveClass}" onclick="toggleFavourite(${item.id}, this)" title="Toggle Favourite">
-                             <i class="bi ${starIcon}"></i>
-                        </button>
                         <div class="card-header-row">
                             <div class="card-title">${item.project_name}</div>
-                            <select class="status-select ${statusClass} me-4" onchange="updateProjectStatus(${item.id}, this)">
-                                <option value="Ongoing" ${item.status == 'Ongoing' ? 'selected' : ''}>Ongoing</option>
-                                <option value="Completed" ${item.status == 'Completed' ? 'selected' : ''}>Completed</option>
-                                <option value="Closed" ${item.status == 'Closed' ? 'selected' : ''}>Closed</option>
-                            </select>
+                            <div class="card-header-actions">
+                                <select class="status-select ${statusClass}" onchange="updateProjectStatus(${item.id}, this)">
+                                    <option value="Ongoing" ${item.status == 'Ongoing' ? 'selected' : ''}>Ongoing</option>
+                                    <option value="Completed" ${item.status == 'Completed' ? 'selected' : ''}>Completed</option>
+                                    <option value="Closed" ${item.status == 'Closed' ? 'selected' : ''}>Closed</option>
+                                </select>
+                                <button class="favourite-btn ${starActiveClass}" onclick="toggleFavourite(${item.id}, this)" title="Toggle Favourite">
+                                    <i class="bi ${starIcon}"></i>
+                                </button>
+                            </div>
                         </div>
                         <div class="card-subtitle mb-1" style="font-weight:600; font-size: 0.8rem; color:#4b5563;">
                             <i class="bi bi-building"></i> ${item.customer ? (item.customer.company_name || item.customer.name) : 'No Customer'}
@@ -806,7 +829,7 @@ $(document).ready(function() {
                         <div class="card-meta">
                             <i class="bi bi-calendar"></i> Starts: ${item.start_date || 'N/A'}
                         </div>
-                        <div class="d-flex align-items-center mb-2 px-3">
+                        <div class="d-flex align-items-center mt-2 pt-2 border-top" style="border-color:#f1f5f9 !important;">
                              <div class="progress flex-grow-1" style="height: 6px;">
                                 <div class="progress-bar bg-success" role="progressbar" style="width: ${item.completed_percentage || 0}%;" aria-valuenow="${item.completed_percentage || 0}" aria-valuemin="0" aria-valuemax="100"></div>
                             </div>

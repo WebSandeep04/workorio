@@ -259,26 +259,26 @@
       flex: 1;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      background: #f4f5f7;
-      border: 1px solid #e5e7eb;
-      border-radius: 2px;
-      padding: 0.35rem 0.9rem;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      gap: 0.5rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.5rem 0.9rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
     .table-search-btn {
-      padding: 0.35rem 1rem;
-      background: #434afa;
+      padding: 0.5rem 1.1rem;
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
       color: white;
       border: none;
-      border-radius: 2px;
+      border-radius: 10px;
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
       white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
+      box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -518,19 +518,29 @@
     }
 
     .data-table-card .custom-table thead th {
-      background: #fff;
-      color: #000;
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 700;
-      padding: 0.6rem 0.75rem;
+      background: #eff4ff;
+      color: #1e293b;
+      font-size: 0.78rem;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      font-weight: 600;
+      padding: 0.7rem 0.75rem;
       text-align: left;
-      border-bottom: 1px solid #f1f3f5;
+      border-bottom: 1px solid #e2e8f0;
       position: sticky;
       top: 0;
       z-index: 5;
-      font-family: Montserrat;
+      font-family: inherit;
+    }
+
+    .data-table-card .custom-table thead th:first-child {
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+
+    .data-table-card .custom-table thead th:last-child {
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
     }
 
     .data-table-card .custom-table thead th,
@@ -1006,7 +1016,12 @@
                 <td>${escapeHtml((row.city_relation && row.city_relation.city_name) || row.city || '')}</td>
                 <td>${row.date_of_joining ? row.date_of_joining.toString().substring(0, 10) : ''}</td>
                 <td>${row.working_type ? `<span class="badge ${row.working_type === 'Remote' ? 'bg-info' : 'bg-primary'}">${escapeHtml(row.working_type)}</span>` : '-'}</td>
-                <td><span class="badge ${row.status === 'active' ? 'bg-success' : 'bg-secondary'}">${escapeHtml(row.status || '')}</span></td>
+                <td>${(() => {
+                    const isActive = (row.status || '').toLowerCase() === 'active';
+                    return isActive
+                        ? '<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:0.75rem;font-weight:600;background:#dcfce7;color:#15803d;"><span style="width:6px;height:6px;border-radius:50%;background:#16a34a;"></span>Active</span>'
+                        : '<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:0.75rem;font-weight:600;background:#f1f5f9;color:#64748b;"><span style="width:6px;height:6px;border-radius:50%;background:#94a3b8;"></span>Inactive</span>';
+                })()}</td>
                 <td>
                     ${(() => {
                         const appStatus = (row.approval_status || 'pending').toLowerCase();
@@ -2067,24 +2082,25 @@
 <style>
 /* Employee Modal Styling */
 .employee-modal-content {
-    border-radius: 10px;
+    border-radius: 16px;
     border: none;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
 }
 
 .employee-modal-header {
-    background: white;
-    color: #1f2937;
-    border-bottom: 1px solid #e5e7eb;
-    padding: 0.75rem 1.25rem;
-    border-radius: 10px 10px 0 0;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #ffffff;
+    border-bottom: none;
+    padding: 0.9rem 1.25rem;
+    border-radius: 16px 16px 0 0;
 }
 
 .employee-modal-header .modal-title {
     font-weight: 600;
     font-size: 1rem;
-    font-family: Montserrat;
-    color: #1f2937;
+    font-family: inherit;
+    color: #ffffff;
 }
 
 .modal-body {
@@ -2302,10 +2318,10 @@
 {{-- Employee Modal --}}
 <div class="modal fade" id="employeeModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
-        <div class="modal-content">
+        <div class="modal-content employee-modal-content">
             <div class="modal-header employee-modal-header">
-                <h5 class="modal-title mb-0" id="employeeModalLabel" style="font-family: Montserrat;"><i class="bi bi-person-plus me-2"></i>Add Employee</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title mb-0" id="employeeModalLabel"><i class="bi bi-person-plus me-2"></i>Add Employee</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <form id="employeeForm">
@@ -2837,3 +2853,47 @@
         </div>
     </div>
  </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const docInputs = [
+        { inputId: 'employee_aadhaar_document', listId: 'aadhaar_document_list' },
+        { inputId: 'employee_pan_document', listId: 'pan_document_list' },
+        { inputId: 'employee_education_document', listId: 'education_document_list' }
+    ];
+
+    docInputs.forEach(({ inputId, listId }) => {
+        const input = document.getElementById(inputId);
+        const list = document.getElementById(listId);
+        if (!input || !list) return;
+
+        input.addEventListener('change', function () {
+            const file = this.files && this.files[0];
+            if (!file) return;
+
+            const blobUrl = URL.createObjectURL(file);
+            const isImage = file.type.startsWith('image/');
+            const sizeKb = (file.size / 1024).toFixed(1) + ' KB';
+
+            const thumbHtml = isImage
+                ? `<img src="${blobUrl}" alt="${file.name}" style="width:42px;height:42px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;">`
+                : `<div style="width:42px;height:42px;border-radius:8px;background:#eff4ff;color:#4f46e5;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;"><i class="bi bi-file-earmark-pdf"></i></div>`;
+
+            list.innerHTML = `
+                <div class="d-flex align-items-center justify-content-between gap-2 p-2 rounded-3 border bg-light" style="border-color:#e2e8f0 !important;">
+                    <div class="d-flex align-items-center gap-2 min-w-0">
+                        ${thumbHtml}
+                        <div class="min-w-0">
+                            <div class="fw-semibold text-truncate" style="font-size:0.78rem;color:#1e293b;max-width:140px;" title="${file.name}">${file.name}</div>
+                            <div class="text-muted" style="font-size:0.7rem;">${sizeKb}</div>
+                        </div>
+                    </div>
+                    <a href="${blobUrl}" target="_blank" class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size:0.72rem;border-radius:6px;white-space:nowrap;">
+                        <i class="bi bi-eye me-1"></i>Preview
+                    </a>
+                </div>
+            `;
+        });
+    });
+});
+</script>
