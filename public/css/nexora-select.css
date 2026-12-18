@@ -292,3 +292,12 @@ select.nx-native-hidden {
     border: 0 !important;
     pointer-events: none !important;
 }
+
+@media (max-width: 768px) {
+    .nx-auto-menu {
+        max-width: calc(100vw - 24px);
+    }
+    .nx-auto-search {
+        font-size: 16px;
+    }
+}

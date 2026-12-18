@@ -531,7 +531,7 @@
 
 <!-- Late Reason Modal (for first late office/field punch-in) -->
 <div class="modal fade" id="lateReasonModal" tabindex="-1" aria-labelledby="lateReasonModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered">        
     <div class="modal-content">
       <div class="modal-header" style="background: #434afa; color: #fff;">
         <h5 class="modal-title" id="lateReasonModalLabel">
@@ -584,6 +584,7 @@
     </div>
   </div>
 </div>
+@endpush
 
 <script>
 let pendingLatePunchType = null;

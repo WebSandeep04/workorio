@@ -149,21 +149,27 @@
 
         function positionMenu() {
             const rect = trigger.getBoundingClientRect();
-            const width = isMini ? Math.max(rect.width, 76) : Math.max(rect.width, 210);
+            const vw = window.innerWidth;
+            const vh = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight;
+            const maxW = Math.max(160, vw - 24);
+            const width = Math.min(isMini ? Math.max(rect.width, 76) : Math.max(rect.width, 210), maxW);
             menu.style.width = Math.round(width) + 'px';
 
             const menuH = Math.min(menu.scrollHeight || 280, 290);
-            const spaceBelow = window.innerHeight - rect.bottom;
+            const spaceBelow = vh - rect.bottom;
             const spaceAbove = rect.top;
 
             let left = isMini ? Math.max(12, rect.right - width) : rect.left;
-            if (left + width > window.innerWidth - 12) {
-                left = Math.max(12, window.innerWidth - width - 12);
+            if (left + width > vw - 12) {
+                left = Math.max(12, vw - width - 12);
             }
 
             let top = rect.bottom + 6;
             if (spaceBelow < menuH + 12 && spaceAbove > spaceBelow) {
                 top = Math.max(12, rect.top - menuH - 6);
+            }
+            if (top + menuH > vh - 8) {
+                top = Math.max(8, vh - menuH - 8);
             }
 
             menu.style.left = Math.round(left) + 'px';
@@ -185,8 +191,9 @@
             positionMenu();
             activeApi = api;
 
+            const isTouchOrSmall = window.innerWidth <= 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
             setTimeout(function () {
-                if (!noSearch) {
+                if (!noSearch && !isTouchOrSmall) {
                     searchInput.focus();
                 }
             }, 20);
@@ -323,9 +330,27 @@
         activeApi.position();
     }, true);
 
+    let lastWinWidth = window.innerWidth;
     window.addEventListener('resize', function () {
-        if (activeApi) activeApi.close();
+        if (!activeApi) {
+            lastWinWidth = window.innerWidth;
+            return;
+        }
+        // On mobile, opening the virtual keyboard or hiding the address bar changes
+        // window.innerHeight (not innerWidth) and fires resize — reposition instead of closing.
+        if (window.innerWidth !== lastWinWidth) {
+            lastWinWidth = window.innerWidth;
+            activeApi.close();
+        } else {
+            activeApi.position();
+        }
     });
+
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', function () {
+            if (activeApi) activeApi.position();
+        });
+    }
 
     document.addEventListener('reset', function (e) {
         const form = e.target;
