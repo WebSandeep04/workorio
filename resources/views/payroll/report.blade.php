@@ -5,16 +5,16 @@
 <style>
   .modern-card {
       background: #fff;
-      border: none;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      margin-bottom: 1.5rem;
+      border: 1px solid #E6EAF2;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      margin-bottom: 1.25rem;
   }
   .modern-card .card-header {
       background: #fff;
       border-bottom: 1px solid #f1f5f9;
       padding: 1.25rem 1.5rem;
-      border-radius: 12px 12px 0 0;
+      border-radius: 14px 14px 0 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -26,13 +26,13 @@
       margin: 0;
   }
   .custom-table th {
-      background: #f8fafc;
-      color: #475569;
+      background: #EFF4FF;
+      color: #1E293B;
       font-weight: 600;
-      font-size: 0.82rem;
-      letter-spacing: 0.3px;
+      font-size: 0.8rem;
+      letter-spacing: 0.01em;
       padding: 0.75rem 0.85rem;
-      border-bottom: 2px solid #e2e8f0;
+      border-bottom: 1px solid #DCE3F2;
       white-space: nowrap;
   }
   .custom-table td {
@@ -44,19 +44,19 @@
       white-space: nowrap;
   }
   .custom-table tfoot th {
-      background: #f1f5f9;
+      background: #F8FAFD;
       font-weight: 700;
       color: #0f172a;
       padding: 0.85rem;
-      border-top: 2px solid #cbd5e1;
+      border-top: 2px solid #DCE3F2;
       white-space: nowrap;
   }
   .accordion-item {
-      border: 1px solid #e2e8f0;
-      border-radius: 10px !important;
+      border: 1px solid #E6EAF2;
+      border-radius: 14px !important;
       margin-bottom: 1rem;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
   .accordion-button {
       background: #ffffff;
@@ -67,29 +67,99 @@
       box-shadow: none !important;
   }
   .accordion-button:not(.collapsed) {
-      background: #f8fafc;
-      color: #434afa;
-      border-bottom: 1px solid #e2e8f0;
+      background: #F8FAFD;
+      color: #1D74F9;
+      border-bottom: 1px solid #DCE3F2;
   }
   .accordion-button::after {
       background-size: 1rem;
   }
   .badge-payroll {
       font-size: 0.75rem;
-      padding: 0.35rem 0.65rem;
+      padding: 0.35rem 0.7rem;
       font-weight: 600;
-      border-radius: 6px;
+      border-radius: 999px;
   }
   .stat-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
-      border-radius: 20px;
+      padding: 5px 12px;
+      border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
-      background: #f1f5f9;
+      background: #F1F5F9;
       color: #334155;
+      white-space: nowrap;
+  }
+  .stat-pill-net {
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24);
+  }
+  .btn-pr-pdf {
+      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      border-radius: 10px !important;
+      padding: 6px 14px !important;
+      font-size: 12.5px !important;
+      font-weight: 600 !important;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.24);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .btn-pr-excel {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      border-radius: 10px !important;
+      padding: 6px 14px !important;
+      font-size: 12.5px !important;
+      font-weight: 600 !important;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.24);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .btn-pr-pdf:hover,
+  .btn-pr-excel:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      color: #FFFFFF !important;
+  }
+  @media (max-width: 768px) {
+      .accordion-button {
+          padding: 0.85rem 0.9rem;
+      }
+      .pr-month-header-inner {
+          gap: 0.5rem !important;
+          padding-right: 0.5rem !important;
+      }
+      .pr-month-pills {
+          margin-left: 0 !important;
+          width: 100%;
+          gap: 6px !important;
+      }
+      .stat-pill {
+          font-size: 0.74rem;
+          padding: 4px 10px;
+      }
+      .pr-month-toolbar {
+          flex-direction: column !important;
+          align-items: stretch !important;
+          gap: 10px !important;
+          padding: 0.75rem 0.9rem !important;
+      }
+      .pr-month-exports {
+          width: 100%;
+          display: flex !important;
+          gap: 8px !important;
+      }
+      .pr-month-exports .dropdown {
+          flex: 1 1 50%;
+      }
+      .pr-month-exports .dropdown > button {
+          width: 100%;
+          justify-content: center;
+      }
   }
 </style>
 
@@ -219,14 +289,14 @@ $(document).ready(function() {
             <div class="accordion-item mb-3">
                 <h2 class="accordion-header" id="${headingId}">
                     <button class="accordion-button ${isFirst ? '' : 'collapsed'} d-flex justify-content-between align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="${isFirst ? 'true' : 'false'}" aria-controls="${collapseId}">
-                        <div class="d-flex align-items-center flex-wrap gap-3 w-100 pe-3">
+                        <div class="d-flex align-items-center flex-wrap gap-3 w-100 pe-3 pr-month-header-inner">
                             <span class="fs-6 fw-bold text-dark"><i class="bi bi-calendar3 me-2 text-primary"></i>${item.month_name} ${year}</span>
                             <span class="badge ${statusBadgeClass} badge-payroll">${item.payroll_status}</span>
                             
-                            <div class="ms-auto d-flex align-items-center flex-wrap gap-2 text-muted fw-normal" style="font-size: 0.85rem;">
+                            <div class="ms-auto d-flex align-items-center flex-wrap gap-2 text-muted fw-normal pr-month-pills" style="font-size: 0.85rem;">
                                 <span class="stat-pill"><i class="bi bi-people-fill text-primary"></i>${item.employee_count} Employees</span>
                                 <span class="stat-pill"><i class="bi bi-cash-stack text-success"></i>Gross: ₹${formattedTotalGross}</span>
-                                <span class="stat-pill bg-primary text-white"><i class="bi bi-wallet2 text-white"></i>Net: ₹${formattedTotalNet}</span>
+                                <span class="stat-pill stat-pill-net"><i class="bi bi-wallet2 text-white"></i>Net: ₹${formattedTotalNet}</span>
                             </div>
                         </div>
                     </button>
@@ -234,15 +304,15 @@ $(document).ready(function() {
                 <div id="${collapseId}" class="accordion-collapse collapse ${isFirst ? 'show' : ''}" aria-labelledby="${headingId}">
                     <div class="accordion-body p-0">
                         <!-- Toolbar for this Month (Exports) -->
-                        <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2 pr-month-toolbar">
                             <div>
                                 <span class="fw-semibold text-secondary" style="font-size: 0.9rem;">
                                     <i class="bi bi-table me-1"></i> Full Breakdown & Detailed Summary (${item.month_name} ${year})
                                 </span>
                             </div>
-                            <div class="d-flex gap-2">
+                            <div class="d-flex gap-2 pr-month-exports">
                                 <div class="dropdown d-inline-block">
-                                    <button class="btn btn-sm btn-danger dropdown-toggle fw-semibold" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <button class="btn btn-sm btn-pr-pdf dropdown-toggle fw-semibold" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                         <i class="bi bi-file-earmark-pdf me-1"></i>Export PDF
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end">
@@ -251,7 +321,7 @@ $(document).ready(function() {
                                     </ul>
                                 </div>
                                 <div class="dropdown d-inline-block">
-                                    <button class="btn btn-sm btn-success dropdown-toggle fw-semibold" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <button class="btn btn-sm btn-pr-excel dropdown-toggle fw-semibold" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                         <i class="bi bi-file-earmark-excel me-1"></i>Export Excel
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end">

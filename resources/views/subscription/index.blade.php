@@ -28,12 +28,17 @@
     color: #0D58D6;
   }
   .action-btn.btn-danger {
-    background: #FEF2F2;
-    color: #DC2626;
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.24) !important;
   }
   .action-btn.btn-danger:hover {
-    background: #FEE2E2;
-    color: #B91C1C;
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(220, 38, 38, 0.32) !important;
+    color: #FFFFFF !important;
   }
 
   /* Status Badges */

@@ -22,36 +22,36 @@
   /* Summary Cards */
   .summary-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
     margin-bottom: 1rem;
   }
 
   .summary-card {
     background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.4rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
+    border-radius: 14px;
+    border: 1px solid #E6EAF2;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
     position: relative;
     overflow: hidden;
     width: 100%;
-    min-height: 55px;
-    height: 55px;
+    min-height: 62px;
+    height: auto;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
   }
 
   .summary-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0px 8px 8px 0px #0000000A;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
   }
 
   .summary-card-icon {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
     display: inline-flex;
     align-items: center;
@@ -60,7 +60,7 @@
   }
 
   .summary-card-icon i {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
   }
 
   .icon-amber { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
@@ -68,42 +68,42 @@
   .summary-card-content {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     flex-grow: 1;
     min-width: 0;
   }
 
   .summary-card-label {
-    font-size: 8px;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    margin-bottom: 0.15rem;
-    color: #000;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.2rem;
+    color: #525563;
     flex-shrink: 0;
-    line-height: 1.1;
-    font-family: Montserrat;
+    line-height: 1.2;
+    font-family: inherit;
   }
 
   .summary-card-value {
-    font-size: 0.9rem;
+    font-size: 1.15rem;
     font-weight: 700;
     margin: 0;
-    flex-grow: 1;
     display: flex;
     align-items: center;
-    line-height: 1;
-    color: #101828;
-    font-family: Montserrat;
+    line-height: 1.1;
+    color: #1D1E20;
+    font-family: inherit;
   }
 
   .table-search {
     width: 100%;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
     justify-content: space-between;
-    flex-wrap: wrap; /* Allow wrapping on small screens */
+    flex-wrap: wrap;
   }
 
   .table-search-field {
@@ -111,12 +111,11 @@
     min-width: 200px;
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    gap: 0.45rem;
+    background: #FFFFFF;
+    border: 1px solid #DCE3F2;
+    border-radius: 10px;
+    padding: 0.45rem 0.9rem;
   }
 
   .table-search-field i {
@@ -127,7 +126,7 @@
   .table-search-field input {
     border: none;
     background: transparent;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     width: 100%;
     outline: none;
     color: #111827;
@@ -135,41 +134,155 @@
   
   /* Date Filter Input Style */
   .date-filter-input {
-      background: #f4f5f7;
-      border: 1px solid #e5e7eb;
-      border-radius: 2px;
-      padding: 0.35rem 0.5rem;
+      background: #FFFFFF;
+      border: 1px solid #DCE3F2;
+      border-radius: 10px;
+      padding: 0.45rem 0.75rem;
       font-size: 0.85rem;
       color: #111827;
-      font-family: Montserrat;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      font-family: inherit;
   }
   .date-filter-input:focus {
       outline: none;
-      border-color: #434afa;
+      border-color: #1D74F9;
   }
 
   .btn-custom-primary {
-    background-color: #434afa;
-    color: white;
-    border: none;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
-    padding: 0.35rem 1rem;
-    border-radius: 2px;
-    font-size: 0.85rem;
-    font-weight: 600;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: 0 3px 10px rgba(29, 116, 249, 0.24) !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease !important;
   }
   
   .btn-custom-primary:hover {
-     background-color: #3538d4;
-     color: white;
-     box-shadow: 0 4px 12px rgba(67, 74, 250, 0.4);
+     opacity: 0.93 !important;
+     transform: translateY(-1px) !important;
+     color: #FFFFFF !important;
+     box-shadow: 0 6px 16px rgba(168, 17, 247, 0.30) !important;
   }
   
   .btn-custom-primary:disabled {
-      background-color: #a0a3f5;
+      opacity: 0.55 !important;
+      transform: none !important;
       cursor: not-allowed;
-      box-shadow: none;
+      box-shadow: none !important;
+  }
+
+  .btn-approval-refresh {
+    height: 38px;
+    min-width: 38px;
+    border-radius: 10px !important;
+    border: 1px solid #DCE3F2 !important;
+    background: #FFFFFF !important;
+    color: #454856 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+  }
+
+  .btn-approval-refresh:hover {
+    border-color: #1D74F9 !important;
+    color: #1D74F9 !important;
+    background: #EEF4FF !important;
+  }
+
+  .btn-apply-leave {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    padding: 2px 8px !important;
+    border-radius: 6px !important;
+    border: 1px solid #1D74F9 !important;
+    color: #1D74F9 !important;
+    background: #EEF4FF !important;
+    transition: all 0.18s ease;
+  }
+
+  .btn-apply-leave:hover {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    border-color: transparent !important;
+    color: #FFFFFF !important;
+  }
+
+  .btn-action.btn-att-edit,
+  .btn-action.btn-att-manual {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24) !important;
+  }
+
+  .btn-action.btn-att-delete {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.24) !important;
+  }
+
+  .data-table-card .custom-table tbody td:last-child {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+
+  #rejectAttendanceModal .modal-header {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+  }
+
+  #rejectAttendanceModal .btn-danger {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 600;
+  }
+
+  #quickLeaveModal .btn-info,
+  #manualAttendanceModal .btn-dark {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    color: #FFFFFF !important;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .table-search {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+    }
+    .approval-date-wrap {
+      width: 100% !important;
+    }
+    .approval-date-wrap .nx-date-wrap,
+    .approval-date-wrap .date-filter-input {
+      width: 100% !important;
+    }
+    .table-search-field {
+      width: 100% !important;
+      min-width: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    .approval-toolbar-actions {
+      width: 100% !important;
+      display: flex !important;
+      gap: 8px !important;
+    }
+    .approval-toolbar-actions .btn-custom-primary {
+      flex: 1 1 auto;
+    }
+    .table-range-meta {
+      text-align: center;
+    }
   }
 
   .modern-card {
@@ -235,17 +348,15 @@
   }
 
   .btn-action {
-    background: transparent !important;
     border: none !important;
     padding: 0.25rem;
-    color: #6c757d;
     transition: all 0.2s ease;
     cursor: pointer;
   }
 
   .btn-action:hover {
-    color: #434afa;
-    transform: scale(1.1);
+    opacity: 0.92;
+    transform: translateY(-1px);
   }
 
   .pagination .page-link {
@@ -311,7 +422,7 @@
   <!-- Actions & Search -->
   <div class="table-search mb-2">
     <!-- Date Filter -->
-    <div class="d-flex align-items-center gap-2">
+    <div class="d-flex align-items-center gap-2 approval-date-wrap">
         <input type="date" id="filterDate" class="date-filter-input" value="{{ \Carbon\Carbon::today()->toDateString() }}" title="Filter by Date" onchange="fetchAttendance(1)">
     </div>
 
@@ -320,11 +431,11 @@
       <input type="text" id="searchInput" placeholder="Search employee..." />
     </div>
     
-    <div class="d-flex gap-2">
+    <div class="d-flex gap-2 approval-toolbar-actions">
       <button class="btn btn-custom-primary btn-sm" id="btnPostDaily" onclick="postDailyAttendance()">
-        <i class="bi bi-send-fill me-1"></i> Post Daily Attendance
+        <i class="bi bi-send-fill"></i> Post Daily Attendance
       </button>
-      <button class="btn btn-outline-secondary btn-sm" onclick="resetAndRefresh()" style="font-size: 0.85rem; border-radius: 2px;" title="Reset Filters & Refresh">
+      <button class="btn btn-approval-refresh btn-sm" onclick="resetAndRefresh()" title="Reset Filters & Refresh">
         <i class="bi bi-arrow-clockwise"></i>
       </button>
     </div>
@@ -646,10 +757,10 @@ $(document).ready(function() {
                         // Always allow editing times if attendance exists
                         if (item.id) {
                             actions = `
-                                <button class="btn-action text-primary ms-1" title="Edit Times" onclick="editTimes(${item.id}, '${item.in_time_raw}', '${item.out_time_raw}', '${item.computed_status || ''}', ${item.is_overridden ? 'true' : 'false'})">
+                                <button class="btn-action btn-att-edit ms-1" title="Edit Times" onclick="editTimes(${item.id}, '${item.in_time_raw}', '${item.out_time_raw}', '${item.computed_status || ''}', ${item.is_overridden ? 'true' : 'false'})">
                                     <i class="bi bi-pencil"></i>
                                 </button>
-                                <button class="btn-action text-danger ms-1" title="Void Attendance (Make Absent)" onclick="voidAttendance(${item.id})">
+                                <button class="btn-action btn-att-delete ms-1" title="Void Attendance (Make Absent)" onclick="voidAttendance(${item.id})">
                                     <i class="bi bi-trash"></i>
                                 </button>
                             `;
@@ -663,8 +774,8 @@ $(document).ready(function() {
                         } else {
                             // No attendance yet, allow manual punch
                             actions = `
-                                <button class="btn-action text-dark ms-1" title="Manual Punch In" onclick="openManualAttendance(${item.user_id}, '${item.shift_in}', '${item.shift_out}')">
-                                    <i class="bi bi-plus-circle"></i>
+                                <button class="btn-action btn-att-manual ms-1" title="Manual Punch In" onclick="openManualAttendance(${item.user_id}, '${item.shift_in}', '${item.shift_out}')">
+                                    <i class="bi bi-plus-lg"></i>
                                 </button>
                             `;
                         }
@@ -677,7 +788,7 @@ $(document).ready(function() {
                             if (item.is_early_out) {
                                 slParams = `${item.user_id}, true, '${item.suggested_sl_start}', '${item.suggested_sl_end}'`;
                             }
-                            statusBadge += `<br><button class="btn btn-xs btn-outline-info p-0 px-1 mt-1" style="font-size: 0.55rem;" onclick="openQuickLeave(${slParams})" title="Apply leave for this employee">Apply Leave</button>`;
+                            statusBadge += `<br><button class="btn btn-xs btn-apply-leave mt-1" onclick="openQuickLeave(${slParams})" title="Apply leave for this employee">Apply Leave</button>`;
                             
                             if (item.status.toLowerCase() === 'absent' || item.status.toLowerCase() === 'absent by less hr') {
                                 rowClass = 'bg-light-red';

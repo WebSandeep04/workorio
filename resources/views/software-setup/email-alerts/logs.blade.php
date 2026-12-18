@@ -7,77 +7,86 @@
 <style>
     .logs-container {
         padding: 0.75rem;
-        background: #f8f9fa;
+        background: transparent;
     }
     .metric-card {
         background: #fff;
-        border-radius: 10px;
-        padding: 1rem;
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
         border: 1px solid #e2e8f0;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .logs-table-card {
         background: #fff;
-        border-radius: 10px;
+        border-radius: 12px;
         border: 1px solid #e2e8f0;
         overflow: hidden;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .logs-table-card .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
     .logs-table {
         margin-bottom: 0;
         font-size: 0.85rem;
+        min-width: 760px;
     }
     .logs-table th {
-        background: #f1f5f9;
-        color: #1e293b;
-        font-weight: 600;
+        background: #f8fafc;
+        color: #334155;
+        font-weight: 700;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
         vertical-align: middle;
-        padding: 0.75rem 0.85rem;
-        border-bottom: 2px solid #cbd5e1;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid #e2e8f0;
+        white-space: nowrap;
     }
     .logs-table td {
         vertical-align: middle;
-        padding: 0.65rem 0.85rem;
-        border-bottom: 1px solid #e2e8f0;
+        padding: 0.7rem 0.9rem;
+        border-bottom: 1px solid #f1f5f9;
+        white-space: nowrap;
     }
     .logs-table tbody tr:hover {
-        background-color: #f8fafc;
+        background-color: #f8faff;
     }
-    .nav-tabs-modern {
-        border-bottom: 2px solid #e2e8f0;
-        gap: 0.5rem;
+    .btn-view-log {
+        background: linear-gradient(135deg, #1D74F9 0%, #7C3AED 100%) !important;
+        color: #fff !important;
+        border: none !important;
+        border-radius: 8px !important;
+        padding: 0.35rem 0.75rem !important;
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+        box-shadow: 0 2px 8px rgba(29, 116, 249, 0.22);
+        transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .nav-tabs-modern .nav-link {
-        border: none;
-        color: #64748b;
-        font-weight: 600;
-        font-size: 0.88rem;
-        padding: 0.6rem 1.25rem;
-        border-radius: 8px 8px 0 0;
-        background: transparent;
-        transition: all 0.2s;
-        text-decoration: none;
-    }
-    .nav-tabs-modern .nav-link:hover {
-        color: #434afa;
-        background: rgba(67, 74, 250, 0.05);
-    }
-    .nav-tabs-modern .nav-link.active {
-        color: #434afa;
-        border-bottom: 3px solid #434afa;
-        background: #fff;
+    .btn-view-log:hover {
+        opacity: 0.94;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+        color: #fff !important;
     }
     .badge-soft-success {
-        background: #e6f9ed;
-        color: #10b981;
+        background: #ecfdf5;
+        color: #059669;
         font-weight: 600;
         border: 1px solid #a7f3d0;
+        border-radius: 999px;
     }
     .badge-soft-danger {
-        background: #fee2e2;
-        color: #ef4444;
+        background: #fef2f2;
+        color: #dc2626;
         font-weight: 600;
         border: 1px solid #fecaca;
+        border-radius: 999px;
     }
     .loading-overlay {
         position: relative;
@@ -88,7 +97,77 @@
         top: 0; left: 0; right: 0; bottom: 0;
         background: rgba(255, 255, 255, 0.65);
         z-index: 10;
-        border-radius: 8px;
+        border-radius: 12px;
+    }
+    /* Clean Bootstrap 5 Pagination matching Workorio Theme */
+    .pagination-wrapper {
+        background: #fff;
+        padding: 0.85rem 1rem !important;
+    }
+    .pagination-wrapper nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+    .pagination-wrapper .pagination {
+        margin-bottom: 0;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .pagination-wrapper .page-link {
+        border-radius: 8px !important;
+        border: 1px solid #e2e8f0;
+        color: #334155;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 0.35rem 0.7rem;
+        min-width: 34px;
+        text-align: center;
+        box-shadow: none !important;
+    }
+    .pagination-wrapper .page-link:hover {
+        background: #eef4ff;
+        border-color: #bfdbfe;
+        color: #1D74F9;
+    }
+    .pagination-wrapper .page-item.active .page-link {
+        background: linear-gradient(135deg, #1D74F9 0%, #7C3AED 100%) !important;
+        border-color: transparent !important;
+        color: #fff !important;
+        box-shadow: 0 2px 8px rgba(29, 116, 249, 0.25) !important;
+    }
+    .pagination-wrapper .page-item.disabled .page-link {
+        background: #f8fafc;
+        color: #94a3b8;
+        border-color: #e2e8f0;
+    }
+    .pagination-wrapper svg {
+        width: 14px !important;
+        height: 14px !important;
+    }
+
+    @media (max-width: 768px) {
+        .logs-container {
+            padding: 0.45rem;
+        }
+        .metric-card {
+            padding: 0.85rem;
+        }
+        .pagination-wrapper nav {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .pagination-wrapper .pagination {
+            justify-content: center;
+        }
+        .pagination-wrapper .page-link {
+            padding: 0.3rem 0.55rem;
+            font-size: 0.78rem;
+            min-width: 30px;
+        }
     }
 </style>
 @endpush
@@ -147,10 +226,10 @@
     <!-- Filters Bar (AJAX Enabled) -->
     <div class="metric-card mb-3">
         <form id="logsFilterForm" class="row g-2 align-items-center">
-            <div class="col-md-3">
+            <div class="col-12 col-md-3">
                 <input type="text" id="logSearch" name="search" class="form-control form-control-sm" placeholder="Search recipient email, name or subject..." value="{{ request('search') }}" autocomplete="off">
             </div>
-            <div class="col-md-3">
+            <div class="col-12 col-sm-6 col-md-3">
                 <select id="logMailCode" name="mail_code" class="form-select form-select-sm">
                     <option value="">All Mail Types</option>
                     @foreach($alerts as $alert)
@@ -160,18 +239,18 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-6 col-md-2">
                 <select id="logStatus" name="status" class="form-select form-select-sm">
                     <option value="">All Statuses</option>
                     <option value="sent" {{ request('status') == 'sent' ? 'selected' : '' }}>🟢 Sent</option>
                     <option value="failed" {{ request('status') == 'failed' ? 'selected' : '' }}>🔴 Failed</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-6 col-md-2">
                 <input type="date" id="logDate" name="date" class="form-control form-control-sm" value="{{ request('date') }}">
             </div>
-            <div class="col-md-1 d-flex justify-content-end">
-                <button type="button" id="btnResetLogsFilter" class="btn btn-sm btn-outline-secondary w-100" title="Reset Filters">
+            <div class="col-12 col-md-2 d-flex justify-content-end">
+                <button type="button" id="btnResetLogsFilter" class="btn btn-sm btn-outline-secondary w-100" title="Reset Filters" style="border-radius: 8px; min-height: 32px; font-weight: 600;">
                     <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
                 </button>
             </div>

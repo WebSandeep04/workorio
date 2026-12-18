@@ -397,14 +397,18 @@
   }
 
   .action-btn.btn-danger {
-    background: #ef4444;
-    color: white;
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.24) !important;
   }
 
   .action-btn.btn-danger:hover {
-    background: #dc2626;
+    opacity: 0.92;
     transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+    box-shadow: 0 5px 14px rgba(220, 38, 38, 0.32) !important;
+    color: #FFFFFF !important;
   }
   /* Custom Toast */
   .toast-container {

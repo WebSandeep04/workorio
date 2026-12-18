@@ -20,24 +20,26 @@
 
   .summary-card {
     background: #ffffff;
-    border: 1px solid #eef0f3;
-    border-radius: 4px;
-    padding: 0.5rem 0.75rem;
+    border: 1px solid #E6EAF2;
+    border-radius: 14px;
+    padding: 0.75rem 1rem;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
     cursor: pointer;
     transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   }
 
   .summary-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0px 8px 8px 0px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
   }
 
   .summary-card.active-card {
-    border: 2px solid #434AFA;
-    background-color: #f8f9ff;
+    border: 2px solid #1D74F9;
+    background: linear-gradient(135deg, rgba(29, 116, 249, 0.04) 0%, rgba(168, 17, 247, 0.05) 100%);
+    box-shadow: 0 4px 14px rgba(29, 116, 249, 0.14);
   }
 
   .summary-card-icon {
@@ -178,46 +180,116 @@
 
   /* Action Buttons */
   .btn-approve {
-    background: #10B981;
-    color: white;
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    color: #FFFFFF !important;
     border: none;
-    padding: 0.3rem 0.75rem;
-    border-radius: 3px;
-    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
     font-weight: 600;
-    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.24);
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    cursor: pointer;
+    white-space: nowrap;
   }
-  .btn-approve:hover { background: #059669; color: white; }
+  .btn-approve:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.32);
+    color: #FFFFFF !important;
+  }
 
   .btn-view-details {
-    background: #434AFA;
-    color: white;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #FFFFFF !important;
     border: none;
-    padding: 0.3rem 0.75rem;
-    border-radius: 3px;
-    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
     font-weight: 600;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
+    box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24);
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    white-space: nowrap;
   }
-  .btn-view-details:hover { background: #3538d4; color: white; }
+  .btn-view-details:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(168, 17, 247, 0.32);
+    color: #FFFFFF !important;
+  }
+
+  .container-fluid .filterBox {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .data-table-card .custom-table tbody td:last-child {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+
+  .approvals-footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 0 4px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 992px) {
+    .container-fluid .filterBox {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .summary-card {
+      padding: 0.65rem 0.75rem;
+    }
+    .summary-card-value {
+      font-size: 1rem;
+    }
+    .btn-view-details,
+    .btn-approve {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+    .approvals-footer-bar {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .container-fluid .filterBox {
+      grid-template-columns: 1fr !important;
+    }
+  }
 
   /* Pagination */
   .pagination .page-link {
-    color: #434afa;
-    border: 2px solid #e0e0e0;
-    border-radius: 6px;
-    padding: 0.25rem 0.5rem;
+    color: #1D74F9;
+    border: 1px solid #DCE3F2;
+    border-radius: 8px;
+    padding: 0.3rem 0.6rem;
     margin: 0 2px;
-    font-size: 11px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
   }
   .pagination .page-item.active .page-link {
-    background: #434afa;
-    border-color: #434afa;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    border-color: transparent;
     color: white;
   }
 </style>
@@ -316,7 +388,7 @@
     </div>
   </div>
 
-  <div class="d-flex justify-content-between align-items-center mt-2 px-1">
+  <div class="approvals-footer-bar">
     <div class="text-muted small" id="rangeInfo">Showing 0-0 from 0 data</div>
     <ul class="pagination mb-0" id="paginationLinks"></ul>
   </div>

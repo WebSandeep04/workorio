@@ -1,47 +1,60 @@
 @extends('layouts.app')
 
 @section('title', 'IndiaMART Push API Settings')
+@section('page_title', 'IndiaMART Setup')
 
 @push('styles')
 <style>
   .settings-card {
     background: #ffffff;
-    border-radius: 12px;
-    border: 1px solid #eef2f6;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    border: 1px solid #e6e8f0;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
     overflow: hidden;
   }
   .settings-header {
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
     color: #ffffff;
-    padding: 1.5rem 1.75rem;
+    padding: 1.4rem 1.75rem;
   }
   .info-badge {
-    background: #f0f9ff;
-    border-radius: 8px;
-    padding: 1rem;
-    border-left: 4px solid #0284c7;
+    background: #f5f7ff;
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    border-left: 4px solid #1D74F9;
   }
   .webhook-input {
     background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px 0 0 10px !important;
     font-family: monospace;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: #0f172a;
     font-weight: 500;
+  }
+  #btnCopyWebhook {
+    border-radius: 0 10px 10px 0 !important;
   }
   .step-circle {
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: #e0f2fe;
-    color: #0284c7;
+    background: rgba(29, 116, 249, 0.12);
+    color: #1D74F9;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
     font-size: 0.85rem;
     flex-shrink: 0;
+  }
+  @media (max-width: 576px) {
+    .settings-header {
+      padding: 1.15rem 1.25rem;
+    }
+    .webhook-input {
+      font-size: 0.78rem;
+    }
   }
 </style>
 @endpush

@@ -396,48 +396,66 @@
   }
 
   .action-btn {
-    padding: 0.15rem 0.35rem;
-    font-size: 0.7rem;
-    border-radius: 4px;
-    border: none;
+    width: 30px;
+    height: 30px;
+    padding: 0 !important;
+    font-size: 0.8rem;
+    border-radius: 8px !important;
+    border: none !important;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: opacity 0.18s ease, transform 0.18s ease;
     margin-right: 0.25rem;
     line-height: 1;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
   }
 
   .action-btn.btn-primary {
-    background: #434afa;
-    color: white;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
   }
 
-  .action-btn.btn-primary:hover {
-    background: #3538d4;
-    transform: translateY(-1px);
+  .action-btn.btn-success {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+    color: #FFFFFF !important;
   }
 
   .action-btn.btn-danger {
-    background: #ef4444;
-    color: white;
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    color: #FFFFFF !important;
   }
 
-  .action-btn.btn-danger:hover {
-    background: #dc2626;
+  .action-btn:hover {
+    opacity: 0.92;
     transform: translateY(-1px);
   }
 
   /* Poke button polish */
   .btn-poke { 
-    background: linear-gradient(135deg,#ffc107,#ff9f1a);
-    border: none;
-    color: #212529;
-    padding: 0.15rem 0.35rem;
-    font-size: 0.7rem;
-    border-radius: 4px;
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    width: 30px;
+    height: 30px;
+    padding: 0 !important;
+    font-size: 0.8rem;
+    border-radius: 8px !important;
     margin-right: 0.25rem;
     line-height: 1;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
   }
-  .btn-poke:hover { filter: brightness(0.95); }
+  .btn-poke:hover { opacity: 0.92; transform: translateY(-1px); color: #FFFFFF !important; }
+
+  .data-table-card .custom-table tbody td:last-child {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
   .poke-sent-badge {
     display:inline-block; margin-left:6px; padding:1px 6px; border-radius:10px; font-size:10px;
     background:#e7f1ff; color:#0d6efd; border:1px solid #cfe2ff;
@@ -509,21 +527,55 @@
     .form-compact .form-label { font-size: 12px; margin-bottom: 0.2rem; }
     .form-compact .form-select { padding: 0.35rem 0.5rem; font-size: 0.875rem; width: 100%; }
     
-    .modal-header{
-      flex-direction: row !important;
-      flex-wrap: wrap;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 10px;
-      padding: 1rem;
+    #createTaskModal .modal-dialog {
+      margin: 0.65rem;
     }
 
-    .modal-subheader, .subHeader {
-      width: auto !important;
-      margin-top: 0;
-      display: flex !important;
+    #createTaskModal .modal-header {
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
       align-items: center !important;
-      gap: 10px;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      padding: 12px 14px !important;
+    }
+
+    #createTaskModal .modal-header .modal-title {
+      order: 1;
+      font-size: 1rem !important;
+    }
+
+    #createTaskModal .modal-header .btn-close {
+      order: 2;
+      margin-left: auto !important;
+    }
+
+    #createTaskModal .modal-header .subHeader {
+      order: 3;
+      width: 100% !important;
+      margin-left: 0 !important;
+    }
+
+    #createTaskModal .task-type-wrapper {
+      width: 100%;
+      display: flex;
+    }
+
+    #createTaskModal .task-type-title {
+      display: none;
+    }
+
+    #createTaskModal .task-type-option {
+      flex: 1 1 0;
+      justify-content: center;
+      padding: 7px 6px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+    }
+
+    #createTaskModal .task-type-option:first-of-type {
+      border-left: none;
     }
 
     .modal-footer-custom {
@@ -537,20 +589,6 @@
       margin: 0 !important;
     }
 
-    .task-type-wrapper {
-      width: 100%;
-      display: flex;
-    }
-
-    .task-type-option {
-      flex: 1;
-      justify-content: center;
-      padding: 6px 4px;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-    }
-
     .summary-cards {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -558,20 +596,24 @@
     }
 
     .data-table-card .custom-table tbody td {
-      font-size: 0.75rem
+      font-size: 0.78rem;
     }
     
     .table-search {
-      flex-direction: row;
-      gap: 0.5rem;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 8px !important;
     }
     
     .table-search-field {
-        width: 100%;
+      width: 100% !important;
+      min-width: 0 !important;
     }
     
-    .table-search-btn {
-      width: auto;
+    .table-search .lms-btn-outline,
+    .table-search .table-search-btn {
+      width: 100% !important;
+      justify-content: center;
     }
 
   }
@@ -606,56 +648,74 @@
 .task-type-wrapper {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #434AFA;
-  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
   overflow: hidden;
-  font-size: 14px;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .task-type-title {
-  background: #434AFA;
+  background: rgba(255, 255, 255, 0.18);
   color: #fff;
-  padding: 6px 14px;
-  font-weight: 500;
+  padding: 6px 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .task-type-option {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
+  gap: 5px;
+  padding: 6px 12px;
   cursor: pointer;
-  border-left: 1px solid #434AFA;
+  border-left: 1px solid rgba(29, 116, 249, 0.16);
   background: #fff;
-  color: #000;
+  color: #1E293B;
   white-space: nowrap;
-}
-
-/* hide default radio */
-.task-type-option input {
-  accent-color: #4c6fff;
-  cursor: pointer;
-}
-
-/* active (selected) state */
-.task-type-option:has(input:checked) {
-  background: #eef2ff;
   font-weight: 500;
 }
 
-.subHeader{
+.task-type-option input {
+  accent-color: #1D74F9;
+  cursor: pointer;
+}
+
+.task-type-option:has(input:checked) {
+  background: #EEF4FF;
+  color: #1D74F9;
+  font-weight: 700;
+}
+
+.subHeader {
     display: flex !important;
     align-items: center !important;
     gap: 10px !important;
     width: auto !important;
 }
 
-.modal-header {
+#createTaskModal .modal-header {
     display: flex !important;
     flex-direction: row !important;
+    flex-wrap: wrap !important;
     align-items: center !important;
     justify-content: space-between !important;
+    gap: 10px !important;
+}
+
+#createTaskModal .modal-header .modal-title {
+    margin: 0 !important;
+    order: 1;
+}
+
+#createTaskModal .modal-header .subHeader {
+    order: 2;
+    margin-left: auto;
+}
+
+#createTaskModal .modal-header .btn-close {
+    order: 3;
+    margin-left: 4px !important;
 }
 
 .modal-title {
@@ -733,6 +793,44 @@
 .modal-content { border-radius: 16px !important; border: none !important; overflow: hidden; }
 .modal-header { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; color: #fff !important; border-bottom: none !important; }
 .pagination .page-item.active .page-link { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important; border-color: transparent !important; color: #fff !important; }
+
+@media (max-width: 767px) {
+  #createTaskModal .modal-dialog {
+    margin: 0.65rem;
+  }
+  #createTaskModal .modal-header {
+    padding: 12px 14px !important;
+  }
+  #createTaskModal .modal-header .modal-title {
+    order: 1 !important;
+    font-size: 1rem !important;
+  }
+  #createTaskModal .modal-header .btn-close {
+    order: 2 !important;
+    margin-left: auto !important;
+  }
+  #createTaskModal .modal-header .subHeader {
+    order: 3 !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+  #createTaskModal .task-type-wrapper {
+    width: 100%;
+    display: flex;
+  }
+  #createTaskModal .task-type-title {
+    display: none;
+  }
+  #createTaskModal .task-type-option {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 7px 6px;
+    font-size: 12.5px;
+  }
+  #createTaskModal .task-type-option:first-of-type {
+    border-left: none;
+  }
+}
 </style>
 @endpush
 
@@ -918,7 +1016,7 @@
                 <h5 class="modal-title" id="createTaskModalLabel">Create New Task</h5>
                 <div class="subHeader">
                     <div class="task-type-wrapper">
-                        <span class="task-type-title">Select opt...</span>
+                        <span class="task-type-title">Type</span>
 
                         <label class="task-type-option">
                         <input type="radio" name="task_type" value="task" checked>
@@ -935,8 +1033,8 @@
                         CP
                         </label>
                     </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="taskForm">
                 <div class="modal-body form-compact">

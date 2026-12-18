@@ -22,31 +22,31 @@
   /* Summary Cards */
   .summary-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
     margin-bottom: 1rem;
   }
 
   .summary-card {
     background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.4rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
+    border-radius: 14px;
+    border: 1px solid #E6EAF2;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
     position: relative;
     overflow: hidden;
     width: 100%;
-    min-height: 55px;
-    height: 55px;
+    min-height: 62px;
+    height: auto;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
   }
 
   .summary-card-icon {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
     display: inline-flex;
     align-items: center;
@@ -55,48 +55,48 @@
   }
 
   .summary-card-icon i {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
   }
 
-  .icon-blue { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+  .icon-blue { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); }
 
   .summary-card-content {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     flex-grow: 1;
     min-width: 0;
   }
 
   .summary-card-label {
-    font-size: 8px;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    margin-bottom: 0.15rem;
-    color: #000;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.2rem;
+    color: #525563;
     flex-shrink: 0;
-    line-height: 1.1;
-    font-family: Montserrat;
+    line-height: 1.2;
+    font-family: inherit;
   }
 
   .summary-card-value {
-    font-size: 0.9rem;
+    font-size: 1.15rem;
     font-weight: 700;
     margin: 0;
-    flex-grow: 1;
     display: flex;
     align-items: center;
-    line-height: 1;
-    color: #101828;
-    font-family: Montserrat;
+    line-height: 1.1;
+    color: #1D1E20;
+    font-family: inherit;
   }
 
   .table-search {
     width: 100%;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
     justify-content: space-between;
   }
 
@@ -105,21 +105,88 @@
     min-width: 200px;
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 2px;
-    padding: 0.35rem 0.9rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    gap: 0.45rem;
+    background: #FFFFFF;
+    border: 1px solid #DCE3F2;
+    border-radius: 10px;
+    padding: 0.45rem 0.9rem;
   }
 
   .table-search-field input {
     border: none;
     background: transparent;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     width: 100%;
     outline: none;
     color: #111827;
+  }
+
+  .btn-workorio-primary {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(29, 116, 249, 0.24) !important;
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease !important;
+  }
+
+  .btn-workorio-primary:hover {
+    opacity: 0.93 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(168, 17, 247, 0.3) !important;
+    color: #FFFFFF !important;
+  }
+
+  .btn-workorio-icon {
+    height: 38px;
+    min-width: 38px;
+    border-radius: 10px !important;
+    border: 1px solid #DCE3F2 !important;
+    background: #FFFFFF !important;
+    color: #454856 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+  }
+
+  .btn-workorio-icon:hover {
+    border-color: #1D74F9 !important;
+    color: #1D74F9 !important;
+    background: #EEF4FF !important;
+  }
+
+  @media (max-width: 768px) {
+    .table-search {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+    }
+    .table-search-field {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    .unlock-toolbar-actions {
+      width: 100%;
+      display: flex !important;
+      gap: 8px !important;
+    }
+    .unlock-toolbar-actions .btn-workorio-primary {
+      flex: 1 1 auto;
+    }
+    #unlockDateModal .modal-dialog,
+    #confirmationModal .modal-dialog,
+    #reasonModal .modal-dialog {
+      margin: 0.75rem;
+    }
   }
   
   .date-filter-input {
@@ -244,12 +311,12 @@
       <input type="text" id="searchInput" placeholder="Search reason or user..." />
     </div>
     
-    <div class="d-flex gap-2">
-      <button class="btn btn-sm fw-bold text-white" id="btnUnlockDateModal" data-bs-toggle="modal" data-bs-target="#unlockDateModal" style="background-color: #434afa;">
-        <i class="bi bi-unlock me-1"></i> Unlock Entire Date
+    <div class="d-flex gap-2 unlock-toolbar-actions">
+      <button class="btn btn-workorio-primary" id="btnUnlockDateModal" data-bs-toggle="modal" data-bs-target="#unlockDateModal">
+        <i class="bi bi-unlock"></i> Unlock Entire Date
       </button>
 
-      <button class="btn btn-outline-secondary btn-sm" onclick="resetAndRefresh()">
+      <button class="btn btn-workorio-icon" onclick="resetAndRefresh()" title="Refresh">
         <i class="bi bi-arrow-clockwise"></i>
       </button>
     </div>
@@ -257,10 +324,10 @@
 
   <!-- Unlock Date Modal -->
   <div class="modal fade" id="unlockDateModal" tabindex="-1" aria-labelledby="unlockDateModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
-        <div class="modal-header" style="background-color: #434afa;">
-          <h5 class="modal-title text-white" id="unlockDateModalLabel" style="font-family: Montserrat;"><i class="bi bi-unlock me-2"></i>Unlock Attendance by Date</h5>
+        <div class="modal-header">
+          <h5 class="modal-title text-white" id="unlockDateModalLabel"><i class="bi bi-unlock me-2"></i>Unlock Attendance by Date</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
@@ -275,7 +342,7 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-sm fw-bold text-white w-100" onclick="unlockByDate()" style="background-color: #434afa;">Confirm Unlock</button>
+          <button type="button" class="btn btn-workorio-primary w-100" onclick="unlockByDate()">Confirm Unlock</button>
         </div>
       </div>
     </div>
@@ -292,8 +359,8 @@
           <h5 class="fw-bold mb-2">Are you sure?</h5>
           <p class="text-muted small mb-4">You are about to unlock attendance for <span id="confirmDateSpan" class="fw-bold text-dark"></span>. This will allow records to be edited again.</p>
           <div class="d-flex gap-2">
-            <button type="button" class="btn btn-light btn-sm w-100 fw-bold underline-none" data-bs-dismiss="modal">Cancel</button>
-            <button type="button" class="btn btn-sm text-white w-100 fw-bold" id="btnExecuteUnlock" style="background-color: #434afa;">Yes, Unlock</button>
+            <button type="button" class="btn btn-light btn-sm w-100 fw-bold border" style="border-radius: 10px;" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-workorio-primary btn-sm w-100" id="btnExecuteUnlock">Yes, Unlock</button>
           </div>
         </div>
       </div>
@@ -304,12 +371,12 @@
   <div class="modal fade" id="reasonModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 shadow-lg">
-        <div class="modal-header border-0 pb-2" style="background-color: #434afa;">
-          <h6 class="modal-title fw-bold text-white" style="font-family: Montserrat;">Full Reason</h6>
+        <div class="modal-header border-0">
+          <h6 class="modal-title fw-bold text-white">Full Reason</h6>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-4 text-center">
-          <p id="fullReasonBody" class="text-dark mb-0" style="font-family: Montserrat; line-height: 1.6; word-break: break-all;"></p>
+          <p id="fullReasonBody" class="text-dark mb-0" style="line-height: 1.6; word-break: break-word;"></p>
         </div>
       </div>
     </div>

@@ -50,39 +50,57 @@
   .btn-inv-pay {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 4px 10px;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 11px;
     border-radius: 8px;
     font-size: 12px;
     font-weight: 600;
+    border: none;
     text-decoration: none;
-    transition: all 0.16s ease;
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     white-space: nowrap;
     cursor: pointer;
   }
 
   .btn-inv-edit {
-    background: #EEF4FF;
-    border: 1px solid #D5E3FF;
-    color: #1D74F9;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24);
   }
 
   .btn-inv-edit:hover {
-    background: #1D74F9;
-    border-color: #1D74F9;
-    color: #FFFFFF;
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(168, 17, 247, 0.32);
+    color: #FFFFFF !important;
   }
 
   .btn-inv-pay {
-    background: #ECFDF5;
-    border: 1px solid #A7F3D0;
-    color: #059669;
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.24);
   }
 
   .btn-inv-pay:hover {
-    background: #059669;
-    border-color: #059669;
-    color: #FFFFFF;
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.32);
+    color: #FFFFFF !important;
+  }
+
+  .data-table-card .custom-table tbody td:last-child {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+
+  @media (max-width: 768px) {
+    .btn-inv-edit,
+    .btn-inv-pay {
+      padding: 4px 9px;
+      font-size: 11.5px;
+    }
   }
 
   #addInvoiceModal .modal-header,

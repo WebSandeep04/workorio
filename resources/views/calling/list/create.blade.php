@@ -87,8 +87,52 @@
         align-items: flex-start;
         gap: 10px;
     }
-    .template-card i { color: #D97706; font-size: 18px; }
-    .template-card p { font-size: 12px; color: #78350F; margin: 0; }
+    .template-card i { color: #D97706; font-size: 18px; flex-shrink: 0; }
+    .template-card p { font-size: 12px; color: #78350F; margin: 0; line-height: 1.5; }
+    .template-card-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+    }
+    .template-download-btn {
+        height: 32px;
+        font-size: 11.5px;
+        padding: 0 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border-radius: 8px;
+    }
+    @media (max-width: 576px) {
+        .import-wizard {
+            margin: 8px auto 20px;
+            border-radius: 14px;
+        }
+        .wizard-body {
+            padding: 16px;
+        }
+        .wizard-footer {
+            padding: 12px 16px;
+            gap: 8px;
+        }
+        .file-drop-zone {
+            padding: 24px 16px;
+        }
+        .template-card {
+            padding: 12px;
+        }
+        .template-card-inner {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+        }
+        .template-download-btn {
+            width: 100%;
+            justify-content: center;
+            height: 36px;
+        }
+    }
 </style>
 @endpush
 
@@ -145,12 +189,12 @@
                     <div class="template-card">
                         <i class="bi bi-info-circle-fill"></i>
                         <div class="w-100">
-                            <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div class="template-card-inner">
                                 <div>
                                     <p><strong>Recommended Headers:</strong> Name, Email, Phone, Address, City, State, Company Name, Contact Person, Legal Status, GST Number, Turnover.</p>
                                     <p class="mt-1">While only Name and Phone are mandatory, including these headers ensures all data is successfully mapped.</p>
                                 </div>
-                                <a href="{{ route('calling.list.download-template') }}" class="lms-btn-outline text-decoration-none text-nowrap" style="height: 30px; font-size: 11.5px; padding: 0 10px;">
+                                <a href="{{ route('calling.list.download-template') }}" class="lms-btn-outline template-download-btn text-decoration-none">
                                     <i class="bi bi-download"></i> Dummy Template
                                 </a>
                             </div>

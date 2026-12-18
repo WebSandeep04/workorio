@@ -76,6 +76,85 @@
         border-bottom: none;
         padding: 0.85rem 1.25rem;
     }
+
+    @media (max-width: 768px) {
+        .summary-cards {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+        }
+        .summary-cards .sc:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+        }
+        .summary-cards .sc {
+            padding: 12px 14px !important;
+        }
+        .summary-cards .sc-val {
+            font-size: 20px !important;
+        }
+        .lms-toolbar-row {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 10px !important;
+        }
+        .lms-toolbar-row .table-search-field {
+            width: 100% !important;
+            min-width: 0 !important;
+        }
+        .lms-toolbar-actions {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 8px !important;
+            width: 100% !important;
+        }
+        .lms-toolbar-actions > .lms-btn-outline {
+            flex: 1 1 calc(50% - 4px) !important;
+            justify-content: center !important;
+        }
+        .lms-toolbar-actions > #openCampaignModalBtn {
+            flex: 1 1 100% !important;
+            justify-content: center !important;
+        }
+        #callingFilterCollapse .filterBox {
+            display: grid !important;
+            grid-template-columns: 1fr !important;
+            gap: 10px !important;
+        }
+        #callingFilterCollapse .filter-reset-btn {
+            width: 100% !important;
+        }
+        .selection-command-bar {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            padding: 10px 12px !important;
+            gap: 8px !important;
+        }
+        .selection-command-bar > div {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 6px !important;
+            width: 100% !important;
+        }
+        .selection-command-bar .selection-action-btn {
+            flex: 1 1 auto !important;
+            justify-content: center !important;
+        }
+        .data-table-card .table-responsive {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+        .lms-table-foot {
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center !important;
+            padding: 12px !important;
+            gap: 8px !important;
+        }
+        .lms-foot-pagination {
+            justify-content: center !important;
+            width: 100% !important;
+        }
+    }
 </style>
 @endpush
 

@@ -31,7 +31,7 @@
     <!-- Top Header (Logo Left) -->
     <header class="top-header">
         <div class="d-flex align-items-center">
-            <img src="{{ asset('img/logoblack.png') }}" alt="Workorio Logo" class="brand-logo-img" onerror="this.onerror=null; this.src='{{ asset('img/logo.png') }}';">
+            <img src="{{ asset('img/workorio-logo.svg') }}" alt="Workorio Logo" class="brand-logo-img" onerror="this.onerror=null; this.src='{{ asset('img/logo.png') }}';">
         </div>
     </header>
 

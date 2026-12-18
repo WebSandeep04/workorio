@@ -48,36 +48,121 @@
   }
 
   .card-header-modern {
-    background-color: #434afa !important;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
     color: white;
-    padding: 0.75rem 1rem;
+    padding: 0.85rem 1.15rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.6rem;
   }
 
   .group-title {
     font-size: 0.95rem;
     font-weight: 600;
     margin: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
   }
 
   .badge-stat {
-    background: white;
-    color: #434afa;
-    padding: 0.4rem 0.7rem;
-    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #1D74F9;
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
     font-size: 0.75rem;
     font-weight: 700;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    white-space: nowrap;
+  }
+
+  .btn-wl-approve {
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .btn-wl-reject {
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.24);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .btn-wl-approve:hover,
+  .btn-wl-reject:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .btn-wl-approve-all {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.5rem 1.25rem !important;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(29, 116, 249, 0.24);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .btn-wl-reject-all {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.5rem 1.25rem !important;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.24);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .btn-wl-approve-all:hover,
+  .btn-wl-reject-all:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .data-table-card .custom-table tbody td:last-child {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+
+  #rejectionModal .modal-header {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
   }
 
   @media (max-width: 768px) {
     .card-header-modern {
       flex-direction: column;
       align-items: flex-start;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .card-header-modern > .d-flex {
+      width: 100%;
+      flex-wrap: wrap;
     }
     
     .table-responsive {
@@ -86,12 +171,21 @@
 
     .group-actions {
       flex-direction: column;
+      align-items: stretch !important;
       width: 100%;
-      gap: 0.5rem;
+      gap: 0.65rem;
+    }
+
+    .group-actions > .d-flex {
+      width: 100%;
+      display: flex !important;
+      gap: 8px !important;
     }
 
     .group-actions button {
-      width: 100%;
+      flex: 1 1 calc(50% - 4px);
+      justify-content: center;
+      padding: 0.5rem 0.75rem !important;
       margin: 0 !important;
     }
   }
@@ -239,11 +333,11 @@ function loadPendingApprovals() {
                             </div>
                         </td>
                         <td class="text-center">
-                            <div class="d-flex gap-1 justify-content-center">
-                                <button class="btn btn-sm text-white approveBtn" data-id="${worklog.id}" title="Approve" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border:none; border-radius: 8px; padding: 0.35rem 0.6rem;">
+                            <div class="d-flex gap-2 justify-content-center">
+                                <button class="btn btn-sm btn-wl-approve approveBtn" data-id="${worklog.id}" title="Approve">
                                     <i class="bi bi-check-lg"></i>
                                 </button>
-                                <button class="btn btn-sm btn-danger rejectBtn" data-id="${worklog.id}" title="Reject" style="border:none; border-radius: 4px; padding: 0.35rem 0.6rem;">
+                                <button class="btn btn-sm btn-wl-reject rejectBtn" data-id="${worklog.id}" title="Reject">
                                     <i class="bi bi-x-lg"></i>
                                 </button>
                             </div>
@@ -259,10 +353,10 @@ function loadPendingApprovals() {
                         <div class="d-flex justify-content-between align-items-center group-actions">
                             <span class="text-muted small fw-bold text-uppercase" style="letter-spacing: 0.5px;">Bulk Actions for this Date:</span>
                             <div class="d-flex gap-2">
-                                <button class="btn btn-sm text-white approveGroupBtn" data-user="${group.user_name}" data-date="${group.work_date}" title="Approve All" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border:none; border-radius: 10px; padding: 0.5rem 1.25rem;">
+                                <button class="btn btn-sm btn-wl-approve-all approveGroupBtn" data-user="${group.user_name}" data-date="${group.work_date}" title="Approve All">
                                     <i class="bi bi-check-all me-1"></i> Approve All
                                 </button>
-                                <button class="btn btn-sm btn-danger rejectGroupBtn" data-user="${group.user_name}" data-date="${group.work_date}" title="Reject All" style="border:none; border-radius: 4px; padding: 0.5rem 1.25rem;">
+                                <button class="btn btn-sm btn-wl-reject-all rejectGroupBtn" data-user="${group.user_name}" data-date="${group.work_date}" title="Reject All">
                                     <i class="bi bi-x-circle me-1"></i> Reject All
                                 </button>
                             </div>
@@ -394,9 +488,9 @@ $(document).on('submit', '#rejectionForm', function(e) {
 
 <!-- Rejection Modal -->
 <div class="modal fade" id="rejectionModal" tabindex="-1">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-dialog-centered">
     <form id="rejectionForm" class="modal-content">
-      <div class="modal-header text-white" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border-radius: 16px 16px 0 0;">
+      <div class="modal-header text-white">
         <h5 class="modal-title">Reject Worklog</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
@@ -412,7 +506,7 @@ $(document).on('submit', '#rejectionForm', function(e) {
         </div>
       </div>
       <div class="modal-footer border-0">
-        <button type="submit" class="btn btn-danger" style="border:none; border-radius: 4px; padding: 0.5rem 1.5rem; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);">Reject</button>
+        <button type="submit" class="btn btn-wl-reject-all">Reject</button>
       </div>
     </form>
   </div>

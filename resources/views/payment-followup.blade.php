@@ -12,23 +12,44 @@
   .btn-raise-invoice {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 5px;
-    padding: 5px 11px;
+    padding: 5px 12px;
     border-radius: 8px;
     font-size: 12px;
     font-weight: 600;
-    background: #EEF4FF;
-    border: 1px solid #D5E3FF;
-    color: #1D74F9;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    border: none;
+    color: #FFFFFF !important;
     text-decoration: none;
-    transition: all 0.16s ease;
+    box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24);
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     white-space: nowrap;
   }
 
   .btn-raise-invoice:hover {
-    background: #1D74F9;
-    border-color: #1D74F9;
-    color: #FFFFFF;
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(168, 17, 247, 0.32);
+    color: #FFFFFF !important;
+  }
+
+  .data-table-card .custom-table tbody td:last-child {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+
+  @media (max-width: 768px) {
+    .summary-cards .sc-val {
+      font-size: 16.5px !important;
+      line-height: 1.25 !important;
+      word-break: break-word;
+    }
+    .btn-raise-invoice {
+      padding: 4px 9px;
+      font-size: 11.5px;
+    }
   }
 
   #addInvoiceModal .modal-content {

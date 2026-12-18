@@ -815,56 +815,74 @@
 .task-type-wrapper {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #434AFA;
-  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
   overflow: hidden;
-  font-size: 14px;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .task-type-title {
-  background: #434AFA;
+  background: rgba(255, 255, 255, 0.18);
   color: #fff;
-  padding: 6px 14px;
-  font-weight: 500;
+  padding: 6px 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .task-type-option {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
+  gap: 5px;
+  padding: 6px 12px;
   cursor: pointer;
-  border-left: 1px solid #434AFA;
+  border-left: 1px solid rgba(29, 116, 249, 0.16);
   background: #fff;
-  color: #000;
+  color: #1E293B;
   white-space: nowrap;
-}
-
-/* hide default radio */
-.task-type-option input {
-  accent-color: #4c6fff;
-  cursor: pointer;
-}
-
-/* active (selected) state */
-.task-type-option:has(input:checked) {
-  background: #eef2ff;
   font-weight: 500;
 }
 
-.subHeader{
+.task-type-option input {
+  accent-color: #1D74F9;
+  cursor: pointer;
+}
+
+.task-type-option:has(input:checked) {
+  background: #EEF4FF;
+  color: #1D74F9;
+  font-weight: 700;
+}
+
+.subHeader {
     display: flex !important;
     align-items: center !important;
     gap: 10px !important;
     width: auto !important;
 }
 
-.modal-header {
+#createTaskModal .modal-header {
     display: flex !important;
     flex-direction: row !important;
+    flex-wrap: wrap !important;
     align-items: center !important;
     justify-content: space-between !important;
+    gap: 10px !important;
+}
+
+#createTaskModal .modal-header .modal-title {
+    margin: 0 !important;
+    order: 1;
+}
+
+#createTaskModal .modal-header .btn-close {
+    order: 3;
+    margin-left: 4px !important;
+}
+
+#createTaskModal .modal-header .subHeader {
+    order: 2;
+    margin-left: auto;
 }
 
 .modal-title {
@@ -874,35 +892,33 @@
 .file-upload-box{
     padding: 3px !important;
 }
-.btn-close{
-    /* margin-top: 2px !important; */
-}
 
 .select{
-    background-color: #434AFA;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
 }
 
 .chat-container {
     display: flex;
     height: 700px;
     background: #f4f5f7;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
+    border: 1px solid #E6EAF2;
+    border-radius: 14px;
     overflow: hidden;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
 
 .chat-sidebar {
     width: 300px;
     background: #fff;
-    border-right: 1px solid #e5e7eb;
+    border-right: 1px solid #E6EAF2;
     display: flex;
     flex-direction: column;
 }
 
 .chat-sidebar-header {
     padding: 15px;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #E6EAF2;
     background: #fff;
 }
 
@@ -921,12 +937,12 @@
 }
 
 .chat-list-item:hover {
-    background: #f8f9fa;
+    background: #F8FAFD;
 }
 
 .chat-list-item.active {
-    background: #e7f1ff;
-    border-left: 3px solid #434AFA;
+    background: #EEF4FF;
+    border-left: 3px solid #1D74F9;
 }
 
 .chat-avatar {
@@ -1093,20 +1109,114 @@
     }
     .chat-sidebar {
         width: 100%;
-        max-height: 250px;
+        max-height: 230px;
         border-right: none;
-        border-bottom: 1px solid #e5e7eb;
+        border-bottom: 1px solid #E6EAF2;
     }
     .chat-main {
-        height: 500px;
+        height: 480px;
+    }
+    .chat-main-header {
+        flex-wrap: wrap !important;
+        gap: 8px;
+        padding: 12px;
+    }
+    .chat-main-header > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        width: 100%;
+    }
+    .chat-main-header > div .btn {
+        flex: 1 1 auto;
+        margin: 0 !important;
+        text-align: center;
+    }
+    .chat-messages {
+        padding: 12px;
+    }
+    .message-bubble {
+        max-width: 96%;
+    }
+    .message-footer {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .signal-tasks-toolbar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+    }
+    .signal-tasks-filters {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+    .signal-tasks-filters select,
+    .signal-tasks-filters .nx-auto-select {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+    #createTaskModal .modal-dialog {
+        margin: 0.65rem;
+    }
+    #createTaskModal .modal-header .modal-title {
+        order: 1;
+        font-size: 1rem !important;
+    }
+    #createTaskModal .modal-header .btn-close {
+        order: 2;
+        margin-left: auto !important;
+    }
+    #createTaskModal .modal-header .subHeader {
+        order: 3;
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+    #createTaskModal .task-type-wrapper {
+        width: 100%;
+        display: flex;
+    }
+    #createTaskModal .task-type-title {
+        display: none;
+    }
+    #createTaskModal .task-type-option {
+        flex: 1 1 0;
+        justify-content: center;
+        padding: 7px 6px;
+        font-size: 12.5px;
+    }
+    #createTaskModal .task-type-option:first-of-type {
+        border-left: none;
     }
 }
 
 /* Custom styles for active tabs and toggle buttons */
+#signalTabs {
+    border-bottom: 1px solid #DCE3F2;
+    gap: 6px;
+}
+
+#signalTabs .nav-link {
+    border: 1px solid transparent;
+    border-radius: 10px 10px 0 0;
+    color: #525563;
+    font-weight: 600;
+    padding: 0.55rem 1.15rem;
+    transition: all 0.18s ease;
+}
+
+#signalTabs .nav-link:hover {
+    color: #1D74F9;
+    background: #F4F7FC;
+}
+
 .nav-tabs .nav-link.active {
-    background-color: #434AFA !important;
-    color: #fff !important;
-    border-color: #434AFA !important;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+    box-shadow: 0 3px 10px rgba(29, 116, 249, 0.24);
 }
 
 .btn-check:checked + .btn-outline-primary {
@@ -1136,10 +1246,10 @@
   <div class="container-fluid px-2">
     <ul class="nav nav-tabs mb-2 mt-2" id="signalTabs" role="tablist">
       <li class="nav-item" role="presentation">
-        <button class="nav-link active" id="messages-tab" data-bs-toggle="tab" data-bs-target="#messages-pane" type="button" role="tab" aria-controls="messages-pane" aria-selected="true" style="color: #434afa; font-weight: bold;">Messages</button>
+        <button class="nav-link active" id="messages-tab" data-bs-toggle="tab" data-bs-target="#messages-pane" type="button" role="tab" aria-controls="messages-pane" aria-selected="true">Messages</button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" id="ai-tasks-tab" data-bs-toggle="tab" data-bs-target="#ai-tasks-pane" type="button" role="tab" aria-controls="ai-tasks-pane" aria-selected="false" style="color: #434afa; font-weight: bold;">Tasks</button>
+        <button class="nav-link" id="ai-tasks-tab" data-bs-toggle="tab" data-bs-target="#ai-tasks-pane" type="button" role="tab" aria-controls="ai-tasks-pane" aria-selected="false">Tasks</button>
       </li>
     </ul>
 
@@ -1158,10 +1268,10 @@
                 <div class="chat-main-header d-flex justify-content-between align-items-center">
                     <h6 class="mb-0" id="chatMainHeader">All messages</h6>
                     <div>
-                        <a href="{{ route('ai-task-log.index') }}" class="btn btn-sm btn-outline-secondary shadow-sm me-2" style="border-radius: 4px; font-weight: 600;">
+                        <a href="{{ route('ai-task-log.index') }}" class="btn btn-sm btn-outline-secondary shadow-sm me-2" style="border-radius: 10px; font-weight: 600; padding: 6px 12px;">
                             <i class="bi bi-journal-text me-1"></i> Logs
                         </a>
-                        <button id="processAiBtn" class="btn btn-sm text-white shadow-sm" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border-radius: 10px; border: none; font-weight: 600;">
+                        <button id="processAiBtn" class="btn btn-sm text-white shadow-sm" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border-radius: 10px; border: none; font-weight: 600; padding: 6px 14px;">
                             <i class="fas fa-robot me-1"></i> Process AI Tasks
                         </button>
                     </div>
@@ -1173,15 +1283,15 @@
           </div>
       </div>
       <div class="tab-pane fade" id="ai-tasks-pane" role="tabpanel" aria-labelledby="ai-tasks-tab" tabindex="0">
-          <div class="d-flex justify-content-between align-items-center mb-2 mt-1">
+          <div class="d-flex justify-content-between align-items-center mb-2 mt-1 signal-tasks-toolbar">
               <div class="btn-group" role="group">
                   <input type="radio" class="btn-check" name="aiTaskView" id="viewTableBtn" value="table" autocomplete="off" checked>
-                  <label class="btn btn-outline-primary btn-sm px-3" for="viewTableBtn" style="border-color:#434AFA; color:#434AFA;" title="Table View"><i class="bi bi-table"></i></label>
+                  <label class="btn btn-outline-primary btn-sm px-3" for="viewTableBtn" title="Table View"><i class="bi bi-table"></i></label>
 
                   <input type="radio" class="btn-check" name="aiTaskView" id="viewCardBtn" value="card" autocomplete="off">
-                  <label class="btn btn-outline-primary btn-sm px-3" for="viewCardBtn" style="border-color:#434AFA; color:#434AFA;" title="Card View"><i class="bi bi-grid"></i></label>
+                  <label class="btn btn-outline-primary btn-sm px-3" for="viewCardBtn" title="Card View"><i class="bi bi-grid"></i></label>
               </div>
-              <div class="d-flex align-items-center gap-2">
+              <div class="d-flex align-items-center gap-2 signal-tasks-filters">
                   <select id="statusFilter" class="form-select form-select-sm" style="border-radius: 6px; border-color: #e0e0e0; min-width: 140px;">
                       <option value="pending" selected>Pending</option>
                       <option value="converted">Converted</option>
@@ -1236,7 +1346,7 @@
                 <h5 class="modal-title" id="createTaskModalLabel">Create New Task</h5>
                 <div class="subHeader">
                     <div class="task-type-wrapper">
-                        <span class="task-type-title">Select opt...</span>
+                        <span class="task-type-title">Type</span>
 
                         <label class="task-type-option">
                         <input type="radio" name="task_type" value="task" checked>
@@ -1253,8 +1363,8 @@
                         CP
                         </label>
                     </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="taskForm">
                 <div class="modal-body form-compact">

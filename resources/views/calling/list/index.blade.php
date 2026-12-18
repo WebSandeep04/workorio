@@ -21,18 +21,33 @@
     .list-date { font-size: 12.5px; color: #6B7280; }
 
     .btn-del-list {
-        width: 30px;
-        height: 30px;
+        width: 32px;
+        height: 32px;
         border-radius: 8px;
-        background: #FEF2F2;
-        border: 1px solid #FECACA;
-        color: #DC2626;
+        background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+        border: none;
+        color: #FFFFFF;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.16s ease;
+        box-shadow: 0 2px 8px rgba(239, 68, 68, 0.24);
+        transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .btn-del-list:hover { background: #DC2626; color: #FFFFFF; }
+    .btn-del-list:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.32);
+        color: #FFFFFF;
+    }
+    #listsTable thead th,
+    #listsTable tbody td {
+        max-width: none !important;
+        overflow: visible !important;
+        white-space: nowrap !important;
+    }
+    .data-table-card .table-responsive {
+        padding: 0 !important;
+    }
 </style>
 @endpush
 

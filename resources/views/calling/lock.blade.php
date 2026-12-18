@@ -69,6 +69,28 @@
         transition: all 0.16s ease;
     }
     .filter-reset-btn:hover { background: #F4F5FA; color: #1D74F9; border-color: #BAC6E8; }
+
+    @media (max-width: 768px) {
+        .selection-command-bar {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 10px 12px;
+            gap: 8px;
+        }
+        .selection-command-bar > div {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            width: 100%;
+        }
+        .selection-command-bar .selection-action-btn {
+            flex: 1 1 auto;
+            justify-content: center;
+        }
+        .filter-reset-btn {
+            width: 100%;
+        }
+    }
 </style>
 @endpush
 

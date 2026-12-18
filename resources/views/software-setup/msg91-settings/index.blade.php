@@ -1,68 +1,71 @@
 @extends('layouts.app')
 
 @section('title', 'WhatsApp MSG91 Settings')
+@section('page_title', 'WhatsApp MSG91 Settings')
 
 @push('styles')
 <style>
   .settings-card {
     background: #ffffff;
-    border-radius: 12px;
-    border: 1px solid #eef2f6;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    border: 1px solid #e6e8f0;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
     overflow: hidden;
   }
   .settings-header {
-    background: linear-gradient(135deg, #434afa 0%, #2930cc 100%);
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
     color: #ffffff;
-    padding: 1.5rem 1.75rem;
+    padding: 1.4rem 1.75rem;
   }
   .form-control-modern {
     border: 1.5px solid #e2e8f0;
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 0.65rem 0.9rem;
     font-size: 0.9rem;
     transition: all 0.2s ease;
   }
   .form-control-modern:focus {
-    border-color: #434afa;
-    box-shadow: 0 0 0 3px rgba(67, 74, 250, 0.15);
+    border-color: #1D74F9;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.15);
   }
   .btn-primary-modern {
-    background: #434afa;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
     border: none;
     color: #ffffff;
-    padding: 0.65rem 1.4rem;
-    border-radius: 8px;
+    padding: 0.65rem 1.45rem;
+    border-radius: 10px;
     font-weight: 600;
     font-size: 0.9rem;
-    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(29, 116, 249, 0.25);
+    transition: all 0.2s ease;
   }
   .btn-primary-modern:hover {
-    background: #3238d9;
+    opacity: 0.94;
     color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(67, 74, 250, 0.3);
+    box-shadow: 0 6px 18px rgba(168, 17, 247, 0.32);
   }
   .btn-outline-modern {
-    border: 1.5px solid #434afa;
-    color: #434afa;
+    border: 1.5px solid #1D74F9;
+    color: #1D74F9;
     background: #ffffff;
-    padding: 0.65rem 1.2rem;
-    border-radius: 8px;
+    padding: 0.65rem 1.25rem;
+    border-radius: 10px;
     font-weight: 600;
     font-size: 0.9rem;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
   }
   .btn-outline-modern:hover {
-    background: rgba(67, 74, 250, 0.08);
-    color: #3238d9;
-    border-color: #3238d9;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(29, 116, 249, 0.24);
   }
   .info-badge {
-    background: #f1f5f9;
-    border-radius: 8px;
-    padding: 1rem;
-    border-left: 4px solid #434afa;
+    background: #f5f7ff;
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    border-left: 4px solid #1D74F9;
   }
   .status-indicator {
     display: inline-flex;
@@ -70,16 +73,28 @@
     gap: 0.5rem;
     font-weight: 600;
     font-size: 0.85rem;
-    padding: 0.4rem 0.8rem;
-    border-radius: 20px;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
   }
   .status-configured {
     background: #ecfdf5;
     color: #059669;
+    border: 1px solid #a7f3d0;
   }
   .status-not-configured {
     background: #fef2f2;
     color: #dc2626;
+    border: 1px solid #fecaca;
+  }
+  @media (max-width: 576px) {
+    .settings-header {
+      padding: 1.15rem 1.25rem;
+    }
+    #btnTestConnection,
+    #btnSaveSettings {
+      width: 100%;
+      justify-content: center;
+    }
   }
 </style>
 @endpush

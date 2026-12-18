@@ -61,67 +61,134 @@
   .summary-card-label { font-size: 0.7rem; font-weight: 700;  color: #000; font-family: Montserrat; }
   .summary-card-value { font-size: 1.1rem; font-weight: 700; line-height: 1; color: #0f172a; font-family: Montserrat; }
 
+  /* Tabs */
+  #reportTabs {
+      border-bottom: 1px solid #DCE3F2;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+  }
+  #reportTabs::-webkit-scrollbar {
+      display: none;
+  }
+  #reportTabs .nav-link {
+      border: 1px solid transparent;
+      border-radius: 10px 10px 0 0;
+      color: #525563;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.6rem 1rem;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+  }
+  #reportTabs .nav-link:hover {
+      color: #1D74F9;
+      background: #F4F7FC;
+  }
+  #reportTabs .nav-link.active {
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+      box-shadow: 0 3px 10px rgba(29, 116, 249, 0.22);
+  }
+
   /* Controls (Filter Form) */
   .filter-bar {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1rem;
       background: #fff;
-      padding: 1rem 1.5rem;
-      border-radius: 5px;
-      border: 1px solid #f2f4f7;
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      border: 1px solid #DCE3F2;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
       margin-bottom: 1rem;
       flex-wrap: wrap;
   }
   .filter-group {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      flex: 1;
-      min-width: 250px;
+      gap: 0.6rem;
+      flex: 1 1 200px;
+      min-width: 190px;
   }
-  .filter-label { font-size: 0.85rem; font-weight: 600; color: #64748b; white-space: nowrap; width: 50px; }
+  .filter-label { font-size: 0.82rem; font-weight: 600; color: #525563; white-space: nowrap; width: auto; min-width: 48px; }
   .form-select-custom, .form-control-custom {
-      background: #f4f5f7;
-      border: 1px solid #e5e7eb;
-      border-radius: 4px;
-      padding: 0.5rem 1rem;
-      font-size: 0.9rem;
+      background: #F8FAFD;
+      border: 1px solid #CFD9EB;
+      border-radius: 10px;
+      padding: 0.48rem 0.85rem;
+      font-size: 0.85rem;
       flex: 1;
       outline: none;
       color: #111827;
       min-width: 0;
   }
   .btn-load {
-    padding: 0.5rem 1.5rem;
-    background: #434afa;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 0.9rem;
+    padding: 0.52rem 1.15rem;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 0.84rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 2px 4px rgba(67, 74, 250, 0.2);
-    transition: all 0.2s;
-    margin-left: auto;
+    box-shadow: 0 3px 10px rgba(29, 116, 249, 0.24);
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
   }
-  .btn-load:hover { background: #3538d4; transform: translateY(-1px); }
+  .btn-load:hover {
+    opacity: 0.93;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(168, 17, 247, 0.30);
+    color: #FFFFFF !important;
+  }
+  .btn-load-pdf {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.24) !important;
+  }
+  .btn-load-pdf:hover {
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.32) !important;
+  }
+  .btn-load-excel {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+    box-shadow: 0 3px 10px rgba(16, 185, 129, 0.24) !important;
+  }
+  .btn-load-excel:hover {
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.32) !important;
+  }
 
   /* Mobile Responsiveness */
   @media (max-width: 768px) {
       .filter-bar {
           flex-direction: column;
           align-items: stretch;
-          gap: 1rem;
-          padding: 1rem;
+          gap: 0.75rem;
+          padding: 0.9rem;
       }
       .filter-group {
+          flex: 1 1 100%;
           min-width: 100%;
-          gap: 0.5rem;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0.3rem;
       }
       .filter-label {
-          width: 50px; /* Keep label width consistent or allow it to be auto if favored */
+          width: auto !important;
+          min-width: 0;
+          font-size: 0.78rem;
+      }
+      .filter-group .nx-auto-select,
+      .filter-group .nx-date-wrap,
+      .filter-group select,
+      .filter-group input {
+          width: 100% !important;
       }
       .btn-load {
           width: 100%;
@@ -129,22 +196,22 @@
           text-align: center;
       }
       .summary-cards {
-          grid-template-columns: 1fr 1fr; /* 2 columns on mobile */
-          gap: 0.5rem;
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 0.6rem !important;
       }
       .summary-card {
-          padding: 0.5rem;
-          flex-direction: column;
-          text-align: center;
-          gap: 0.25rem;
+          padding: 0.7rem 0.65rem;
+          flex-direction: row;
+          text-align: left;
+          gap: 0.6rem;
       }
       .summary-card-icon {
-          width: 35px;
-          height: 35px;
+          width: 36px;
+          height: 36px;
       }
       .summary-card-icon i { font-size: 1rem; }
-      .summary-card-label { font-size: 0.65rem; }
-      .summary-card-value { font-size: 0.9rem; }
+      .summary-card-label { font-size: 0.68rem; }
+      .summary-card-value { font-size: 0.98rem; }
   }
 
   /* Table Styles */
@@ -190,15 +257,25 @@
   }
   
   .btn-view-details {
-      background-color: #434afa;
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
       border: none;
-      color: white;
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
-      font-size: 0.75rem;
+      color: #FFFFFF !important;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24);
+      transition: opacity 0.18s ease, transform 0.18s ease;
   }
-  .btn-view-details:hover { background-color: #3538d4; color: white; }
-  .btn-view-details:hover { background-color: #3538d4; color: white; }
+  .btn-view-details:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      color: #FFFFFF !important;
+  }
 
 
   
@@ -324,7 +401,7 @@
                 <button type="button" id="loadReport" class="btn-load">
                     <i class="bi bi-play-circle me-1"></i> Load Report
                 </button>
-                <button type="button" id="exportUserReportPdf" class="btn-load" style="background-color: #434afa; color: white;">
+                <button type="button" id="exportUserReportPdf" class="btn-load btn-load-pdf">
                     <i class="bi bi-file-earmark-pdf me-1"></i> Export PDF
                 </button>
             </div>
@@ -508,10 +585,10 @@
                 <button type="button" id="loadMonthlyReport" class="btn-load">
                     <i class="bi bi-play-circle me-1"></i> Load Summary
                 </button>
-                <button type="button" id="exportMonthlyReport" class="btn-load" style="background-color: #434afa; color: white;">
+                <button type="button" id="exportMonthlyReport" class="btn-load btn-load-excel">
                     <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
                 </button>
-                <button type="button" id="exportMonthlyReportPdf" class="btn-load" style="background-color: #434afa; color: white;">
+                <button type="button" id="exportMonthlyReportPdf" class="btn-load btn-load-pdf">
                     <i class="bi bi-file-earmark-pdf me-1"></i> Export PDF
                 </button>
             </div>
@@ -595,7 +672,7 @@
                 <button type="button" id="loadDateReport" class="btn-load">
                     <i class="bi bi-play-circle me-1"></i> Load Report
                 </button>
-                <button type="button" id="exportDateReportPdf" class="btn-load" style="background-color: #434afa; color: white;">
+                <button type="button" id="exportDateReportPdf" class="btn-load btn-load-pdf">
                     <i class="bi bi-file-earmark-pdf me-1"></i> Export PDF
                 </button>
             </div>
@@ -733,7 +810,7 @@
                 <button type="button" id="loadTodayReport" class="btn-load">
                     <i class="bi bi-play-circle me-1"></i> Load Report
                 </button>
-                <button type="button" id="exportTodayReportPdf" class="btn-load" style="background-color: #434afa; color: white;">
+                <button type="button" id="exportTodayReportPdf" class="btn-load btn-load-pdf">
                     <i class="bi bi-file-earmark-pdf me-1"></i> Export PDF
                 </button>
             </div>

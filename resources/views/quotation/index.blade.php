@@ -13,52 +13,51 @@
   }
 
   .btn-action {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 8px;
-    border: 1px solid transparent;
+    border: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-size: 13.5px;
     cursor: pointer;
     text-decoration: none;
-    transition: all 0.15s ease;
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     padding: 0;
   }
 
   .btn-action:hover {
+    opacity: 0.92;
     transform: translateY(-1px);
   }
 
   .btn-download {
-    background: #FEF2F2;
-    border-color: #FECACA;
-    color: #DC2626;
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.24) !important;
   }
   .btn-download:hover {
-    background: #FEE2E2;
-    color: #B91C1C;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.32) !important;
+    color: #FFFFFF !important;
   }
 
-  .btn-revise {
-    background: #EFF6FF;
-    border-color: #DBEAFE;
-    color: #1D74F9;
-  }
-  .btn-revise:hover {
-    background: #DBEAFE;
-    color: #1D4ED8;
-  }
-
+  .btn-revise,
   .btn-history {
-    background: #F5F3FF;
-    border-color: #EDE9FE;
-    color: #7C3AED;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24) !important;
   }
+  .btn-revise:hover,
   .btn-history:hover {
-    background: #EDE9FE;
-    color: #6D28D9;
+    box-shadow: 0 4px 12px rgba(168, 17, 247, 0.32) !important;
+    color: #FFFFFF !important;
+  }
+
+  .data-table-card .custom-table tbody td:last-child {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
   }
 
   #revisionModal .modal-content {
