@@ -113,7 +113,7 @@
   .data-table-card .table-scroll::-webkit-scrollbar-thumb { background: #434aFA; border-radius: 999px; }
 
   .data-table-card .custom-table {
-    border-collapse: separate; border-spacing: 0; width: 100%; min-width: 800px;
+    border-collapse: separate; border-spacing: 0; width: 100%; min-width: 100%;
     background: transparent; font-size: 0.85rem; table-layout: auto;
   }
 
@@ -153,16 +153,52 @@
   .table-range-meta { font-size: 0.75rem; color: #6b7280; margin: 0.35rem 0 0.75rem; }
   
   .btn-sm-manage {
-      background-color: #434afa;
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
       border: none;
-      color: white;
-      padding: 0.35rem 1rem;
-      border-radius: 4px;
+      color: #ffffff !important;
+      padding: 0.42rem 1.05rem;
+      border-radius: 8px;
       font-size: 0.8rem;
+      font-weight: 600;
       text-decoration: none;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(29, 116, 249, 0.24);
+      transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
   }
-  .btn-sm-manage:hover { background-color: #3538d4; color: white; }
+  .btn-sm-manage:hover {
+      opacity: 0.93;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(168, 17, 247, 0.30);
+      color: #ffffff !important;
+  }
+  .lms-toolbar-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 0.75rem;
+  }
+  @media (max-width: 768px) {
+      .summary-cards .sc {
+          max-width: 100% !important;
+          width: 100%;
+      }
+      .lms-toolbar-row {
+          flex-direction: column;
+          align-items: stretch;
+      }
+      .lms-toolbar-row .table-search-field {
+          width: 100%;
+          min-width: 0 !important;
+      }
+      .btn-sm-manage {
+          padding: 0.35rem 0.75rem;
+          font-size: 0.76rem;
+      }
+  }
 </style>
 @endpush
 

@@ -83,8 +83,110 @@
   .truncate-reason { cursor: pointer; color: inherit; text-decoration: none; }
   .truncate-reason:hover { color: #000; text-decoration: underline; }
 
-  .btn-action { background: transparent !important; border: none !important; padding: 0.25rem; color: #6c757d; transition: all 0.2s ease; cursor: pointer; }
-  .btn-action:hover { color: #434afa; transform: scale(1.1); }
+  .btn-action {
+    border: none !important;
+    width: 30px;
+    height: 30px;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease !important;
+    cursor: pointer;
+    margin: 0 2px;
+  }
+  .btn-action:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+  .btn-leave-history {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24) !important;
+  }
+  .btn-leave-approve {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.24) !important;
+  }
+  .btn-leave-reject {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.24) !important;
+  }
+
+  .container-fluid .filterBox {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .data-table-card .custom-table tbody td:last-child {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+
+  #rejectLeaveModal .modal-header {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+  }
+
+  #rejectLeaveModal .btn-danger {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 600;
+  }
+
+  #historyModal .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #historyModal .custom-table th,
+  #historyModal .custom-table td {
+    white-space: nowrap;
+  }
+
+  .history-section-title {
+    color: #1D74F9;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 992px) {
+    .container-fluid .filterBox {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    #historyModal .modal-dialog,
+    #reasonModal .modal-dialog,
+    #rejectLeaveModal .modal-dialog {
+      margin: 0.65rem;
+    }
+    #historyModal .modal-body,
+    #reasonModal .modal-body,
+    #rejectLeaveModal .modal-body {
+      padding: 1rem !important;
+    }
+    #historyModal .modal-title {
+      font-size: 0.92rem !important;
+      line-height: 1.3;
+    }
+    .table-range-meta {
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .container-fluid .filterBox {
+      grid-template-columns: 1fr !important;
+    }
+  }
   
   .spin { animation: spin 1s linear infinite; }
   @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -157,8 +259,8 @@
 <!-- Reason Modal -->
 <div class="modal fade" id="reasonModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow" style="border-radius: 0px !important;">
-            <div class="modal-header bg-primary text-white border-0" style="background: #434AFA !important; border-radius: 0px !important;">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header text-white border-0">
                 <h5 class="modal-title" style="font-size: 1rem;"><i class="bi bi-card-text me-2"></i>Complete Reason</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -174,21 +276,21 @@
 
 <!-- History Modal -->
 <div class="modal fade" id="historyModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content border-0 shadow" style="border-radius: 0px !important;">
-            <div class="modal-header bg-primary text-white border-0" style="background: #434AFA !important; border-radius: 0px !important;">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header text-white border-0">
                 <h5 class="modal-title" style="font-size: 1rem;"><i class="bi bi-clock-history me-2"></i>Leave History for <span id="historyUserName"></span> (Current Year)</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4 bg-white">
                 <div class="mb-4">
-                    <div class="row row-cols-1 row-cols-md-3 g-3" id="quotaTilesContainer">
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3" id="quotaTilesContainer">
                         <div class="col-12 text-center py-3 text-muted">Loading quotas...</div>
                     </div>
                 </div>
 
                 <div>
-                    <h6 class="fw-bold mb-3" style="color: #434AFA; display: flex; align-items: center; gap: 0.35rem; font-size: 0.9rem;"><i class="bi bi-list-stars"></i> Detailed History Log</h6>
+                    <h6 class="history-section-title mb-3"><i class="bi bi-list-stars"></i> Detailed History Log</h6>
                     <div class="table-responsive">
                         <table class="table custom-table" style="min-width: 100%;">
                             <thead>
@@ -368,10 +470,10 @@ function renderTable() {
                 <td><span class="badge-status badge-${badge}">${(leave.status || 'unknown').toUpperCase()}</span></td>
                 <td>${reasonHtml}</td>
                 <td class="text-center">
-                    <button class="btn-action" style="color: #434AFA;" title="User History" data-user-name="${escapeHtml(leave.user ? leave.user.name : '')}" onclick="viewUserHistory(this, ${leave.user_id})"><i class="bi bi-clock-history"></i></button>
+                    <button class="btn-action btn-leave-history" title="User History" data-user-name="${escapeHtml(leave.user ? leave.user.name : '')}" onclick="viewUserHistory(this, ${leave.user_id})"><i class="bi bi-clock-history"></i></button>
                     ${leave.status === 'pending' ? `
-                    <button class="btn-action text-success" title="Approve" onclick="performAction(${leave.id}, 'approve')"><i class="bi bi-check-lg"></i></button>
-                    <button class="btn-action text-danger" title="Reject" onclick="performAction(${leave.id}, 'reject')"><i class="bi bi-x-lg"></i></button>
+                    <button class="btn-action btn-leave-approve" title="Approve" onclick="performAction(${leave.id}, 'approve')"><i class="bi bi-check-lg"></i></button>
+                    <button class="btn-action btn-leave-reject" title="Reject" onclick="performAction(${leave.id}, 'reject')"><i class="bi bi-x-lg"></i></button>
                     ` : ''}
                 </td>
             </tr>`;
@@ -476,7 +578,7 @@ function viewUserHistory(element, userId) {
                 let quotaHtml = '';
                 res.balances.forEach(b => {
                     let iconClass = 'bi-calendar-check';
-                    let iconColor = '#434AFA';
+                    let iconColor = '#1D74F9';
                     if (b.leave_type_name.toLowerCase().includes('sick')) {
                         iconClass = 'bi-activity';
                         iconColor = '#10b981';

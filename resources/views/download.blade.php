@@ -185,7 +185,7 @@
 <div class="header d-none d-md-flex">
     <div class="d-flex align-items-center">
         <!-- Using the same logo as login page if available -->
-        <img src="/img/logoblack.png" alt="Workorio Logo">
+        <img src="/img/workorio-logo.svg" alt="Workorio Logo">
     </div>
     <!-- <div>
         <i class="bi bi-search fs-5 text-secondary me-3"></i>

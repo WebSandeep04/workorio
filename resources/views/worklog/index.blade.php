@@ -6,9 +6,22 @@
 @section('content')
 @push('styles')
 <style>
-    .container{
-        font-family: Montserrat;
+    .container {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 500;
+    }
+
+    .container label,
+    .container .card-header h5,
+    .container .card-header h4 {
         font-weight: 600;
+    }
+
+    .container input,
+    .container select,
+    .container textarea,
+    .container button {
+        font-family: inherit;
     }
 
     .form-control{

@@ -7,61 +7,78 @@
 <style>
     .email-alerts-container {
         padding: 0.75rem;
-        background: #f8f9fa;
+        background: transparent;
+    }
+    .alerts-count-badge {
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+        color: #fff;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 3px 10px rgba(29, 116, 249, 0.24);
+        white-space: nowrap;
     }
     .metric-card {
         background: #fff;
-        border-radius: 10px;
-        padding: 1rem;
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
         border: 1px solid #e2e8f0;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .matrix-table-card {
         background: #fff;
-        border-radius: 10px;
+        border-radius: 12px;
         border: 1px solid #e2e8f0;
         overflow: hidden;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .matrix-table-card .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
     .matrix-table {
         margin-bottom: 0;
         font-size: 0.85rem;
     }
     .matrix-table th {
-        background: #f1f5f9;
+        background: #f8fafc;
         color: #1e293b;
         font-weight: 600;
         vertical-align: middle;
-        padding: 0.65rem 0.75rem;
-        border-bottom: 2px solid #cbd5e1;
+        padding: 0.8rem 0.9rem;
+        border-bottom: 1px solid #e2e8f0;
     }
     .matrix-table td {
         vertical-align: middle;
-        padding: 0.5rem 0.75rem;
-        border-bottom: 1px solid #e2e8f0;
+        padding: 0.65rem 0.9rem;
+        border-bottom: 1px solid #f1f5f9;
     }
     .matrix-table tbody tr:hover {
-        background-color: #f8fafc;
+        background-color: #f8faff;
     }
     .user-sticky-col {
         position: sticky;
         left: 0;
         background: #fff;
         z-index: 2;
-        min-width: 250px;
-        max-width: 250px;
-        box-shadow: 2px 0 5px rgba(0,0,0,0.03);
+        min-width: 245px;
+        max-width: 245px;
+        box-shadow: 2px 0 8px rgba(15, 23, 42, 0.04);
     }
     .matrix-table th.user-sticky-col {
         z-index: 3;
-        background: #f1f5f9;
+        background: #f8fafc;
     }
     .user-info-text {
-        line-height: 1.25;
+        line-height: 1.3;
     }
     .user-name {
         font-weight: 600;
-        color: #1e293b;
+        color: #0f172a;
         font-size: 0.85rem;
     }
     .user-email {
@@ -73,28 +90,28 @@
         color: #94a3b8;
     }
     .column-header-box {
-        min-width: 170px;
-        max-width: 170px;
+        min-width: 195px;
+        max-width: 195px;
         white-space: normal;
     }
     .badge-category {
         font-size: 0.65rem;
-        font-weight: 600;
+        font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        color: #6366f1;
-        background: #eef2ff;
-        padding: 2px 6px;
-        border-radius: 4px;
+        color: #1D74F9;
+        background: rgba(29, 116, 249, 0.1);
+        padding: 2px 8px;
+        border-radius: 999px;
         display: inline-block;
     }
     .badge-time {
         font-size: 0.7rem;
-        color: #0284c7;
-        background: #e0f2fe;
-        padding: 2px 6px;
-        border-radius: 4px;
-        font-weight: 500;
+        color: #7c3aed;
+        background: #f5f3ff;
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-weight: 600;
     }
     .checkbox-cell {
         vertical-align: middle;
@@ -103,33 +120,55 @@
         cursor: pointer;
         width: 1.15rem;
         height: 1.15rem;
+        border-radius: 5px;
+        border-color: #cbd5e1;
     }
-    .recipient-toggle:checked {
-        background-color: #434afa;
-        border-color: #434afa;
+    .recipient-toggle:checked,
+    .matrix-table .form-check-input:checked {
+        background-color: #1D74F9 !important;
+        border-color: #1D74F9 !important;
+    }
+    .recipient-toggle:focus,
+    .matrix-table .form-check-input:focus {
+        box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.18) !important;
     }
     .nav-tabs-modern {
-        border-bottom: 2px solid #e2e8f0;
-        gap: 0.25rem;
+        border: 1px solid #e2e8f0;
+        background: #f1f5f9;
+        padding: 4px;
+        border-radius: 12px;
+        gap: 4px;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .nav-tabs-modern::-webkit-scrollbar {
+        display: none;
+    }
+    .nav-tabs-modern .nav-item {
+        flex-shrink: 0;
     }
     .nav-tabs-modern .nav-link {
-        border: none;
-        color: #64748b;
+        border: none !important;
+        color: #475569;
         font-weight: 600;
-        font-size: 0.85rem;
-        padding: 0.6rem 1rem;
-        border-radius: 8px 8px 0 0;
+        font-size: 0.83rem;
+        padding: 0.5rem 0.95rem;
+        border-radius: 9px !important;
         background: transparent;
-        transition: all 0.2s;
+        transition: all 0.18s ease;
+        white-space: nowrap;
     }
     .nav-tabs-modern .nav-link:hover {
-        color: #434afa;
-        background: rgba(67, 74, 250, 0.05);
+        color: #0f172a;
+        background: rgba(255, 255, 255, 0.7);
     }
     .nav-tabs-modern .nav-link.active {
-        color: #434afa;
-        border-bottom: 3px solid #434afa;
-        background: #fff;
+        color: #ffffff !important;
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+        box-shadow: 0 3px 10px rgba(29, 116, 249, 0.24);
     }
     .loading-overlay {
         position: relative;
@@ -140,7 +179,20 @@
         top: 0; left: 0; right: 0; bottom: 0;
         background: rgba(255, 255, 255, 0.65);
         z-index: 10;
-        border-radius: 8px;
+        border-radius: 12px;
+    }
+    @media (max-width: 768px) {
+        .email-alerts-container {
+            padding: 0.45rem;
+        }
+        .user-sticky-col {
+            min-width: 185px;
+            max-width: 185px;
+        }
+        .column-header-box {
+            min-width: 175px;
+            max-width: 175px;
+        }
     }
 </style>
 @endpush
@@ -148,16 +200,16 @@
 @section('content')
 <div class="email-alerts-container">
     <!-- Header Page Row -->
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
         <div>
             <h5 class="fw-bold mb-0 text-dark">
-                <i class="bi bi-envelope-check-fill text-primary me-2"></i>Email Alerts & Recipient Mapping
+                <i class="bi bi-envelope-check-fill me-2" style="color: #1D74F9;"></i>Email Alerts & Recipient Mapping
             </h5>
             <small class="text-muted">Manage company-wide automated daily reports and select which users receive each email.</small>
         </div>
         <div class="d-flex align-items-center gap-2">
-            <span class="badge bg-primary px-3 py-2" style="font-size: 0.85rem;">
-                <i class="bi bi-clock me-1"></i> {{ count($alerts) }} Automated Reports Configured
+            <span class="alerts-count-badge">
+                <i class="bi bi-clock"></i> {{ count($alerts) }} Automated Reports Configured
             </span>
         </div>
     </div>
@@ -165,13 +217,13 @@
     <!-- Filters & Search Bar (AJAX Enabled) -->
     <div class="metric-card mb-3">
         <form id="filterMatrixForm" class="row g-2 align-items-center">
-            <div class="col-md-5">
+            <div class="col-12 col-md-4">
                 <div class="input-group input-group-sm">
                     <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
                     <input type="text" id="searchFilter" name="search" class="form-control" placeholder="Search employee name, code, or email..." value="{{ request('search') }}" autocomplete="off">
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-md-3">
                 <select id="branchFilter" name="branch_id" class="form-select form-select-sm">
                     <option value="">All Branches</option>
                     @foreach($branches as $b)
@@ -179,7 +231,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-md-3">
                 <select id="deptFilter" name="department_id" class="form-select form-select-sm">
                     <option value="">All Departments</option>
                     @foreach($departments as $d)
@@ -187,8 +239,8 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-1 d-flex justify-content-end">
-                <button type="button" id="btnResetFilters" class="btn btn-sm btn-outline-secondary w-100" title="Reset Filters">
+            <div class="col-12 col-md-2 d-flex justify-content-end">
+                <button type="button" id="btnResetFilters" class="btn btn-sm btn-outline-secondary w-100" title="Reset Filters" style="border-radius: 8px; min-height: 32px; font-weight: 600;">
                     <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
                 </button>
             </div>

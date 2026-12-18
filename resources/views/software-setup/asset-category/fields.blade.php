@@ -12,13 +12,12 @@
   }
   
   .config-header {
-      background: #434AFA;
-      background: linear-gradient(135deg, #434AFA 0%, #3538d4 100%);
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
       color: white;
       padding: 1.5rem 2rem;
-      border-radius: 12px;
+      border-radius: 14px;
       margin-bottom: 2rem;
-      box-shadow: 0 4px 20px rgba(67, 74, 250, 0.2);
+      box-shadow: 0 4px 20px rgba(29, 116, 249, 0.22);
   }
 
   .field-list-container {
@@ -27,19 +26,19 @@
   
   .field-card {
       background: white;
-      border: 1px solid #edf2f4;
-      border-radius: 10px;
+      border: 1px solid #e6e8f0;
+      border-radius: 14px;
       padding: 1.25rem;
       margin-bottom: 1rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
-      transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
       position: relative;
   }
   
   .field-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 16px rgba(0,0,0,0.06);
-      border-color: #e2e8f0;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+      border-color: #cbd5e1;
   }
   
   .field-card .remove-btn {
@@ -77,9 +76,9 @@
   
   .form-control-modern {
     border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 0.75rem 1rem;
-    font-size: 0.95rem;
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    font-size: 0.92rem;
     color: #1e293b;
     background: #f8fafc;
     transition: all 0.2s ease;
@@ -87,8 +86,8 @@
   
   .form-control-modern:focus {
     background: white;
-    border-color: #434AFA;
-    box-shadow: 0 0 0 3px rgba(67, 74, 250, 0.1);
+    border-color: #1D74F9;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.14);
     outline: none;
   }
   
@@ -104,8 +103,8 @@
       border: 2px dashed #cbd5e1;
       color: #64748b;
       width: 100%;
-      padding: 1.5rem;
-      border-radius: 12px;
+      padding: 1.35rem;
+      border-radius: 14px;
       font-weight: 600;
       transition: all 0.2s;
       margin-top: 1rem;
@@ -117,26 +116,27 @@
   }
   
   .btn-add-field:hover {
-      border-color: #434AFA;
-      color: #434AFA;
-      background: #f8faff;
+      border-color: #1D74F9;
+      color: #1D74F9;
+      background: #f5f7ff;
   }
   
   .floating-save-bar {
       position: fixed;
-      bottom: 2rem;
+      bottom: 1.5rem;
       left: 50%;
       transform: translateX(-50%);
       background: white;
-      padding: 1rem 2rem;
+      padding: 0.85rem 1.5rem;
       border-radius: 50px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      box-shadow: 0 10px 36px rgba(15, 23, 42, 0.14);
       display: flex;
       align-items: center;
       gap: 1rem;
       z-index: 100;
       animation: slideUp 0.3s ease-out;
-      border: 1px solid #f1f5f9;
+      border: 1px solid #e6e8f0;
+      max-width: calc(100vw - 24px);
   }
   
   @keyframes slideUp {
@@ -145,20 +145,21 @@
   }
 
   .btn-save {
-      background: #434AFA;
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
       color: white;
       border: none;
-      padding: 0.75rem 2rem;
+      padding: 0.7rem 1.85rem;
       border-radius: 30px;
       font-weight: 600;
-      transition: all 0.2s;
-      box-shadow: 0 4px 12px rgba(67, 74, 250, 0.3);
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(29, 116, 249, 0.28);
+      white-space: nowrap;
   }
   
   .btn-save:hover {
-      background: #3538d4;
+      opacity: 0.94;
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(67, 74, 250, 0.4);
+      box-shadow: 0 6px 20px rgba(168, 17, 247, 0.34);
       color: white;
   }
   

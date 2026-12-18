@@ -11,78 +11,188 @@
   .container-fluid { padding: 0.5rem; }
 
   /* Table Search & Add Button */
-  .table-search { width: 100%; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
-  .table-search-field { flex: 1; display: inline-flex; align-items: center; gap: 0.35rem; background: #f4f5f7; border: 1px solid #e5e7eb; border-radius: 2px; padding: 0.35rem 0.9rem; }
+  .table-search { width: 100%; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.6rem; }
+  .table-search-field { flex: 1; display: inline-flex; align-items: center; gap: 0.45rem; background: #FFFFFF; border: 1px solid #DCE3F2; border-radius: 10px; padding: 0.45rem 0.9rem; }
   .table-search-field i { color: #9ca3af; font-size: 0.85rem; }
-  .table-search-field input { border: none; background: transparent; font-size: 0.85rem; width: 100%; outline: none; color: #111827; }
-  .table-search-btn { padding: 0.35rem 1rem; background: #434afa; color: white; border: none; border-radius: 2px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; }
+  .table-search-field input { border: none; background: transparent; font-size: 0.875rem; width: 100%; outline: none; color: #111827; }
+  .table-search-btn {
+    padding: 0.5rem 1.05rem;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(29, 116, 249, 0.24);
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .table-search-btn:hover {
+    opacity: 0.93;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(168, 17, 247, 0.30);
+    color: white;
+  }
 
   /* Table Styles */
   .modern-card { padding: 0; margin-bottom: 0.5rem; }
-  .data-table-card { border-radius: 5px; border: 1px solid #f2f4f7; background: #fff; box-shadow: 0px 30px 60px rgba(15, 23, 42, 0.08); overflow: hidden; }
-  .table-scroll { width: 100%; overflow-x: auto; padding: 0.5rem 0.75rem 1rem; scrollbar-color: #434afa #e4e7ec; }
+  .data-table-card { border-radius: 14px; border: 1px solid #E6EAF2; background: #fff; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); overflow: hidden; }
+  .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0.5rem 0.75rem 1rem; scrollbar-color: #1D74F9 #e4e7ec; }
   .table-scroll::-webkit-scrollbar { height: 8px; }
   .table-scroll::-webkit-scrollbar-track { background: #e4e7ec; border-radius: 999px; }
-  .table-scroll::-webkit-scrollbar-thumb { background: #434afa; border-radius: 999px; }
-  .custom-table { border-spacing: 0; width: 100%; min-width: 800px; font-size: 0.85rem; }
-  .custom-table thead th { background: #fff; color: #000; font-size: 0.65rem; text-transform: uppercase; font-weight: 700; padding: 0.6rem 0.75rem; border-bottom: 1px solid #f1f3f5; }
+  .table-scroll::-webkit-scrollbar-thumb { background: #1D74F9; border-radius: 999px; }
+  .custom-table { border-spacing: 0; width: 100%; min-width: 720px; font-size: 0.85rem; }
+  .custom-table thead th { background: #fff; color: #000; font-size: 0.65rem; text-transform: uppercase; font-weight: 700; padding: 0.6rem 0.75rem; border-bottom: 1px solid #f1f3f5; white-space: nowrap; }
   .custom-table tbody td { font-size: 0.85rem; padding: 0.65rem 0.75rem; border-bottom: 1px solid #f4f4f6; }
+
+  .data-table-card .custom-table tbody td:last-child {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
   
   /* Pagination */
-  .pagination .page-link { color: #434afa; border: 2px solid #e0e0e0; border-radius: 6px; padding: 0.25rem 0.5rem; margin: 0 2px; font-size: 10px; font-weight: 500; cursor: pointer; }
-  .pagination .page-item.active .page-link { background: #434afa; border-color: #434afa; color: white; }
+  .pagination .page-link { color: #1D74F9; border: 1px solid #DCE3F2; border-radius: 8px; padding: 0.3rem 0.6rem; margin: 0 2px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .pagination .page-item.active .page-link { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border-color: transparent; color: white; }
   
   /* Modals */
-  .modal-content { border-radius: 0; border: none; }
-  .modal-header { border-radius: 0; background-color: #434afa; color: white; }
-  .form-control, .form-select { border-radius: 0; }
-  .btn { border-radius: 0; }
-  .badge-status { font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 12px; font-size: 0.75rem; }
-  .badge-pending { background: #fff3cd; color: #856404; }
-  .badge-approved { background: #d4edda; color: #155724; }
-  .badge-cancelled { background: #f8d7da; color: #721c24; }
+  #deleteModal .modal-header { background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important; }
+  .badge-status { font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.74rem; white-space: nowrap; }
+  .badge-pending { background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; }
+  .badge-approved { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+  .badge-cancelled { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+
+  .btn-leave-cancel {
+    width: 30px;
+    height: 30px;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    border: none !important;
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    color: #FFFFFF !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.24);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .btn-leave-cancel:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    color: #FFFFFF !important;
+  }
 
   /* Summary Cards */
   .summary-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.75rem;
     margin-bottom: 1rem;
   }
   .summary-card {
     background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.5rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
+    border-radius: 14px;
+    border: 1px solid #E6EAF2;
+    padding: 0.8rem 0.95rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
     position: relative;
     overflow: hidden;
     width: 100%;
-    min-height: 70px;
+    min-height: 78px;
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
-  .summary-card:hover { transform: translateY(-2px); box-shadow: 0px 8px 8px 0px #0000000A; }
-  .summary-card-content { display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; }
-  .summary-card-label { font-size: 10px; font-weight: 600; text-transform: uppercase; margin-bottom: 0.25rem; color: #000; line-height: 1.2; font-family: Montserrat; }
-  .summary-card-value { font-size: 1.1rem; font-weight: 700; margin: 0; line-height: 1; color: #101828; font-family: Montserrat; }
+  .summary-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06); }
+  .summary-card-content { display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; min-width: 0; gap: 6px; }
+  .summary-card-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0; color: #334155; line-height: 1.25; }
+  .summary-card-value { font-size: 1.15rem; font-weight: 700; margin: 0; line-height: 1; color: #1D74F9 !important; }
   
   .details-btn {
-      font-size: 10px;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      background: #434afa;
-      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+      color: #FFFFFF !important;
       text-decoration: none;
       border: none;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24);
+      transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
   }
-  .details-btn:hover { background: #3538d4; color: white;}
+  .details-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(168, 17, 247, 0.32);
+      color: #FFFFFF !important;
+  }
   .stats-row { display: flex; gap: 0.5rem; font-size: 10px; margin-top: 4px; }
   .text-xs { font-size: 10px; }
   .x-small { font-size: 0.7rem; }
+
+  .leave-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .summary-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+    .summary-card {
+      padding: 0.7rem 0.75rem;
+      min-height: 74px;
+    }
+    .summary-card-content > .d-flex {
+      gap: 6px;
+      align-items: flex-start !important;
+    }
+    .summary-card-label {
+      font-size: 9.5px;
+    }
+    .details-btn {
+      font-size: 10px;
+      padding: 3px 8px;
+    }
+    .table-search {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+    }
+    .table-search-field {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    .leave-toolbar-actions {
+      width: 100% !important;
+    }
+    .leave-toolbar-actions .table-search-btn:first-child {
+      flex: 0 0 46px;
+    }
+    .leave-toolbar-actions .table-search-btn:last-child {
+      flex: 1 1 auto;
+    }
+    .table-range-meta {
+      text-align: center;
+    }
+    #leaveModal .modal-dialog,
+    #ledgerModal .modal-dialog,
+    #deleteModal .modal-dialog {
+      margin: 0.65rem;
+    }
+  }
 </style>
 @endpush
 
@@ -101,12 +211,14 @@
           <i class="bi bi-search"></i>
           <input type="text" id="leaveSearch" placeholder="Search leaves..." />
         </div>
-        <button type="button" class="table-search-btn me-2" style="background:#434afa; border-color:#434afa;" onclick="openFullLedger()" title="View Full Ledger">
-          <i class="bi bi-journal-text"></i>
-        </button>
-        <button type="button" class="table-search-btn" onclick="openCreateModal()">
-          <i class="bi bi-plus me-1"></i>Apply Leave
-        </button>
+        <div class="leave-toolbar-actions">
+          <button type="button" class="table-search-btn" onclick="openFullLedger()" title="View Full Ledger">
+            <i class="bi bi-journal-text"></i>
+          </button>
+          <button type="button" class="table-search-btn" onclick="openCreateModal()">
+            <i class="bi bi-plus-lg"></i> Apply Leave
+          </button>
+        </div>
     </div>
 
     <!-- Table Card -->
@@ -227,8 +339,8 @@
                     </div>
                 </div>
                 <div class="modal-footer border-0">
-                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary btn-sm" id="submitBtn" style="background:#434afa; border-color:#434afa;">Submit Application</button>
+                    <button type="button" class="btn btn-secondary btn-sm" style="border-radius: 10px;" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm" id="submitBtn">Submit Application</button>
                 </div>
             </form>
         </div>
@@ -256,9 +368,9 @@
 
 <!-- Ledger Modal -->
 <div class="modal fade" id="ledgerModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
         <div class="modal-content">
-            <div class="modal-header" style="background: #434afa;">
+            <div class="modal-header">
                 <h5 class="modal-title text-white">Leave Ledger: <span id="ledgerLeaveTypeName"></span></h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
@@ -654,9 +766,9 @@ function renderTable() {
 
             let actions = '-';
             if (leave.status === 'pending') {
-                actions = `<button class="btn btn-sm btn-link delete-btn p-0 text-danger" onclick="openDeleteModal(${leave.id})" title="Cancel Leave"><i class="bi bi-x-circle-fill"></i></button>`;
+                actions = `<button class="btn btn-sm btn-leave-cancel delete-btn" onclick="openDeleteModal(${leave.id})" title="Cancel Leave"><i class="bi bi-x-lg"></i></button>`;
             } else if (leave.status === 'approved') {
-                actions = `<button class="btn btn-sm btn-link delete-btn p-0 text-danger" onclick="openDeleteModal(${leave.id})" title="Cancel Leave"><i class="bi bi-x-circle-fill"></i></button>`;
+                actions = `<button class="btn btn-sm btn-leave-cancel delete-btn" onclick="openDeleteModal(${leave.id})" title="Cancel Leave"><i class="bi bi-x-lg"></i></button>`;
             }
 
             html += `<tr>

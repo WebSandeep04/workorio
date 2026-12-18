@@ -31,8 +31,6 @@
     color: #6B7280;
     font-size: 13px;
   }
-</style>
-@endpush
   
   /* Table Search & Buttons */
   .table-search {

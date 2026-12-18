@@ -167,7 +167,54 @@
         gap: 6px;
         box-shadow: 0 3px 10px rgba(29, 116, 249, 0.25);
     }
-    .btn-fb-save:hover { opacity: 0.94; color: #FFFFFF; }
+    .btn-fb-save:hover { opacity: 0.94; color: #FFFFFF; transform: translateY(-1px); }
+
+    .fb-card .row > [class*="col-"] {
+        min-width: 0;
+    }
+    #fb-preview {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    #fb-preview form,
+    #fb-preview .form-control,
+    #fb-preview .form-select {
+        max-width: 100%;
+    }
+    .btn-theme-sm:hover {
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+        border-color: transparent;
+        color: #FFFFFF;
+    }
+
+    @media (max-width: 991.98px) {
+        .sticky-preview {
+            position: static !important;
+        }
+        #fb-preview {
+            min-height: 240px !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .fb-card .card-body {
+            padding: 12px !important;
+        }
+        .panel-body {
+            padding: 12px !important;
+        }
+        .fb-field-list {
+            max-height: 280px;
+        }
+        .lms-toolbar-row > .d-flex {
+            flex-wrap: wrap;
+        }
+        #fb-save-form {
+            width: 100%;
+            justify-content: center;
+        }
+    }
 </style>
 @endpush
 

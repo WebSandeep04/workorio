@@ -159,10 +159,10 @@
                         <td><span class="badge-junk">JUNK</span></td>
                         <td>
                             <div class="d-flex gap-2">
-                                <button class="btn btn-sm btn-outline-success border-0 px-2" onclick="performRestore(${r.pivot_id})" title="Restore Lead">
+                                <button type="button" class="btn-action btn-action-edit" onclick="performRestore(${r.pivot_id})" title="Restore Lead">
                                     <i class="bi bi-arrow-counterclockwise"></i>
                                 </button>
-                                <button class="btn btn-sm btn-outline-danger border-0 px-2" onclick="performDelete(${r.pivot_id})" title="Purge Record">
+                                <button type="button" class="btn-action btn-action-delete" onclick="performDelete(${r.pivot_id})" title="Purge Record">
                                     <i class="bi bi-trash3"></i>
                                 </button>
                             </div>

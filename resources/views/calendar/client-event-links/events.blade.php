@@ -3,6 +3,95 @@
 @section('title', 'Client-Event Links')
 @section('page_title', 'Client-Event Links')
 
+@push('styles')
+<style>
+    .ce-dates .input-group {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 6px !important;
+        margin-bottom: 8px !important;
+    }
+    .ce-dates .input-group > .input-group-text {
+        background: #f1f5f9 !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 8px !important;
+        color: #475569 !important;
+        font-weight: 600;
+        font-size: 12px;
+        height: 36px;
+        padding: 0 10px;
+        flex-shrink: 0;
+    }
+    .ce-dates .input-group > .nx-date-wrap,
+    .ce-dates .input-group > input.ce-date {
+        flex: 1 1 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+    }
+    .ce-dates .add-date {
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+        border: none !important;
+        color: #ffffff !important;
+        width: 34px;
+        height: 34px;
+        padding: 0 !important;
+        border-radius: 8px !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24);
+        transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .ce-dates .add-date:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+        color: #ffffff !important;
+    }
+    .ce-dates .remove-date {
+        background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+        border: none !important;
+        color: #ffffff !important;
+        width: 34px;
+        height: 34px;
+        padding: 0 !important;
+        border-radius: 8px !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px rgba(239, 68, 68, 0.24);
+        transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .ce-dates .remove-date:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+        color: #ffffff !important;
+    }
+    #saveCommon {
+        background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+        border: none !important;
+        color: #ffffff !important;
+        border-radius: 10px !important;
+        padding: 0.5rem 1.15rem !important;
+        font-weight: 600;
+        box-shadow: 0 3px 10px rgba(29, 116, 249, 0.24);
+        transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #saveCommon:hover {
+        opacity: 0.93;
+        transform: translateY(-1px);
+        color: #ffffff !important;
+    }
+    @media (max-width: 576px) {
+        .ce-dates .input-group > .input-group-text {
+            display: none !important;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="container-fluid px-2">
     <div class="card shadow-sm" style="border-radius: 16px; border: 1px solid #EAECEF; overflow: hidden;">

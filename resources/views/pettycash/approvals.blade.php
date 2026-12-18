@@ -20,36 +20,36 @@
   /* Summary Cards - Same styling as alldata/pettycash index */
   .summary-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
     margin-bottom: 1rem;
   }
 
   .summary-card {
     background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.4rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
+    border-radius: 14px;
+    border: 1px solid #E6EAF2;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
     position: relative;
     overflow: hidden;
     width: 100%;
-    min-height: 55px;
-    height: 55px;
+    min-height: 62px;
+    height: auto;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
   }
 
   .summary-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0px 8px 8px 0px #0000000A;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
   }
 
   .summary-card-icon {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
     display: inline-flex;
     align-items: center;
@@ -58,7 +58,7 @@
   }
 
   .summary-card-icon i {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
   }
 
   .icon-amber { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
@@ -67,32 +67,32 @@
   .summary-card-content {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     flex-grow: 1;
     min-width: 0;
   }
 
   .summary-card-label {
-    font-size: 8px;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    margin-bottom: 0.15rem;
-    color: #000;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.2rem;
+    color: #525563;
     flex-shrink: 0;
-    line-height: 1.1;
-    font-family: Montserrat;
+    line-height: 1.2;
+    font-family: inherit;
   }
 
   .summary-card-value {
-    font-size: 0.9rem;
+    font-size: 1.15rem;
     font-weight: 700;
     margin: 0;
-    flex-grow: 1;
     display: flex;
     align-items: center;
-    line-height: 1;
-    color: #101828;
-    font-family: Montserrat;
+    line-height: 1.1;
+    color: #1D1E20;
+    font-family: inherit;
   }
 
   .filterBox {
@@ -183,21 +183,82 @@
   }
 
   .btn-custom-primary {
-    background-color: #434afa;
-    color: white;
-    border: none;
-    box-shadow: 0 2px 8px rgba(67, 74, 250, 0.3);
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(29, 116, 249, 0.24) !important;
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease !important;
   }
   
   .btn-custom-primary:hover {
-     background-color: #3538d4;
-     color: white;
-     box-shadow: 0 4px 12px rgba(67, 74, 250, 0.4);
+     opacity: 0.93 !important;
+     transform: translateY(-1px) !important;
+     color: #FFFFFF !important;
+     box-shadow: 0 6px 16px rgba(168, 17, 247, 0.30) !important;
   }
   
   .btn-custom-primary:disabled {
-      background-color: #a0a3f5;
+      opacity: 0.45 !important;
+      transform: none !important;
       cursor: not-allowed;
+      box-shadow: none !important;
+  }
+
+  .btn-action.btn-petty-approve {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.24) !important;
+    margin: 0 2px;
+  }
+
+  .btn-action.btn-petty-edit {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24) !important;
+    margin: 0 2px;
+  }
+
+  .btn-action.btn-petty-delete {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.24) !important;
+    margin: 0 2px;
+  }
+
+  .data-table-card .custom-table tbody td:last-child {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+
+  @media (max-width: 768px) {
+    .summary-card {
+      padding: 0.65rem 0.75rem;
+    }
+    .summary-card-value {
+      font-size: 1rem;
+    }
+    .table-search {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+    }
+    .table-search-field {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    .petty-toolbar-actions {
+      width: 100% !important;
+    }
+    .petty-toolbar-actions .btn-custom-primary {
+      width: 100% !important;
+      justify-content: center;
+    }
   }
 
   .modern-card {
@@ -273,17 +334,15 @@
   }
 
   .btn-action {
-    background: transparent !important;
     border: none !important;
     padding: 0.25rem;
-    color: #6c757d;
     transition: all 0.2s ease;
     cursor: pointer;
   }
 
   .btn-action:hover {
-    color: #434afa;
-    transform: scale(1.1);
+    opacity: 0.92;
+    transform: translateY(-1px);
   }
 
   .pagination .page-link {
@@ -320,11 +379,11 @@
   }
   /* Custom Confirmation Modal */
   .custom-modal-header {
-    background-color: #434afa;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
     color: white;
-    padding: 0.75rem 1rem;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
+    padding: 0.85rem 1.15rem;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
   }
   
   .custom-modal-title {
@@ -334,42 +393,43 @@
   }
   
   .custom-modal-body {
-    padding: 1.5rem 1rem;
+    padding: 1.5rem 1.25rem;
     font-size: 0.9rem;
     color: #333;
     text-align: center;
   }
   
   .custom-modal-footer {
-    padding: 0.75rem 1rem;
+    padding: 0.85rem 1.15rem;
     display: flex;
     justify-content: center;
-    gap: 0.5rem;
-    border-top: 1px solid #eee;
+    gap: 0.6rem;
+    border-top: 1px solid #eef0f5;
   }
   
   .btn-custom-confirm {
-    background-color: #434afa;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
     color: white;
     border: none;
-    border-radius: 0; /* Radius 0 as requested */
-    padding: 0.35rem 1.5rem;
+    border-radius: 10px;
+    padding: 0.45rem 1.5rem;
     font-weight: 600;
     font-size: 0.85rem;
-    transition: background 0.2s;
+    transition: opacity 0.2s, transform 0.2s;
   }
   
   .btn-custom-confirm:hover {
-    background-color: #3538d4;
+    opacity: 0.92;
+    transform: translateY(-1px);
     color: white;
   }
   
   .btn-custom-cancel {
     background-color: #f1f3f5;
     color: #333;
-    border: 1px solid #ddd;
-    border-radius: 0; /* Radius 0 as requested */
-    padding: 0.35rem 1.5rem;
+    border: 1px solid #DCE3F2;
+    border-radius: 10px;
+    padding: 0.45rem 1.5rem;
     font-weight: 600;
     font-size: 0.85rem;
     transition: background 0.2s;
@@ -451,7 +511,7 @@
       <input type="text" id="filter_search" placeholder="Search expenses..." />
     </div>
     
-    <div class="d-flex gap-2"> <!-- Buttons on Right -->
+    <div class="d-flex gap-2 petty-toolbar-actions"> <!-- Buttons on Right -->
       <button class="btn btn-custom-primary btn-sm" id="btnApproveSelected" disabled>
         <i class="bi bi-check-circle me-1"></i> Approve Selected
       </button>
@@ -634,13 +694,13 @@ $(document).ready(function() {
                 <td>${remarkDisplay}</td>
                 <td><span class="badge badge-pending">Pending</span></td>
                 <td>
-                  <button class="btn-action text-success" title="Approve" onclick="approveEntry(this, ${entry.id})">
+                  <button class="btn-action btn-petty-approve" title="Approve" onclick="approveEntry(this, ${entry.id})">
                     <i class="bi bi-check-lg"></i>
                   </button>
-                  <button class="btn-action text-primary" title="Edit" onclick="editEntry(${entry.id}, ${entry.expense_id}, ${entry.price}, \`${(entry.remark || '').replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$/g, '\\$')}\`)">
+                  <button class="btn-action btn-petty-edit" title="Edit" onclick="editEntry(${entry.id}, ${entry.expense_id}, ${entry.price}, \`${(entry.remark || '').replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$/g, '\\$')}\`)">
                     <i class="bi bi-pencil"></i>
                   </button>
-                  <button class="btn-action text-danger" title="Delete" onclick="deleteEntry(${entry.id})">
+                  <button class="btn-action btn-petty-delete" title="Delete" onclick="deleteEntry(${entry.id})">
                     <i class="bi bi-trash"></i>
                   </button>
                 </td>

@@ -197,8 +197,8 @@ $(document).ready(function() {
                                     <span class="badge ${item.status ? 'badge-active' : 'badge-inactive'}">${item.status ? 'Active' : 'Inactive'}</span>
                                 </td>
                                 <td class="text-end">
-                                    <button class="btn btn-sm btn-light btn-edit" data-item='${JSON.stringify(item)}'><i class="bi bi-pencil"></i></button>
-                                    <button class="btn btn-sm btn-light text-danger btn-delete" data-id="${item.id}"><i class="bi bi-trash"></i></button>
+                                    <button type="button" class="btn-action btn-action-edit btn-edit me-1" title="Edit" data-item='${JSON.stringify(item)}'><i class="bi bi-pencil"></i></button>
+                                    <button type="button" class="btn-action btn-action-delete btn-delete" title="Delete" data-id="${item.id}"><i class="bi bi-trash"></i></button>
                                 </td>
                             </tr>
                         `;

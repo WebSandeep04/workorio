@@ -22,75 +22,95 @@
     justify-content: space-between;
     align-items: center;
     background: #fff;
-    padding: 1rem 1.5rem;
-    margin: -1rem -1.5rem 1.5rem -1.5rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    padding: 1rem 1.35rem;
+    margin: 0 0 1.25rem 0;
+    border-radius: 14px;
+    border: 1px solid #E6EAF2;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
 
   .page-header h4 {
     margin: 0;
     font-weight: 700;
-    color: #1a1a1a;
+    color: #0F172A;
+    font-size: 1.25rem;
   }
 
   .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.25rem;
-    margin-bottom: 2rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
   }
 
   .metric-card {
-    background: #434afa;
-    border-radius: 12px;
-    padding: 1.5rem;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    border-radius: 14px;
+    padding: 0.9rem 1.15rem;
     color: #fff;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 10px 20px rgba(67, 74, 250, 0.15);
-    min-height: 140px;
+    box-shadow: 0 8px 20px rgba(29, 116, 249, 0.2);
+    min-height: 86px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(168, 17, 247, 0.26);
+  }
+
+  .metric-card-info {
     display: flex;
     flex-direction: column;
     justify-content: center;
-  }
-
-  .metric-card::after {
-    content: '';
-    position: absolute;
-    right: 0px;
-    bottom: -10px;
-    width: 100px;
-    height: 130px;
-    background: url("/img/side-icon.png") no-repeat center center;
-    background-size: contain;
-    /* transform: rotate(45deg); */
+    min-width: 0;
+    text-align: left;
   }
 
   .metric-card p {
     font-size: 0.85rem;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-    opacity: 0.9;
-  }
-
-  .metric-card h2 {
-    font-size: 2.5rem;
     font-weight: 700;
-    margin: 0;
-    line-height: 1;
+    margin: 0 0 0.2rem 0;
+    opacity: 0.96;
+    line-height: 1.25;
   }
 
   .metric-card span {
-    font-size: 0.8rem;
-    opacity: 0.8;
-    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    opacity: 0.86;
+    margin-top: 0;
+    line-height: 1.2;
+  }
+
+  .metric-card h2 {
+    font-size: 1.95rem;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    padding: 0.45rem 0.85rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    text-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .timeline-card {
     background: #fff;
-    border-radius: 12px;
+    border-radius: 16px;
+    border: 1px solid #E6EAF2;
     padding: 0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
     overflow: hidden;
   }
 
@@ -98,49 +118,86 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.25rem 1.5rem;
+    padding: 1.15rem 1.4rem;
     border-bottom: 1px solid #edf2f7;
+    gap: 1rem;
+    flex-wrap: wrap;
   }
 
   .timeline-header h5 {
     margin: 0;
     font-weight: 700;
-    color: #2d3748;
-    font-size: 1.25rem;
+    color: #0F172A;
+    font-size: 1.15rem;
   }
 
   .action-buttons {
     display: flex;
-    gap: 0.75rem;
+    gap: 0.65rem;
     align-items: center;
+    flex-wrap: wrap;
   }
 
-  .btn-action {
-    padding: 0.6rem 1.5rem;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    border: none;
-    transition: all 0.2s ease;
-    color: white !important;
+  .action-buttons .btn-att-primary {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.55rem 1.2rem !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    box-shadow: 0 3px 10px rgba(29, 116, 249, 0.24) !important;
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease !important;
   }
 
-  .btn-punch { background-color: #434afa; }
-  .btn-punch:hover { background-color: #434afa; }
-  
-  .btn-field { background-color: #434afa; }
-  .btn-field:hover { background-color: #434afa; }
-  
-  .btn-break { background-color: #434AFA; }
-  .btn-break:hover { background-color: #434afa; }
+  .action-buttons .btn-att-primary:hover {
+    opacity: 0.93 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(168, 17, 247, 0.30) !important;
+    color: #FFFFFF !important;
+  }
 
-  .btn-action:disabled {
-    background-color: #cbd5e0;
+  .action-buttons .btn-att-danger {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.55rem 1.2rem !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.24) !important;
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease !important;
+  }
+
+  .action-buttons .btn-att-danger:hover {
+    opacity: 0.93 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.32) !important;
+    color: #FFFFFF !important;
+  }
+
+  .action-buttons .btn-att-secondary {
+    background: linear-gradient(135deg, #64748B 0%, #475569 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.55rem 1.2rem !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    box-shadow: 0 3px 10px rgba(71, 85, 105, 0.22) !important;
+  }
+
+  .action-buttons .btn:disabled {
+    opacity: 0.5 !important;
+    transform: none !important;
     cursor: not-allowed;
+    box-shadow: none !important;
   }
 
   .movements-table-container {
-    padding: 0;
+    padding: 0.5rem 0.75rem 1rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .data-table-card .table-responsive {
@@ -343,45 +400,77 @@
   }
 
   @media (max-width: 768px) {
+    .attendance-dashboard {
+      padding: 0.5rem !important;
+    }
     .page-header {
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.75rem;
-      padding: 1rem;
-      margin-left: -0.5rem;
-      margin-right: -0.5rem;
+      gap: 0.65rem;
+      padding: 0.9rem 1rem;
+      margin: 0 0 1rem 0;
     }
     .page-header .d-flex {
       width: 100%;
       justify-content: space-between;
       flex-wrap: wrap;
+      gap: 0.5rem !important;
     }
     .stats-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .metric-card {
+      padding: 0.75rem 0.8rem;
+      min-height: 74px;
+      border-radius: 12px;
+      gap: 0.45rem;
+    }
+    .metric-card p {
+      font-size: 0.74rem;
+      margin-bottom: 0.15rem;
+    }
+    .metric-card h2 {
+      font-size: 1.25rem;
+      padding: 0.32rem 0.55rem;
+      border-radius: 9px;
+    }
+    .metric-card span {
+      font-size: 0.68rem;
     }
     .timeline-header {
       flex-direction: column;
-      gap: 1rem;
-      align-items: flex-start;
+      gap: 0.85rem;
+      align-items: stretch;
+      padding: 1rem;
     }
     .action-buttons {
       width: 100%;
-      flex-direction: column;
-      gap: 0.75rem !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      gap: 0.6rem !important;
     }
     .control-actions {
-      width: 100%;
+      flex: 1 1 calc(50% - 0.3rem);
+      min-width: 130px;
     }
     .action-buttons .btn {
       width: 100% !important;
-      padding: 0.75rem !important;
-      font-size: 1rem !important;
+      padding: 0.65rem 0.85rem !important;
+      font-size: 0.9rem !important;
+      justify-content: center;
     }
-
+    .custom-table th,
+    .custom-table td {
+      padding: 0.7rem 0.85rem;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
     #worklogValidationMessage {
       flex-direction: column;
       align-items: flex-start !important;
-      gap: 1rem;
+      gap: 0.85rem;
     }
     #worklogValidationMessage .btn {
       width: 100%;
@@ -405,24 +494,32 @@
   <div id="attendanceAlerts"></div>
   <div class="stats-grid" id="attendanceStats">
     <div class="metric-card">
-      <p>Today's Hours</p>
+      <div class="metric-card-info">
+        <p>Today's Hours</p>
+        <span id="todayActualHoursSubtitle" class="text-white d-block">Actual Hours: 0:00</span>
+      </div>
       <h2 id="todayShiftHours">0:00</h2>
-      <span id="todayActualHoursSubtitle" class="text-white d-block mt-1">Actual Hours: 0:00</span>
     </div>
     <div class="metric-card">
-      <p>Month Hours</p>
+      <div class="metric-card-info">
+        <p>Month Hours</p>
+        <span>Current cycle</span>
+      </div>
       <h2 id="monthHours">0</h2>
-      <span>Current cycle</span>
     </div>
     <div class="metric-card">
-      <p>Total Days</p>
+      <div class="metric-card-info">
+        <p>Total Days</p>
+        <span>Attendance logged</span>
+      </div>
       <h2 id="totalDays">0</h2>
-      <span>Attendance logged</span>
     </div>
     <div class="metric-card">
-      <p>Avg Hours / Day</p>
+      <div class="metric-card-info">
+        <p>Avg Hours / Day</p>
+        <span>Consistency</span>
+      </div>
       <h2 id="avgHours">0</h2>
-      <span>Consistency</span>
     </div>
   </div>
 
@@ -458,33 +555,33 @@
 
 
           <!-- Office Actions -->
-            <div class="control-actions d-grid gap-3">
-              <button type="button" class="btn btn-success" style="background: #434AFA; border-radius:3px;" id="officePunchIn" onclick="punchIn('office')">
+            <div class="control-actions d-grid gap-2">
+              <button type="button" class="btn btn-att-primary" id="officePunchIn" onclick="punchIn('office')">
                 <i class="fas fa-sign-in-alt me-1"></i> Punch In
               </button>
-              <button type="button" class="btn btn-danger d-none" id="officePunchOut" onclick="punchOut('office')">
+              <button type="button" class="btn btn-att-danger d-none" id="officePunchOut" onclick="punchOut('office')">
                 <i class="fas fa-sign-out-alt me-1"></i> Punch Out
               </button>
             </div>
 
           @if($isFieldAttendanceEnabled)
           <!-- Field Actions -->
-            <div class="control-actions d-flex">
-                <button type="button" class="btn btn-info text-white" style="background: #434AFA; border-radius:3px;" id="fieldPunchIn" onclick="punchIn('field')">
+            <div class="control-actions d-grid gap-2">
+                <button type="button" class="btn btn-att-primary" id="fieldPunchIn" onclick="punchIn('field')">
                 <i class="fas fa-map-marker-alt me-1"></i>Field In
                 </button>
-                <button type="button" class="btn btn-danger d-none" id="fieldPunchOut" onclick="punchOut('field')">
+                <button type="button" class="btn btn-att-danger d-none" id="fieldPunchOut" onclick="punchOut('field')">
                 <i class="fas fa-home me-1"></i>Field Out
                 </button>
             </div>
           @endif
 
           <!-- Break Actions -->
-           <div class="control-actions d-grid gap-3">
-              <button type="button" class="btn btn-warning text-white" style="background: #434AFA; border-radius:3px;" id="breakStart" onclick="startBreak()">
+           <div class="control-actions d-grid gap-2">
+              <button type="button" class="btn btn-att-primary" id="breakStart" onclick="startBreak()">
                 <i class="fas fa-coffee me-1"></i>Break
               </button>
-              <button type="button" class="btn btn-secondary text-white d-none" id="breakEnd" onclick="endBreak()">
+              <button type="button" class="btn btn-att-secondary d-none" id="breakEnd" onclick="endBreak()">
                 <i class="fas fa-play me-1"></i> End Break
               </button>
             </div>
@@ -533,7 +630,7 @@
 <div class="modal fade" id="lateReasonModal" tabindex="-1" aria-labelledby="lateReasonModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">        
     <div class="modal-content">
-      <div class="modal-header" style="background: #434afa; color: #fff;">
+      <div class="modal-header">
         <h5 class="modal-title" id="lateReasonModalLabel">
           <i class="bi bi-clock-history me-2"></i>Late Punch-in Reason
         </h5>
@@ -566,8 +663,8 @@
 <!-- Generic Message Modal -->
 <div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content" style="border-radius: 0; overflow: hidden;">
-      <div class="modal-header border-0" id="messageModalHeader" style="background-color: #434afa; color: #fff; border-radius: 0;">
+    <div class="modal-content">
+      <div class="modal-header border-0" id="messageModalHeader">
         <h5 class="modal-title" id="messageModalLabel">Message</h5>
       </div>
       <div class="modal-body text-center py-4">
@@ -576,9 +673,9 @@
         <div id="messageModalExtra" class="mt-3 text-muted small"></div>
       </div>
       <div class="modal-footer justify-content-center border-0 pb-4">
-        <a href="{{ route('my-tasks.index') }}" class="btn text-white d-none" id="messageModalTaskLink" style="background-color: #434afa; border-color: #434afa; border-radius: 3px; padding: 0.5rem 1.5rem;">Go to My Tasks</a>
-        <a href="{{ route('leave.index') }}" class="btn text-white d-none" id="messageModalLeaveLink" style="background-color: #198754; border-color: #198754; border-radius: 3px; padding: 0.5rem 1.5rem;">Apply for Leave</a>
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 3px; padding: 0.5rem 1.5rem;">Close</button>
+        <a href="{{ route('my-tasks.index') }}" class="btn btn-primary text-white d-none" id="messageModalTaskLink" style="padding: 0.5rem 1.5rem;">Go to My Tasks</a>
+        <a href="{{ route('leave.index') }}" class="btn text-white d-none" id="messageModalLeaveLink" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%); border: none; border-radius: 10px; padding: 0.5rem 1.5rem;">Apply for Leave</a>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 10px; padding: 0.5rem 1.5rem;">Close</button>
       </div>
 
     </div>

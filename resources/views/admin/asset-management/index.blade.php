@@ -209,21 +209,55 @@
    
   }
   /* Specific Action Buttons */
-  .assignAssetBtn {
-      color: white !important;
-      background: #434AFA !important;
-      border-radius: 4px;
-  }
-  
+  .assignAssetBtn,
   .historyAssetBtn {
-      color: white !important;
-      background: #434AFA !important;
-      border-radius: 4px;
+      color: #FFFFFF !important;
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+      border-radius: 8px !important;
+      box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24) !important;
+  }
+
+  .assignAssetBtn:hover,
+  .historyAssetBtn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(168, 17, 247, 0.32) !important;
+      color: #FFFFFF !important;
   }
   
   .assignAssetBtn[disabled] {
       background: #e9ecef !important;
       color: #adb5bd !important;
+      box-shadow: none !important;
+  }
+
+  .data-table-card .custom-table tbody td:last-child {
+      max-width: none !important;
+      overflow: visible !important;
+      white-space: nowrap !important;
+  }
+
+  .asset-view-toggle .btn-outline-primary {
+      padding: 6px 14px !important;
+      font-size: 12.5px !important;
+      font-weight: 600 !important;
+      background: #FFFFFF;
+  }
+
+  .filterBox.d-flex {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 10px 14px !important;
+  }
+
+  .avatar-circle.bg-primary {
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+  }
+
+  .accordion-button:not(.collapsed) {
+      background: #EEF4FF !important;
+      color: #1D74F9 !important;
+      box-shadow: none !important;
   }
   
   /* Pagination */
@@ -369,79 +403,133 @@
     animation: spin 1s linear infinite;
   }
 
-   @media (max-width: 767px){
-    .container-fluid{
+  @media (max-width: 992px) {
+    .filterBox.d-flex {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .container-fluid {
       padding-left: 0.5rem;
       padding-right: 0.5rem;
       margin-right: 0;
     }
 
-    .table-search {
-      flex-direction: row;
-      gap: 0.5rem;
+    .summary-card {
+      height: auto;
+      min-height: 60px;
+      padding: 0.65rem 0.75rem;
     }
-    
-    .table-search-btn {
-      width: auto;
-      padding: 0.35rem 0.75rem;
+
+    .asset-view-toggle {
+      width: 100%;
+    }
+
+    .asset-view-toggle .btn-group {
+      width: 100%;
+      display: flex;
+    }
+
+    .asset-view-toggle .btn-outline-primary {
+      flex: 1 1 0;
+      padding: 7px 8px !important;
+      font-size: 12px !important;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .table-search {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
     }
 
     .table-search-field {
-        width: 100%;
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+
+    .table-search > .ms-auto {
+      margin-left: 0 !important;
+      width: 100% !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+
+    .table-search > .ms-auto .table-search-btn {
+      flex: 1 1 calc(50% - 4px) !important;
+      justify-content: center !important;
+      padding: 0.5rem 0.75rem !important;
+      font-size: 12.5px !important;
+    }
+
+    #assetsListTableContainer {
+      padding: 0.5rem !important;
+    }
+
+    .table-range-meta {
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .filterBox.d-flex {
+      grid-template-columns: 1fr !important;
     }
   }
   
   /* Modal Styles */
   .modal-content {
-      border-radius: 0px !important;
-      border: none;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      border-radius: 16px !important;
+      border: 1px solid #E6E8F0;
+      box-shadow: 0 20px 48px -12px rgba(29, 30, 32, 0.2);
       overflow: hidden;
   }
   
   .modal-header {
-      border-radius: 0px !important;
-      background: #434AFA !important;
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
       color: white;
       border-bottom: none;
-      padding: 1rem 1.5rem;
+      padding: 1rem 1.25rem;
   }
   
   .modal-footer {
       border-top: 1px solid #f0f0f0;
-      padding: 1rem 1.5rem;
+      padding: 1rem 1.25rem;
       background: #fff;
   }
 
   .form-label-modern {
-    color: #434AFA;
+    color: #1D1E20;
     font-weight: 600;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
   
   .form-control-modern, .form-select-modern {
-    border: 1px solid #e0e0e0;
-    border-radius: 4px;
-    padding: 0.75rem 1rem;
-    transition: all 0.3s ease;
-    font-size: 0.95rem;
+    border: 1px solid #CFD9EB;
+    border-radius: 10px;
+    padding: 0.6rem 0.9rem;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
   }
   
   .form-control-modern:focus, .form-select-modern:focus {
-    border-color: #434AFA;
-    box-shadow: 0 0 0 4px rgba(67, 74, 250, 0.1);
+    border-color: #1D74F9;
+    box-shadow: 0 0 0 3px rgba(29, 116, 249, 0.14);
     outline: none;
   }
   
   .btn-modern {
     padding: 0.6rem 1.5rem;
-    border-radius: 4px;
+    border-radius: 10px;
     font-weight: 600;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     border: none;
     display: inline-flex;
     align-items: center;
@@ -450,14 +538,14 @@
   }
   
   .btn-modern-primary {
-    background: #434AFA;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
     color: white;
   }
   
   .btn-modern-primary:hover {
-    background: #3538d4;
+    opacity: 0.93;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(67, 74, 250, 0.2);
+    box-shadow: 0 6px 16px rgba(168, 17, 247, 0.28);
     color: white;
   }
 </style>
@@ -536,16 +624,16 @@
    </div>
 
   <!-- View Mode Switch -->
-  <div class="d-flex mb-2">
+  <div class="d-flex mb-3 asset-view-toggle">
       <div class="btn-group" role="group" aria-label="View Toggle">
           <input type="radio" class="btn-check" name="viewMode" id="viewModeAssets" value="assets" checked>
-          <label class="btn btn-outline-primary" for="viewModeAssets" style="padding: 0.15rem 0.5rem; font-size: 0.75rem;">Assets List</label>
+          <label class="btn btn-outline-primary" for="viewModeAssets">Assets List</label>
 
           <input type="radio" class="btn-check" name="viewMode" id="viewModeUser" value="user_view">
-          <label class="btn btn-outline-primary" for="viewModeUser" style="padding: 0.15rem 0.5rem; font-size: 0.75rem;">By User</label>
+          <label class="btn btn-outline-primary" for="viewModeUser">By User</label>
 
           <input type="radio" class="btn-check" name="viewMode" id="viewModeAssignments" value="assignments">
-          <label class="btn btn-outline-primary" for="viewModeAssignments" style="padding: 0.15rem 0.5rem; font-size: 0.75rem;">Assignments</label>
+          <label class="btn btn-outline-primary" for="viewModeAssignments">Assignments</label>
       </div>
   </div>
 
@@ -567,7 +655,7 @@
     </div>
   </div>
 
-  <h4 class="mb-2" style="font-size: 10px; font-weight: bold; color: #434AFA; margin-left: 2px;" id="listTitle">ASSET ASSIGNMENT LIST</h4>
+  <h4 class="mb-2" style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #1D74F9; margin-left: 2px;" id="listTitle">ASSET ASSIGNMENT LIST</h4>
 
   <div class="modern-card data-table-card">
     <div class="modern-card-body">
@@ -770,7 +858,7 @@
           </div>
           
           <div class="mt-4" id="new_asset_custom_fields_section" style="display:none;">
-               <h6 style="color: #434AFA; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.5rem; margin-bottom: 1rem;">Category Specific Fields</h6>
+               <h6 style="color: #1D74F9; border-bottom: 1px solid #E6EAF2; padding-bottom: 0.5rem; margin-bottom: 1rem; font-weight: 700;">Category Specific Fields</h6>
                <div id="new_asset_custom_fields_container" class="row g-3">
                    <!-- Custom Fields -->
                </div>
@@ -851,7 +939,7 @@
           </div>
 
           <div class="mt-4" id="edit_asset_custom_fields_section" style="display:none;">
-               <h6 style="color: #434AFA; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.5rem; margin-bottom: 1rem;">Category Specific Fields</h6>
+               <h6 style="color: #1D74F9; border-bottom: 1px solid #E6EAF2; padding-bottom: 0.5rem; margin-bottom: 1rem; font-weight: 700;">Category Specific Fields</h6>
                <div id="edit_asset_custom_fields_container" class="row g-3">
                    <!-- Custom Fields -->
                </div>
@@ -964,7 +1052,7 @@
  <div class="modal fade modal-modern" id="assetHistoryModal" tabindex="-1" aria-hidden="true">
    <div class="modal-dialog modal-dialog-centered modal-lg">
      <div class="modal-content">
-       <div class="modal-header border-bottom" style="background-color: #434AFA; color: white;">
+       <div class="modal-header border-bottom">
          <h5 class="modal-title fw-bold"><i class="bi bi-clock-history me-2"></i>Asset History</h5>
          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
        </div>
@@ -1540,7 +1628,7 @@ $(function () {
                let accordionItem = `
                     <div class="accordion-item border mb-3 rounded shadow-sm overflow-hidden" style="border-radius: 8px !important;">
                         <h2 class="accordion-header" id="heading_${catId}">
-                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#${accordionId}" style="background: #f8f9ff; color: #434afa; font-size: 0.9rem;">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#${accordionId}" style="background: #F8FAFD; color: #1D74F9; font-size: 0.9rem;">
                                 <i class="bi bi-folder2-open me-2"></i> ${category.name} 
                                 <span class="badge bg-primary ms-2 rounded-pill" style="font-size: 0.75rem;">${assets.length} Assets</span>
                             </button>

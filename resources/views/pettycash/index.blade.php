@@ -11,69 +11,72 @@
     margin-right: 0;
   }
 
-  .modal-header{
-    background-color: #434AFA;
+  .modal-header {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
     color: #fff;
   }
 
-  .save-btn{
-    background-color: #434AFA;
-    color: #fff;
+  .save-btn {
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 10px !important;
   }
 
-  .form-label{
-    font-weight: 700;
+  .form-label {
+    font-weight: 600;
   }
   .summary-cards,
   .status-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-    gap: 0.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
     margin-bottom: 1rem;
   }
 
   .summary-card,
   .status-card {
     background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eceef3;
-    padding: 0.6rem;
-    box-shadow: 0px 4px 4px 0px #0000000A;
-    transition: all 0.3s ease;
+    border-radius: 14px;
+    border: 1px solid #E6EAF2;
+    padding: 0.85rem 1rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
     position: relative;
     overflow: hidden;
     width: 100%;
-    min-height: 80px;
-    height: 80px;
+    min-height: 76px;
+    height: auto;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
   }
 
   .metric-arrow {
     width: 24px;
     height: 24px;
     border-radius: 6px;
-    color: #000;
+    color: #64748B;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
     transition: all 0.2s ease;
     position: absolute;
-    right: 6px;
-    bottom: 6px;
-    font-size: 0.8rem;
+    right: 8px;
+    bottom: 8px;
+    font-size: 0.85rem;
   }
 
+  .summary-card:hover .metric-arrow,
   .metric-arrow:hover {
-    background: #5b59f7;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
     color: #fff;
   }
 
   .summary-card-icon {
-    width: 32px;
-    height: 32px;
+    width: 38px;
+    height: 38px;
     border-radius: 10px;
     display: inline-flex;
     align-items: center;
@@ -85,7 +88,7 @@
     width: 20px;
     height: 20px;
     object-fit: contain;
-    font-size: 1.25rem; /* Ensure icons are visible */
+    font-size: 1.2rem;
   }
 
   .icon-sunrise { background: linear-gradient(135deg, #f97316, #fb923c); }
@@ -93,14 +96,15 @@
   .icon-emerald { background: linear-gradient(135deg, #34d399, #10b981); }
   .icon-rose { background: linear-gradient(135deg, #fb7185, #f43f5e); }
   .icon-sky { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-  .icon-violet { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+  .icon-violet { background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); }
 
   .summary-card-content {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     flex-grow: 1;
     min-width: 0;
+    padding-right: 18px;
   }
 
   .summary-card::before,
@@ -111,7 +115,7 @@
   .summary-card:hover,
   .status-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0px 8px 8px 0px #0000000A;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
   }
 
   .summary-card.card-1 { background: #fff; }
@@ -120,34 +124,33 @@
   .summary-card.card-4 { background: #fff; }
   .summary-card.card-5 { background: #fff; }
 
-  /* Status cards - all white background like dashboard */
   .status-card:nth-child(n) {
     background: #fff;
   }
 
   .summary-card-label,
   .status-card-label {
-    font-size: 0.75rem;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
     text-transform: uppercase;
-    margin-bottom: 0.15rem;
-    color: #000;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.25rem;
+    color: #525563;
     flex-shrink: 0;
-    line-height: 1.1;
-    font-family: Montserrat;
+    line-height: 1.2;
+    font-family: inherit;
   }
 
   .summary-card-value,
   .status-card-value {
-    font-size: 1.1rem;
-    font-weight: 800;
+    font-size: 1.15rem;
+    font-weight: 700;
     margin: 0;
-    flex-grow: 1;
     display: flex;
     align-items: center;
-    line-height: 1;
-    color: #000;
-    font-family: Montserrat;
+    line-height: 1.1;
+    color: #1D1E20;
+    font-family: inherit;
   }
 
   .status-card {
@@ -270,21 +273,27 @@
   }
 
   .btn-export-pdf {
-    background: #dc2626 !important;
-    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3) !important;
+    border-color: #FECACA !important;
+    color: #DC2626 !important;
+    background: #FEF2F2 !important;
   }
   .btn-export-pdf:hover {
-    background: #b91c1c !important;
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4) !important;
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    border-color: transparent !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.24) !important;
   }
 
   .btn-export-excel {
-    background: #16a34a !important;
-    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3) !important;
+    border-color: #A7F3D0 !important;
+    color: #059669 !important;
+    background: #ECFDF5 !important;
   }
   .btn-export-excel:hover {
-    background: #15803d !important;
-    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4) !important;
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+    border-color: transparent !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(16, 185, 129, 0.24) !important;
   }
 
   .table-search-field i {
@@ -502,17 +511,22 @@
   }
 
   .btn-action {
-    background: transparent !important;
     border: none !important;
     padding: 0.25rem;
-    color: #6c757d;
     transition: all 0.2s ease;
     cursor: pointer;
+    margin: 0 2px;
   }
 
   .btn-action:hover {
-    color: #434afa;
-    transform: scale(1.1);
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .data-table-card .custom-table tbody td:last-child {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
   }
 
   .spin {
@@ -524,43 +538,46 @@
     to { transform: rotate(360deg); }
   }
 
-  @media (max-width: 767px){
-    .container-fluid{
+  @media (max-width: 768px) {
+    .container-fluid {
       padding-left: 0.5rem;
       padding-right: 0.5rem;
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     .summary-cards,
     .status-cards {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+
+    .summary-card {
+      min-height: 68px;
+      padding: 0.7rem 0.75rem;
+      gap: 0.6rem;
+    }
+
+    .summary-card-label {
+      font-size: 10px;
+    }
+
+    .summary-card-value {
+      font-size: 1rem;
     }
 
     .data-table-card .custom-table tbody td {
-      font-size: 0.75rem
-    }
-    
-    .table-search {
-      flex-direction: row;
-      gap: 0.5rem;
-    }
-    
-    .table-search-btn {
-      width: auto;
-      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
     }
 
-    .table-search-field {
-        width: 100%;
-    }
-    
     .pagination {
-        flex-wrap: wrap;
-        row-gap: 5px;
-        justify-content: center;
+      flex-wrap: wrap;
+      row-gap: 5px;
+      justify-content: center;
     }
-    
+
     .data-table-card .table-responsive {
-        padding: 0.25rem 0.25rem 0.5rem;
+      padding: 0.25rem 0.25rem 0.5rem;
     }
   }
 </style>
@@ -613,76 +630,85 @@
     </div>
   </div> -->
 
-  <!-- Filters - Blue Filter Box -->
-  <div class="filterBox mb-3">
-    <div class="d-flex flex-column">
-        <label class="form-label-modern"><i class="bi bi-building"></i> Department</label>
-        <select class="form-control-modern" id="filter_department">
-            <option value="">All Departments</option>
-            @foreach($departments as $department)
-              <option value="{{ $department->id }}">{{ $department->name }}</option>
-            @endforeach
-        </select>
-    </div>
-    <div class="d-flex flex-column">
-        <label class="form-label-modern"><i class="bi bi-tag-fill"></i> Expense Type</label>
-        <select class="form-control-modern" id="filter_expense">
-            <option value="">All Expenses</option>
-            <!-- Populated by JS -->
-        </select>
-    </div>
-    <div class="d-flex flex-column">
-        <label class="form-label-modern"><i class="bi bi-check-circle-fill"></i> Status</label>
-        <select class="form-control-modern" id="filter_status">
-            <option value="">All Status</option>
-            <option value="1">Approved</option>
-            <option value="0">Pending</option>
-        </select>
-    </div>
-    <div class="d-flex flex-column">
-        <label class="form-label-modern"><i class="bi bi-calendar-event"></i> From Date</label>
-        <input type="date" class="form-control-modern" id="filter_from_date">
-    </div>
-    <div class="d-flex flex-column">
-        <label class="form-label-modern"><i class="bi bi-calendar-event"></i> To Date</label>
-        <input type="date" class="form-control-modern" id="filter_to_date">
-    </div>
-    <div class="d-flex flex-column">
-        <label class="form-label-modern"><i class="bi bi-calendar-month"></i> Month</label>
-        <select class="form-control-modern" id="filter_month">
-            <option value="">All Months</option>
-            <option value="1">January</option>
-            <option value="2">February</option>
-            <option value="3">March</option>
-            <option value="4">April</option>
-            <option value="5">May</option>
-            <option value="6">June</option>
-            <option value="7">July</option>
-            <option value="8">August</option>
-            <option value="9">September</option>
-            <option value="10">October</option>
-            <option value="11">November</option>
-            <option value="12">December</option>
-        </select>
-    </div>
-  </div>
-
-  <!-- Search & Add & Export (Separate Row) -->
-  <div class="table-search mb-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
-    <div class="table-search-field">
+  <!-- Inline Toolbar: Search + Collapsible Filter Toggle + Export + Add -->
+  <div class="lms-toolbar-row">
+    <div class="table-search-field" style="min-width: 200px;">
       <i class="bi bi-search"></i>
       <input type="text" id="filter_search" placeholder="Search expenses..." />
     </div>
-    <div class="d-flex align-items-center gap-2">
-      <button type="button" id="btnExportPdf" class="table-search-btn btn-export-pdf" title="Export Filtered Data as PDF">
-        <i class="bi bi-file-earmark-pdf me-1"></i>Export PDF
+    <div class="lms-toolbar-actions">
+      <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#pettyCashFilterCollapse">
+        <i class="bi bi-sliders"></i>
+        <span>Filters</span>
+        <span class="lms-filter-badge d-none">0</span>
       </button>
-      <button type="button" id="btnExportExcel" class="table-search-btn btn-export-excel" title="Export Filtered Data as Excel/CSV">
-        <i class="bi bi-file-earmark-excel me-1"></i>Export Excel
+      <button type="button" id="btnExportPdf" class="lms-btn-outline btn-export-pdf" title="Export Filtered Data as PDF">
+        <i class="bi bi-file-earmark-pdf"></i>
+        <span>Export PDF</span>
       </button>
-      <button class="table-search-btn" data-bs-toggle="modal" data-bs-target="#createEntryModal">
-        <i class="bi bi-plus me-1"></i>Add
+      <button type="button" id="btnExportExcel" class="lms-btn-outline btn-export-excel" title="Export Filtered Data as Excel/CSV">
+        <i class="bi bi-file-earmark-excel"></i>
+        <span>Export Excel</span>
       </button>
+      <button type="button" class="table-search-btn" data-bs-toggle="modal" data-bs-target="#createEntryModal">
+        <i class="bi bi-plus-lg me-1"></i>Add
+      </button>
+    </div>
+  </div>
+
+  <!-- Collapsible Filter Drawer -->
+  <div class="lms-filter-collapse" id="pettyCashFilterCollapse">
+    <div class="filterBox">
+      <div class="d-flex flex-column">
+          <label class="form-label-modern"><i class="bi bi-building"></i> Department</label>
+          <select class="form-control-modern" id="filter_department">
+              <option value="">All Departments</option>
+              @foreach($departments as $department)
+                <option value="{{ $department->id }}">{{ $department->name }}</option>
+              @endforeach
+          </select>
+      </div>
+      <div class="d-flex flex-column">
+          <label class="form-label-modern"><i class="bi bi-tag-fill"></i> Expense Type</label>
+          <select class="form-control-modern" id="filter_expense">
+              <option value="">All Expenses</option>
+              <!-- Populated by JS -->
+          </select>
+      </div>
+      <div class="d-flex flex-column">
+          <label class="form-label-modern"><i class="bi bi-check-circle-fill"></i> Status</label>
+          <select class="form-control-modern" id="filter_status">
+              <option value="">All Status</option>
+              <option value="1">Approved</option>
+              <option value="0">Pending</option>
+          </select>
+      </div>
+      <div class="d-flex flex-column">
+          <label class="form-label-modern"><i class="bi bi-calendar-event"></i> From Date</label>
+          <input type="date" class="form-control-modern" id="filter_from_date">
+      </div>
+      <div class="d-flex flex-column">
+          <label class="form-label-modern"><i class="bi bi-calendar-event"></i> To Date</label>
+          <input type="date" class="form-control-modern" id="filter_to_date">
+      </div>
+      <div class="d-flex flex-column">
+          <label class="form-label-modern"><i class="bi bi-calendar-month"></i> Month</label>
+          <select class="form-control-modern" id="filter_month">
+              <option value="">All Months</option>
+              <option value="1">January</option>
+              <option value="2">February</option>
+              <option value="3">March</option>
+              <option value="4">April</option>
+              <option value="5">May</option>
+              <option value="6">June</option>
+              <option value="7">July</option>
+              <option value="8">August</option>
+              <option value="9">September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+          </select>
+      </div>
     </div>
   </div>
 
@@ -1041,7 +1067,7 @@ $(document).ready(function() {
                 <td>${statusBadge}</td>
                 <td>
                   ${item.is_approved == 0 ? `
-                  <button class="btn-action edit-btn" 
+                  <button class="btn-action btn-action-edit edit-btn" 
                     data-id="${item.id}"
                     data-expense-id="${item.expense_id}"
                     data-department-id="${item.department_id}"
@@ -1051,7 +1077,7 @@ $(document).ready(function() {
                     title="Edit">
                     <i class="bi bi-pencil"></i>
                   </button>
-                  <button class="btn-action text-danger" onclick="deleteEntry(${item.id})">
+                  <button class="btn-action btn-action-delete" onclick="deleteEntry(${item.id})" title="Delete">
                     <i class="bi bi-trash"></i>
                   </button>` : ''}
                 </td>

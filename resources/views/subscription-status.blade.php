@@ -180,28 +180,44 @@
   
   /* Buttons in Table */
   .btn-action {
-    background: transparent !important;
     border: none !important;
-    padding: 0.25rem 0.5rem;
-    color: #6c757d;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px !important;
     transition: all 0.2s ease;
     cursor: pointer;
   }
   
   .btn-action-edit {
-    color: white;
-    background: #343AFA !important;
-    border-radius: 4px;
+    color: #fff !important;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    box-shadow: 0 2px 8px rgba(29, 116, 249, 0.25);
+  }
+
+  .btn-action-edit:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(168, 17, 247, 0.32);
   }
   
   .btn-action-delete {
-    color: white;
-    background: #343AFA !important;
-    border-radius: 4px;
+    color: #fff !important;
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25);
+  }
+
+  .btn-action-delete:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.32);
   }
   
   .btn-action i {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
   }
   
   /* Pagination */
@@ -277,7 +293,7 @@
   
   .modal-header {
       border-radius: 0px !important;
-      background: #434AFA !important;
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
       color: white;
       border-bottom: none;
       padding: 1rem 1.5rem;
@@ -320,10 +336,10 @@
   }
   
   .btn-modern {
-    padding: 0.6rem 1.5rem;
-    border-radius: 4px;
+    padding: 0.65rem 1.5rem;
+    border-radius: 10px;
     font-weight: 600;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     border: none;
     display: inline-flex;
     align-items: center;
@@ -332,12 +348,15 @@
   }
   
   .btn-modern-danger {
-    background: #434AFA;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
     color: white;
+    box-shadow: 0 4px 14px rgba(29, 116, 249, 0.25);
   }
   
   .btn-modern-danger:hover {
-    background: #3538d4;
+    opacity: 0.94;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(168, 17, 247, 0.32);
     color: white;
   }
 

@@ -340,16 +340,23 @@ body {
     .main-viewport {
         height: auto;
         min-height: 100vh;
-        padding: 2rem 1.5rem;
+        padding: 2rem 1.25rem;
+        justify-content: center;
+    }
+
+    .top-header {
+        justify-content: center;
+        margin-bottom: 2.5rem;
+        margin-top: -1rem;
     }
 
     .content-wrapper {
-        margin: 2rem 0;
+        margin: 0;
+        flex: 0 0 auto;
     }
 
     .left-col {
-        padding-right: 0;
-        margin-bottom: 2.5rem;
+        display: none !important;
     }
 
     .right-col {

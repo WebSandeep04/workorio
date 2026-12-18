@@ -8,35 +8,46 @@
   .imj-act-btn {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 4px 10px;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 11px;
     border-radius: 8px;
     font-size: 11.5px;
     font-weight: 600;
-    border: 1px solid transparent;
-    transition: all 0.15s ease;
+    border: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     white-space: nowrap;
     cursor: pointer;
   }
 
   .imj-act-restore {
-    background: #ECFDF5;
-    border-color: #A7F3D0;
-    color: #059669;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24);
   }
-  .imj-act-restore:hover { background: #059669; color: #FFFFFF; }
+  .imj-act-restore:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(168, 17, 247, 0.32);
+    color: #FFFFFF;
+  }
 
   .imj-act-del {
-    background: #FEF2F2;
-    border-color: #FECACA;
-    color: #DC2626;
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.24);
   }
-  .imj-act-del:hover { background: #DC2626; color: #FFFFFF; }
+  .imj-act-del:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.32);
+    color: #FFFFFF;
+  }
 
   .imj-reason-btn {
     display: inline-flex;
     align-items: center;
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
     font-size: 11.5px;
     font-weight: 600;
@@ -44,6 +55,30 @@
     border: 1px solid #E4DDFF;
     color: #7C3AED;
     cursor: pointer;
+  }
+
+  #imj_table tbody td:last-child {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+
+  @media (max-width: 768px) {
+    .summary-cards .sc {
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+    .lms-toolbar-actions {
+      width: 100% !important;
+    }
+    #imj_refresh {
+      width: 100% !important;
+      justify-content: center !important;
+    }
+    .imj-act-btn {
+      padding: 4px 9px;
+      font-size: 11px;
+    }
   }
 </style>
 @endpush

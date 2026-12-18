@@ -44,7 +44,7 @@
                     </td>
                     <td class="text-end">
                         <button type="button" 
-                                class="btn btn-sm btn-outline-primary py-0 px-2 btn-view-log"
+                                class="btn btn-sm btn-view-log"
                                 data-log="{{ json_encode([
                                     'mail_code' => $log->mail_code,
                                     'alert_name' => $log->alert ? $log->alert->name : $log->mail_code,
@@ -74,6 +74,6 @@
 
 @if($logs->hasPages())
     <div class="p-3 border-top pagination-wrapper">
-        {{ $logs->links() }}
+        {{ $logs->onEachSide(1)->links('pagination::bootstrap-5') }}
     </div>
 @endif

@@ -4,53 +4,52 @@
 @section('page_title', 'Late Reasons')
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/modern-ui.css') }}">
 <style>
-  .page-header {
-    background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
-    padding: 2rem;
-    border-radius: 20px;
-    color: white;
-    margin-bottom: 2rem;
-    box-shadow: 0 10px 40px rgba(247, 151, 30, 0.3);
-    animation: fadeInDown 0.6s ease-out;
+  .badge-soft-active {
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    display: inline-block;
   }
-  .page-header h2 {
-    margin: 0;
-    font-weight: 700;
-    font-size: 1.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+  .badge-soft-inactive {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    display: inline-block;
   }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-4">
-  <div class="page-header">
-    <div class="d-flex justify-content-between align-items-center flex-wrap">
-      <h2>
-        <i class="bi bi-clock-history"></i>
-        Late Reasons Management
-      </h2>
-      <button class="btn-modern btn-modern-primary" id="openLateReasonModal">
-        <i class="bi bi-plus-circle"></i>
-        Add Late Reason
-      </button>
+<div class="container-fluid px-2">
+  <div class="table-search mb-3">
+    <div class="table-search-field">
+      <i class="bi bi-search"></i>
+      <input type="text" id="lateReasonSearch" placeholder="Search late reasons..." autocomplete="off">
     </div>
+    <button type="button" class="table-search-btn" id="openLateReasonModal">
+      <i class="bi bi-plus-lg me-1"></i> Add Late Reason
+    </button>
   </div>
 
-  <div class="modern-card">
+  <div class="modern-card data-table-card">
     <div class="modern-card-body">
-      <div class="modern-table-wrapper">
-        <table class="modern-table">
+      <div class="table-responsive">
+        <table class="table custom-table align-middle mb-0">
           <thead>
             <tr>
               <th>Reason</th>
-              <th>Active</th>
-              <th>Created At</th>
-              <th>Actions</th>
+              <th class="text-center" style="width: 130px;">Status</th>
+              <th style="width: 190px;">Created At</th>
+              <th class="text-end" style="width: 120px;">Actions</th>
             </tr>
           </thead>
           <tbody id="lateReasonTableBody">
@@ -65,6 +64,7 @@
       </div>
     </div>
   </div>
+  <div class="table-range-meta mt-2" id="lateReasonRangeInfo"></div>
 </div>
 
 <div class="modal fade modal-modern" id="lateReasonModal" tabindex="-1" aria-hidden="true">
@@ -123,6 +123,63 @@
       .replace(/'/g,'&#039;');
   }
 
+  let allRowsCache = [];
+
+  function formatDateDisplay(val) {
+    if (!val) return '-';
+    const d = new Date(val);
+    if (isNaN(d.getTime())) return escapeHtml(val);
+    return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
+  function renderLateReasons(rows) {
+    const q = ($('#lateReasonSearch').val() || '').trim().toLowerCase();
+    const filtered = q
+      ? rows.filter(r => (r.reason || '').toLowerCase().includes(q))
+      : rows;
+
+    if (!filtered || filtered.length === 0) {
+      $('#lateReasonTableBody').html(`
+        <tr>
+          <td colspan="4" class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <h5>No Late Reasons Found</h5>
+            <p>${q ? 'No late reasons match your search.' : 'Get started by creating your first late reason.'}</p>
+          </td>
+        </tr>
+      `);
+      $('#lateReasonRangeInfo').text('Showing 0 from 0 data');
+      return;
+    }
+
+    let html = '';
+    filtered.forEach(function(row){
+      const activeBadge = row.active
+        ? '<span class="badge-soft-active">Active</span>'
+        : '<span class="badge-soft-inactive">Inactive</span>';
+
+      html += `
+        <tr>
+          <td class="fw-semibold">${escapeHtml(row.reason)}</td>
+          <td class="text-center">${activeBadge}</td>
+          <td class="text-muted">${formatDateDisplay(row.created_at)}</td>
+          <td class="text-end">
+            <div class="d-inline-flex gap-2 justify-content-end">
+              <button type="button" class="btn-action btn-action-edit edit-late-reason" data-reason='${JSON.stringify(row).replace(/'/g, "&#39;")}' title="Edit">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button type="button" class="btn-action btn-action-delete delete-late-reason" data-id="${row.id}" title="Delete">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+    $('#lateReasonTableBody').html(html);
+    $('#lateReasonRangeInfo').text(`Showing 1-${filtered.length} from ${filtered.length} data`);
+  }
+
   function loadLateReasons() {
     $('#lateReasonTableBody').html(`
       <tr>
@@ -135,44 +192,8 @@
 
     $.get(listUrl)
       .done(function(rows){
-        if (!rows || rows.length === 0) {
-          $('#lateReasonTableBody').html(`
-            <tr>
-              <td colspan="4" class="empty-state">
-                <i class="bi bi-inbox"></i>
-                <h5>No Late Reasons Found</h5>
-                <p>Get started by creating your first late reason.</p>
-              </td>
-            </tr>
-          `);
-          return;
-        }
-
-        let html = '';
-        rows.forEach(function(row, index){
-          const activeBadge = row.active
-            ? '<span class="badge-modern badge-modern-success">Active</span>'
-            : '<span class="badge-modern badge-modern-secondary">Inactive</span>';
-
-          html += `
-            <tr style="animation-delay: ${index * 0.1}s;">
-              <td><strong>${escapeHtml(row.reason)}</strong></td>
-              <td>${activeBadge}</td>
-              <td>${row.created_at ? escapeHtml(row.created_at) : '-'}</td>
-              <td>
-                <div class="d-flex gap-2 justify-content-center">
-                  <button class="btn-action btn-action-edit edit-late-reason" data-reason='${JSON.stringify(row).replace(/'/g, "&#39;")}' title="Edit">
-                    <i class="bi bi-pencil"></i>
-                  </button>
-                  <button class="btn-action btn-action-delete delete-late-reason" data-id="${row.id}" title="Delete">
-                    <i class="bi bi-trash"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          `;
-        });
-        $('#lateReasonTableBody').html(html);
+        allRowsCache = Array.isArray(rows) ? rows : [];
+        renderLateReasons(allRowsCache);
       })
       .fail(function(){
         $('#lateReasonTableBody').html(`
@@ -185,6 +206,10 @@
         `);
       });
   }
+
+  $('#lateReasonSearch').on('input', function(){
+    renderLateReasons(allRowsCache);
+  });
 
   function openModal(data) {
     $('#lateReasonForm')[0].reset();

@@ -417,55 +417,67 @@
   }
 
   .action-btn {
-    padding: 0.15rem 0.35rem;
-    font-size: 0.7rem;
-    border-radius: 4px;
-    border: none;
+    width: 30px;
+    height: 30px;
+    padding: 0 !important;
+    font-size: 0.8rem;
+    border-radius: 8px !important;
+    border: none !important;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: opacity 0.18s ease, transform 0.18s ease;
     margin-right: 0.25rem;
     line-height: 1;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
   }
 
   .action-btn.btn-primary {
-    background: #434afa;
-    color: white;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    color: #FFFFFF !important;
   }
 
-  .action-btn.btn-primary:hover {
-    background: #3538d4;
-    transform: translateY(-1px);
+  .action-btn.btn-success {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+    color: #FFFFFF !important;
   }
 
   .action-btn.btn-danger {
-    background: #ef4444;
-    color: white;
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    color: #FFFFFF !important;
   }
 
-  .action-btn.btn-danger:hover {
-    background: #dc2626;
+  .action-btn:hover {
+    opacity: 0.92;
     transform: translateY(-1px);
   }
 
   /* Poke button polish */
   .btn-poke { 
-    background: linear-gradient(135deg,#ffc107,#ff9f1a);
-    border: none;
-    color: #212529;
-    padding: 0.15rem 0.35rem;
-    font-size: 0.7rem;
-    border-radius: 4px;
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    width: 30px;
+    height: 30px;
+    padding: 0 !important;
+    font-size: 0.8rem;
+    border-radius: 8px !important;
     margin-right: 0.25rem;
     line-height: 1;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
   }
-  .btn-poke:hover { filter: brightness(0.95); }
+  .btn-poke:hover { opacity: 0.92; transform: translateY(-1px); color: #FFFFFF !important; }
   .poke-sent-badge {
     display:inline-block; margin-left:6px; padding:1px 6px; border-radius:10px; font-size:10px;
     background:#e7f1ff; color:#0d6efd; border:1px solid #cfe2ff;
   }
 
   .edit-modal-header {
-    background-color: #434afa !important;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
     color: white !important;
   }
 
@@ -474,9 +486,25 @@
   }
 
   .btn-update-task {
-    background-color: #434afa !important;
-    border-color: #434afa !important;
+    background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%) !important;
+    border: none !important;
+    border-radius: 10px !important;
     color: white !important;
+  }
+
+  .data-table-card .table-responsive {
+    padding: 0 0.75rem 1rem !important;
+  }
+
+  .data-table-card .custom-table thead th:first-child,
+  .data-table-card .custom-table thead th:last-child {
+    border-radius: 0 !important;
+  }
+
+  .data-table-card .custom-table tbody td:last-child {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
   }
 
   @media (max-width: 767px){
@@ -488,8 +516,8 @@
 
     .filterBox {
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      padding: 1rem;
+      gap: 0.75rem;
+      padding: 0.85rem;
     }
 
     .filterBox .mb-2 {
@@ -503,20 +531,30 @@
     }
 
     .data-table-card .custom-table tbody td {
-      font-size: 0.75rem
+      font-size: 0.78rem;
     }
     
     .table-search {
-      flex-direction: row;
-      gap: 0.5rem;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 8px !important;
     }
     
     .table-search-field {
-        width: 100%;
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+
+    .all-tasks-actions {
+      display: flex;
+      gap: 8px;
+      width: 100%;
     }
     
-    .table-search-btn {
-      width: auto;
+    .all-tasks-actions .lms-btn-outline,
+    .all-tasks-actions .table-search-btn {
+      flex: 1 1 50%;
+      justify-content: center;
     }
 
     .modal-footer {
@@ -664,14 +702,16 @@
       <i class="bi bi-search"></i>
       <input type="text" id="search" placeholder="Search tasks..." />
     </div>
-    <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#allTasksFilterCollapse">
-      <i class="bi bi-sliders"></i>
-      <span>Filters</span>
-      <span class="lms-filter-badge d-none">0</span>
-    </button>
-    <button type="button" onclick="handleExport()" class="table-search-btn" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border:none; color: white; border-radius: 10px;">
-      <i class="bi bi-file-earmark-excel me-1"></i>Export Excel
-    </button>
+    <div class="d-flex align-items-center gap-2 all-tasks-actions">
+      <button type="button" class="lms-btn-outline" data-lms-filter-toggle="#allTasksFilterCollapse">
+        <i class="bi bi-sliders"></i>
+        <span>Filters</span>
+        <span class="lms-filter-badge d-none">0</span>
+      </button>
+      <button type="button" onclick="handleExport()" class="table-search-btn" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); border:none; color: white; border-radius: 10px;">
+        <i class="bi bi-file-earmark-excel me-1"></i>Export Excel
+      </button>
+    </div>
   </div>
 
   <div class="data-table-card">

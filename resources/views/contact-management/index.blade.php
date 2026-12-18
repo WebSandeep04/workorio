@@ -19,8 +19,8 @@
       padding: 6px 12px;
   }
   .cm-action-btn {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       border: none;
       display: inline-flex;
@@ -28,14 +28,32 @@
       justify-content: center;
       font-size: 13px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
   }
-  .cm-action-view { background: #E0F2FE; color: #0284C7; }
-  .cm-action-view:hover { background: #BAE6FD; }
-  .cm-action-edit { background: #EEF4FF; color: #1D74F9; }
-  .cm-action-edit:hover { background: #DBEAFE; }
-  .cm-action-del { background: #FEF2F2; color: #DC2626; }
-  .cm-action-del:hover { background: #FEE2E2; }
+  .cm-action-view,
+  .cm-action-edit {
+      background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(29, 116, 249, 0.24);
+  }
+  .cm-action-view:hover,
+  .cm-action-edit:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(168, 17, 247, 0.32);
+      color: #FFFFFF;
+  }
+  .cm-action-del {
+      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.24);
+  }
+  .cm-action-del:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.32);
+      color: #FFFFFF;
+  }
 </style>
 @endpush
 
