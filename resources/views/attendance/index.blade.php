@@ -584,7 +584,7 @@
     </div>
   </div>
 </div>
-@endpush
+
 
 <script>
 let pendingLatePunchType = null;
