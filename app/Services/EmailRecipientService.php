@@ -39,6 +39,9 @@ class EmailRecipientService
             if ($userIds->isNotEmpty()) {
                 return User::whereIn('id', $userIds)
                     ->whereNotNull('email')
+                    ->whereHas('employee', function ($q) {
+                        $q->where('status', 'active');
+                    })
                     ->pluck('email')
                     ->filter(fn($email) => filter_var($email, FILTER_VALIDATE_EMAIL))
                     ->unique()
