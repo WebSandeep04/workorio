@@ -300,7 +300,7 @@
                         </div>
                     </div>
                     <div class="row g-2 mb-2 align-items-end">
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <label class="form-label fw-semibold mb-1" style="font-size:12px;">Source Type</label>
                             <select class="form-select form-select-sm" name="source_type" id="book_source_type">
                                 <option value="">None / Manual</option>
@@ -308,11 +308,7 @@
                                 <option value="Prospectus">Prospectus</option>
                             </select>
                         </div>
-                        <div class="col-md-4">
-                            <label class="form-label fw-semibold mb-1" style="font-size:12px;">Search Record</label>
-                            <input type="text" id="book_source_search" class="form-control form-control-sm" placeholder="Type to filter...">
-                        </div>
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <label class="form-label fw-semibold mb-1" style="font-size:12px;">Select Record</label>
                             <select class="form-select form-select-sm" name="source_id" id="book_source_id">
                                 <option value="">Select...</option>
@@ -1228,6 +1224,12 @@ $(function() {
     window.openBookModal = function(slotId, slotLabel, preselectEmpId = null, dateOverride = null) {
         const targetDate = dateOverride || $('#demoDate').val() || '{{ date("Y-m-d") }}';
         $('#bookSlotForm')[0].reset();
+        sourceRecordsCache = [];
+        renderSourceOptions();
+        if (window.NexoraSelect) {
+            window.NexoraSelect.sync(document.getElementById('book_source_type'));
+            window.NexoraSelect.sync(document.getElementById('book_source_id'));
+        }
         $('#book_date').val(targetDate);
         $('#book_slot_id').val(slotId);
         const bookIds = (window._bookSlotIds && window._bookSlotIds.length) ? window._bookSlotIds : [Number(slotId)];
@@ -1294,20 +1296,20 @@ $(function() {
 
     let sourceRecordsCache = [];
 
-    function renderSourceOptions(filterText = '') {
-        const q = filterText.toLowerCase().trim();
+    function renderSourceOptions() {
+        const selectedVal = $('#book_source_id').val();
         let opts = '<option value="">Select...</option>';
         sourceRecordsCache.forEach(item => {
             const label = `${item.name || 'Record #' + item.id} (${item.phone || '-'})`;
-            if (!q || label.toLowerCase().includes(q) || (item.email && item.email.toLowerCase().includes(q))) {
-                opts += `<option value="${item.id}" data-name="${item.name || ''}" data-phone="${item.phone || ''}" data-email="${item.email || ''}">${label}</option>`;
-            }
+            const selected = (selectedVal && String(selectedVal) === String(item.id)) ? ' selected' : '';
+            opts += `<option value="${item.id}" data-name="${item.name || ''}" data-phone="${item.phone || ''}" data-email="${item.email || ''}"${selected}>${label}</option>`;
         });
         $('#book_source_id').html(opts);
     }
 
     let sourceSearchTimer;
-    $('#book_source_search').on('input', function() {
+    $(document).on('input', '#bookSlotModal .nx-auto-menu.show .nx-auto-search', function() {
+        if (!$('#book_source_id').closest('.nx-auto-select').hasClass('open')) return;
         const q = $(this).val().trim();
         const sourceType = $('#book_source_type').val();
         if (!sourceType) return;
@@ -1315,7 +1317,7 @@ $(function() {
         sourceSearchTimer = setTimeout(function() {
             $.get("{{ route('whatsapp-campaigns.source-data') }}", { source_type: sourceType, search: q }, function(res) {
                 sourceRecordsCache = res.data || [];
-                renderSourceOptions('');
+                renderSourceOptions();
             });
         }, 300);
     });
@@ -1324,12 +1326,13 @@ $(function() {
         const sourceType = $(this).val();
         if (!sourceType) {
             sourceRecordsCache = [];
+            $('#book_source_id').val('');
             renderSourceOptions();
             return;
         }
         $.get("{{ route('whatsapp-campaigns.source-data') }}", { source_type: sourceType }, function(res) {
             sourceRecordsCache = res.data || [];
-            renderSourceOptions($('#book_source_search').val());
+            renderSourceOptions();
         });
     });
 
