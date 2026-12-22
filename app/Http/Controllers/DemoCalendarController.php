@@ -589,4 +589,41 @@ class DemoCalendarController extends Controller
 
         return response()->json(['success' => true, 'message' => 'Reschedule request rejected.']);
     }
+
+    public function destroy(Request $request, $id)
+    {
+        $targetIds = collect($request->input('booking_ids', [$id]))
+            ->map(fn ($v) => (int) $v)
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+
+        if (empty($targetIds)) {
+            $targetIds = [(int) $id];
+        }
+
+        $bookings = DemoBooking::whereIn('id', $targetIds)->get();
+
+        if ($bookings->isEmpty()) {
+            return response()->json(['success' => false, 'message' => 'Booking not found.'], 404);
+        }
+
+        $currentUserId = (int) $this->currentUserId();
+        foreach ($bookings as $bk) {
+            if ((int) $bk->booked_by_user_id !== $currentUserId) {
+                return response()->json(['success' => false, 'message' => 'Only the user who created this booking can delete it.'], 403);
+            }
+        }
+
+        DB::transaction(function () use ($bookings) {
+            foreach ($bookings as $bk) {
+                DemoRescheduleRequest::where('demo_booking_id', $bk->id)->delete();
+                $bk->demoEmployees()->detach();
+                $bk->delete();
+            }
+        });
+
+        return response()->json(['success' => true, 'message' => 'Demo booking deleted successfully.']);
+    }
 }
