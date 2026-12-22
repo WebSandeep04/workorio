@@ -802,7 +802,7 @@ class QuotationController extends Controller
                 'quote' => $quote,
                 'settings' => $settings,
                 'logo_base64' => $logoBase64
-            ]);
+            ])->setOption('isRemoteEnabled', true);
 
             return $pdf->output();
         } catch (\Exception $e) {

@@ -569,7 +569,7 @@
     <!-- PAGE 1: COVER PAGE (Hero) -->
     <!-- <div class="banner-container">
     
-        <img src="{{ public_path('clients/hero.opt.jpg') }}" class="banner-img">
+        <img src="{{ asset('clients/hero.opt.jpg') }}" class="banner-img">
 
         <div class="top-bar">
             <table class="w-100">
@@ -578,7 +578,7 @@
                         @if(isset($logo_base64) && $logo_base64)
                             <img src="{{ $logo_base64 }}" class="main-logo">
                         @else
-                            <img src="{{ public_path('clients/triserv-logo.opt.png') }}" class="main-logo">
+                            <img src="{{ asset('clients/triserv-logo.opt.png') }}" class="main-logo">
                         @endif
                     </td>
                     <td style="width: 50%; text-align: left;" class="contact-info">
@@ -630,7 +630,7 @@
     <table style="width:100%; margin-bottom:40px;">
     <tr>
         <td style="width:40%; vertical-align:middle;">
-            <img src="{{ public_path('clients/logo/logo.opt.png') }}"
+            <img src="{{ asset('clients/logo/logo.opt.png') }}"
                  style="height:40px;">
         </td>
 
@@ -740,12 +740,12 @@
     <table style="width:100%; border-collapse:collapse; margin-top:30px; ">
     <tr>
         <td style="width:50%; text-align:left; padding:5px; vertical-align:middle;">
-            <img src="{{ public_path('clients/workorio-logo.opt.png') }}"
+            <img src="{{ asset('clients/workorio-logo.opt.png') }}"
                  style="max-width:200px;" alt="Workorio Logo">
         </td>
         <td style="width:50%; text-align:right; padding:5px 10px; vertical-align:middle;">
             <span style="font-size:13px; color:#374151; vertical-align:middle;">powered by -</span>
-            <img src="{{ public_path('clients/triserv-logo.opt.png') }}"
+            <img src="{{ asset('clients/triserv-logo.opt.png') }}"
                  style="max-width:120px; vertical-align:middle;" alt="Triserv Logo">
         </td>
     </tr>
@@ -766,7 +766,7 @@
             <table style="width:100%; border-collapse:collapse; background:#f3f4f6; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="{{ public_path('clients/lead.opt.png') }}" style="width:30px; height:30px;" alt="Lead">
+                        <img src="{{ asset('clients/lead.opt.png') }}" style="width:30px; height:30px;" alt="Lead">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Lead Management
@@ -778,7 +778,7 @@
             <table style="width:100%; border-collapse:collapse; background:#f3f4f6; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="{{ public_path('clients/quotation.opt.png') }}" style="width:30px; height:30px;" alt="Quotation">
+                        <img src="{{ asset('clients/quotation.opt.png') }}" style="width:30px; height:30px;" alt="Quotation">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Quotation Management
@@ -791,7 +791,7 @@
             <table style="width:100%; border-collapse:collapse; background:#f3f4f6; border-radius:8px;">
                 <tr>
                     <td style="width:40px; padding:12px 0px 12px 12px; vertical-align:middle;">
-                        <img src="{{ public_path('clients/subscription.opt.png') }}" style="width:30px; height:30px;" alt="Subscription">
+                        <img src="{{ asset('clients/subscription.opt.png') }}" style="width:30px; height:30px;" alt="Subscription">
                     </td>
                     <td style="padding:12px 0px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Subscription Management
@@ -808,7 +808,7 @@
             <table style="width:100%; border-collapse:collapse; background:#eaf4fb; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="{{ public_path('clients/task.opt.png') }}" style="width:30px; height:30px;" alt="Task">
+                        <img src="{{ asset('clients/task.opt.png') }}" style="width:30px; height:30px;" alt="Task">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Task Management
@@ -820,7 +820,7 @@
             <table style="width:100%; border-collapse:collapse; background:#f3f4f6; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="{{ public_path('clients/followup.opt.png') }}" style="width:30px; height:30px;" alt="Follow-up">
+                        <img src="{{ asset('clients/followup.opt.png') }}" style="width:30px; height:30px;" alt="Follow-up">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Employee Tracking
@@ -832,7 +832,7 @@
             <table style="width:100%; border-collapse:collapse; background:#eaf4fb; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="{{ public_path('clients/telecalling.opt.png') }}" style="width:30px; height:30px;" alt="Telecalling">
+                        <img src="{{ asset('clients/telecalling.opt.png') }}" style="width:30px; height:30px;" alt="Telecalling">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Employee Attendance
@@ -849,7 +849,7 @@
             <table style="width:100%; border-collapse:collapse; background:#f3f4f6; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="{{ public_path('clients/testing.opt.png') }}" style="width:30px; height:30px;" alt="Follow-up">
+                        <img src="{{ asset('clients/testing.opt.png') }}" style="width:30px; height:30px;" alt="Follow-up">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Time Sheet
@@ -861,7 +861,7 @@
             <table style="width:100%; border-collapse:collapse; background:#eaf4fb; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="{{ public_path('clients/asset.opt.png') }}" style="width:30px; height:30px;" alt="Telecalling">
+                        <img src="{{ asset('clients/asset.opt.png') }}" style="width:30px; height:30px;" alt="Telecalling">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Asset Management
@@ -873,7 +873,7 @@
             <table style="width:100%; border-collapse:collapse; background:#f3f4f6; border-radius:8px;">
                 <tr>
                     <td style="width:45px; padding:12px 8px 12px 12px; vertical-align:middle;">
-                        <img src="{{ public_path('clients/petty.opt.png') }}" style="width:30px; height:30px;" alt="Contact">
+                        <img src="{{ asset('clients/petty.opt.png') }}" style="width:30px; height:30px;" alt="Contact">
                     </td>
                     <td style="padding:12px 12px 12px 0; vertical-align:middle; font-size:13px; font-weight:700; color:#1e293b;">
                         Petty Cash
@@ -893,10 +893,10 @@
 <table style="width:100%; border-collapse:collapse; margin-top:20px; ">
     <tr>
         <td style="width:75%; text-align:left; padding:5px; vertical-align:middle;">
-            <img src="{{ public_path('clients/indiamart.opt.png') }}"
-                 style="max-width:80px;"   > <img src="{{ public_path('clients/tradeIndia.opt.png') }}"
-                 style="max-width:80px; "> <img src="{{ public_path('clients/meta.opt.png') }}"
-                 style="max-width:80px; " > <img src="{{ public_path('clients/form.opt.png') }}"
+            <img src="{{ asset('clients/indiamart.opt.png') }}"
+                 style="max-width:80px;"   > <img src="{{ asset('clients/tradeIndia.opt.png') }}"
+                 style="max-width:80px; "> <img src="{{ asset('clients/meta.opt.png') }}"
+                 style="max-width:80px; " > <img src="{{ asset('clients/form.opt.png') }}"
                  style="max-width:80px; ">
         </td>
         <td style="width:25%; text-align:right; padding:5px 10px; vertical-align:middle;">
@@ -916,7 +916,7 @@
     <div class="page-break"></div>
 
     <!-- <div>
-        <img src="{{ public_path('clients/service_page2.opt.jpg') }}" class="banner-img">
+        <img src="{{ asset('clients/service_page2.opt.jpg') }}" class="banner-img">
     </div> -->
 
     @php
@@ -942,7 +942,7 @@
                     <tr>
                         <td style="width:48px; margin-right: 10px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="{{ public_path('clients/software.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ asset('clients/software.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -963,7 +963,7 @@
                     <tr>
                         <td style="width:48px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="{{ public_path('clients/ecommerce.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ asset('clients/ecommerce.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -986,7 +986,7 @@
                     <tr>
                         <td style="width:48px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="{{ public_path('clients/app.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ asset('clients/app.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -1006,7 +1006,7 @@
                     <tr>
                         <td style="width:48px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="{{ public_path('clients/box-megaphone.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ asset('clients/box-megaphone.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -1029,7 +1029,7 @@
                     <tr>
                         <td style="width:48px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="{{ public_path('clients/creative.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ asset('clients/creative.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -1050,7 +1050,7 @@
                     <tr>
                         <td style="width:48px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="{{ public_path('clients/users.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ asset('clients/users.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -1073,7 +1073,7 @@
                     <tr>
                         <td style="width:48px; vertical-align:top;">
                             <div style="width:36px; height:36px; background:#ffffff; border-radius:12px; text-align:center; padding:8px; box-shadow:0 6px 14px rgba(15, 23, 42, 0.08);">
-                                <img src="{{ public_path('clients/stack.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
+                                <img src="{{ asset('clients/stack.opt.png') }}" style="width:20px; height:20px; padding-top:8px;" alt="icon">
                             </div>
                         </td>
                         <td style="vertical-align:top; padding-left:10px;">
@@ -1095,7 +1095,7 @@
     </table>
 
       <div style="position:absolute; bottom:0; left:0; width:100%;">
-        <img src="{{ public_path('clients/solution-hand-demo.opt.jpg') }}" style="width:100%; display:block;" alt="Solutions">
+        <img src="{{ asset('clients/solution-hand-demo.opt.jpg') }}" style="width:100%; display:block;" alt="Solutions">
     </div>
 </div>
    
@@ -1325,7 +1325,7 @@
                 </div>
                         
                          
-                         <img src="{{ public_path('clients/payment-qr.opt.jpg') }}" style="width:100%;   margin-top:-1px  ;">
+                         <img src="{{ asset('clients/payment-qr.opt.jpg') }}" style="width:100%;   margin-top:-1px  ;">
 
                        
 
@@ -1440,7 +1440,7 @@
                                 font-size:10px;
                                 font-weight:bold;
                             ">
-                                <a href="https://www.linkedin.com/company/triserv360/" target="_blank"><img src="{{ public_path('clients/linkedin.png') }}" style="width:50%; margin-top:6px"></a>
+                                <a href="https://www.linkedin.com/company/triserv360/" target="_blank"><img src="{{ asset('clients/linkedin.png') }}" style="width:50%; margin-top:6px"></a>
                             </div>
                         </td>
                         <td style="
@@ -1470,7 +1470,7 @@
                                 font-size:10px;
                                 font-weight:bold;
                             ">
-                                <a href="https://www.instagram.com/triserv360/" target="_blank"><img src="{{ public_path('clients/instagram.png') }}" style="width:50%; margin-top:6px"></a>
+                                <a href="https://www.instagram.com/triserv360/" target="_blank"><img src="{{ asset('clients/instagram.png') }}" style="width:50%; margin-top:6px"></a>
                             </div>
                         </td>
                         <td style="
@@ -1500,7 +1500,7 @@
                                 font-size:10px;
                                 font-weight:bold;
                             ">
-                                <a href="https://www.facebook.com/Triserv360" target="_blank"><img src="{{ public_path('clients/facebook.png') }}" style="width:50%; margin-top:6px"></a>
+                                <a href="https://www.facebook.com/Triserv360" target="_blank"><img src="{{ asset('clients/facebook.png') }}" style="width:50%; margin-top:6px"></a>
                             </div>
                         </td>
                         <td style="
@@ -1548,7 +1548,7 @@
             </table>
 
             <div style="clear: both; margin-top: 8px; width: 100%;">
-                <img src="{{ public_path('clients/clients-grid.jpg') }}" style="width: 100%; height: auto; display: block;" alt="Trusted Clients">
+                <img src="{{ asset('clients/clients-grid.jpg') }}" style="width: 100%; height: auto; display: block;" alt="Trusted Clients">
             </div>
         </div> 
 
