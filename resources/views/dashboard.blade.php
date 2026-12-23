@@ -1482,6 +1482,34 @@ function fetchMetric(url, elementId, key) {
     });
 }
 
+// Limit concurrent dashboard AJAX requests to prevent MySQL connection bursts on shared hosting
+(function() {
+    const MAX_CONCURRENT = 2;
+    let activeCount = 0;
+    const queue = [];
+    const origAjax = $.ajax;
+
+    function runNext() {
+        while (activeCount < MAX_CONCURRENT && queue.length > 0) {
+            const item = queue.shift();
+            activeCount++;
+            origAjax.apply($, item.args)
+                .always(function() {
+                    activeCount--;
+                    runNext();
+                })
+                .then(item.dfd.resolve, item.dfd.reject);
+        }
+    }
+
+    $.ajax = function() {
+        const dfd = $.Deferred();
+        queue.push({ args: arguments, dfd: dfd });
+        runNext();
+        return dfd.promise();
+    };
+})();
+
 function loadDashboardMetrics() {
     const f = window.tenantFeatures;
     const qp = window.isTeamView ? '?team=1' : '';
