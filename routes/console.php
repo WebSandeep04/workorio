@@ -68,6 +68,12 @@ Schedule::command('sales:send-admin-follow-up-report', ['--alert=1'])
     ->timezone('Asia/Kolkata')
     ->description('Send consolidated daily follow-up reports to tenant admins/managers');
 
+Schedule::command('demo:send-daily-schedule', ['--alert=17'])
+    ->daily()
+    ->at('09:30')
+    ->timezone('Asia/Kolkata')
+    ->description("Send daily 9:30 AM schedule email to demo presenters listing today's assigned demos");
+
 Schedule::command('sales:send-follow-up-report', ['--alert=2'])
     ->daily()
     ->at('09:45')
@@ -133,6 +139,12 @@ Schedule::command('calling:send-analytic-report', ['--alert=11'])
     ->at('19:30')
     ->timezone('Asia/Kolkata')
     ->description('Send daily calling analytic reports to admins for all tenants');
+
+Schedule::command('calling:send-attempts-daily-report', ['--alert=18'])
+    ->daily()
+    ->at('20:00')
+    ->timezone('Asia/Kolkata')
+    ->description('Send daily 8:00 PM tele-calling attempts report (connected vs not connected) to mapped recipients');
 
 Schedule::command('pettycash:send-summary-report', ['--alert=15'])
     ->daily()

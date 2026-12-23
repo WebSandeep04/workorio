@@ -94,6 +94,14 @@ class TenantEmailAlertSeeder extends Seeder
                 'is_active' => 1,
             ],
             [
+                'mail_code' => 'CALLING_ATTEMPTS_DAILY',
+                'name' => 'Daily Tele-Calling Attempts Report',
+                'category' => 'Tele-Calling',
+                'default_time' => '08:00 PM',
+                'description' => 'Daily 8:00 PM report of tele-calling attempts showing total calls, connected vs not connected calls, and agent-wise breakdown.',
+                'is_active' => 1,
+            ],
+            [
                 'mail_code' => 'CALENDAR_MORNING',
                 'name' => 'Calendar Events (Morning)',
                 'category' => 'Calendar',
@@ -131,6 +139,14 @@ class TenantEmailAlertSeeder extends Seeder
                 'category' => 'WhatsApp',
                 'default_time' => '02:45 PM',
                 'description' => 'Daily summary of incoming WhatsApp messages and conversation status.',
+                'is_active' => 1,
+            ],
+            [
+                'mail_code' => 'DEMO_DAILY_SCHEDULE',
+                'name' => "Today's Assigned Demos",
+                'category' => 'Calendar',
+                'default_time' => '09:30 AM',
+                'description' => 'Daily morning schedule sent at 9:30 AM to each demo presenter listing all demos assigned to them today.',
                 'is_active' => 1,
             ],
         ];

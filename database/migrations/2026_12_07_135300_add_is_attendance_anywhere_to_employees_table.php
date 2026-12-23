@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::getConnection()->getName() === 'mysql') {
+            return;
+        }
+
         Schema::table('employees', function (Blueprint $table) {
             if (!Schema::hasColumn('employees', 'is_attendance_anywhere')) {
                 $table->boolean('is_attendance_anywhere')->default(false)->after('is_field_attendance_enable');
@@ -23,6 +27,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (Schema::getConnection()->getName() === 'mysql') {
+            return;
+        }
+
         Schema::table('employees', function (Blueprint $table) {
             if (Schema::hasColumn('employees', 'is_attendance_anywhere')) {
                 $table->dropColumn('is_attendance_anywhere');

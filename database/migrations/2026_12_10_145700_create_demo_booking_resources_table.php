@@ -9,6 +9,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::getConnection()->getName() === 'mysql') {
+            return;
+        }
+
         if (!Schema::hasTable('demo_booking_resources')) {
             Schema::create('demo_booking_resources', function (Blueprint $table) {
                 $table->id();
@@ -36,6 +40,10 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (Schema::getConnection()->getName() === 'mysql') {
+            return;
+        }
+
         Schema::dropIfExists('demo_booking_resources');
     }
 };

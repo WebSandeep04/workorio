@@ -129,6 +129,10 @@ Route::middleware(['tenant.db', 'auth:sanctum'])->group(function () {
     Route::get('/whatsapp-campaigns/report', [WhatsappCampaignReportApiController::class, 'index']);
     Route::get('/whatsapp-campaigns/report/{id}', [WhatsappCampaignReportApiController::class, 'show']);
 
+    // Tele Calling Report API (based on calling_call_attempts)
+    Route::get('/calling/report', [\App\Http\Controllers\Api\CallingReportApiController::class, 'index']);
+    Route::get('/calling/report/summary', [\App\Http\Controllers\Api\CallingReportApiController::class, 'summary']);
+
 
     // Business Card Routes
     Route::get('/business-cards', [\App\Http\Controllers\Api\BusinessCardController::class, 'index']);
