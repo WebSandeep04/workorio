@@ -5,7 +5,6 @@ namespace App\Console\Commands;
 use App\Mail\DemoDailyScheduleMail;
 use App\Models\DemoBooking;
 use App\Models\Tenant;
-use App\Models\User;
 use App\Services\EmailRecipientService;
 use App\Services\TenantDatabaseService;
 use Carbon\Carbon;
@@ -50,8 +49,8 @@ class SendDemoDailyScheduleMail extends Command
                 return;
             }
 
-            $allowedEmails = EmailRecipientService::getRecipients('DEMO_DAILY_SCHEDULE');
-            if (empty($allowedEmails)) {
+            $recipientEmails = EmailRecipientService::getRecipients('DEMO_DAILY_SCHEDULE');
+            if (empty($recipientEmails)) {
                 $this->info("  No active recipients mapped for DEMO_DAILY_SCHEDULE in {$tenant->tenant_name}.");
                 return;
             }
@@ -59,48 +58,29 @@ class SendDemoDailyScheduleMail extends Command
             $today = Carbon::today('Asia/Kolkata')->toDateString();
             $dateDisplay = Carbon::today('Asia/Kolkata')->format('d M, Y');
 
-            $users = User::with('employee')
-                ->whereIn('email', $allowedEmails)
-                ->whereHas('employee', function ($q) {
-                    $q->where('status', 'active');
-                })
-                ->get();
+            $demos = DemoBooking::with(['slot', 'bookedBy:id,name', 'demoEmployee:id,name', 'demoEmployees:id,name'])
+                ->whereDate('booking_date', $today)
+                ->where('status', 'scheduled')
+                ->get()
+                ->sortBy(fn ($d) => optional($d->slot)->start_time ?? '23:59:59')
+                ->values();
 
-            foreach ($users as $user) {
-                $employee = $user->employee;
-                if (!$employee) {
-                    continue;
-                }
+            if ($demos->isEmpty()) {
+                $this->info("  No scheduled demos on {$today} for {$tenant->tenant_name}.");
+                return;
+            }
 
-                $demos = DemoBooking::with(['slot', 'bookedBy:id,name', 'demoEmployees:id,name'])
-                    ->whereDate('booking_date', $today)
-                    ->where('status', 'scheduled')
-                    ->where(function ($q) use ($employee) {
-                        $q->where('demo_employee_id', $employee->id)
-                          ->orWhereHas('demoEmployees', function ($dq) use ($employee) {
-                              $dq->where('employees.id', $employee->id);
-                          });
-                    })
-                    ->get()
-                    ->sortBy(fn ($d) => optional($d->slot)->start_time ?? '23:59:59')
-                    ->values();
+            $sent = EmailRecipientService::sendAndLog(
+                'DEMO_DAILY_SCHEDULE',
+                $recipientEmails,
+                new DemoDailyScheduleMail($demos, $dateDisplay, $tenant->tenant_name, $this->option('alert')),
+                ['demos_count' => $demos->count(), 'date' => $today]
+            );
 
-                if ($demos->isEmpty()) {
-                    continue;
-                }
-
-                $sent = EmailRecipientService::sendAndLog(
-                    'DEMO_DAILY_SCHEDULE',
-                    $user->email,
-                    new DemoDailyScheduleMail($user, $demos, $dateDisplay, $tenant->tenant_name, $this->option('alert')),
-                    ['demos_count' => $demos->count(), 'date' => $today]
-                );
-
-                if ($sent) {
-                    $this->info("  Sent {$demos->count()} demo(s) to {$user->name} ({$user->email})");
-                } else {
-                    $this->error("  Failed sending demo schedule to {$user->name} ({$user->email})");
-                }
+            if ($sent) {
+                $this->info("  Sent {$demos->count()} demo(s) to: " . implode(', ', $recipientEmails));
+            } else {
+                $this->error('  Failed sending demo schedule (logged in system_email_logs).');
             }
         } catch (Exception $e) {
             $this->error("Failed processing tenant {$tenant->tenant_name}: " . $e->getMessage());
