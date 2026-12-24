@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Services\TenantDatabaseService;
+use Illuminate\Support\Facades\Cache;
 use Symfony\Component\HttpFoundation\Response;
 use App\Models\Tenant;
 
@@ -41,8 +42,10 @@ class SetTenantDatabase
 
     private function switchTenant($tenantId)
     {
-        // Get tenant from master database
-        $tenant = Tenant::find($tenantId);
+        // Cache tenant lookup in file store to avoid hitting master MySQL on every request
+        $tenant = Cache::store('file')->remember("tenant_record_{$tenantId}", 3600, function () use ($tenantId) {
+            return Tenant::find($tenantId);
+        });
         
         if ($tenant) {
             // Create connection if it doesn't exist
