@@ -16,6 +16,52 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
 
+    protected static function booted(): void
+    {
+        static::saved(function (User $user) {
+            $conn = $user->getConnectionName() ?: DB::getDefaultConnection();
+            if (!str_starts_with($conn, 'tenant_')) {
+                return;
+            }
+            $tenantId = (int) substr($conn, 7);
+            if ($tenantId <= 0) {
+                return;
+            }
+            try {
+                DB::connection('mysql')->table('user_tenant_map')->updateOrInsert(
+                    ['tenant_id' => $tenantId, 'user_id' => $user->id],
+                    [
+                        'email' => $user->email,
+                        'username' => $user->username,
+                        'updated_at' => now(),
+                        'created_at' => now(),
+                    ]
+                );
+            } catch (\Throwable $e) {
+                // Avoid blocking user save if master map table is unavailable
+            }
+        });
+
+        static::deleted(function (User $user) {
+            $conn = $user->getConnectionName() ?: DB::getDefaultConnection();
+            if (!str_starts_with($conn, 'tenant_')) {
+                return;
+            }
+            $tenantId = (int) substr($conn, 7);
+            if ($tenantId <= 0) {
+                return;
+            }
+            try {
+                DB::connection('mysql')->table('user_tenant_map')
+                    ->where('tenant_id', $tenantId)
+                    ->where('user_id', $user->id)
+                    ->delete();
+            } catch (\Throwable $e) {
+                // Ignore
+            }
+        });
+    }
+
     /**
      * The attributes that are mass assignable.
      *

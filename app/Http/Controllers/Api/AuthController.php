@@ -82,12 +82,22 @@ class AuthController extends Controller
      */
     private function findUserInTenantDatabases($loginId, $password)
     {
-        // Get all tenants from master database
         DB::setDefaultConnection('mysql');
-        $tenants = Tenant::all();
-        
-        foreach ($tenants as $tenant) {
+        $mappings = DB::connection('mysql')
+            ->table('user_tenant_map')
+            ->where(function ($q) use ($loginId) {
+                $q->where('email', $loginId)
+                  ->orWhere('username', $loginId);
+            })
+            ->get();
+
+        foreach ($mappings as $map) {
             try {
+                $tenant = Tenant::find($map->tenant_id);
+                if (!$tenant) {
+                    continue;
+                }
+
                 // Create tenant connection if it doesn't exist
                 if (!TenantDatabaseService::connectionExists($tenant->id)) {
                     TenantDatabaseService::createConnection($tenant);

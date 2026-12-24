@@ -210,40 +210,44 @@ class AuthController extends Controller
      */
     private function findUserInTenantDatabases($loginId, $password)
     {
-        // Get all tenants from master database
         DB::setDefaultConnection('mysql');
-        $tenants = Tenant::all();
-        
-        foreach ($tenants as $tenant) {
+
+        $mappings = DB::connection('mysql')
+            ->table('user_tenant_map')
+            ->where(function ($q) use ($loginId) {
+                $q->where('email', $loginId)
+                  ->orWhere('username', $loginId);
+            })
+            ->get();
+
+        foreach ($mappings as $map) {
             try {
-                // Create tenant connection if it doesn't exist
+                $tenant = Tenant::find($map->tenant_id);
+                if (!$tenant) {
+                    continue;
+                }
+
                 if (!TenantDatabaseService::connectionExists($tenant->id)) {
                     TenantDatabaseService::createConnection($tenant);
                 }
-                
-                // Set tenant connection
+
                 TenantDatabaseService::setDefaultConnection($tenant->id);
-                
-                // Try to find user in this tenant database
-                $user = User::where(function($query) use ($loginId) {
+
+                $user = User::where(function ($query) use ($loginId) {
                     $query->where('email', $loginId)
                           ->orWhere('username', $loginId);
                 })->first();
 
-                // If user is found, check if they are forced to use username only
                 if ($user) {
                     $usernameOnly = $user->is_username_login ?? 0;
                     if ($usernameOnly && $user->username !== $loginId) {
-                        // Deny login if they used something other than their username
                         $user = null;
                     }
                 }
 
                 $passwordOk = $user ? Hash::check($password, $user->password) : false;
-                
-                // Check if user has login permission
                 $isLoginAllowed = $user ? ($user->is_login ?? 1) : 0;
-                
+
                 if ($user && $passwordOk && $isLoginAllowed) {
                     return [
                         'id' => $user->id,
@@ -254,11 +258,10 @@ class AuthController extends Controller
                     ];
                 }
             } catch (\Exception $e) {
-                // Continue to next tenant if this one fails
                 continue;
             }
         }
-        
+
         return null;
     }
 
