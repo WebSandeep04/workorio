@@ -300,7 +300,7 @@
                         </div>
                     </div>
                     <div class="row g-2 mb-2 align-items-end">
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <label class="form-label fw-semibold mb-1" style="font-size:12px;">Source Type</label>
                             <select class="form-select form-select-sm" name="source_type" id="book_source_type">
                                 <option value="">None / Manual</option>
@@ -308,11 +308,7 @@
                                 <option value="Prospectus">Prospectus</option>
                             </select>
                         </div>
-                        <div class="col-md-4">
-                            <label class="form-label fw-semibold mb-1" style="font-size:12px;">Search Record</label>
-                            <input type="text" id="book_source_search" class="form-control form-control-sm" placeholder="Type to filter...">
-                        </div>
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <label class="form-label fw-semibold mb-1" style="font-size:12px;">Select Record</label>
                             <select class="form-select form-select-sm" name="source_id" id="book_source_id">
                                 <option value="">Select...</option>
@@ -411,6 +407,25 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body" id="myBookingDetailBody" style="font-size:13px;"></div>
+        </div>
+    </div>
+</div>
+<!-- Delete Booking Confirmation Modal -->
+<div class="modal fade" id="deleteBookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content" style="border-radius:16px;overflow:hidden;border:none;">
+            <div class="modal-header" style="background:linear-gradient(135deg,#EF4444 0%,#DC2626 100%);color:#fff;border-bottom:none;">
+                <h5 class="modal-title" style="font-size:15px;font-weight:700;"><i class="bi bi-trash me-1"></i>Delete Demo</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body py-3 px-3">
+                <p class="mb-1 fw-semibold text-dark" style="font-size:13.5px;">Delete "<span id="deleteBookingTitle"></span>"?</p>
+                <p class="mb-0 text-muted" style="font-size:12px;">This will permanently remove this demo booking and cannot be undone.</p>
+            </div>
+            <div class="modal-footer py-2 px-3 border-top bg-white" style="border-color:#e2e8f0 !important;">
+                <button type="button" class="btn btn-sm fw-semibold" data-bs-dismiss="modal" style="background:#f1f5f9;color:#334155;border:1px solid #e2e8f0;border-radius:10px;padding:0.4rem 0.9rem;">Cancel</button>
+                <button type="button" class="btn btn-sm text-white fw-semibold" id="confirmDeleteBookingBtn" style="background:linear-gradient(135deg,#EF4444 0%,#DC2626 100%);border:none;border-radius:10px;padding:0.4rem 1rem;box-shadow:0 4px 12px rgba(239,68,68,0.25);">Delete</button>
+            </div>
         </div>
     </div>
 </div>
@@ -760,16 +775,29 @@ $(function() {
             ${b.notes ? `<div class="p-2 px-3 mb-2 rounded-3 border bg-light" style="font-size:12.5px;border-color:#e2e8f0 !important;"><strong class="text-muted d-block" style="font-size:11px;">Notes</strong>${escHtml(b.notes)}</div>` : ''}
             ${b.cancel_reason ? `<div class="p-2 px-3 mb-2 rounded-3 border border-danger bg-danger bg-opacity-10 text-danger" style="font-size:12.5px;"><strong class="d-block" style="font-size:11px;">Cancel Reason</strong>${escHtml(b.cancel_reason)}</div>` : ''}
 
-            ${(myDemoEmpId && ((b.demo_employees && b.demo_employees.some(e => Number(e.id) === Number(myDemoEmpId))) || Number(b.demo_employee_id) === Number(myDemoEmpId))) ? `
-            <div class="d-flex flex-wrap justify-content-end gap-2 mt-3 pt-2 border-top" style="border-color:#e2e8f0 !important;">
-                ${b.meeting_link ? `<a href="${escHtml(b.meeting_link)}" target="_blank" class="btn btn-sm text-white fw-bold px-3" style="background:linear-gradient(135deg,#16a34a 0%,#10b981 100%);border:none;border-radius:8px;box-shadow:0 4px 14px rgba(22,163,74,0.38);"><i class="bi bi-camera-video-fill me-1"></i>Join Meeting</a>` : ''}
-                ${st === 'scheduled' ? `
-                    <button type="button" class="btn btn-sm btn-success fw-semibold" style="border-radius:8px;" onclick="$('#myBookingDetailModal').modal('hide'); updateBookingStatus(${b.id}, 'completed');"><i class="bi bi-check-circle me-1"></i>Complete</button>
-                    <button type="button" class="btn btn-sm btn-warning text-dark fw-semibold" style="border-radius:8px;" onclick="$('#myBookingDetailModal').modal('hide'); openRescheduleModal(${b.id}, ${b.demo_employee_id});"><i class="bi bi-arrow-repeat me-1"></i>Reschedule</button>
-                    <button type="button" class="btn btn-sm btn-danger fw-semibold" style="border-radius:8px;" onclick="$('#myBookingDetailModal').modal('hide'); openCancelModal(${b.id});"><i class="bi bi-x-circle me-1"></i>Cancel</button>
+            ${(function() {
+                const isAssignedMe = Boolean(myDemoEmpId && ((b.demo_employees && b.demo_employees.some(e => Number(e.id) === Number(myDemoEmpId))) || Number(b.demo_employee_id) === Number(myDemoEmpId)));
+                const canDeleteBooking = Boolean(currentUserId && Number(b.booked_by_user_id) === Number(currentUserId));
+                if (!isAssignedMe && !canDeleteBooking) return '';
+                return `
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-2 border-top" style="border-color:#e2e8f0 !important;">
+                <div class="d-flex flex-wrap gap-2">
+                    ${canDeleteBooking ? `
+                        <button type="button" class="btn btn-sm text-white fw-semibold px-3" style="background:linear-gradient(135deg,#EF4444 0%,#DC2626 100%);border:none;border-radius:8px;box-shadow:0 3px 10px rgba(239,68,68,0.24);" onclick="openDeleteBookingModal(${b.id})"><i class="bi bi-trash me-1"></i>Delete</button>
+                    ` : ''}
+                </div>
+                ${isAssignedMe ? `
+                <div class="d-flex flex-wrap gap-2">
+                    ${b.meeting_link ? `<a href="${escHtml(b.meeting_link)}" target="_blank" class="btn btn-sm text-white fw-bold px-3" style="background:linear-gradient(135deg,#16a34a 0%,#10b981 100%);border:none;border-radius:8px;box-shadow:0 4px 14px rgba(22,163,74,0.38);"><i class="bi bi-camera-video-fill me-1"></i>Join Meeting</a>` : ''}
+                    ${st === 'scheduled' ? `
+                        <button type="button" class="btn btn-sm btn-success fw-semibold" style="border-radius:8px;" onclick="$('#myBookingDetailModal').modal('hide'); updateBookingStatus(${b.id}, 'completed');"><i class="bi bi-check-circle me-1"></i>Complete</button>
+                        <button type="button" class="btn btn-sm btn-warning text-dark fw-semibold" style="border-radius:8px;" onclick="$('#myBookingDetailModal').modal('hide'); openRescheduleModal(${b.id}, ${b.demo_employee_id});"><i class="bi bi-arrow-repeat me-1"></i>Reschedule</button>
+                        <button type="button" class="btn btn-sm btn-danger fw-semibold" style="border-radius:8px;" onclick="$('#myBookingDetailModal').modal('hide'); openCancelModal(${b.id});"><i class="bi bi-x-circle me-1"></i>Cancel</button>
+                    ` : ''}
+                </div>
                 ` : ''}
-            </div>
-            ` : ''}
+            </div>`;
+            })()}
         `);
 
         $('#myBookingDetailModal').modal('show');
@@ -1228,6 +1256,12 @@ $(function() {
     window.openBookModal = function(slotId, slotLabel, preselectEmpId = null, dateOverride = null) {
         const targetDate = dateOverride || $('#demoDate').val() || '{{ date("Y-m-d") }}';
         $('#bookSlotForm')[0].reset();
+        sourceRecordsCache = [];
+        renderSourceOptions();
+        if (window.NexoraSelect) {
+            window.NexoraSelect.sync(document.getElementById('book_source_type'));
+            window.NexoraSelect.sync(document.getElementById('book_source_id'));
+        }
         $('#book_date').val(targetDate);
         $('#book_slot_id').val(slotId);
         const bookIds = (window._bookSlotIds && window._bookSlotIds.length) ? window._bookSlotIds : [Number(slotId)];
@@ -1294,20 +1328,20 @@ $(function() {
 
     let sourceRecordsCache = [];
 
-    function renderSourceOptions(filterText = '') {
-        const q = filterText.toLowerCase().trim();
+    function renderSourceOptions() {
+        const selectedVal = $('#book_source_id').val();
         let opts = '<option value="">Select...</option>';
         sourceRecordsCache.forEach(item => {
             const label = `${item.name || 'Record #' + item.id} (${item.phone || '-'})`;
-            if (!q || label.toLowerCase().includes(q) || (item.email && item.email.toLowerCase().includes(q))) {
-                opts += `<option value="${item.id}" data-name="${item.name || ''}" data-phone="${item.phone || ''}" data-email="${item.email || ''}">${label}</option>`;
-            }
+            const selected = (selectedVal && String(selectedVal) === String(item.id)) ? ' selected' : '';
+            opts += `<option value="${item.id}" data-name="${item.name || ''}" data-phone="${item.phone || ''}" data-email="${item.email || ''}"${selected}>${label}</option>`;
         });
         $('#book_source_id').html(opts);
     }
 
     let sourceSearchTimer;
-    $('#book_source_search').on('input', function() {
+    $(document).on('input', '#bookSlotModal .nx-auto-menu.show .nx-auto-search', function() {
+        if (!$('#book_source_id').closest('.nx-auto-select').hasClass('open')) return;
         const q = $(this).val().trim();
         const sourceType = $('#book_source_type').val();
         if (!sourceType) return;
@@ -1315,7 +1349,7 @@ $(function() {
         sourceSearchTimer = setTimeout(function() {
             $.get("{{ route('whatsapp-campaigns.source-data') }}", { source_type: sourceType, search: q }, function(res) {
                 sourceRecordsCache = res.data || [];
-                renderSourceOptions('');
+                renderSourceOptions();
             });
         }, 300);
     });
@@ -1324,12 +1358,13 @@ $(function() {
         const sourceType = $(this).val();
         if (!sourceType) {
             sourceRecordsCache = [];
+            $('#book_source_id').val('');
             renderSourceOptions();
             return;
         }
         $.get("{{ route('whatsapp-campaigns.source-data') }}", { source_type: sourceType }, function(res) {
             sourceRecordsCache = res.data || [];
-            renderSourceOptions($('#book_source_search').val());
+            renderSourceOptions();
         });
     });
 
@@ -1343,6 +1378,50 @@ $(function() {
     $('#bookSlotModal').on('hidden.bs.modal', function() {
         window._bookSlotIds = [];
         if (window.clearDcSelection) window.clearDcSelection();
+    });
+
+    // ── Delete Demo Booking ──
+    let pendingDeleteBookingId = null;
+    let pendingDeleteGroupIds = [];
+
+    window.openDeleteBookingModal = function(id) {
+        const b = myBookingsCache.find(x => Number(x.id) === Number(id)) || allBookingsCache.find(x => Number(x.id) === Number(id));
+        pendingDeleteBookingId = Number(id);
+        pendingDeleteGroupIds = (window._activeGroupIds && window._activeGroupIds.length) ? window._activeGroupIds.map(Number) : [Number(id)];
+        $('#deleteBookingTitle').text(b ? (b.title || 'Demo #' + id) : ('Demo #' + id));
+        $('#myBookingDetailModal').modal('hide');
+        $('#deleteBookingModal').modal('show');
+    };
+
+    $('#confirmDeleteBookingBtn').on('click', function() {
+        if (!pendingDeleteBookingId) return;
+        const $btn = $(this).prop('disabled', true);
+        $.ajax({
+            url: `{{ url('demo-calendar') }}/${pendingDeleteBookingId}`,
+            type: 'DELETE',
+            data: {
+                _token: '{{ csrf_token() }}',
+                booking_ids: pendingDeleteGroupIds
+            },
+            success: function() {
+                $btn.prop('disabled', false);
+                $('#deleteBookingModal').modal('hide');
+                pendingDeleteBookingId = null;
+                pendingDeleteGroupIds = [];
+                window._activeGroupIds = null;
+                if (activeTab === 'all') {
+                    loadBookings('all');
+                } else if (activeTab === 'my') {
+                    loadBookings('my');
+                } else {
+                    loadSlots();
+                }
+            },
+            error: function(xhr) {
+                $btn.prop('disabled', false);
+                alert(xhr.responseJSON?.message || 'Failed to delete demo booking.');
+            }
+        });
     });
 
     $('#bookSlotForm').on('submit', function(e) {

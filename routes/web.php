@@ -351,6 +351,7 @@ Route::middleware(['auth.or.session'])->group(function () {
     Route::get('/demo-calendar/slots', [\App\Http\Controllers\DemoCalendarController::class, 'getDaySlots'])->name('demo-calendar.slots');
     Route::get('/demo-calendar/bookings', [\App\Http\Controllers\DemoCalendarController::class, 'listBookings'])->name('demo-calendar.bookings');
     Route::post('/demo-calendar/book', [\App\Http\Controllers\DemoCalendarController::class, 'store'])->name('demo-calendar.store');
+    Route::delete('/demo-calendar/{id}', [\App\Http\Controllers\DemoCalendarController::class, 'destroy'])->name('demo-calendar.destroy');
     Route::patch('/demo-calendar/{id}/status', [\App\Http\Controllers\DemoCalendarController::class, 'updateStatus'])->name('demo-calendar.status');
     Route::patch('/demo-calendar/{id}/meeting-link', [\App\Http\Controllers\DemoCalendarController::class, 'updateMeetingLink'])->name('demo-calendar.meeting-link');
     Route::post('/demo-calendar/toggle-busy', [\App\Http\Controllers\DemoCalendarController::class, 'toggleBusy'])->name('demo-calendar.toggle-busy');
