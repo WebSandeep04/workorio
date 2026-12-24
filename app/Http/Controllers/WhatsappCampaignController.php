@@ -56,7 +56,7 @@ class WhatsappCampaignController extends Controller
 
         switch ($sourceType) {
             case 'SalesRecord':
-                $query = SalesRecord::select('id', 'leads_name as name', 'contact_number as phone');
+                $query = SalesRecord::select('id', 'leads_name as name', 'contact_number as phone', 'email');
                 if ($search) {
                     $query->where(function($q) use ($search) {
                         $q->where('leads_name', 'like', "%{$search}%")
@@ -66,7 +66,7 @@ class WhatsappCampaignController extends Controller
                 $data = $query->paginate(50);
                 break;
             case 'Prospectus':
-                $query = Prospectus::select('id', 'contact_person as name', 'contact_number as phone');
+                $query = Prospectus::select('id', 'contact_person as name', 'contact_number as phone', 'email');
                 if ($search) {
                     $query->where(function($q) use ($search) {
                         $q->where('contact_person', 'like', "%{$search}%")
@@ -76,7 +76,7 @@ class WhatsappCampaignController extends Controller
                 $data = $query->paginate(50);
                 break;
             case 'Customer':
-                $query = Customer::select('id', 'name', 'phone');
+                $query = Customer::select('id', 'name', 'phone', 'email');
                 if ($search) {
                     $query->where(function($q) use ($search) {
                         $q->where('name', 'like', "%{$search}%")
@@ -86,7 +86,7 @@ class WhatsappCampaignController extends Controller
                 $data = $query->paginate(50);
                 break;
             case 'Calling':
-                $query = Calling::select('id', 'contact_person as name', 'phone');
+                $query = Calling::select('id', 'contact_person as name', 'phone', 'email');
                 if ($search) {
                     $query->where(function($q) use ($search) {
                         $q->where('contact_person', 'like', "%{$search}%")

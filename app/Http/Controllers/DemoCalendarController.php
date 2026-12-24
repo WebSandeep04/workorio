@@ -2,15 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\DemoBookingClientConfirmationMail;
+use App\Mail\DemoBookingPresenterNotificationMail;
 use App\Models\DemoBooking;
 use App\Models\DemoEmployeeBlock;
 use App\Models\DemoRescheduleRequest;
 use App\Models\DemoSlot;
 use App\Models\Employee;
 use App\Models\LeaveRequest;
+use App\Models\Tenant;
+use App\Services\EmailRecipientService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class DemoCalendarController extends Controller
 {
@@ -197,6 +202,7 @@ class DemoCalendarController extends Controller
             'source_id' => 'nullable|integer',
             'client_name' => 'nullable|string|max:255',
             'client_phone' => 'nullable|string|max:50',
+            'client_email' => 'nullable|email|max:255',
             'meeting_link' => 'required|url|max:500',
             'notes' => 'nullable|string',
         ]);
@@ -281,11 +287,56 @@ class DemoCalendarController extends Controller
             return response()->json(['success' => false, 'message' => 'This slot has already been booked.'], 422);
         }
 
+        $this->sendInstantBookingEmails($booking, $validated['client_email'] ?? null);
+
         return response()->json([
             'success' => true,
             'message' => 'Demo slot booked successfully.',
             'data' => $booking,
         ], 201);
+    }
+
+    private function sendInstantBookingEmails(DemoBooking $booking, ?string $clientEmail): void
+    {
+        try {
+            $booking->load(['slot', 'bookedBy:id,name', 'demoEmployee:id,name', 'demoEmployees.user:id,employee_id,name,email']);
+
+            $tenantId = session('tenant_id') ?: request()->header('X-Tenant-ID');
+            $tenantName = $tenantId
+                ? (Tenant::on('mysql')->where('id', $tenantId)->value('tenant_name') ?? config('app.name', 'Workorio'))
+                : config('app.name', 'Workorio');
+
+            $clientEmail = $clientEmail ? trim($clientEmail) : null;
+            if ($clientEmail && filter_var($clientEmail, FILTER_VALIDATE_EMAIL)) {
+                EmailRecipientService::sendAndLog(
+                    'DEMO_BOOKED_CLIENT',
+                    $clientEmail,
+                    new DemoBookingClientConfirmationMail($booking, $tenantName),
+                    ['booking_id' => $booking->id, 'type' => 'client_confirmation']
+                );
+            }
+
+            $presenterEmails = $booking->demoEmployees
+                ->map(fn ($emp) => optional($emp->user)->email)
+                ->filter(fn ($email) => $email && filter_var($email, FILTER_VALIDATE_EMAIL))
+                ->unique()
+                ->values()
+                ->all();
+
+            if (!empty($presenterEmails)) {
+                EmailRecipientService::sendAndLog(
+                    'DEMO_BOOKED_PRESENTER',
+                    $presenterEmails,
+                    new DemoBookingPresenterNotificationMail($booking, $tenantName, $clientEmail),
+                    ['booking_id' => $booking->id, 'type' => 'presenter_notification']
+                );
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Failed sending instant demo booking emails', [
+                'booking_id' => $booking->id,
+                'error' => $e->getMessage(),
+            ]);
+        }
     }
 
     public function listBookings(Request $request)
