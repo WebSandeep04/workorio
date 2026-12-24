@@ -159,18 +159,18 @@ Schedule::command('worklog:send-today-mail', ['--alert=13'])
 //     ->description('Send consolidated daily follow-up reports to tenant admins/managers');
 
 
-Schedule::call(function () {
-    \Illuminate\Support\Facades\Log::info('Test cron job executed at: ' . now());
-})->everyMinute()->description('Test cron job that runs every minute');
+// Schedule::call(function () {
+//     \Illuminate\Support\Facades\Log::info('Test cron job executed at: ' . now());
+// })->everyMinute()->description('Test cron job that runs every minute');
 
 // --- AI Task Scheduler Logic (Handled per-tenant inside the command) ---
 Schedule::command('ai:fetch-tasks')
-    ->everyMinute()
+    ->everyFifteenMinutes()
     ->timezone('Asia/Kolkata')
     ->description('Process AI Tasks across all tenants based on their individual schedules');
 // --------------------------------
 
-Schedule::command('attendance:send-punch-out-reminders')
-    ->everyMinute()
-    ->timezone('Asia/Kolkata')
-    ->description('Send FCM reminders to employees who forgot to punch out');
+// Schedule::command('attendance:send-punch-out-reminders')
+//     ->everyMinute()
+//     ->timezone('Asia/Kolkata')
+//     ->description('Send FCM reminders to employees who forgot to punch out');

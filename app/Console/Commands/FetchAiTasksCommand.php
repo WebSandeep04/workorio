@@ -31,6 +31,10 @@ class FetchAiTasksCommand extends Command
         $tenants = \App\Models\Tenant::on('mysql')->get();
 
         foreach ($tenants as $tenant) {
+            if (isset($tenant->is_task_enabled) && !$tenant->is_task_enabled) {
+                continue;
+            }
+
             try {
                 \App\Services\TenantDatabaseService::setDefaultConnection($tenant->id);
                 
