@@ -136,6 +136,7 @@ class TenantFeatureService
                     'attendance.report' => 'Reports: Attendance Report',
                     'reports.worklog' => 'Reports: Timesheet Report',
                     'tracking.report' => 'Reports: Tracking Report',
+                    'calling.report' => 'Reports: Tele Calling Report',
                 ]
             ],
             'user_rbac' => [

@@ -25,6 +25,7 @@ use App\Http\Controllers\CallingCampaignController;
 use App\Http\Controllers\CallingController;
 use App\Http\Controllers\CallingDashboardController;
 use App\Http\Controllers\CallingListController;
+use App\Http\Controllers\CallingReportController;
 use App\Http\Controllers\CallingTypeController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\ClientEventLinkController;
@@ -1004,6 +1005,11 @@ Route::delete('/demo-agendas/{id}', [\App\Http\Controllers\DemoAgendaController:
     Route::get('/attendance/check-worklog-validation', [AttendanceController::class, 'checkWorklogValidation'])->name('attendance.check-worklog-validation');
 
     Route::get('/reports/worklog/stats', [WorklogReportController::class, 'getStats'])->name('reports.worklog.stats');
+
+    // Tele Calling Report (based on calling_call_attempts)
+    Route::get('/calling/report', [CallingReportController::class, 'index'])->name('calling.report');
+    Route::post('/calling/report/data', [CallingReportController::class, 'fetchData'])->name('calling.report.data');
+    Route::get('/calling/report/export', [CallingReportController::class, 'exportCsv'])->name('calling.report.export');
 
     // Assigned Leads
     Route::get('/assignedleads', [AssignedLeadsController::class, 'index'])->name('assignedleads');

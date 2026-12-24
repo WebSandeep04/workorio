@@ -98,6 +98,7 @@ return [
                         ['route' => 'payroll.report', 'title' => 'Salary Report', 'icon' => 'bi bi-cash-stack', 'permission' => 'payroll.report', 'feature_flag' => 'is_payroll_enabled'],
                         ['route' => 'reports.worklog', 'title' => 'Timesheet Report', 'icon' => 'bi bi-journals', 'permission' => 'reports.worklog', 'feature_flag' => 'is_worklog_enabled'],
                         ['route' => 'tracking.report', 'title' => 'Tracking Report', 'icon' => 'bi bi-geo-alt', 'permission' => 'tracking.report', 'feature_flag' => 'is_tracking_enabled'],
+                        ['route' => 'calling.report', 'title' => 'Tele Calling Report', 'icon' => 'bi bi-telephone-outbound', 'permission' => 'calling.report', 'feature_flag' => 'is_tally_calling_enabled'],
                     ],
                 ],
                 [
