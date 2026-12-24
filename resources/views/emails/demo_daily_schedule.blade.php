@@ -149,59 +149,79 @@
         </div>
 
         <div class='summary-section'>
-            <h2 class='summary-title'>Demo Summary - {{ $dateDisplay }}</h2>
+            <h2 class='summary-title'>Demo Summary - {{ $dateDisplay }} ({{ $demos->count() }} Total)</h2>
             <div class='table-container'>
+                @php
+                    $presenterCounts = [];
+                    foreach ($demos as $demo) {
+                        $names = $demo->demoEmployees->pluck('name')->filter()->unique();
+                        if ($names->isEmpty() && $demo->demoEmployee && $demo->demoEmployee->name) {
+                            $names = collect([$demo->demoEmployee->name]);
+                        }
+                        if ($names->isEmpty()) {
+                            $names = collect(['Unassigned']);
+                        }
+                        foreach ($names as $pName) {
+                            $presenterCounts[$pName] = ($presenterCounts[$pName] ?? 0) + 1;
+                        }
+                    }
+                    ksort($presenterCounts);
+                @endphp
                 <table class='summary-table'>
                     <thead>
                         <tr>
                             <th>Presenter</th>
-                            <th style='text-align: center; width: 120px;'>Assigned Demos Today</th>
+                            <th style='text-align: center; width: 140px;'>Scheduled Demos Today</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td><strong>{{ $user->name }}</strong></td>
-                            <td style='text-align: center;'><span class='count-badge'>{{ $demos->count() }}</span></td>
-                        </tr>
+                        @foreach($presenterCounts as $presenterName => $count)
+                            <tr>
+                                <td><strong>{{ $presenterName }}</strong></td>
+                                <td style='text-align: center;'><span class='count-badge'>{{ $count }}</span></td>
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>
         </div>
 
         <div class='user-section'>
-            <h3 class='user-header'>USER: {{ $user->name }}</h3>
+            <h3 class='user-header'>TENANT: {{ $tenantName }}</h3>
             <h4 class='date-header'>DATE: {{ $dateDisplay }}</h4>
             <div class='table-container'>
                 <table class='details-table'>
                     <thead>
                         <tr>
-                            <th style='width: 5%;'>#</th>
-                            <th style='width: 15%;'>Slot / Time</th>
-                            <th style='width: 24%;'>Demo Title</th>
-                            <th style='width: 16%;'>Client</th>
-                            <th style='width: 12%;'>Phone</th>
-                            <th style='width: 12%;'>Booked By</th>
-                            <th style='width: 16%;'>Meeting Link</th>
+                            <th style='width: 4%;'>#</th>
+                            <th style='width: 14%;'>Slot / Time</th>
+                            <th style='width: 22%;'>Demo Title</th>
+                            <th style='width: 14%;'>Presenter(s)</th>
+                            <th style='width: 14%;'>Client</th>
+                            <th style='width: 11%;'>Phone</th>
+                            <th style='width: 10%;'>Booked By</th>
+                            <th style='width: 11%;'>Meeting Link</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($demos as $index => $demo)
                             @php
                                 $slotLabel = $demo->slot ? $demo->slot->label : '-';
-                                $coPresenters = $demo->demoEmployees->pluck('name')->filter()->unique()->values();
+                                $presenters = $demo->demoEmployees->pluck('name')->filter()->unique()->values();
+                                if ($presenters->isEmpty() && $demo->demoEmployee && $demo->demoEmployee->name) {
+                                    $presenters = collect([$demo->demoEmployee->name]);
+                                }
                             @endphp
                             <tr>
                                 <td>{{ $index + 1 }}</td>
                                 <td style='white-space: nowrap;'><strong>{{ $slotLabel }}</strong></td>
                                 <td>
                                     <strong>{{ $demo->title }}</strong>
-                                    @if($coPresenters->count() > 1)
-                                        <br><span style='color:#666;'>Presenters: {{ $coPresenters->implode(', ') }}</span>
-                                    @endif
                                     @if(!empty($demo->notes))
                                         <br><span style='color:#666;'>Notes: {{ $demo->notes }}</span>
                                     @endif
                                 </td>
+                                <td>{{ $presenters->isNotEmpty() ? $presenters->implode(', ') : '-' }}</td>
                                 <td>{{ $demo->client_name ?: '-' }}</td>
                                 <td>{{ $demo->client_phone ?: '-' }}</td>
                                 <td>{{ $demo->bookedBy ? $demo->bookedBy->name : '-' }}</td>
@@ -214,7 +234,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan='7' style='text-align:center; padding:10px;'>No demos assigned for today.</td></tr>
+                            <tr><td colspan='8' style='text-align:center; padding:10px;'>No demos scheduled for today.</td></tr>
                         @endforelse
                     </tbody>
                 </table>

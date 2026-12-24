@@ -2,7 +2,6 @@
 
 namespace App\Mail;
 
-use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -14,15 +13,13 @@ class DemoDailyScheduleMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public User $user;
     public Collection $demos;
     public string $dateDisplay;
     public string $tenantName;
     public ?string $alert_prefix;
 
-    public function __construct(User $user, Collection $demos, string $dateDisplay, string $tenantName, ?string $alert_prefix = null)
+    public function __construct(Collection $demos, string $dateDisplay, string $tenantName, ?string $alert_prefix = null)
     {
-        $this->user = $user;
         $this->demos = $demos;
         $this->dateDisplay = $dateDisplay;
         $this->tenantName = $tenantName;
@@ -33,7 +30,7 @@ class DemoDailyScheduleMail extends Mailable
     {
         $prefix = $this->alert_prefix ? "[Workorio Alert : {$this->alert_prefix}] " : '';
         return new Envelope(
-            subject: "{$prefix}Today's Demo Schedule - {$this->user->name} ({$this->dateDisplay})",
+            subject: "{$prefix}Today's Demo Schedule - {$this->tenantName} ({$this->dateDisplay})",
         );
     }
 

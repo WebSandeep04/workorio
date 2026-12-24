@@ -325,8 +325,8 @@
                             <input type="text" class="form-control form-control-sm" name="client_phone" id="book_client_phone">
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label fw-semibold mb-1" style="font-size:12px;">Source Email</label>
-                            <input type="email" class="form-control form-control-sm" id="book_client_email" readonly placeholder="-">
+                            <label class="form-label fw-semibold mb-1" style="font-size:12px;">Client Email</label>
+                            <input type="email" class="form-control form-control-sm" name="client_email" id="book_client_email" placeholder="client@example.com">
                         </div>
                     </div>
                     <div class="mb-1">
@@ -1356,6 +1356,9 @@ $(function() {
 
     $('#book_source_type').on('change', function() {
         const sourceType = $(this).val();
+        $('#book_client_name').val('');
+        $('#book_client_phone').val('');
+        $('#book_client_email').val('');
         if (!sourceType) {
             sourceRecordsCache = [];
             $('#book_source_id').val('');
@@ -1369,9 +1372,15 @@ $(function() {
     });
 
     $('#book_source_id').on('change', function() {
+        if (!$(this).val()) {
+            $('#book_client_name').val('');
+            $('#book_client_phone').val('');
+            $('#book_client_email').val('');
+            return;
+        }
         const opt = $(this).find(':selected');
-        if (opt.data('name')) $('#book_client_name').val(opt.data('name'));
-        if (opt.data('phone')) $('#book_client_phone').val(opt.data('phone'));
+        $('#book_client_name').val(opt.data('name') || '');
+        $('#book_client_phone').val(opt.data('phone') || '');
         $('#book_client_email').val(opt.data('email') || '');
     });
 
