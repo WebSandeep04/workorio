@@ -317,8 +317,8 @@
               <input type="text" class="form-control form-control-modern" id="modalnewProspectusName" name="modal_new_prospectus_name" placeholder="Company or Business Name" required>
             </div>
             <div class="col-md-6">
-              <label for="modal_contact_person" class="form-label-modern">Contact Person</label>
-              <input type="text" class="form-control form-control-modern" id="modal_contact_person" name="modal_contact_person" placeholder="Person name">
+              <label for="modal_contact_person" class="form-label-modern">Contact Person <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-modern" id="modal_contact_person" name="modal_contact_person" placeholder="Person name" required>
             </div>
             <div class="col-md-6">
               <label for="modal_contact_number" class="form-label-modern">Contact Number</label>
