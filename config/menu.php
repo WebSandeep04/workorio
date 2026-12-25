@@ -112,6 +112,16 @@ return [
                     ]
                 ],
                 [
+                    'key' => 'asset_management',
+                    'title' => 'Asset Management',
+                    'icon' => 'bi bi-box-seam',
+                    'feature_flag' => 'is_asset_management_enable',
+                    'roles' => ['admin'],
+                    'items' => [
+                        ['route' => 'asset-management.index', 'title' => 'Assets', 'icon' => 'bi bi-box-seam', 'permission' => 'assets.access'],
+                    ]
+                ],
+                [
                     'key' => 'approvals',
                     'title' => 'Approvals',
                     'icon' => 'bi bi-check2-circle',
