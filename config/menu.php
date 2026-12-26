@@ -295,15 +295,6 @@ return [
                     'roles' => ['admin'],
                     'permission' => 'sales.whatsapp'
                 ],
-                [
-                    'key' => 'whatsapp_templates',
-                    'route' => 'whatsapp-templates.index',
-                    'title' => 'Templates',
-                    'icon' => 'bi bi-layout-text-window',
-                    'feature_flag' => 'is_whatsapp_enabled',
-                    'roles' => ['admin'],
-                    'permission' => 'sales.whatsapp'
-                ],
 
             ]
         ],
@@ -312,6 +303,15 @@ return [
             'title' => 'Software Setup',
             'icon' => 'bi bi-gear-fill',
             'sections' => [
+                [
+                    'key' => 'whatsapp_setup',
+                    'title' => 'WhatsApp Setup',
+                    'icon' => 'bi bi-whatsapp',
+                    'roles' => ['admin'],
+                    'items' => [
+                        ['route' => 'whatsapp-templates.index', 'title' => 'Templates', 'icon' => 'bi bi-layout-text-window', 'permission' => 'sales.whatsapp', 'feature_flag' => 'is_whatsapp_enabled'],
+                    ],
+                ],
                 [
                     'key' => 'employees',
                     'title' => 'Employees',

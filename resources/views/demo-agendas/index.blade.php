@@ -24,6 +24,7 @@
                             <th style="width:60px;">#</th>
                             <th>Title / Agenda</th>
                             <th>Description</th>
+                            <th>WhatsApp Template</th>
                             <th style="width:120px;">Status</th>
                             <th class="text-end" style="width:120px;">Actions</th>
                         </tr>
@@ -57,6 +58,14 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold" style="font-size:12.5px;">Description</label>
                         <textarea class="form-control form-control-sm" name="description" id="agenda_description" rows="2" placeholder="Optional description..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" style="font-size:12.5px;">WhatsApp Template</label>
+                        <div id="agenda_whatsapp_template_wrap">
+                            <select class="form-control form-control-sm" name="whatsapp_template_name" id="agenda_whatsapp_template">
+                                <option value="">Don't send WhatsApp</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" id="agenda_is_active" checked>
@@ -95,6 +104,7 @@ $(function() {
                             <td>${idx + 1}</td>
                             <td class="fw-semibold">${item.title}</td>
                             <td class="text-muted">${item.description || '-'}</td>
+                            <td>${item.whatsapp_template_name ? `<span class="badge bg-light text-dark border">${item.whatsapp_template_name}</span>` : '<span class="text-muted">Don\'t send</span>'}</td>
                             <td>${badge}</td>
                             <td class="text-end">
                                 <button type="button" class="btn-action btn-action-edit me-1" title="Edit" onclick="editAgenda(${item.id})"><i class="bi bi-pencil"></i></button>
@@ -123,6 +133,7 @@ $(function() {
         $('#agenda_id').val(item.id);
         $('#agenda_title').val(item.title);
         $('#agenda_description').val(item.description || '');
+        $('#agenda_whatsapp_template').val(item.whatsapp_template_name || '');
         $('#agenda_is_active').prop('checked', !!item.is_active);
         $('#agendaModalTitle').text('Edit Title / Agenda');
         $('#agendaModal').modal('show');
@@ -147,6 +158,7 @@ $(function() {
                 _token: '{{ csrf_token() }}',
                 title: $('#agenda_title').val(),
                 description: $('#agenda_description').val(),
+                whatsapp_template_name: $('#agenda_whatsapp_template').val(),
                 is_active: $('#agenda_is_active').is(':checked') ? 1 : 0
             },
             success: function() {
@@ -188,6 +200,18 @@ $(function() {
     });
 
     loadAgendas();
+
+    $.post("{{ route('whatsapp-templates.fetch') }}", { _token: '{{ csrf_token() }}' }, function(res) {
+        const items = (res.templates && Array.isArray(res.templates.data)) ? res.templates.data : (Array.isArray(res.templates) ? res.templates : []);
+        let opts = '<option value="">Don\'t send WhatsApp</option>';
+        items.forEach(t => {
+            const name = typeof t === 'string' ? t : (t.name || t.template_name);
+            if (name) {
+                opts += `<option value="${name}">${name}</option>`;
+            }
+        });
+        $('#agenda_whatsapp_template_wrap').html(`<select class="form-control form-control-sm" name="whatsapp_template_name" id="agenda_whatsapp_template">${opts}</select>`);
+    });
 });
 </script>
 @endpush

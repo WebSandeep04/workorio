@@ -9,7 +9,22 @@ class DemoAgendaController extends Controller
 {
     public function index()
     {
-        return view('demo-agendas.index');
+        $whatsappTemplates = [];
+        try {
+            $res = app(\App\Http\Controllers\Msg91TemplateController::class)->fetch(request());
+            $payload = $res->getData(true);
+            $items = $payload['data'] ?? $payload['templates'] ?? [];
+            foreach ($items as $tpl) {
+                $name = $tpl['name'] ?? $tpl['template_name'] ?? null;
+                if ($name) {
+                    $whatsappTemplates[] = $name;
+                }
+            }
+            $whatsappTemplates = array_values(array_unique($whatsappTemplates));
+        } catch (\Throwable $e) {
+            $whatsappTemplates = [];
+        }
+        return view('demo-agendas.index', compact('whatsappTemplates'));
     }
 
     public function list(Request $request)
@@ -35,12 +50,14 @@ class DemoAgendaController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'whatsapp_template_name' => 'nullable|string|max:255',
             'is_active' => 'nullable|boolean',
         ]);
 
         $agenda = DemoAgenda::create([
             'title' => $validated['title'],
             'description' => $validated['description'] ?? null,
+            'whatsapp_template_name' => $validated['whatsapp_template_name'] ?? null,
             'is_active' => $request->boolean('is_active', true),
         ]);
 
@@ -58,12 +75,14 @@ class DemoAgendaController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'whatsapp_template_name' => 'nullable|string|max:255',
             'is_active' => 'nullable|boolean',
         ]);
 
         $agenda->update([
             'title' => $validated['title'],
             'description' => $validated['description'] ?? null,
+            'whatsapp_template_name' => $validated['whatsapp_template_name'] ?? null,
             'is_active' => $request->boolean('is_active', true),
         ]);
 

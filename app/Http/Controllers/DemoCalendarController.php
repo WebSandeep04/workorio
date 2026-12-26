@@ -300,7 +300,12 @@ class DemoCalendarController extends Controller
     private function sendInstantBookingWhatsApp(DemoBooking $booking): void
     {
         try {
-            app(\App\Services\WhatsAppService::class)->sendDemoBookingConfirmation($booking);
+            $templateName = \App\Models\DemoAgenda::where('title', $booking->title)
+                ->value('whatsapp_template_name');
+            if (empty($templateName)) {
+                return;
+            }
+            app(\App\Services\WhatsAppService::class)->sendDemoBookingConfirmation($booking, $templateName);
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::error('Demo booking WhatsApp error: ' . $e->getMessage());
         }

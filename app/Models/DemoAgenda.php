@@ -9,6 +9,7 @@ class DemoAgenda extends Model
     protected $fillable = [
         'title',
         'description',
+        'whatsapp_template_name',
         'is_active',
     ];
 
