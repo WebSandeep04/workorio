@@ -284,6 +284,16 @@
           <option value="">All</option>
         </select>
       </div>
+      @if(!empty($smartleadEnabled))
+      <div class="filter-group">
+        <label class="form-label-modern" for="im_lead_source"><i class="bi bi-diagram-3"></i> Source</label>
+        <select id="im_lead_source" class="form-control form-control-modern">
+          <option value="">All</option>
+          <option value="IndiaMART">IndiaMART</option>
+          <option value="Smartlead">Smartlead</option>
+        </select>
+      </div>
+      @endif
       <div class="filter-group">
         <label class="form-label-modern" for="im_from"><i class="bi bi-calendar-event"></i> From Date</label>
         <input id="im_from" type="date" class="form-control form-control-modern" />
@@ -491,6 +501,7 @@
       per_page: perPage,
       status: $('#im_status').val(),
       query_type: $('#im_query_type').val(),
+      lead_source: $('#im_lead_source').length ? $('#im_lead_source').val() : '',
       date_from: $('#im_from').val(),
       date_to: $('#im_to').val(),
       search: $('#im_search').val()
@@ -580,7 +591,7 @@
     updateSelectionUI();
   }
 
-  $('#im_status, #im_query_type, #im_from, #im_to').on('change', function () {
+  $('#im_status, #im_query_type, #im_lead_source, #im_from, #im_to').on('change', function () {
     currentPage = 1;
     loadLeads(1);
     loadSummaryStats();

@@ -490,6 +490,10 @@ Route::post('msg91/webhook/{tenant}/outbound', [WhatsappWebhookController::class
 use App\Http\Controllers\IndiaMartWebhookController;
 Route::match(['get', 'post'], 'indiamart/webhook/{tenant}', [IndiaMartWebhookController::class, 'handle'])->name('indiamart.webhook');
 
+// Private Tenant-Specific Smartlead Webhook
+use App\Http\Controllers\SmartleadWebhookController;
+Route::post('smartlead/webhook/{tenant}', [SmartleadWebhookController::class, 'handle'])->name('smartlead.webhook');
+
 // Legacy fallback
 Route::post('msg91/whatsapp-webhook', [WhatsappWebhookController::class, 'handleInbound']);
 

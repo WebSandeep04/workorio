@@ -54,6 +54,16 @@ class Tenant extends Model
         'is_email_marketing_setup_enabled',
         'is_payroll_enabled',
         'is_payroll_setup_enabled',
+        'is_smartlead_enabled',
+        'smartlead_webhook_secret',
+    ];
+
+    protected $hidden = [
+        'smartlead_webhook_secret',
+    ];
+
+    protected $casts = [
+        'is_smartlead_enabled' => 'boolean',
     ];
 
     protected static function booted()

@@ -16,14 +16,74 @@ use App\Services\WhatsAppService;
 
 class IndiaMartLeadsController extends Controller
 {
+    private function isSmartleadEnabledForCurrentTenant(): bool
+    {
+        $tenantId = session('tenant_id') ?? (auth()->check() ? auth()->user()->tenant_id : null);
+        if (!$tenantId) {
+            return false;
+        }
+
+        $tenant = \App\Models\Tenant::on('mysql')->find($tenantId);
+
+        return (bool) ($tenant && $tenant->is_smartlead_enabled);
+    }
+
+    private function excludeSmartleadIfDisabled($query)
+    {
+        if (!$this->isSmartleadEnabledForCurrentTenant()) {
+            $query->where(function ($q) {
+                $q->whereNull('lead_source')
+                  ->orWhereRaw("LOWER(lead_source) != 'smartlead'");
+            });
+        }
+
+        return $query;
+    }
+
+    private function isLeadAccessible($lead): bool
+    {
+        if (!$lead) {
+            return false;
+        }
+
+        if (strcasecmp((string) ($lead->lead_source ?? ''), 'Smartlead') === 0) {
+            return $this->isSmartleadEnabledForCurrentTenant();
+        }
+
+        return true;
+    }
+
+    private function resolveLeadSourceId(string $sourceName): ?int
+    {
+        $normalized = trim($sourceName) ?: 'IndiaMART';
+        $leadSourceId = DB::table('sales_lead_sources')
+            ->whereRaw('LOWER(source_name) = ?', [strtolower($normalized)])
+            ->value('id');
+
+        if (!$leadSourceId && strcasecmp($normalized, 'Smartlead') === 0) {
+            $leadSourceId = DB::table('sales_lead_sources')->insertGetId([
+                'source_name' => 'Smartlead',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+
+        if (!$leadSourceId) {
+            $leadSourceId = DB::table('sales_lead_sources')->orderBy('id')->value('id');
+        }
+
+        return $leadSourceId ? (int) $leadSourceId : null;
+    }
+
     public function index()
     {
         $tenantId = session('tenant_id') ?? (auth()->check() ? auth()->user()->tenant_id : 1);
         $tenant = \App\Models\Tenant::on('mysql')->find($tenantId);
         $tenantSlug = $tenant ? ($tenant->tenant_code ?: $tenant->id) : 1;
         $indiamartWebhookUrl = url("/api/indiamart/webhook/{$tenantSlug}");
+        $smartleadEnabled = (bool) ($tenant && $tenant->is_smartlead_enabled);
 
-        return view('indiamart.index', compact('indiamartWebhookUrl', 'tenant'));
+        return view('indiamart.index', compact('indiamartWebhookUrl', 'tenant', 'smartleadEnabled'));
     }
 
     public function junkIndex()
@@ -65,6 +125,19 @@ class IndiaMartLeadsController extends Controller
             $query->where('query_type', $queryType);
         }
 
+        // Source filter (Smartlead only visible/allowed for enabled tenants)
+        $smartleadEnabled = $this->isSmartleadEnabledForCurrentTenant();
+        if (!$smartleadEnabled) {
+            $query->where(function ($q) {
+                $q->whereNull('lead_source')
+                  ->orWhereRaw("LOWER(lead_source) != 'smartlead'");
+            });
+        } elseif ($leadSource = trim((string) $request->input('lead_source', ''))) {
+            if (in_array($leadSource, ['IndiaMART', 'Smartlead'], true)) {
+                $query->where('lead_source', $leadSource);
+            }
+        }
+
         // Date range on query_time (UTC)
         $dateFrom = $request->input('date_from');
         $dateTo = $request->input('date_to');
@@ -97,6 +170,8 @@ class IndiaMartLeadsController extends Controller
             ->select('indiamartleads.*', DB::raw('(SELECT comment FROM external_lead_followups WHERE lead_id = indiamartleads.id ORDER BY created_at DESC LIMIT 1) as latest_remark'))
             ->whereRaw('LOWER(status) = ?', ['junk']);
 
+        $this->excludeSmartleadIfDisabled($query);
+
         if ($search = trim((string)$request->input('search', ''))) {
             $query->where(function ($q) use ($search) {
                 $like = "%{$search}%";
@@ -125,24 +200,24 @@ class IndiaMartLeadsController extends Controller
     public function filterOptions()
     {
         // Distinct statuses
-        $statuses = DB::table('indiamartleads')
+        $statusesQuery = DB::table('indiamartleads')
             ->select('status')
-            ->whereNotNull('status')
-            ->distinct()
-            ->orderBy('status')
-            ->pluck('status');
+            ->whereNotNull('status');
+        $this->excludeSmartleadIfDisabled($statusesQuery);
+        $statuses = $statusesQuery->distinct()->orderBy('status')->pluck('status');
 
         // Distinct query types
-        $queryTypes = DB::table('indiamartleads')
+        $queryTypesQuery = DB::table('indiamartleads')
             ->select('query_type')
-            ->whereNotNull('query_type')
-            ->distinct()
-            ->orderBy('query_type')
-            ->pluck('query_type');
+            ->whereNotNull('query_type');
+        $this->excludeSmartleadIfDisabled($queryTypesQuery);
+        $queryTypes = $queryTypesQuery->distinct()->orderBy('query_type')->pluck('query_type');
 
         // Date range
-        $minDate = DB::table('indiamartleads')->min('query_time');
-        $maxDate = DB::table('indiamartleads')->max('query_time');
+        $dateQuery = DB::table('indiamartleads');
+        $this->excludeSmartleadIfDisabled($dateQuery);
+        $minDate = (clone $dateQuery)->min('query_time');
+        $maxDate = (clone $dateQuery)->max('query_time');
 
         return response()->json([
             'statuses' => array_values($statuses->toArray()),
@@ -154,7 +229,7 @@ class IndiaMartLeadsController extends Controller
 
     public function summaryStats()
     {
-        $table = DB::table('indiamartleads');
+        $table = $this->excludeSmartleadIfDisabled(DB::table('indiamartleads'));
 
         $newLeads = (clone $table)
             ->where(function ($query) {
@@ -194,7 +269,7 @@ class IndiaMartLeadsController extends Controller
 
     public function statusCounts()
     {
-        $statusCounts = DB::table('indiamartleads')
+        $statusCounts = $this->excludeSmartleadIfDisabled(DB::table('indiamartleads'))
             ->selectRaw("(CASE WHEN status IS NULL OR TRIM(status) = '' THEN 'new' ELSE status END) as status_name, COUNT(*) as count")
             ->groupBy(DB::raw("(CASE WHEN status IS NULL OR TRIM(status) = '' THEN 'new' ELSE status END)"))
             ->orderBy('status_name')
@@ -213,6 +288,9 @@ class IndiaMartLeadsController extends Controller
         $lead = DB::table('indiamartleads')->where('id', $validated['lead_id'])->first();
         if (!$lead) {
             return response()->json(['success' => false, 'message' => 'Lead not found'], 404);
+        }
+        if (!$this->isLeadAccessible($lead)) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
         }
 
         if (!empty($lead->is_processed)) {
@@ -248,10 +326,8 @@ class IndiaMartLeadsController extends Controller
                 $statusId = DB::table('sales_status')->orderBy('id')->value('id');
             }
 
-            $leadSourceId = DB::table('sales_lead_sources')->where('source_name', 'IndiaMART')->value('id');
-            if (!$leadSourceId) {
-                $leadSourceId = DB::table('sales_lead_sources')->orderBy('id')->value('id');
-            }
+            $sourceName = ($lead->lead_source === 'Smartlead') ? 'Smartlead' : 'IndiaMART';
+            $leadSourceId = $this->resolveLeadSourceId($sourceName);
 
             $productName = $lead->query_product_name ?? $lead->product_name ?? null;
             $productId = null;
@@ -347,6 +423,9 @@ class IndiaMartLeadsController extends Controller
         if (!$lead) {
             return response()->json(['success' => false, 'message' => 'Lead not found'], 404);
         }
+        if (!$this->isLeadAccessible($lead)) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
+        }
 
         // Prevent junking assigned/processed leads
         if (!empty($lead->is_processed) || !empty($lead->sales_record_id)) {
@@ -372,6 +451,9 @@ class IndiaMartLeadsController extends Controller
         if (!$lead) {
             return response()->json(['success' => false, 'message' => 'Lead not found'], 404);
         }
+        if (!$this->isLeadAccessible($lead)) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
+        }
 
         // Only allow permanent delete for junk leads (case-insensitive check)
         if (strtolower((string)$lead->status) !== 'junk') {
@@ -394,6 +476,9 @@ class IndiaMartLeadsController extends Controller
         $lead = DB::table('indiamartleads')->where('id', $validated['lead_id'])->first();
         if (!$lead) {
             return response()->json(['success' => false, 'message' => 'Lead not found'], 404);
+        }
+        if (!$this->isLeadAccessible($lead)) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
         }
 
         // Only allow restore for junk leads
@@ -426,6 +511,9 @@ class IndiaMartLeadsController extends Controller
         $leads = DB::table('indiamartleads')->whereIn('id', $leadIds)->get();
         if ($leads->count() !== count($leadIds)) {
             return response()->json(['success' => false, 'message' => 'One or more leads not found'], 404);
+        }
+        if ($leads->contains(fn ($lead) => !$this->isLeadAccessible($lead))) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
         }
 
         // Check for already processed or junk leads
@@ -468,10 +556,8 @@ class IndiaMartLeadsController extends Controller
                         $statusId = DB::table('sales_status')->orderBy('id')->value('id');
                     }
 
-                    $leadSourceId = DB::table('sales_lead_sources')->where('source_name', 'IndiaMART')->value('id');
-                    if (!$leadSourceId) {
-                        $leadSourceId = DB::table('sales_lead_sources')->orderBy('id')->value('id');
-                    }
+                    $sourceName = ($lead->lead_source === 'Smartlead') ? 'Smartlead' : 'IndiaMART';
+                    $leadSourceId = $this->resolveLeadSourceId($sourceName);
 
                     $productName = $lead->query_product_name ?? $lead->product_name ?? null;
                     $productId = null;
@@ -577,6 +663,9 @@ class IndiaMartLeadsController extends Controller
         $leads = DB::table('indiamartleads')->whereIn('id', $leadIds)->get();
         if ($leads->count() !== count($leadIds)) {
             return response()->json(['success' => false, 'message' => 'One or more leads not found'], 404);
+        }
+        if ($leads->contains(fn ($lead) => !$this->isLeadAccessible($lead))) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
         }
 
         // Check for already processed leads
@@ -695,6 +784,11 @@ class IndiaMartLeadsController extends Controller
             'comment' => 'required|string',
         ]);
 
+        $lead = DB::table('indiamartleads')->where('id', $validated['lead_id'])->first();
+        if (!$this->isLeadAccessible($lead)) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
+        }
+
         try {
             $userId = auth()->id() ?: $request->session()->get('user_id');
 
@@ -720,6 +814,14 @@ class IndiaMartLeadsController extends Controller
 
     public function getFollowups($leadId)
     {
+        $lead = DB::table('indiamartleads')->where('id', $leadId)->first();
+        if (!$lead) {
+            return response()->json(['success' => false, 'message' => 'Lead not found'], 404);
+        }
+        if (!$this->isLeadAccessible($lead)) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
+        }
+
         $followups = \App\Models\ExternalLeadFollowup::with('user')
             ->where('lead_id', $leadId)
             ->orderByDesc('created_at')
