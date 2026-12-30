@@ -165,5 +165,80 @@ class WhatsAppService
             return false;
         }
     }
+
+    /**
+     * Send WhatsApp confirmation message to client when a demo is booked
+     */
+    public function sendDemoBookingConfirmation(\App\Models\DemoBooking $booking, string $templateName = 'demo_booking_confirmation'): bool
+    {
+        if (empty($this->authKey) || $this->authKey === 'YOUR_MSG91_AUTH_KEY') {
+            Log::info('WhatsApp Service (Demo): Skipped - MSG91 credentials not configured');
+            return false;
+        }
+
+        if (empty($this->integratedNumber) || empty($this->templateNamespace)) {
+            Log::info('WhatsApp Service (Demo): Skipped - MSG91 integrated number or namespace not configured');
+            return false;
+        }
+
+        if (empty($booking->client_phone)) {
+            Log::info('WhatsApp Service (Demo): Skipped - No client phone provided');
+            return false;
+        }
+
+        $phoneNumber = $this->formatPhoneNumber($booking->client_phone);
+        $booking->loadMissing(['slot']);
+
+        $clientName = trim((string) ($booking->client_name ?: 'Customer'));
+        $dateTime = ($booking->booking_date ? $booking->booking_date->format('d M Y') : '') . ($booking->slot ? ' (' . $booking->slot->label . ')' : '');
+        $meetingLink = trim((string) ($booking->meeting_link ?: '-'));
+
+        $payload = [
+            'integrated_number' => $this->integratedNumber,
+            'content_type' => 'template',
+            'payload' => [
+                'messaging_product' => 'whatsapp',
+                'type' => 'template',
+                'template' => [
+                    'name' => $templateName,
+                    'language' => [
+                        'code' => 'en',
+                        'policy' => 'deterministic',
+                    ],
+                    'namespace' => $this->templateNamespace,
+                    'to_and_components' => [
+                        [
+                            'to' => [$phoneNumber],
+                            'components' => [
+                                'body_1' => ['type' => 'text', 'value' => $clientName],
+                                'body_2' => ['type' => 'text', 'value' => trim($dateTime)],
+                                'body_3' => ['type' => 'text', 'value' => $meetingLink],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        try {
+            $response = Http::timeout(10)
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                    'authkey' => $this->authKey,
+                ])
+                ->post($this->apiUrl, $payload);
+
+            if ($response->successful()) {
+                Log::info("WhatsApp Service (Demo): Confirmation sent to {$phoneNumber}");
+                return true;
+            }
+
+            Log::warning("WhatsApp Service (Demo): Failed. Status: {$response->status()}, Response: {$response->body()}");
+            return false;
+        } catch (\Exception $e) {
+            Log::error('WhatsApp Service (Demo): Exception - ' . $e->getMessage());
+            return false;
+        }
+    }
 }
 

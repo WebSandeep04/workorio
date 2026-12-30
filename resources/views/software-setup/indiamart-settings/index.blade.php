@@ -118,6 +118,22 @@
             </small>
           </div>
 
+          <!-- Smartlead Webhook URL Display -->
+          <div class="mb-4">
+            <label class="form-label fw-bold text-dark mb-1">
+              Smartlead Campaign Webhook URL
+            </label>
+            <div class="input-group">
+              <input type="text" class="form-control form-control-lg webhook-input" id="smartleadWebhookInput" value="{{ url('/api/smartlead/webhook/' . ($tenant ? ($tenant->tenant_code ?: $tenant->id) : 1)) }}" readonly>
+              <button class="btn btn-primary px-3 d-flex align-items-center gap-1" type="button" onclick="navigator.clipboard.writeText(document.getElementById('smartleadWebhookInput').value); this.innerHTML='<i class=\'bi bi-check2\'></i> Copied';">
+                <i class="bi bi-clipboard"></i> Copy URL
+              </button>
+            </div>
+            <small class="text-muted mt-1 d-block">
+              Paste this URL in Smartlead <strong>Settings → Webhooks</strong> (events: <code>EMAIL_REPLY</code>, <code>LEAD_CATEGORY_UPDATED</code>).
+            </small>
+          </div>
+
           <!-- Test Webhook Ping -->
           <div class="p-3 bg-light rounded-3 d-flex flex-wrap justify-content-between align-items-center gap-2 border">
             <div>

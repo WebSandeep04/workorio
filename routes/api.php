@@ -488,7 +488,9 @@ Route::post('msg91/webhook/{tenant}/outbound', [WhatsappWebhookController::class
 
 // Multi-Tenant IndiaMART Push API Webhook
 use App\Http\Controllers\IndiaMartWebhookController;
+use App\Http\Controllers\SmartleadWebhookController;
 Route::match(['get', 'post'], 'indiamart/webhook/{tenant}', [IndiaMartWebhookController::class, 'handle'])->name('indiamart.webhook');
+Route::match(['get', 'post'], 'smartlead/webhook/{tenant}', [SmartleadWebhookController::class, 'handle'])->name('smartlead.webhook');
 
 // Private Tenant-Specific Smartlead Webhook
 use App\Http\Controllers\SmartleadWebhookController;
