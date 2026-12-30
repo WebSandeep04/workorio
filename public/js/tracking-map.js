@@ -119,6 +119,7 @@ class TrackingMap {
         this.mapInstance = new google.maps.Map(container, {
             center: { lat: centerLat, lng: centerLng },
             zoom: zoom,
+            mapId: 'DEMO_MAP_ID',
             mapTypeControl: false,
             streetViewControl: false,
             fullscreenControl: false,

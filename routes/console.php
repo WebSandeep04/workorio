@@ -180,6 +180,11 @@ Schedule::command('ai:fetch-tasks')
     ->everyFifteenMinutes()
     ->timezone('Asia/Kolkata')
     ->description('Process AI Tasks across all tenants based on their individual schedules');
+
+Schedule::command('demo:send-reminders')
+    ->everyFiveMinutes()
+    ->timezone('Asia/Kolkata')
+    ->description('Send WhatsApp reminders 30 minutes before scheduled demo slots');
 // --------------------------------
 
 // Schedule::command('attendance:send-punch-out-reminders')

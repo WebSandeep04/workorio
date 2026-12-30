@@ -20,6 +20,7 @@ class DemoBooking extends Model
         'meeting_link',
         'status',
         'cancel_reason',
+        'reminder_sent_at',
     ];
 
     protected $casts = [
