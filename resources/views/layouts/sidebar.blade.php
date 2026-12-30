@@ -220,7 +220,7 @@
                         aria-expanded="false">
                     <div class="user-avatar-wrap">
                         @if($sidebarEmployee && $sidebarEmployee->profile_picture)
-                            <img src="{{ route('profile.picture', $sidebarEmployee->id) }}?t={{ time() }}" alt="{{ $displayName }}" class="user-avatar-img">
+                            <img src="{{ route('profile.picture', $sidebarEmployee->id) }}?v={{ optional($sidebarEmployee->updated_at)->timestamp ?? 1 }}" alt="{{ $displayName }}" class="user-avatar-img">
                         @else
                             <img src="{{ asset('img/avatar.png') }}" alt="{{ $displayName }}" class="user-avatar-img">
                         @endif
@@ -267,4 +267,19 @@
 
     </div>
 </aside>
+<script>
+(function () {
+    try {
+        var sb = document.getElementById('sidebar');
+        if (sb && document.documentElement.classList.contains('wk-sb-collapsed')) {
+            sb.classList.add('collapsed');
+        }
+        var nav = document.getElementById('sidebarNavAccordion');
+        var saved = sessionStorage.getItem('wk_sb_scroll');
+        if (nav && saved !== null) {
+            nav.scrollTop = parseInt(saved, 10) || 0;
+        }
+    } catch (e) {}
+})();
+</script>
 

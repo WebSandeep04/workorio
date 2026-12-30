@@ -9,15 +9,38 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const syncToggleState = () => {
     if (!toggleBtn || !sidebar) return;
-    toggleBtn.classList.toggle('collapsed', sidebar.classList.contains('collapsed'));
+    const isCollapsed = sidebar.classList.contains('collapsed');
+    toggleBtn.classList.toggle('collapsed', isCollapsed);
+    document.documentElement.classList.toggle('wk-sb-collapsed', isCollapsed);
+    try {
+      sessionStorage.setItem('wk_sb_collapsed', isCollapsed ? '1' : '0');
+    } catch (e) {}
+  };
+
+  if (sidebar && content && document.documentElement.classList.contains('wk-sb-collapsed') && isDesktop()) {
+    sidebar.classList.add('collapsed');
+    content.classList.add('expanded');
+  }
+
+  let toggleAnimTimer = null;
+  const setSidebarCollapsedWithTransition = (shouldCollapse) => {
+    if (!sidebar || !content) return;
+    sidebar.classList.add('is-toggling');
+    content.classList.add('is-toggling');
+    sidebar.classList.toggle('collapsed', shouldCollapse);
+    content.classList.toggle('expanded', shouldCollapse);
+    syncToggleState();
+    clearTimeout(toggleAnimTimer);
+    toggleAnimTimer = setTimeout(() => {
+      sidebar.classList.remove('is-toggling');
+      content.classList.remove('is-toggling');
+    }, 210);
   };
 
   const toggleSidebar = () => {
     if (!sidebar || !content) return;
     if (!isDesktop()) return; // ignore toggle on mobile where sidebar is hidden
-    sidebar.classList.toggle('collapsed');
-    content.classList.toggle('expanded');
-    syncToggleState();
+    setSidebarCollapsedWithTransition(!sidebar.classList.contains('collapsed'));
   };
 
   if (toggleBtn && sidebar && content) {
@@ -35,9 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       e.stopPropagation();
 
-      sidebar.classList.remove('collapsed');
-      content.classList.remove('expanded');
-      syncToggleState();
+      setSidebarCollapsedWithTransition(false);
 
       const targetSel = trigger.getAttribute('data-bs-target') || trigger.getAttribute('href');
       const target = targetSel ? document.querySelector(targetSel) : null;
@@ -125,13 +146,37 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Auto-scroll sidebar so active item stays visible on load
-  setTimeout(() => {
+  // Persist exact sidebar scroll position across page navigations (zero jump)
+  const sidebarScrollContainer = document.getElementById('sidebarNavAccordion');
+  if (sidebarScrollContainer) {
+    let hadSavedScroll = false;
+    try {
+      const savedScroll = sessionStorage.getItem('wk_sb_scroll');
+      if (savedScroll !== null) {
+        sidebarScrollContainer.scrollTop = parseInt(savedScroll, 10) || 0;
+        hadSavedScroll = true;
+      }
+    } catch (e) {}
+
     const activeItem = document.querySelector('.sidebar .sidebar-nav-item.active, .sidebar .sub-nav-item.active');
     if (activeItem) {
-      activeItem.scrollIntoView({ behavior: 'auto', block: 'center' });
+      const cRect = sidebarScrollContainer.getBoundingClientRect();
+      const iRect = activeItem.getBoundingClientRect();
+      if (!hadSavedScroll || iRect.top < cRect.top || iRect.bottom > cRect.bottom) {
+        activeItem.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+      }
     }
-  }, 100);
+
+    const saveSidebarScroll = () => {
+      try {
+        sessionStorage.setItem('wk_sb_scroll', String(sidebarScrollContainer.scrollTop));
+      } catch (e) {}
+    };
+    sidebarScrollContainer.addEventListener('scroll', saveSidebarScroll, { passive: true });
+    sidebarScrollContainer.addEventListener('click', function (e) {
+      if (e.target.closest('a[href]')) saveSidebarScroll();
+    });
+  }
 
   // Hostinger-Style Live Sidebar Menu Search
   const sidebarSearchInput = document.getElementById('sidebarMenuSearch');
@@ -143,10 +188,8 @@ document.addEventListener('DOMContentLoaded', function () {
   if (sidebarSearchExpandBtn && sidebar && content && sidebarSearchInput) {
     sidebarSearchExpandBtn.addEventListener('click', function () {
       if (sidebar.classList.contains('collapsed') && isDesktop()) {
-        sidebar.classList.remove('collapsed');
-        content.classList.remove('expanded');
-        syncToggleState();
-        setTimeout(() => sidebarSearchInput.focus(), 230);
+        setSidebarCollapsedWithTransition(false);
+        setTimeout(() => sidebarSearchInput.focus(), 210);
       } else {
         sidebarSearchInput.focus();
       }

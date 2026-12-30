@@ -76,7 +76,7 @@
             <button class="btn dropdown-toggle d-flex align-items-center gap-2 p-0 border-0 bg-transparent" type="button" id="headerProfileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                 <div class="profile-avatar">
                     @if($headerEmployee && $headerEmployee->profile_picture)
-                        <img src="{{ route('profile.picture', $headerEmployee->id) }}?t={{ time() }}" alt="Avatar" onerror="this.onerror=null;this.src='{{ asset('img/avatar.png') }}';" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                        <img src="{{ route('profile.picture', $headerEmployee->id) }}?v={{ optional($headerEmployee->updated_at)->timestamp ?? 1 }}" alt="Avatar" onerror="this.onerror=null;this.src='{{ asset('img/avatar.png') }}';" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                     @else
                         <img src="{{ asset('img/avatar.png') }}" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                     @endif

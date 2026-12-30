@@ -634,7 +634,7 @@ body,
   border-radius: 12px !important;
   padding: 0 14px !important;
   box-shadow: 0 1px 2px rgba(29, 30, 32, 0.02) !important;
-  transition: all 0.2s ease !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease !important;
 }
 
 .table-search-field:hover {
@@ -689,13 +689,13 @@ body,
   font-size: 13.5px !important;
   font-weight: 600 !important;
   box-shadow: 0 3px 10px rgba(29, 116, 249, 0.28) !important;
-  transition: all 0.2s ease !important;
+  transition: opacity 0.12s ease !important;
 }
 
 .table-search-btn:hover {
   background: linear-gradient(135deg, #1664db 0%, #950ede 100%) !important;
-  transform: translateY(-0.5px) !important;
-  box-shadow: 0 5px 14px rgba(168, 17, 247, 0.35) !important;
+  transform: none !important;
+  box-shadow: 0 4px 12px rgba(168, 17, 247, 0.3) !important;
 }
 
 [data-lms-filter-toggle].has-filters {
@@ -1303,74 +1303,38 @@ div:has(> ul.pagination) > ul.pagination {
   color: #363840 !important;
 }
 
-/* Facebook-Style Skeleton Shimmer (Zero extra DOM nodes, GPU-friendly) */
-@keyframes nxPillShimmer {
-  0% {
-    background-position: 100% 0;
-  }
-  100% {
-    background-position: 0% 0;
-  }
-}
-
-@keyframes nxFbTableShimmer {
-  0% {
-    background-position: 0 0, 100% 0;
-  }
-  100% {
-    background-position: 0 0, 0% 0;
-  }
-}
-
+/* Lightweight Zero-Animation Placeholders & Loading States */
 .status-card-skeleton {
   display: inline-block;
   height: 34px;
   flex: 0 0 auto;
   border-radius: 9px;
   border: 1px solid #E8ECF4;
-  background-color: #EEF1F7;
-  background-image: linear-gradient(90deg, #EEF1F7 0%, #EEF1F7 35%, #F8FAFE 50%, #EEF1F7 65%, #EEF1F7 100%);
-  background-size: 220% 100%;
-  animation: nxPillShimmer 1.35s ease-in-out infinite;
+  background-color: #F4F6FA;
+  animation: none !important;
 }
 
-/* Table Skeleton Rows (initial + all AJAX filter/search/pagination loads) */
+/* Lightweight Table Loading State (Zero SVG shimmer, zero spin animation) */
 .data-table-card .custom-table tbody td.loading-state {
-  padding: 0 !important;
-  text-align: left !important;
+  padding: 32px 16px !important;
+  text-align: center !important;
   background: #FFFFFF !important;
   border-bottom: none !important;
-  position: relative;
+  color: #64748B !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  animation: none !important;
 }
 
-.data-table-card .custom-table tbody td.loading-state > * {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
+.data-table-card .custom-table tbody td.loading-state i {
+  display: none !important;
+  animation: none !important;
 }
 
-.data-table-card .custom-table tbody td.loading-state::before {
-  content: '';
-  display: block;
-  position: sticky;
-  left: 0;
-  width: 100cqi;
-  max-width: 100%;
-  height: 245px;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='100' viewBox='0 0 1400 100'%3E%3Cpath fill='%23FFFFFF' fill-rule='evenodd' d='M0 0h1400v50H0zM28 13h60a12 12 0 0 1 12 12a12 12 0 0 1 -12 12h-60a12 12 0 0 1 -12 -12a12 12 0 0 1 12 -12zM143 18h161a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-161a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM343 18h106a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-106a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM485 14h80a7 7 0 0 1 7 7v8a7 7 0 0 1 -7 7h-80a7 7 0 0 1 -7 -7v-8a7 7 0 0 1 7 -7zM611 18h151a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-151a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM805 18h96a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-96a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM949 18h84a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-84a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM1087 18h60a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-60a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM1199 18h58a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-58a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM1311 18h76a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-76a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7z'/%3E%3Cpath fill='%23F8FAFD' fill-rule='evenodd' d='M0 50h1400v50H0zM28 63h52a12 12 0 0 1 12 12a12 12 0 0 1 -12 12h-52a12 12 0 0 1 -12 -12a12 12 0 0 1 12 -12zM143 68h126a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-126a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM343 68h81a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-81a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM485 64h80a7 7 0 0 1 7 7v8a7 7 0 0 1 -7 7h-80a7 7 0 0 1 -7 -7v-8a7 7 0 0 1 7 -7zM611 68h116a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-116a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM805 68h78a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-78a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM949 68h84a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-84a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM1087 68h70a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-70a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM1199 68h50a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-50a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7zM1311 68h64a7 7 0 0 1 7 7a7 7 0 0 1 -7 7h-64a7 7 0 0 1 -7 -7a7 7 0 0 1 7 -7z'/%3E%3Crect x='0' y='49' width='1400' height='1' fill='%23EDF2F7'/%3E%3Crect x='0' y='99' width='1400' height='1' fill='%23EDF2F7'/%3E%3C/svg%3E"),
-    linear-gradient(90deg, #ECEFF6 0%, #ECEFF6 35%, #F8FAFE 50%, #ECEFF6 65%, #ECEFF6 100%);
-  background-size: 1400px 100px, 220% 100%;
-  background-repeat: repeat-y, no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, #000 18%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 18%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
-  animation: nxFbTableShimmer 1.35s ease-in-out infinite;
+.data-table-card .custom-table tbody td.loading-state p {
+  margin: 0 !important;
+  font-size: 13px !important;
+  color: #64748B !important;
 }
 
 /* Viewport-Centered Empty State */

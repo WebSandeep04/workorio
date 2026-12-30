@@ -199,7 +199,7 @@
         <div class="mobile-user-card">
             <div class="mobile-user-avatar">
                 @if($mobileEmployee && $mobileEmployee->profile_picture)
-                    <img src="{{ route('profile.picture', $mobileEmployee->id) }}?t={{ time() }}" alt="{{ $mobileDisplayName }}" onerror="this.onerror=null;this.src='{{ asset('img/avatar.png') }}';">
+                    <img src="{{ route('profile.picture', $mobileEmployee->id) }}?v={{ optional($mobileEmployee->updated_at)->timestamp ?? 1 }}" alt="{{ $mobileDisplayName }}" onerror="this.onerror=null;this.src='{{ asset('img/avatar.png') }}';">
                 @else
                     <img src="{{ asset('img/avatar.png') }}" alt="{{ $mobileDisplayName }}">
                 @endif

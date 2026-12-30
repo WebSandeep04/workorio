@@ -26,7 +26,7 @@ body {
     border-right: 1px solid #e4e7ec;
     box-shadow: 17.48px 3.88px 33.99px 0px #00000005;
     overflow: hidden;
-    transition: width 0.3s ease, transform 0.3s ease;
+    transition: none;
     z-index: 1001;
 }
 
@@ -1239,12 +1239,17 @@ body {
     background: #F1F2F8 !important;
     border-right: none !important;
     box-shadow: none !important;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition: none !important;
     z-index: 1001;
     overflow: visible !important;
 }
 
-.sidebar.collapsed {
+.sidebar.is-toggling {
+    transition: width 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.sidebar.collapsed,
+html.wk-sb-collapsed .sidebar {
     width: 72px !important;
 }
 
@@ -1263,12 +1268,19 @@ body {
     width: calc(100% - 250px) !important;
     background: #F1F2F8 !important;
     box-sizing: border-box;
-    transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: none !important;
 }
 
-.content.expanded {
-    margin-left: 72px !important;
-    width: calc(100% - 72px) !important;
+.content.is-toggling {
+    transition: margin-left 0.18s cubic-bezier(0.4, 0, 0.2, 1), width 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+@media (min-width: 768px) {
+    .content.expanded,
+    html.wk-sb-collapsed .content {
+        margin-left: 72px !important;
+        width: calc(100% - 72px) !important;
+    }
 }
 
 .app-header {
@@ -2170,23 +2182,108 @@ body {
     display: none !important;
 }
 
-/* Smooth fade for labels when sidebar expands back */
+/* Zero-animation static sidebar labels & SPA-like View Transition handoff */
 .sidebar .group-label,
 .sidebar .nav-text,
 .sidebar .brand-workspace-info,
-.sidebar .user-info-meta {
-    animation: sidebarLabelFade 0.25s ease;
+.sidebar .user-info-meta,
+.sidebar .sidebar-nav-item,
+.sidebar .sub-nav-item {
+    animation: none !important;
 }
 
-@keyframes sidebarLabelFade {
-    from {
-        opacity: 0;
-        transform: translateX(-4px);
+/* Neutralize heavy page/table loading animations globally */
+.loading-state,
+.loading-state i,
+.status-card-skeleton,
+.modern-card,
+.animate-stagger > * {
+    animation: none !important;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+@media (min-width: 768px) {
+    #sidebar {
+        view-transition-name: wk-sidebar;
     }
-    to {
-        opacity: 1;
-        transform: translateX(0);
+    .app-header {
+        view-transition-name: wk-header;
     }
+    .app-shell-card > .main {
+        view-transition-name: wk-main;
+    }
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+    animation: none !important;
+    animation-duration: 0s !important;
+}
+
+/* Safe CSS Containment & Offscreen Rendering Optimization */
+.side-items,
+.summary-cards,
+.status-cards {
+    contain: layout style;
+}
+
+.data-table-card .table-responsive,
+.data-table-card .table-scroll {
+    contain: style;
+}
+
+#projectsGrid .item-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 150px;
+}
+
+/* Lightweight GPU-Free Backdrops, Modals, Shadows & Instant Row Hover */
+.modal-backdrop.show,
+.lms-drawer-backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(15, 23, 42, 0.46) !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.1s ease-out !important;
+}
+
+.data-table-card {
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+
+.data-table-card .custom-table tbody tr,
+.custom-table tbody tr {
+    transition: background-color 0.08s ease !important;
+}
+
+.data-table-card .custom-table tbody tr:hover,
+.custom-table tbody tr:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.summary-card,
+.status-card,
+.sc,
+.table-search-field,
+.table-search-btn,
+.lms-btn-outline,
+.btn-action {
+    transition: background-color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease !important;
+}
+
+.summary-card:hover,
+.status-card:hover,
+.sc:hover,
+.table-search-btn:hover,
+.btn-action:hover {
+    transform: none !important;
 }
 
 /* Global Synced Top Horizontal Scrollbar for Wide Tables */

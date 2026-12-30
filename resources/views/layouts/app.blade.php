@@ -22,6 +22,13 @@
     @unless(request()->routeIs('dashboard', 'superadmin.dashboard', 'superadmindashboard'))
     <link rel="stylesheet" href="{{ asset('css/hostinger-ui.css') }}?v={{ @filemtime(public_path('css/hostinger-ui.css')) ?: time() }}">
     @endunless
+    <script>
+        try {
+            if (sessionStorage.getItem('wk_sb_collapsed') === '1' && window.innerWidth >= 768) {
+                document.documentElement.classList.add('wk-sb-collapsed');
+            }
+        } catch (e) {}
+    </script>
 </head>
 <body>
 
