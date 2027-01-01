@@ -474,8 +474,20 @@ class AttendanceApprovalController extends Controller
             }
 
             if ($request->filled('force_status')) {
+                $attendance->refresh();
+                $user = \App\Models\User::with('employee')->find($attendance->user_id);
+                $shift = $user && $user->employee ? $user->employee->getShiftForDate($dateStr) : null;
+                $leave = \App\Models\LeaveRequest::where('user_id', $attendance->user_id)
+                    ->where('status', 'approved')
+                    ->whereDate('start_date', '<=', $dateStr)
+                    ->whereDate('end_date', '>=', $dateStr)
+                    ->first();
+                $newLate = $this->reportService->calculateLateMinutesFromMovements($attendance->movements, $shift, $dateStr, $leave);
+
                 $attendance->update([
                     'computed_status' => $request->force_status,
+                    'late_minutes' => $newLate,
+                    'is_late' => $newLate > 0,
                     'is_overridden' => true,
                     'status_reason' => 'Forced by Admin'
                 ]);
@@ -483,7 +495,7 @@ class AttendanceApprovalController extends Controller
                 // If HR changed times, we must recalculate, and remove any previous override
                 $attendance->update(['is_overridden' => false]);
                 $attendance->refresh(); // load new movements
-                $this->reportService->computeAndSaveDailyStatus($attendance);
+                $this->reportService->computeAndSaveDailyStatus($attendance, true);
             }
 
             DB::commit();
