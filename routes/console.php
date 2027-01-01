@@ -62,6 +62,12 @@ Schedule::command('leave:daily-accruals')
     ->timezone('Asia/Kolkata')
     ->description('Process daily valid attendance to accrue leave balances incrementally based on employment rules');
 
+Schedule::command('sales:send-funnel-report', ['--alert=19'])
+    ->daily()
+    ->at('20:00')
+    ->timezone('Asia/Kolkata')
+    ->description('Send daily 8:00 PM visual sales funnel report (all company leads) to mapped recipients');
+
 Schedule::command('sales:send-admin-follow-up-report', ['--alert=1'])
     ->daily()
     ->at('09:30')
