@@ -322,7 +322,7 @@ class AttendanceReportService
         $statusLower = strtolower($status);
 
         if ($lateBy > 0) {
-            $reason = 'Late by ' . $this->formatLateDuration((int) $lateBy);
+            $reason = 'Late by ' . $lateBy . ' mins';
         }
 
         if (str_contains($statusLower, 'present')) {
@@ -568,7 +568,7 @@ class AttendanceReportService
                 
                 $dayData['late_minutes'] = (int) ($attendance->late_minutes ?? 0);
                 if ($dayData['late_minutes'] > 0) {
-                    $dayData['late_by'] = $this->formatLateDuration($dayData['late_minutes']);
+                    $dayData['late_by'] = $dayData['late_minutes'] . ' min';
                 }
                 
                 $dayData['office_hours'] = $this->calculateTypeHours($attendance->movements, 'office');
@@ -725,7 +725,7 @@ class AttendanceReportService
         $user = \App\Models\User::with('employee')->find($attendance->user_id);
         $shift = $user && $user->employee ? $user->employee->getShiftForDate($dateStr) : null;
         
-        $hours = $this->calculateTotalHours($attendance->movements, $shift, $dateStr);
+        $hours = $this->calculateTotalHours($attendance->movements, $recalculateLate ? null : $shift, $dateStr);
         
         $leave = \App\Models\LeaveRequest::where('user_id', $user->id)
             ->where('status', 'approved')
@@ -825,26 +825,5 @@ class AttendanceReportService
         return $inTime->greaterThan($cutoffTime)
             ? (int) abs($inTime->diffInMinutes($cutoffTime))
             : 0;
-    }
-
-    public function formatLateDuration(int $minutes): string
-    {
-        if ($minutes <= 0) {
-            return '-';
-        }
-
-        if ($minutes < 60) {
-            return $minutes . ' min';
-        }
-
-        $hours = intdiv($minutes, 60);
-        $remainingMins = $minutes % 60;
-        $hourLabel = $hours === 1 ? 'hr' : 'hrs';
-
-        if ($remainingMins === 0) {
-            return "{$hours} {$hourLabel}";
-        }
-
-        return "{$hours} {$hourLabel} {$remainingMins} min";
     }
 }
