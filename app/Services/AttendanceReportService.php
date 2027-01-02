@@ -715,7 +715,7 @@ class AttendanceReportService
         return $dailyData;
     }
 
-    public function computeAndSaveDailyStatus(\App\Models\Attendance $attendance)
+    public function computeAndSaveDailyStatus(\App\Models\Attendance $attendance, bool $recalculateLate = false)
     {
         if ($attendance->is_overridden) {
             return $attendance;
@@ -725,7 +725,7 @@ class AttendanceReportService
         $user = \App\Models\User::with('employee')->find($attendance->user_id);
         $shift = $user && $user->employee ? $user->employee->getShiftForDate($dateStr) : null;
         
-        $hours = $this->calculateTotalHours($attendance->movements, $shift, $dateStr);
+        $hours = $this->calculateTotalHours($attendance->movements, $recalculateLate ? null : $shift, $dateStr);
         
         $leave = \App\Models\LeaveRequest::where('user_id', $user->id)
             ->where('status', 'approved')
@@ -764,6 +764,9 @@ class AttendanceReportService
         $origStatus = $statusInfo['label'];
         
         $lateBy = (int) ($attendance->late_minutes ?? 0);
+        if ($recalculateLate) {
+            $lateBy = $this->calculateLateMinutesFromMovements($attendance->movements, $shift, $dateStr, $leave);
+        }
         
         $statusData = $this->determineStatusAndReason($origStatus, $hours, $fullDayHr, $halfDayHr, $lateBy, ($leave !== null), $hasHalfDayLeave);
         
@@ -784,10 +787,43 @@ class AttendanceReportService
         $attendance->update([
             'computed_status' => $finalStatus,
             'computed_hours' => round($hours, 2),
+            'late_minutes' => $lateBy,
             'is_late' => $lateBy > 0,
             'status_reason' => $statusReason
         ]);
         
         return $attendance;
+    }
+
+    public function calculateLateMinutesFromMovements($movements, $shift, string $dateStr, $leave = null): int
+    {
+        if (!$shift || empty($shift->start_time)) {
+            return 0;
+        }
+
+        $firstInMov = $movements
+            ->whereIn('movement_type', ['office', 'field'])
+            ->where('movement_action', 'in')
+            ->sortBy('time')
+            ->first();
+
+        if (!$firstInMov) {
+            return 0;
+        }
+
+        $shiftStart = \Carbon\Carbon::parse("{$dateStr} {$shift->start_time}", 'Asia/Kolkata');
+        $expectedStart = $shiftStart->copy();
+
+        if ($leave && $leave->is_half_day && $leave->half_day_period === 'pre_lunch' && !empty($shift->end_time)) {
+            $shiftEnd = \Carbon\Carbon::parse("{$dateStr} {$shift->end_time}", 'Asia/Kolkata');
+            $expectedStart->addMinutes($shiftStart->diffInMinutes($shiftEnd) / 2);
+        }
+
+        $cutoffTime = $expectedStart->copy()->addMinutes((int) ($shift->late_min ?? 0));
+        $inTime = \Carbon\Carbon::parse($firstInMov->time)->setTimezone('Asia/Kolkata');
+
+        return $inTime->greaterThan($cutoffTime)
+            ? (int) abs($inTime->diffInMinutes($cutoffTime))
+            : 0;
     }
 }

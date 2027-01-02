@@ -473,17 +473,16 @@ class AttendanceApprovalController extends Controller
                 }
             }
 
+            $attendance->update(['is_overridden' => false]);
+            $attendance->refresh();
+            $this->reportService->computeAndSaveDailyStatus($attendance, true);
+
             if ($request->filled('force_status')) {
                 $attendance->update([
                     'computed_status' => $request->force_status,
                     'is_overridden' => true,
                     'status_reason' => 'Forced by Admin'
                 ]);
-            } else {
-                // If HR changed times, we must recalculate, and remove any previous override
-                $attendance->update(['is_overridden' => false]);
-                $attendance->refresh(); // load new movements
-                $this->reportService->computeAndSaveDailyStatus($attendance);
             }
 
             DB::commit();
