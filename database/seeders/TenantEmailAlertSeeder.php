@@ -86,6 +86,14 @@ class TenantEmailAlertSeeder extends Seeder
                 'is_active' => 1,
             ],
             [
+                'mail_code' => 'SALES_FUNNEL_REPORT',
+                'name' => 'Daily Sales Funnel Report',
+                'category' => 'Sales',
+                'default_time' => '08:00 PM',
+                'description' => 'Daily 8:00 PM visual sales funnel summary showing all company lead counts across pipeline stages and deal outcomes.',
+                'is_active' => 1,
+            ],
+            [
                 'mail_code' => 'CALLING_ANALYTICS',
                 'name' => 'Tele-Calling Analytics Report',
                 'category' => 'Tele-Calling',

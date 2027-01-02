@@ -84,16 +84,105 @@
         transform: translateY(-1px);
         color: #ffffff !important;
     }
+    .cel-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 1rem;
+    }
+    .cel-toolbar-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .cel-toolbar-actions > .nx-date-wrap,
+    .cel-toolbar-actions > #monthFilter {
+        width: 175px;
+    }
+    .cel-toolbar-actions .table-search-btn,
+    .cel-toolbar-actions .lms-btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        white-space: nowrap;
+    }
+    .cel-common-footer {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        margin-top: 1rem;
+    }
+    @media (max-width: 768px) {
+        .cel-page {
+            padding-left: 4px !important;
+            padding-right: 4px !important;
+        }
+        .cel-page > .card > .card-header {
+            padding: 12px 14px !important;
+        }
+        .cel-page > .card > .card-body {
+            padding: 12px !important;
+        }
+        .cel-toolbar {
+            align-items: stretch;
+        }
+        .cel-toolbar-actions {
+            width: 100%;
+        }
+        .cel-toolbar-actions > .nx-date-wrap,
+        .cel-toolbar-actions > #monthFilter {
+            width: 100% !important;
+            flex: 1 1 100%;
+        }
+        .cel-toolbar-actions .table-search-btn,
+        .cel-toolbar-actions .lms-btn-outline {
+            flex: 1 1 calc(50% - 4px);
+            min-height: 36px;
+        }
+        #selectedCount {
+            align-self: flex-start;
+        }
+        .cel-page .custom-table th,
+        .cel-page .custom-table td {
+            padding: 8px 10px !important;
+            font-size: 12.5px !important;
+        }
+        .cel-common-card > .card-body {
+            padding: 12px !important;
+        }
+    }
     @media (max-width: 576px) {
         .ce-dates .input-group > .input-group-text {
             display: none !important;
+        }
+        .ce-dates .input-group > .nx-date-wrap .nx-date-trigger {
+            width: 100% !important;
+            font-size: 12.5px !important;
+            padding-left: 10px !important;
+            padding-right: 8px !important;
+        }
+        .cel-common-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .cel-common-footer #saveCommon {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
     }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-2">
+<div class="container-fluid px-2 cel-page">
     <div class="card shadow-sm" style="border-radius: 16px; border: 1px solid #EAECEF; overflow: hidden;">
         <div class="card-header" style="background: linear-gradient(135deg, #1D74F9 0%, #A811F7 100%); color: white; border: none; padding: 14px 18px;">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
@@ -101,8 +190,8 @@
             </div>
         </div>
         <div class="card-body p-3">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                <div class="d-flex align-items-center gap-2">
+            <div class="cel-toolbar">
+                <div class="cel-toolbar-actions">
                     <input type="month" id="monthFilter" class="form-control form-control-sm" style="width: 170px; border-radius: 10px; border-color: #DADCE5;" value="{{ date('Y-m') }}">
                     <button class="table-search-btn" id="saveLinks"><i class="bi bi-save me-1"></i> Save Links</button>
                     <a class="lms-btn-outline text-decoration-none" href="{{ route('calendar-client-event.links') }}"><i class="bi bi-arrow-left"></i> Back</a>
@@ -127,11 +216,11 @@
             </div>
             <div class="row g-3 mt-2">
                 <div class="col-12">
-                    <div class="card" style="background:#F8FAFD; border: 1px solid #EAECEF; border-radius: 14px;">
+                    <div class="card cel-common-card" style="background:#F8FAFD; border: 1px solid #EAECEF; border-radius: 14px;">
                         <div class="card-body">
                             <h6 class="mb-2 fw-bold" style="color: #1D1E20;"><i class="bi bi-collection me-2 text-primary"></i>Common Events</h6>
                             <div id="commonEventsContainer" class="row g-2"></div>
-                            <div class="mt-3 d-flex align-items-center gap-2">
+                            <div class="cel-common-footer">
                                 <button class="lms-btn-outline" id="saveCommon"><i class="bi bi-save"></i> Save Common Events</button>
                                 <small class="text-muted">Tip: check an item to add one or more dates.</small>
                             </div>
@@ -264,9 +353,16 @@
     $(document).on('click', '.add-date', function(){
         const group = $(this).closest('.input-group');
         const ceId = group.data('ce-id');
-        const clone = group.clone();
-        clone.find('input.ce-date').val('');
-        group.after(clone);
+        const freshGroup = $(`<div class="input-group input-group-sm mb-1" data-ce-id="${ceId}">
+            <span class="input-group-text">Date</span>
+            <input type="date" class="form-control ce-date" value="">
+            <button class="btn btn-outline-secondary add-date" type="button"><i class="bi bi-plus"></i></button>
+            <button class="btn btn-outline-danger remove-date" type="button"><i class="bi bi-x"></i></button>
+        </div>`);
+        group.after(freshGroup);
+        if (window.NexoraDate && typeof window.NexoraDate.enhanceAll === 'function') {
+            window.NexoraDate.enhanceAll(freshGroup[0]);
+        }
     });
     $(document).on('click', '.remove-date', function(){
         const container = $(this).closest('.ce-dates');
